@@ -6,6 +6,9 @@ import { storyData } from '@/data/story';
  */
 type Path = readonly string[];
 
+/** 最初から始めるリンク先。新しいタブで開いても最初から始まるよう、URL でも伝える */
+export const NEW_GAME_URL = '/novel?new=1';
+
 const STORAGE_KEY = 'progress';
 const NEW_GAME: Path = ['start'];
 const listeners = new Set<() => void>();

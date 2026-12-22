@@ -1,16 +1,23 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Background } from "@/components/Background";
 import Scene from "@/components/Scene";
 import { Bgm } from '@/components/Bgm';
 import { storyData } from "@/data/story";
-import { goBack, goToScene, useProgress } from '@/lib/progress';
+import { goBack, goToScene, NEW_GAME_URL, resetProgress, useProgress } from '@/lib/progress';
 
 export default function NovelPage() {
   const path = useProgress();
   // 「1つ前の選択に戻る」で戻ってきたシーン。もう読んだ本文なので、文字送りをしない
   const [returnedTo, setReturnedTo] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (window.location.pathname + window.location.search !== NEW_GAME_URL) return;
+    resetProgress();
+    // 再読み込みでまた最初に戻らないよう、目印を外す
+    window.history.replaceState(null, '', '/novel');
+  }, []);
 
   // 保存を読み終える前に最初のシーンを一瞬出さない
   if (!path) return <main className="h-dvh bg-slate-950" />;

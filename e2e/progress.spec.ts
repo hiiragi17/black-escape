@@ -50,6 +50,23 @@ test('トップページから「つづきから」と「はじめから」を�
   await expect(page.getByRole('link', { name: 'つづきから' })).toBeHidden();
 });
 
+test('「はじめから」を新しいタブで開いても、最初から始まる', async ({ page, context }) => {
+  await page.goto('/novel');
+  await choose(page, firstChoice.text);
+  await expectScene(page, second.text);
+  await page.goto('/');
+  const opened = context.waitForEvent('page');
+  await page.getByRole('link', { name: 'はじめから' }).click({ button: 'middle' });
+  const tab = await opened;
+  await expectScene(tab, start.text);
+
+  // 開いたタブで進めたあとの再読み込みでは、最初に戻らない
+  await choose(tab, firstChoice.text);
+  await expectScene(tab, second.text);
+  await tab.reload();
+  await expectScene(tab, second.text);
+});
+
 test('1つ前のシーンに戻ると、本文と選択肢がすぐに出る', async ({ page }) => {
   await page.goto('/novel');
   const back = page.getByRole('button', { name: '1つ前に戻る' });

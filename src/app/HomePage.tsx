@@ -4,7 +4,7 @@ import { Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Background } from '@/components/Background';
 import { getEndingConfig } from '@/data/metadata-config';
-import { resetProgress, useCanContinue } from '@/lib/progress';
+import { NEW_GAME_URL, resetProgress, useCanContinue } from '@/lib/progress';
 import Link from 'next/link';
 
 const PRIMARY =
@@ -63,7 +63,7 @@ export default function Home() {
               つづきから
             </Link>
           )}
-          <Link href="/novel" onClick={resetProgress} className={canContinue ? SECONDARY : PRIMARY}>
+          <Link href={NEW_GAME_URL} onClick={resetProgress} className={canContinue ? SECONDARY : PRIMARY}>
             {canContinue ? 'はじめから' : 'ゲームスタート'}
           </Link>
           <Link href="/settings" className={SECONDARY}>
