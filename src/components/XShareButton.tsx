@@ -33,7 +33,7 @@ export const XShareButton = ({ endingId, customText }: ShareButtonProps) => {
   return (
     <button
       onClick={handleShare}
-      className="flex items-center justify-center gap-2 w-80 py-5 bg-black hover:bg-gray-800 text-white text-xl font-bold rounded-xl shadow-2xl transform hover:scale-105 transition-all duration-300 border-2 border-gray-600 hover:border-gray-400 whitespace-nowrap"
+      className="flex items-center justify-center gap-2 w-full max-w-80 py-5 bg-black hover:bg-gray-800 text-white text-xl font-bold rounded-xl shadow-2xl transform hover:scale-105 transition-all duration-300 border-2 border-gray-600 hover:border-gray-400 whitespace-nowrap"
     >
       <svg 
         width="24" 
