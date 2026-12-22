@@ -1,22 +1,23 @@
 'use client';
 
-import { useRouter } from 'next/navigation';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { storyData } from '@/data/story';
+import { EndingResult } from '@/components/EndingResult';
 import { GameMenu } from '@/components/GameMenu';
-import { XShareButton } from '@/components/XShareButton';
 import { TEXT_SPEEDS, useTextSpeed } from '@/lib/textSpeed';
 
 interface SceneProps {
   scene: string;
   setScene: (scene: string) => void;
+  /** 最初からやり直す */
+  onRestart: () => void;
   /** 1つ前の選択に戻る。戻れないときは渡さない */
   onBack?: () => void;
   /** 文字送りをせず、全文と選択肢をすぐに出す */
   skipTyping?: boolean;
 }
 
-export default function Scene({ scene, setScene, onBack, skipTyping = false }: SceneProps) {
+export default function Scene({ scene, setScene, onRestart, onBack, skipTyping = false }: SceneProps) {
   // 選択肢を出してよいシーン。シーンが変わった瞬間に次の選択肢が先に見える（連打で飛ばせる）のを防ぐ
   const [choicesReadyFor, setChoicesReadyFor] = useState<string | null>(null);
   const showChoices = choicesReadyFor === scene;
@@ -64,20 +65,12 @@ export default function Scene({ scene, setScene, onBack, skipTyping = false }: S
   
   const current = storyData[scene];
   const textSpeed = useTextSpeed();
-  const router = useRouter();
 
   // エンディング判定
   const isEnding = current.choices.length === 0;
   
-  // エンディングIDの取得（新しい構造）
-  const getEndingId = (): string | null => {
-    if (!isEnding) return null;
-    
-    // シーン名がそのままエンディングIDになる
-    return String(scene);
-  };
-
-  const endingId = getEndingId();
+  // エンド名は見出しとして大きく出すので、本文の末尾からは外す
+  const text = isEnding ? current.text.replace(/\s*【[^【】]*】\s*$/, '') : current.text;
 
   // タイピングアニメーション
   useEffect(() => {
@@ -105,7 +98,7 @@ export default function Scene({ scene, setScene, onBack, skipTyping = false }: S
     const finish = (delay: number) => {
       clearInterval(typingTimer);
       finishTypingRef.current = null;
-      setTextDisplayed(current.text);
+      setTextDisplayed(text);
       setIsTyping(false);
       choicesTimer = setTimeout(() => setChoicesReadyFor(scene), delay);
     };
@@ -128,8 +121,8 @@ export default function Scene({ scene, setScene, onBack, skipTyping = false }: S
       };
       typingTimer = setInterval(() => {
         index++;
-        if (index <= current.text.length) {
-          setTextDisplayed(current.text.slice(0, index));
+        if (index <= text.length) {
+          setTextDisplayed(text.slice(0, index));
         } else {
           finish(choicesDelay);
         }
@@ -141,7 +134,7 @@ export default function Scene({ scene, setScene, onBack, skipTyping = false }: S
       clearTimeout(choicesTimer);
       finishTypingRef.current = null;
     };
-  }, [scene, current.text, textSpeed, skipTyping]);
+  }, [scene, text, textSpeed, skipTyping]);
 
   const updateScrollHints = useCallback(() => {
     const el = scrollerRef.current;
@@ -327,34 +320,7 @@ export default function Scene({ scene, setScene, onBack, skipTyping = false }: S
                               ))}
                             </div>
                           ) : (
-                            /* エンディング時のボタン */
-                            <div className="flex flex-col items-center justify-center gap-4 animate-in fade-in duration-700">
-                              {/* X共有ボタン（エンディング時のみ） */}
-                              {endingId && (
-                                <XShareButton
-                                  endingId={endingId}
-                                />
-                              )}
-
-                              {onBack && (
-                                <button
-                                  type="button"
-                                  onClick={onBack}
-                                  className="w-full max-w-80 rounded-xl border-2 border-white/40 py-4 text-lg font-bold text-white transition-colors hover:bg-white/10"
-                                >
-                                  ↩ 1つ前の選択に戻る
-                                </button>
-                              )}
-
-                              {/* タイトルに戻るボタン */}
-                              <button
-                                className="flex items-center justify-center gap-2 w-full max-w-80 py-5 bg-gradient-to-r from-gray-700 to-gray-800 hover:from-gray-600 hover:to-gray-700 text-white text-xl font-bold rounded-xl shadow-2xl transform hover:scale-105 transition-all duration-300 border-2 border-gray-500/50 hover:border-gray-400/70 whitespace-nowrap"
-                                onClick={() => router.push('/')}
-                              >
-                                <span className="text-2xl">🏢</span>
-                                <span>タイトルに戻る</span>
-                              </button>
-                            </div>
+                            <EndingResult endingId={scene} onRestart={onRestart} onBack={onBack} />
                           )}
                         </>
                       )}

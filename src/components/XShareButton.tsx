@@ -3,9 +3,10 @@ import { getEndingConfig } from '@/data/metadata-config';
 interface ShareButtonProps {
   endingId: string; // 新しい構造: endingIdのみ
   customText?: string;
+  className?: string;
 }
 
-export const XShareButton = ({ endingId, customText }: ShareButtonProps) => {
+export const XShareButton = ({ endingId, customText, className }: ShareButtonProps) => {
   const handleShare = () => {
     const baseUrl = window.location.origin;
     
@@ -32,19 +33,21 @@ export const XShareButton = ({ endingId, customText }: ShareButtonProps) => {
 
   return (
     <button
+      type="button"
       onClick={handleShare}
-      className="flex items-center justify-center gap-2 w-full max-w-80 py-5 bg-black hover:bg-gray-800 text-white text-xl font-bold rounded-xl shadow-2xl transform hover:scale-105 transition-all duration-300 border-2 border-gray-600 hover:border-gray-400 whitespace-nowrap"
+      className={className}
     >
       <svg 
-        width="24" 
-        height="24" 
+        aria-hidden
+        width="20" 
+        height="20" 
         viewBox="0 0 24 24" 
         fill="currentColor"
         className="text-white flex-shrink-0"
       >
         <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
       </svg>
-      <span>結果をXでシェアする</span>
+      <span>Xでシェア</span>
     </button>
   );
 };
