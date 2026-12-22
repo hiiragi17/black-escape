@@ -246,9 +246,19 @@ moderate_improvement_ending:
     「もっと徹底的に戦えば良かったのかな...」
 
     中途半端な改善で妥協してしまった自分に、後悔が残る。
-
-    【バッドエンド：中途半端な改善で妥協】
-  choices: []
+  ending:
+    type: bad
+    name: 中途半端な改善で妥協
+    emoji: 😐
+    page_title: 中途半端な改善で妥協...
+    share_text: |
+      ある程度の改善で満足してしまいました...😐
+      半年後また新しい問題が💔
+      根本的な改革をしなかったため会社の体質は変わらず😢
+    hashtags: [中途半端, 妥協]
+    visitor_title: 誰かが中途半端な改善で妥協しました...
+    visitor_subtitle: 徹底的に戦う重要性を感じたようです💦
+    visitor_color: orange
 
 transfer_regret:
   scene: bad_end
@@ -266,9 +276,19 @@ transfer_regret:
     「あの時、せっかく良くなりかけていたのに……」
 
     隣の芝生を求めて足場を手放した後悔だけが、静かに残った。
-
-    【バッドエンド：改善された職場を手放して後悔】
-  choices: []
+  ending:
+    type: bad
+    name: 改善された職場を手放して後悔
+    emoji: 😢
+    page_title: 改善された職場を手放して後悔...
+    share_text: |
+      せっかく良くなりかけた職場を捨てて転職に走ったけど…😢
+      転職活動は思うように進まず、戻れる場所も失いました💔
+      隣の芝生は青く見えるものですね😭
+    hashtags: [転職, 隣の芝生, 後悔]
+    visitor_title: 誰かが改善された職場を手放してしまいました...
+    visitor_subtitle: 足元の変化を見極める大切さを学んだようです💦
+    visitor_color: blue
 
 evidence_discovered:
   scene: bad_end
@@ -282,6 +302,16 @@ evidence_discovered:
     人事部長「君は我が社の秘密を外部に漏らそうとしている。もう来なくていい」
 
     退職勧告を突きつけられた。証拠を集めようとしたことが、逆に自分の首を締めた。
-
-    【バッドエンド：証拠集めがバレて退職勧告】
-  choices: []
+  ending:
+    type: bad
+    name: 証拠集めがバレて退職勧告
+    emoji: 📱
+    page_title: 証拠集めがバレて退職勧告...
+    share_text: |
+      証拠集めが会社にバレてしまいました...📱
+      退職勧告を突きつけられました😱
+      慎重さが足りませんでした💦
+    hashtags: [証拠集め, バレた]
+    visitor_title: 誰かが証拠集めでバレてしまいました...
+    visitor_subtitle: 慎重さの大切さを学んだようです😱
+    visitor_color: cyan

@@ -224,9 +224,19 @@ health_breakdown:
     体調不良で働けないのに、会社からの圧力は止まらない。
 
     結局、体調が回復する前に退職せざるを得なくなった。
-
-    【バッドエンド：過労で体調崩して強制退職】
-  choices: []
+  ending:
+    type: bad
+    name: 過労で体調崩して強制退職
+    emoji: 🏥
+    page_title: 過労で体調崩壊...
+    share_text: |
+      過労で倒れて病院送り...🏥
+      体が資本だということを身をもって学びました😵
+      健康第一です💊
+    hashtags: [過労, 健康第一]
+    visitor_title: 誰かが過労で倒れてしまいました...
+    visitor_subtitle: 健康管理の大切さを痛感したようです💔
+    visitor_color: red
 
 job_search_burnout:
   scene: bad_end
@@ -242,9 +252,19 @@ job_search_burnout:
     転職活動を放棄。結局、何も変わらないまま、毎日の残業地獄に戻った。
 
     現状に対する怒りも薄れ、諦めだけが残った。
-
-    【バッドエンド：転職活動に疲弊して諦める】
-  choices: []
+  ending:
+    type: bad
+    name: 転職活動に疲弊して諦める
+    emoji: 😢
+    page_title: 転職活動に疲弊して諦める...
+    share_text: |
+      転職活動を3ヶ月続けて完全に疲弊...😢
+      モチベーションが消え、結局諦めてしまいました💔
+      現状維持という名の後退😭
+    hashtags: [転職疲れ, 諦め]
+    visitor_title: 誰かが転職活動で燃え尽きてしまいました...
+    visitor_subtitle: 継続の難しさを痛感したようです💦
+    visitor_color: blue
 
 punch_boss:
   scene: bad_end
@@ -262,6 +282,16 @@ punch_boss:
     翌日、警察から連絡があった。暴行罪で訴えると。
 
     弁護士費用、示談金、そして職場での立場......全てが失われた。
-
-    【バッドエンド：衝動的暴行で人生破綻】
-  choices: []
+  ending:
+    type: bad
+    name: 衝動的暴行で人生破綻
+    emoji: 💥
+    page_title: 衝動的暴行で人生破綻...
+    share_text: |
+      部長を殴って暴行罪で訴えられました...💥
+      一瞬の怒りで全てを失いました😱
+      冷静な判断が何より大切ですね💦
+    hashtags: [衝動は危険, 暴力厳禁]
+    visitor_title: 誰かが衝動的に行動してしまいました...
+    visitor_subtitle: 感情的な判断は本当に危険ですね💦
+    visitor_color: red

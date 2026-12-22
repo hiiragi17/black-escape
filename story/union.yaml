@@ -408,9 +408,19 @@ company_wide_union:
     後輩が笑顔で定時退社する姿を見て、心から思う。
 
     組合委員長として、仲間と共に会社を変えることができた。これが、本当の勝利だ。
-
-    【グッドエンド：労働組合で会社改革成功】
-  choices: []
+  ending:
+    type: good
+    name: 労働組合で会社改革成功
+    emoji: ✊
+    page_title: 労働組合で会社改革成功！
+    share_text: |
+      労働組合を全社に拡大して会社を変えました！💪
+      従業員の8割が加入し、残業代・労働環境が大幅改善🔥
+      普通の会社になりました✊
+    hashtags: [労働組合, 会社改革, 団結]
+    visitor_title: 誰かが労働組合で会社を変えました！
+    visitor_subtitle: 仲間と団結して改革を成し遂げたようです🔥
+    visitor_color: orange
 
 union_solo_failure:
   scene: bad_end
@@ -430,9 +440,20 @@ union_solo_failure:
     「やっぱり、あの二人を頼ればよかったのかな……」
 
     結局、何も変えられないまま、また同じ毎日が続いていく。
-
-    【バッドエンド：一人で抱え込み組合が成立せず空回り】
-  choices: []
+  ending:
+    type: bad
+    name: 一人で抱え込み組合が成立せず空回り
+    emoji: 😢
+    page_title: 一人で抱え込み組合が成立せず空回り...
+    share_text: |
+      賛同してくれた仲間がいたのに、一人で組合を作ろうとしたけど…😢
+      たった一人の組合では会社に何の圧力もかけられませんでした💔
+      仲間と束になる大切さを痛感😭
+    description: 賛同してくれた仲間がいたのに、一人で組合を作ろうとしたけど…😢 たった一人の組合では会社に相手にされませんでした💔 仲間と束になる大切さを痛感😭
+    hashtags: [労働組合, 一人では限界]
+    visitor_title: 誰かが一人で組合を作ろうとして空回りしました...
+    visitor_subtitle: 仲間と団結する大切さを学んだようです💦
+    visitor_color: yellow
 
 union_info_leak:
   scene: bad_end
@@ -448,9 +469,19 @@ union_info_leak:
     「会社の和を乱す行為は許さない。配置転換だ」
 
     組合結成前に、メンバーは全員バラバラの部署に飛ばされてしまった。
-
-    【バッドエンド：情報漏洩で組合が潰される】
-  choices: []
+  ending:
+    type: bad
+    name: 情報漏洩で組合が潰される
+    emoji: 🕵️
+    page_title: 情報漏洩で組合が潰される...
+    share_text: |
+      大人数に声をかけてスパイに情報が漏れました...😱
+      組合結成前に全員バラバラの部署に飛ばされました💔
+      信頼できる人選びが重要ですね😢
+    hashtags: [情報漏洩, 組合潰し]
+    visitor_title: 誰かの組合計画が漏れてしまいました...
+    visitor_subtitle: 信頼関係の大切さを痛感したようです😱
+    visitor_color: yellow
 
 union_legal_mistake:
   scene: bad_end
@@ -464,9 +495,19 @@ union_legal_mistake:
     「それは誤った情報です。むしろ業務妨害で訴えることもできますよ」
 
     法的知識不足で、組合活動は失敗に終わった。
-
-    【バッドエンド：法的知識不足で組合活動失敗】
-  choices: []
+  ending:
+    type: bad
+    name: 法的知識不足で組合活動失敗
+    emoji: 📚
+    page_title: 法的知識不足で組合活動失敗...
+    share_text: |
+      法律の知識がないまま交渉して重大ミス...📚
+      逆に業務妨害で訴えられそうに😱
+      専門知識の重要性を痛感💦
+    hashtags: [法的知識, 準備不足]
+    visitor_title: 誰かが法律知識不足で失敗しました...
+    visitor_subtitle: 事前の勉強の大切さを学んだようです😢
+    visitor_color: blue
 
 union_crushed_early:
   scene: bad_end
@@ -480,9 +521,19 @@ union_crushed_early:
     「会社の方針に従えないなら、辞めてもらって構わない」
 
     会社に先手を打たれ、組合結成は頓挫。メンバーは脅されて全員が退職を選んだ。
-
-    【バッドエンド：会社に先手を打たれて組合潰される】
-  choices: []
+  ending:
+    type: bad
+    name: 会社に先手を打たれて組合潰される
+    emoji: 🚫
+    page_title: 会社に先手を打たれて組合潰される...
+    share_text: |
+      会社に事前相談したら逆に先手を打たれました...😱
+      組合結成前にメンバー全員が退職を選ぶ羽目に💔
+      相手を見誤りました😭
+    hashtags: [先手必勝, 判断ミス]
+    visitor_title: 誰かが会社に先手を打たれてしまいました...
+    visitor_subtitle: 戦略の重要性を痛感したようです💦
+    visitor_color: red
 
 informal_group_failure:
   scene: bad_end
@@ -498,9 +549,19 @@ informal_group_failure:
     「登録のない任意団体に団体交渉権は認められません」
 
     法的な保護を受けられず、活動は失敗に終わった。
-
-    【バッドエンド：非公式グループで団体交渉権なし】
-  choices: []
+  ending:
+    type: bad
+    name: 非公式グループで団体交渉権なし
+    emoji: 📝
+    page_title: 非公式グループで団体交渉権なし...
+    share_text: |
+      正式登録せずに交渉したら団体交渉権なしと言われました...😢
+      法的な保護を受けられず失敗💔
+      正式な手続きが大切ですね📝
+    hashtags: [手続き重要, 団体交渉権]
+    visitor_title: 誰かが手続き不備で失敗しました...
+    visitor_subtitle: 正式な手続きの重要性を学んだようです😢
+    visitor_color: gray
 
 violent_confrontation:
   scene: bad_end
@@ -516,9 +577,19 @@ violent_confrontation:
     翌日、警察から連絡。暴行容疑で被害届が出された。
 
     組合活動どころか、刑事事件に発展してしまった。
-
-    【バッドエンド：暴力沙汰で解雇・刑事事件化】
-  choices: []
+  ending:
+    type: bad
+    name: 暴力沙汰で解雇・刑事事件化
+    emoji: 🚨
+    page_title: 暴力沙汰で解雇・刑事事件化...
+    share_text: |
+      怒りで人事部長を突き飛ばして暴行容疑...🚨
+      組合活動どころか刑事事件に発展💔
+      冷静さを失ったのが致命的でした😱
+    hashtags: [暴力厳禁, 刑事事件]
+    visitor_title: 誰かが暴力で全てを失いました...
+    visitor_subtitle: 冷静さの重要性を痛感したようです😱
+    visitor_color: red
 
 union_dissolution:
   scene: bad_end
@@ -533,9 +604,19 @@ union_dissolution:
     数日後、3人とも会社の「自主退職プログラム」に応募することに。
 
     会社の圧力に屈した。
-
-    【バッドエンド：会社の圧力に屈して組合解散】
-  choices: []
+  ending:
+    type: bad
+    name: 会社の圧力に屈して組合解散
+    emoji: 😰
+    page_title: 会社の圧力に屈して組合解散...
+    share_text: |
+      会社の圧力が想像以上に激しく怖くなりました...😰
+      全員が自主退職プログラムに応募することに💔
+      勇気が足りませんでした😢
+    hashtags: [圧力に屈する, 退職]
+    visitor_title: 誰かが会社の圧力に屈してしまいました...
+    visitor_subtitle: 勇気を持ち続けることの難しさを知ったようです💦
+    visitor_color: purple
 
 union_split:
   scene: bad_end
@@ -551,9 +632,19 @@ union_split:
     後輩「僕も...ボーナスの話、断れないです」
 
     組合は分裂し、力を失った。残ったのは俺一人だけ。
-
-    【バッドエンド：組合分裂で孤立無援】
-  choices: []
+  ending:
+    type: bad
+    name: 組合分裂で孤立無援
+    emoji: 💔
+    page_title: 組合分裂で孤立無援...
+    share_text: |
+      昇進提示で組合員が次々と脱退...😭
+      組合は分裂し、残ったのは自分一人だけ💔
+      団結の難しさを痛感しました😢
+    hashtags: [組合分裂, 孤立]
+    visitor_title: 誰かの組合が分裂してしまいました...
+    visitor_subtitle: 団結を維持する難しさを学んだようです😭
+    visitor_color: blue
 
 union_internal_conflict:
   scene: bad_end
@@ -568,9 +659,19 @@ union_internal_conflict:
     メンバー同士の信頼関係が崩壊し、組合活動は機能不全に。
 
     結局、内部対立で組合は崩壊した。
-
-    【バッドエンド：内部対立で組合崩壊】
-  choices: []
+  ending:
+    type: bad
+    name: 内部対立で組合崩壊
+    emoji: 😤
+    page_title: 内部対立で組合崩壊...
+    share_text: |
+      感情的な対立がエスカレートして内部崩壊...😤
+      メンバー同士の信頼関係が完全に破綻💔
+      冷静なコミュニケーションが必要でした😢
+    hashtags: [内部対立, 組織崩壊]
+    visitor_title: 誰かの組合が内部対立で崩壊しました...
+    visitor_subtitle: 組織運営の難しさを実感したようです💦
+    visitor_color: orange
 
 weak_union_settlement:
   scene: bad_end
@@ -586,9 +687,19 @@ weak_union_settlement:
     他の社員たちからも「結局その程度か」と失望される。
 
     組合は名ばかりの存在となり、会社の労働環境は何も変わらなかった。
-
-    【バッドエンド：不利な和解で組合の威信失墜】
-  choices: []
+  ending:
+    type: bad
+    name: 不利な和解で組合の威信失墜
+    emoji: 😞
+    page_title: 不利な和解で組合の威信失墜...
+    share_text: |
+      妥協して低額和解...😞
+      組合の威信は失墜し、他の社員からも失望されました💔
+      粘り強さが足りませんでした😢
+    hashtags: [妥協, 威信失墜]
+    visitor_title: 誰かが妥協しすぎてしまいました...
+    visitor_subtitle: 粘り強さの大切さを学んだようです💦
+    visitor_color: gray
 
 evidence_backfire:
   scene: bad_end
@@ -604,9 +715,19 @@ evidence_backfire:
     逆に会社側に法的攻撃の材料を与えてしまった。
 
     証拠のタイミングを誤り、交渉は決裂した。
-
-    【バッドエンド：証拠提示のタイミングミスで逆効果】
-  choices: []
+  ending:
+    type: bad
+    name: 証拠提示のタイミングミスで逆効果
+    emoji: 🃏
+    page_title: 証拠提示のタイミングミスで逆効果...
+    share_text: |
+      交渉冒頭で切り札の録音を出してしまいました...😱
+      違法な盗聴行為と指摘され逆に攻撃材料に💔
+      タイミングが全てでした😭
+    hashtags: [タイミング重要, 切り札]
+    visitor_title: 誰かが切り札を早く出しすぎました...
+    visitor_subtitle: タイミングの重要性を痛感したようです😱
+    visitor_color: yellow
 
 premature_expansion:
   scene: bad_end
@@ -620,9 +741,19 @@ premature_expansion:
     準備不足のまま拡大した組合は、会社の反撃に対応できず崩壊。
 
     拙速な拡大が命取りとなった。
-
-    【バッドエンド：拙速な拡大で管理職の反撃】
-  choices: []
+  ending:
+    type: bad
+    name: 拙速な拡大で管理職の反撃
+    emoji: ⚡
+    page_title: 拙速な拡大で管理職の反撃...
+    share_text: |
+      勢いで全社に一気に拡大を呼びかけました...😤
+      会社が組合潰しの専門コンサルを雇って組織的な反撃💔
+      準備不足でした😭
+    hashtags: [拙速, 準備不足]
+    visitor_title: 誰かが急ぎすぎてしまいました...
+    visitor_subtitle: 準備の大切さを痛感したようです💦
+    visitor_color: red
 
 small_union_success:
   scene: bad_end
@@ -638,6 +769,16 @@ small_union_success:
     「結局、自分たちだけ助かればいいのか...」
 
     心のどこかで罪悪感を感じながら、毎日を過ごしている。
-
-    【バッドエンド：小さな成功に満足して全社改革を放棄】
-  choices: []
+  ending:
+    type: bad
+    name: 小さな成功に満足して全社改革を放棄
+    emoji: 😌
+    page_title: 小さな成功に満足して全社改革を放棄...
+    share_text: |
+      3人だけ残業代をもらって満足...😌
+      他部署の労働環境は何も変わらず💔
+      罪悪感を感じながら毎日を過ごしています😢
+    hashtags: [小さな成功, 現状維持]
+    visitor_title: 誰かが小さな成功で満足してしまいました...
+    visitor_subtitle: 大きな目標を持つ大切さを感じたようです💦
+    visitor_color: green

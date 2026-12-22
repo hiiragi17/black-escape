@@ -526,9 +526,19 @@ receive_settlement_money:
     この資金で、新しい会社での新しい人生をスタートできる。もう二度と、ブラック企業で消耗することはない。
 
     弁護士に深く頭を下げた。「ありがとうございました」
-
-    【グッドエンド：弁護士による和解成功】
-  choices: []
+  ending:
+    type: good
+    name: 弁護士による和解成功
+    emoji: ⚖️
+    page_title: 弁護士による和解成功！
+    share_text: |
+      弁護士と協力して和解金を獲得！⚖️
+      数百万円の和解金で新しい人生をスタート💰
+      法的手段で見事に勝利しました🏛️
+    hashtags: [弁護士, 和解成功, 法的解決]
+    visitor_title: 誰かが弁護士の力で和解しました！
+    visitor_subtitle: 法的手段で見事に勝利を掴んだようです⚖️
+    visitor_color: blue
 
 lawyer_negotiation_breakdown:
   scene: bad_end
@@ -542,9 +552,19 @@ lawyer_negotiation_breakdown:
     人事部「君、我が社に不満があるなら辞めてもらっていいよ」
 
     "逆提案"をされてしまった。
-
-    【バッドエンド：交渉破裂で退職勧告】
-  choices: []
+  ending:
+    type: bad
+    name: 交渉破裂で退職勧告
+    emoji: ⚖️
+    page_title: 交渉破裂で退職勧告...
+    share_text: |
+      交渉を強硬に進めすぎて決裂...⚖️
+      会社から退職勧告されてしまいました💔
+      柔軟な対応も必要でした😢
+    hashtags: [交渉決裂, やりすぎ]
+    visitor_title: 誰かが交渉でやりすぎてしまいました...
+    visitor_subtitle: バランス感覚の大切さを学んだようです💦
+    visitor_color: red
 
 incompetent_lawyer:
   scene: bad_end
@@ -561,9 +581,19 @@ incompetent_lawyer:
     会社にいいようにあしらわれ、結局すずめの涙ほどの和解金で終了。
 
     安物買いの銭失いだった。
-
-    【バッドエンド：無能な弁護士で大損失】
-  choices: []
+  ending:
+    type: bad
+    name: 無能な弁護士で大損失
+    emoji: 💸
+    page_title: 無能な弁護士で大損失...
+    share_text: |
+      安い弁護士に依頼したら知識不足が露呈...😱
+      会社にいいようにあしらわれ10万円の和解金で終了💔
+      安物買いの銭失いでした😭
+    hashtags: [弁護士選び, 安物買い]
+    visitor_title: 誰かが弁護士選びで失敗しました...
+    visitor_subtitle: 専門性の重要性を痛感したようです😢
+    visitor_color: yellow
 
 lawyer_refuses_case:
   scene: bad_end
@@ -581,9 +611,19 @@ lawyer_refuses_case:
     「勝訴の見込みが低いですし、費用倒れになる可能性が高いです」
 
     弁護士に断られてしまった。
-
-    【バッドエンド：準備不足で弁護士に受任拒否される】
-  choices: []
+  ending:
+    type: bad
+    name: 準備不足で弁護士に受任拒否される
+    emoji: 📋
+    page_title: 準備不足で弁護士に受任拒否される...
+    share_text: |
+      証拠がない状態で弁護士に相談...😢
+      勝訴の見込みが低いと受任拒否されました💔
+      事前準備の大切さを痛感😭
+    hashtags: [準備不足, 受任拒否]
+    visitor_title: 誰かが準備不足で断られてしまいました...
+    visitor_subtitle: 事前準備の重要性を学んだようです💦
+    visitor_color: gray
 
 lawyer_initial_consultation_bad:
   scene: bad_end
@@ -599,9 +639,19 @@ lawyer_initial_consultation_bad:
     専門外の弁護士では、会社側に太刀打ちできず、交渉は失敗。
 
     弁護士費用だけ取られて終わった。
-
-    【バッドエンド：専門外の弁護士で失敗】
-  choices: []
+  ending:
+    type: bad
+    name: 専門外の弁護士で失敗
+    emoji: ⚠️
+    page_title: 専門外の弁護士で失敗...
+    share_text: |
+      知人紹介の弁護士は労働問題が専門外...😰
+      会社側に太刀打ちできず交渉失敗💔
+      弁護士費用だけ取られました😭
+    hashtags: [専門外, 弁護士選び]
+    visitor_title: 誰かが専門外の弁護士で失敗しました...
+    visitor_subtitle: 専門性の大切さを学んだようです😢
+    visitor_color: orange
 
 client_lawyer_conflict:
   scene: bad_end
@@ -619,9 +669,19 @@ client_lawyer_conflict:
     弁護士との関係が破綻し、契約解除。
 
     新しい弁護士を探す羽目に。
-
-    【バッドエンド：弁護士と対立して契約解除】
-  choices: []
+  ending:
+    type: bad
+    name: 弁護士と対立して契約解除
+    emoji: 🤝
+    page_title: 弁護士と対立して契約解除...
+    share_text: |
+      弁護士の戦略に納得できず強く主張...😤
+      関係が破綻して契約解除に💔
+      新しい弁護士を探す羽目になりました😭
+    hashtags: [専門家を信じる, 関係破綻]
+    visitor_title: 誰かが弁護士と対立してしまいました...
+    visitor_subtitle: 専門家を信頼する大切さを学んだようです💦
+    visitor_color: red
 
 intimidation_success:
   scene: bad_end
@@ -639,9 +699,19 @@ intimidation_success:
     結局、雀の涙ほどの低額和解で終了。
 
     会社の脅迫に屈してしまった。
-
-    【バッドエンド：会社の脅迫に屈して低額和解】
-  choices: []
+  ending:
+    type: bad
+    name: 会社の脅迫に屈して低額和解
+    emoji: 😱
+    page_title: 会社の脅迫に屈して低額和解...
+    share_text: |
+      会社の脅迫に怖くなって妥協...😰
+      50万円の低額和解で終了💔
+      もっと粘れば良かったと後悔😭
+    hashtags: [脅迫, 低額和解]
+    visitor_title: 誰かが脅迫に屈してしまいました...
+    visitor_subtitle: 勇気を持ち続ける大切さを学んだようです💦
+    visitor_color: purple
 
 quick_low_settlement:
   scene: bad_end
@@ -657,9 +727,19 @@ quick_low_settlement:
     弁護士「もったいない...」
 
     本来なら何倍も取れたはずなのに、安易に妥協してしまった。
-
-    【バッドエンド：安易な妥協で大幅に損をする】
-  choices: []
+  ending:
+    type: bad
+    name: 安易な妥協で大幅に損をする
+    emoji: 💰
+    page_title: 安易な妥協で大幅に損をする...
+    share_text: |
+      早く終わらせたくて100万円で合意...😢
+      本来なら400万円は取れたのに💔
+      もったいないことをしました😭
+    hashtags: [安易な妥協, 機会損失]
+    visitor_title: 誰かが妥協しすぎてしまいました...
+    visitor_subtitle: 粘り強さの大切さを痛感したようです💦
+    visitor_color: yellow
 
 unfair_contract_terms:
   scene: bad_end
@@ -677,6 +757,16 @@ unfair_contract_terms:
     「え...」
 
     不利な条項を見落とし、後悔が残る和解となった。
-
-    【バッドエンド：契約書の不利な条項を見落とす】
-  choices: []
+  ending:
+    type: bad
+    name: 契約書の不利な条項を見落とす
+    emoji: 📄
+    page_title: 契約書の不利な条項を見落とす...
+    share_text: |
+      和解契約書をざっと読んで署名...😰
+      不利な条項を見落として追加請求不可に💔
+      細かい確認が大切でした😭
+    hashtags: [契約書, 確認不足]
+    visitor_title: 誰かが契約書で失敗しました...
+    visitor_subtitle: 細部まで確認する大切さを学んだようです😱
+    visitor_color: blue
