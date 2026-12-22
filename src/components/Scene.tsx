@@ -3,6 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { storyData } from '@/data/story';
+import { GameMenu } from '@/components/GameMenu';
 import { XShareButton } from '@/components/XShareButton';
 import { TEXT_SPEEDS, useTextSpeed } from '@/lib/textSpeed';
 
@@ -177,7 +178,7 @@ export default function Scene({ scene, setScene, onBack, skipTyping = false }: S
   }, [scrollToNext]);
 
   const handleCardClick = (e: React.MouseEvent) => {
-    if ((e.target as HTMLElement).closest('button, a')) return;
+    if ((e.target as HTMLElement).closest('button, a, dialog')) return;
     // 本文を選択してコピーする操作は邪魔しない
     if (window.getSelection()?.toString()) return;
     advance();
@@ -187,7 +188,7 @@ export default function Scene({ scene, setScene, onBack, skipTyping = false }: S
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.key !== 'Enter' && e.key !== ' ') || e.repeat) return;
       if (e.ctrlKey || e.metaKey || e.altKey) return;
-      if ((e.target as HTMLElement).closest('button, a, input, select, textarea')) return;
+      if ((e.target as HTMLElement).closest('button, a, input, select, textarea, dialog')) return;
       e.preventDefault();
       advance();
     };
@@ -250,9 +251,10 @@ export default function Scene({ scene, setScene, onBack, skipTyping = false }: S
                   <button
                     type="button"
                     onClick={onBack}
+                    aria-label="1つ前に戻る"
                     className="rounded-full border border-white/30 px-3 py-1 text-xs font-medium text-gray-200 hover:bg-white/10"
                   >
-                    ↩ 1つ前に戻る
+                    ↩ <span className="max-[359px]:hidden">1つ前に</span>戻る
                   </button>
                 ) : (
                   <div className="flex space-x-2">
@@ -261,15 +263,18 @@ export default function Scene({ scene, setScene, onBack, skipTyping = false }: S
                     <div className="w-3 h-3 bg-green-400 rounded-full animate-pulse delay-200" />
                   </div>
                 )}
-                {isTyping && (
-                  <button
-                    type="button"
-                    onClick={advance}
-                    className="rounded-full border border-white/30 px-3 py-1 text-xs font-medium text-gray-200 hover:bg-white/10"
-                  >
-                    全文を表示 ▶▶
-                  </button>
-                )}
+                <div className="flex gap-2">
+                  {isTyping && (
+                    <button
+                      type="button"
+                      onClick={advance}
+                      className="rounded-full border border-white/30 px-3 py-1 text-xs font-medium text-gray-200 hover:bg-white/10"
+                    >
+                      全文を表示 ▶▶
+                    </button>
+                  )}
+                  <GameMenu />
+                </div>
               </div>
               
               <div className="relative flex-1 min-h-0">
