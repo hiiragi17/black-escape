@@ -3,13 +3,17 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "npm run story:build",
     "dev": "next dev",
+    "prebuild": "npm run story:build",
     "build": "next build",
     "start": "next start",
     "lint": "eslint src",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:headed": "playwright test --headed",
+    "story:build": "tsx scripts/build-story.ts",
+    "story:check": "tsx scripts/build-story.ts --check",
     "story:chart": "tsx scripts/generate-story-chart.ts"
   },
   "dependencies": {
@@ -30,7 +34,8 @@
     "eslint-config-next": "^16.4.6",
     "tailwindcss": "^4",
     "tsx": "^4.23.15",
-    "typescript": "^6"
+    "typescript": "^6",
+    "yaml": "^2.9.1"
   },
   "overrides": {
     "postcss": "^8.5.23",
