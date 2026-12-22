@@ -39,6 +39,7 @@ const ENDINGS_OUTPUT = path.join(ROOT, 'src', 'data', 'endings.ts');
 const START = 'start';
 
 const errors: string[] = [];
+const warnings: string[] = [];
 
 type Dict = Record<string, unknown>;
 const isDict = (v: unknown): v is Dict => typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -199,6 +200,7 @@ function loadScenes(): Map<string, Scene> {
         checkKeys(`${where}: ${i + 1}番目の選択肢`, choice, ['text', 'next']);
         choices.push({ text: choice.text, next: choice.next });
       }
+      if (choices.length === 1) warnings.push(`${where}: 選択肢が1つだけです`);
 
       scenes.set(id, {
         // エンド名は ending から本文の末尾に付ける
@@ -235,6 +237,7 @@ function loadScenes(): Map<string, Scene> {
       if (!reachable.has(id)) errors.push(`${places.get(id)}: ${START} からたどり着けません`);
     }
   }
+  if (![...scenes.values()].some((scene) => scene.ending)) errors.push('エンディングが1つもありません');
   return scenes;
 }
 
@@ -299,6 +302,8 @@ if (errors.length > 0) {
   for (const e of errors) console.error(`  - ${e}`);
   process.exit(1);
 }
+
+for (const w of warnings) console.warn(`⚠️ ${w}`);
 
 const outputs: Array<[string, string]> = [
   [STORY_OUTPUT, renderStory(scenes)],

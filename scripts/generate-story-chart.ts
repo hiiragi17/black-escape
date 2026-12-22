@@ -1,4 +1,9 @@
-#!/usr/bin/env ts-node
+/**
+ * ストーリーの分岐図 STORY_FLOW.md を生成する
+ *
+ *   npm run story:build   ストーリーと一緒に生成する
+ *   npm run story:check   STORY_FLOW.md が最新かどうかだけを確かめる（CI 用）
+ */
 
 import { storyData } from '../src/data/story';
 import { endings } from '../src/data/endings';
@@ -221,7 +226,7 @@ function generateEndingList(
   list += '### グッドエンド\n\n';
   const goodEndings = Array.from(nodes.entries())
     .filter(([_, node]) => node.isGoodEnding)
-    .sort((a, b) => a[0].localeCompare(b[0]));
+    .sort((a, b) => a[0].localeCompare(b[0], 'en'));
 
   for (const [id] of goodEndings) {
     const isReachable = reachableScenes.has(id);
@@ -233,7 +238,7 @@ function generateEndingList(
   list += '\n### バッドエンド\n\n';
   const badEndings = Array.from(nodes.entries())
     .filter(([_, node]) => node.isBadEnding)
-    .sort((a, b) => a[0].localeCompare(b[0]));
+    .sort((a, b) => a[0].localeCompare(b[0], 'en'));
 
   for (const [id] of badEndings) {
     const isReachable = reachableScenes.has(id);
@@ -249,30 +254,22 @@ function generateEndingList(
  * メイン処理
  */
 function main() {
-  console.log('🔍 ストーリーデータを解析中...\n');
-
   const nodes = analyzeStoryData();
   const reachableScenes = findReachableScenes(nodes);
 
-  console.log('📊 統計情報を生成中...\n');
   const statistics = generateStatistics(nodes, reachableScenes);
-  console.log(statistics);
-
-  console.log('\n📈 Mermaidフローチャートを生成中...\n');
   const mermaidChart = generateMermaidChart(nodes, reachableScenes, {
     showUnreachable: true,
     maxLabelLength: 20,
     showTextPreview: true,
   });
-
-  console.log('📝 エンディング一覧を生成中...\n');
   const endingList = generateEndingList(nodes, reachableScenes);
 
-  // Markdownファイルに出力
+  // Markdownファイルにまとめる
   const outputPath = path.join(__dirname, '..', 'STORY_FLOW.md');
   let markdown = '# ブラック企業からの脱出 - ストーリーフローチャート\n\n';
   markdown += '> このドキュメントは自動生成されています。\n';
-  markdown += '> 生成コマンド: `npm run story:chart`\n\n';
+  markdown += '> 生成コマンド: `npm run story:build`\n\n';
   markdown += statistics + '\n';
   markdown += endingList + '\n';
   markdown += '## フローチャート\n\n';
@@ -287,9 +284,17 @@ function main() {
   markdown += '- ◇ **ひし形**: 分岐点（複数の選択肢）\n';
   markdown += '- ▭ **長方形**: 通常シーン\n';
 
-  fs.writeFileSync(outputPath, markdown, 'utf-8');
-  console.log(`✅ フローチャートを生成しました: ${outputPath}\n`);
-  console.log('💡 GitHubやVS Codeで開くと、フローチャートが表示されます。\n');
+  const isStale = !fs.existsSync(outputPath) || fs.readFileSync(outputPath, 'utf-8') !== markdown;
+  if (process.argv.includes('--check')) {
+    if (isStale) {
+      console.error('❌ STORY_FLOW.md が古いままです。npm run story:build を実行してコミットしてください。');
+      process.exit(1);
+    }
+    console.log('✅ 分岐図 STORY_FLOW.md は最新です');
+  } else {
+    if (isStale) fs.writeFileSync(outputPath, markdown);
+    console.log('✅ 分岐図 STORY_FLOW.md を生成しました');
+  }
 }
 
 main();
