@@ -34,7 +34,7 @@ test.describe('ブラック企業からの脱出 - ストーリーフロー', ()
     await expect(page).toHaveURL('/settings');
 
     // 設定ページのタイトルが表示されることを確認
-    await expect(page.getByRole('heading', { name: /⚙️ 設定/ })).toBeVisible();
+    await expect(page.getByRole('heading', { name: '設定', level: 1 })).toBeVisible();
   });
 
   test('ゲームを開始できる', async ({ page }) => {
