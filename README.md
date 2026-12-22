@@ -82,34 +82,53 @@ black-escape/
 │   │   ├── Background.tsx
 │   │   └── Bgm.tsx
 │   └── data/
-│       └── story.ts      # ストーリーデータ
+│       └── story.ts      # ストーリーデータ（自動生成）
+├── story/                # ストーリー本体（YAML）
 ├── e2e/                  # E2Eテスト
 │   ├── story-flow.spec.ts
 │   └── story-integrity.spec.ts
 ├── scripts/              # 開発用スクリプト
+│   ├── build-story.ts
 │   └── generate-story-chart.ts
 └── STORY_FLOW.md         # 自動生成されたフローチャート
 ```
 
 ## ストーリーデータの編集
 
-ストーリーは `src/data/story.ts` で管理されています。各シーンは以下の構造を持ちます：
+ストーリーは `story/` の YAML で管理しています。`src/data/story.ts` は YAML から自動生成されるので、直接編集しないでください。
 
-```typescript
-{
-  "scene_id": {
-    "text": "シーンのテキスト",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "選択肢1", "next": "next_scene_1" },
-      { "text": "選択肢2", "next": "next_scene_2" }
-    ]
-  }
-}
+| ファイル | 内容 |
+|---|---|
+| `daily.yaml` | 日常の選択（スタート〜転職を考える・残業を続ける） |
+| `boss.yaml` | 部長の無茶振り・後輩との転職ルート |
+| `union.yaml` | 労働組合ルート |
+| `report.yaml` | 労働基準監督署・証拠集めルート |
+| `lawyer.yaml` | 弁護士ルート |
+| `_scenes.yaml` | 背景と BGM の組み合わせ |
+
+```yaml
+scene_id:
+  scene: office # _scenes.yaml の名前
+  text: |
+    シーンのテキスト。
+
+    改行はそのまま画面に反映されます。
+  choices:
+    - text: 選択肢1
+      next: next_scene_1
+    - text: 選択肢2
+      next: next_scene_2
 ```
 
-エンディングは `choices` が空配列のシーンです。
+エンディングは `choices: []` のシーンです。シーンはどのファイルに書いても、別のファイルから `next` でつなげます。
+
+編集したら次を実行し、YAML と `src/data/story.ts` を一緒にコミットしてください。
+
+```bash
+npm run story:build
+```
+
+項目の書き間違い、ID の重複、存在しない行き先、たどり着けないシーンがあると、ファイル名と行番号を出して止まります。`npm run dev` と `npm run build` の前にも自動で実行され、CI でも確認します。
 
 ## テスト
 

@@ -1,0 +1,267 @@
+# 日常の選択（スタート〜転職を考える・残業を続ける）
+
+start:
+  scene: office
+  text: |
+    ここは片田舎のとある会社。8時出社で20時就業がデフォルト。定時は17時。どうしようもない上司と訳のわからない人しかいない、変人の巣窟。給料は安く、残業時間は多い。なのに売上は伸びていないらしい。
+
+    同期が囁く。「今週土曜日も出勤だけど、そんな売上ないのに、何のために出社してるんだろうなあ」
+
+    本当にそうだ。
+  choices:
+    - text: そろそろ転職かなあ
+      next: consider_job_change
+    - text: 転職活動面倒だしなあ
+      next: procrastinate
+    - text: 労働組合とかないのかなあ
+      next: union_route
+
+consider_job_change:
+  scene: office
+  text: |
+    このところずっと脳内にちらついていた。でもまだ3年経っていないのに転職なんてできるのだろうか。新卒で入ってまだ2年ちょっと。市場価値なんてそんなになさそうだ。けれどこのままこの会社にいても……。つい溜息を吐く。そんな時部長に声を掛けられる。「おい！」ようやく煙草休憩から帰ってきたようだ。
+  choices:
+    - text: 曖昧に笑って誤魔化す
+      next: awkward_smile
+    - text: 「部長こそお疲れ様です」と皮肉を込めて言う
+      next: sarcastic_reply
+    - text: よし殴ろう
+      next: punch_boss
+
+awkward_smile:
+  scene: office
+  text: |
+    「部長お疲れ様です」と適当に笑って誤魔化す。何か言い返したところでろくな目に合わないことはわかっている。「じゃあお前ちゃんとやれよ？」そう言い残して部長はまた部屋を出ていく。何度目の煙草休憩だよ。お前がやれよ。喉まで出かかった言葉を押さえ付けて、もう一度溜息をついた。今日も定時退社は無理そうだ。
+  choices:
+    - text: 今日こそ定時で帰る
+      next: leave_on_time
+    - text: 残業パンを食べながら耐える
+      next: eat_overtime_bread
+    - text: 同期に愚痴る
+      next: complain_to_colleague
+
+sarcastic_reply:
+  scene: office
+  text: |
+    思わず口から出てしまった。
+
+    「部長こそお疲れ様です」
+
+    皮肉を込めて言ったつもりだったが、部長の顔が一瞬固まった。
+
+    「...なんだそれは？」
+
+    低い声で聞き返される。周囲の空気が凍りつく。同僚たちの視線が一斉にこちらを向く。
+
+    やばい、言い過ぎた。完全に地雷を踏んでしまった。部長の機嫌を損ねたら、後が怖い。
+
+    心臓がバクバクと音を立てている。
+  choices:
+    - text: そのまま逃げる
+      next: run_away_quickly
+    - text: 「冗談です」と取り繕う
+      next: awkward_smile
+    - text: 部長の元へ呼ばれる
+      next: talk_to_boss_ignore
+
+run_away_quickly:
+  scene: office
+  text: |
+    小走りで部長の前から逃げた。
+
+    「待てよ！」
+
+    仕事を放り出してそのまま帰宅。
+
+    翌日、人事部から呼び出された。
+
+    「あの対応は何だ？」
+
+    「...すみません」
+
+    降格と給与カットが決定した。
+  choices:
+    - text: 精神的に追い詰められる
+      next: mental_breakdown
+    - text: 不当処分として弁護士に相談
+      next: consult_lawyer_first
+    - text: この機に転職を決意
+      next: job_search_burnout
+
+leave_on_time:
+  scene: office
+  text: |
+    「今日こそ定時で帰る」そう心に決めた。もう我慢の限界だ。17時になった瞬間、パソコンを閉じて退社の準備を始める。
+  choices:
+    - text: 堂々と帰る
+      next: leave_confidently
+    - text: やっぱり気が引けて残業を続ける
+      next: eat_overtime_bread
+
+leave_confidently:
+  scene: office
+  text: |
+    「お先に失礼します」と言って堂々と帰る。部長が何か言いかけたが、無視した。外に出ると、久しぶりに明るい時間の空気を吸うことができた。「これが普通なんだよな...」
+  choices:
+    - text: 労働基準監督署に相談する
+      next: labor_inspection
+    - text: そのまま転職活動を始める
+      next: job_search_burnout
+    - text: 結局また残業漬けの日々に戻ってしまう
+      next: eat_overtime_bread
+
+eat_overtime_bread:
+  scene: office
+  text: |
+    コンビニで買った残業パンを食べながら、黙々と仕事を続ける。
+
+    窓の外はもう真っ暗だ。オフィスの蛍光灯だけが白々しく光っている。
+
+    時計を見ると22時を回っている。定時から既に5時間も経過している。
+
+    「今日も遅くなるな...」
+
+    周りを見渡すと、まだ働いている同僚が数人いる。みんな疲れ切った顔をしている。
+
+    これが普通なのか？いや、絶対におかしい。
+  choices:
+    - text: タクシーで帰る
+      next: taxi_home
+    - text: 同期に愚痴をこぼす
+      next: complain_to_colleague
+    - text: 部長に呼ばれる
+      next: talk_to_boss_comment_break
+
+taxi_home:
+  scene: office
+  text: |
+    終電を逃したのでタクシーで帰ることにした。もちろん自腹だ。「今月もまた赤字か...」車窓から見える街の灯りがぼやけて見える。疲れているんだな。
+  choices:
+    - text: 転職活動を本格化する
+      next: job_search_burnout
+    - text: 労働組合について調べる
+      next: research_union
+    - text: このまま我慢し続ける
+      next: procrastinate
+
+complain_to_colleague:
+  scene: office
+  text: |
+    同期に愚痴をこぼした。「部長、本当にひどいよな」「わかる。もう限界だよ」二人で転職について話し合うことにした。
+  choices:
+    - text: 一緒に転職活動をする
+      next: joint_job_hunting
+    - text: 労働組合について調べる
+      next: research_union
+    - text: まずは自分だけで行動する
+      next: job_search_burnout
+
+joint_job_hunting:
+  scene: office
+  text: |
+    同期と一緒に転職活動を始めることにした。「お互い情報共有しよう」「そうだな」励まし合いながら活動を続ける。
+  choices:
+    - text: 勢いで本格的に転職活動を始める
+      next: job_search_burnout
+    - text: 焦って転職エージェントに駆け込む
+      next: job_search_burnout
+    - text: まず労働環境改善を試みる
+      next: research_union
+
+procrastinate:
+  scene: office
+  text: |
+    転職活動は面倒だから、後回しにすることにした。
+
+    「また今度でいいや」
+
+    結局、毎日が単調な日々の繰り返し。部長からのセクハラ、パワハラは続く。
+
+    気がつくと3年が経っていた。
+
+    「あのとき転職しておけば...」
+  choices:
+    - text: 毎日残業を続ける
+      next: accept_overtime_daily
+    - text: 今からでも転職活動を始める
+      next: job_search_burnout
+    - text: 労働組合を作ろうと決意
+      next: research_union
+
+accept_overtime_daily:
+  scene: office
+  text: |
+    毎日の残業を受け入れることにした。
+
+    「残業は当たり前。これがサラリーマンの人生か」
+
+    そうして数ヶ月が過ぎた。
+
+    毎晩23時まで仕事。コンビニのパン、カップ麺が夕食。土日も気が休まらず、月曜の朝にはまた憂鬱が押し寄せる。
+
+    気付けば、体は確実に蝕まれていた。
+
+    「肩も凝るし、頭痛も毎日...」
+
+    直近の健康診断では、要検査判定が出ていた。
+  choices:
+    - text: 限界を感じる
+      next: health_breakdown
+    - text: 今すぐ転職活動を始める
+      next: job_search_burnout
+    - text: 労働基準監督署に相談
+      next: labor_inspection
+
+health_breakdown:
+  scene: bad_end
+  text: |
+    ついに体調を崩してしまった。過労で倒れて病院に運ばれる。
+
+    医師「完全に過労ですね。しばらく休養が必要です」
+
+    会社「休職？困るなあ。代わりはいないんだよ」
+
+    体調不良で働けないのに、会社からの圧力は止まらない。
+
+    結局、体調が回復する前に退職せざるを得なくなった。
+
+    【バッドエンド：過労で体調崩して強制退職】
+  choices: []
+
+job_search_burnout:
+  scene: bad_end
+  text: |
+    転職活動を3ヶ月続けた。面接、筆記試験、経歴書の修正...
+
+    「疲れた...」
+
+    モチベーションが完全に消えてしまった。
+
+    「どんな仕事でもいい。今の会社で我慢するしかない」
+
+    転職活動を放棄。結局、何も変わらないまま、毎日の残業地獄に戻った。
+
+    現状に対する怒りも薄れ、諦めだけが残った。
+
+    【バッドエンド：転職活動に疲弊して諦める】
+  choices: []
+
+punch_boss:
+  scene: bad_end
+  text: |
+    積もりに積もった苛立ちが、ついに限界を超えた。
+
+    その瞬間、堪忍袋の緒が切れた。
+
+    衝動に駆られて、部長の顔面に拳を叩きつける。
+
+    部長「ぐあ！」
+
+    それは一瞬の満足感だったが、すぐに現実が打ちつけた。
+
+    翌日、警察から連絡があった。暴行罪で訴えると。
+
+    弁護士費用、示談金、そして職場での立場......全てが失われた。
+
+    【バッドエンド：衝動的暴行で人生破綻】
+  choices: []
