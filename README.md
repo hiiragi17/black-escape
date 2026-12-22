@@ -4,8 +4,7 @@
 
 ## 特徴
 
-- 🎮 **113のシーン**と**31のエンディング**
-- 🌳 **3つのグッドエンド**と**28のバッドエンド**
+- 🌳 選択によって変わる、たくさんのエンディング（シーン数・エンディングの一覧・分岐図は [STORY_FLOW.md](STORY_FLOW.md)）
 - 💼 転職、労働組合結成、弁護士相談など、多様なルート
 - 🎨 タイピングアニメーションによる没入感のある体験
 - 📱 モバイル対応のレスポンシブデザイン
@@ -48,15 +47,9 @@ npm run test:e2e:ui
 npm run test:e2e:headed
 ```
 
-### ストーリーフローチャート生成
+### ストーリーフローチャート
 
-ストーリーの全体像を可視化したフローチャートを生成できます：
-
-```bash
-npm run story:chart
-```
-
-生成されたフローチャートは `STORY_FLOW.md` に保存され、以下の情報が含まれます：
+ストーリーの全体像は `STORY_FLOW.md` で見られます。`npm run story:build` でストーリーと一緒に作り直され、古いままだと CI が失敗します。以下の情報が含まれます：
 
 - 📊 **統計情報**: 総シーン数、到達可能シーン数、エンディング数
 - 📝 **エンディング一覧**: グッドエンド/バッドエンドの完全リスト
@@ -85,11 +78,7 @@ black-escape/
 │       ├── story.ts      # ストーリーデータ（自動生成）
 │       └── endings.ts    # エンディング情報（自動生成）
 ├── story/                # ストーリー本体（YAML）
-├── e2e/                  # E2Eテスト
-│   ├── scene-layout.spec.ts
-│   ├── story-flow.spec.ts
-│   ├── text-speed.spec.ts
-│   └── story-integrity.spec.ts
+├── e2e/                  # E2Eテスト（内容は各ファイルの先頭に記載）
 ├── scripts/              # 開発用スクリプト
 │   ├── build-story.ts
 │   └── generate-story-chart.ts
@@ -148,7 +137,7 @@ ending_id:
 
 シーンはどのファイルに書いても、別のファイルから `next` でつなげます。
 
-編集したら次を実行し、YAML と、生成された `src/data/story.ts`・`src/data/endings.ts` を一緒にコミットしてください。
+編集したら次を実行し、YAML と、生成された `src/data/story.ts`・`src/data/endings.ts`・`STORY_FLOW.md` を一緒にコミットしてください。
 
 ```bash
 npm run story:build
@@ -158,19 +147,14 @@ npm run story:build
 
 ## テスト
 
-このプロジェクトには包括的なE2Eテストが含まれています：
+- **ストーリーの検査**（`npm run story:check`）: 存在しない行き先、たどり着けないシーン、項目の書き間違い、生成ファイルと分岐図の古さを調べます。選択肢が1つだけのシーンは警告を出します
+- **E2E テスト**（`npm run test:e2e`）: 画面を実際に動かして確かめます。詳しくは [e2e/README.md](e2e/README.md)
 
-- **story-flow.spec.ts**: UI動作のテスト
-- **scene-layout.spec.ts**: 長い本文が画面内で読めるかのテスト（スマホ幅を含む）
-- **text-speed.spec.ts**: 文字送りのスキップと文字速度のテスト
-- **story-integrity.spec.ts**: ストーリーデータの整合性チェック
-  - 存在しないシーンへの参照がないか
-  - 到達不可能なシーンがないか
-  - すべてのエンディングが存在するか
+どちらも CI で実行します。
 
 ## 技術スタック
 
-- **Next.js 15** - Reactフレームワーク
+- **Next.js 16** - Reactフレームワーク
 - **TypeScript** - 型安全性
 - **Tailwind CSS** - スタイリング
 - **Playwright** - E2Eテスト

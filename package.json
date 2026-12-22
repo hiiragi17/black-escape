@@ -12,9 +12,8 @@
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:headed": "playwright test --headed",
-    "story:build": "tsx scripts/build-story.ts",
-    "story:check": "tsx scripts/build-story.ts --check",
-    "story:chart": "tsx scripts/generate-story-chart.ts"
+    "story:build": "tsx scripts/build-story.ts && tsx scripts/generate-story-chart.ts",
+    "story:check": "tsx scripts/build-story.ts --check && tsx scripts/generate-story-chart.ts --check"
   },
   "dependencies": {
     "dagre": "^0.8.5",
