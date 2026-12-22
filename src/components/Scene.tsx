@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { storyData } from '@/data/story';
 import { XShareButton } from '@/components/XShareButton';
+import { TEXT_SPEEDS, useTextSpeed } from '@/lib/textSpeed';
 
 interface SceneProps {
   scene: keyof typeof storyData;
@@ -23,6 +24,10 @@ export default function Scene({ scene, setScene }: SceneProps) {
   // 末尾への自動スクロールを続けるか（読み返しのため上へ戻したら止める）
   const followRef = useRef(true);
   const lastScrollTopRef = useRef(0);
+  // 文字送りを飛ばした位置。まだ読んでいない行を通り過ぎないよう、自動スクロールはここで止める
+  const unreadTopRef = useRef<number | null>(null);
+  const cursorRef = useRef<HTMLSpanElement>(null);
+  const finishTypingRef = useRef<(() => void) | null>(null);
   const [hasMoreAbove, setHasMoreAbove] = useState(false);
   const [hasMoreBelow, setHasMoreBelow] = useState(false);
   
@@ -53,6 +58,7 @@ export default function Scene({ scene, setScene }: SceneProps) {
   }, []);
   
   const current = storyData[scene];
+  const textSpeed = useTextSpeed();
   const router = useRouter();
 
   // エンディング判定
@@ -77,32 +83,58 @@ export default function Scene({ scene, setScene }: SceneProps) {
     setIsTyping(true);
     followRef.current = true;
     lastScrollTopRef.current = 0;
+    unreadTopRef.current = null;
     if (scrollerRef.current) scrollerRef.current.scrollTop = 0;
 
-    // E2Eテスト環境では高速化（1ms間隔、遅延100ms）
-    const isE2ETest = process.env.NEXT_PUBLIC_E2E_TEST === 'true';
-    const typingInterval = isE2ETest ? 1 : 40;
+    // E2Eテスト環境では、速度を変えていない限り高速化（1ms間隔、遅延100ms）
+    const isE2ETest = process.env.NEXT_PUBLIC_E2E_TEST === 'true' && textSpeed === 'normal';
+    const typingInterval = isE2ETest ? 1 : TEXT_SPEEDS.find((s) => s.id === textSpeed)!.interval;
     const choicesDelay = isE2ETest ? 100 : 800;
+    // 飛ばす操作の連打が、直後に出る選択肢に当たらない長さにする
+    const choicesDelayAfterSkip = 400;
 
-    // タイピング効果
     let index = 0;
+    let typingTimer: ReturnType<typeof setInterval> | undefined;
     let choicesTimer: ReturnType<typeof setTimeout> | undefined;
-    const typingTimer = setInterval(() => {
-      if (index < current.text.length) {
-        setTextDisplayed(current.text.slice(0, index + 1));
+
+    const finish = (delay: number) => {
+      clearInterval(typingTimer);
+      finishTypingRef.current = null;
+      setTextDisplayed(current.text);
+      setIsTyping(false);
+      choicesTimer = setTimeout(() => setChoicesReadyFor(scene), delay);
+    };
+
+    if (typingInterval === 0) {
+      unreadTopRef.current = 0;
+      finish(choicesDelayAfterSkip);
+    } else {
+      finishTypingRef.current = () => {
+        const el = scrollerRef.current;
+        const cursor = cursorRef.current;
+        unreadTopRef.current =
+          el && cursor
+            ? // 上端のぼかしにかからないよう、1行分の余白を残す
+              Math.max(0, el.scrollTop + cursor.getBoundingClientRect().top - el.getBoundingClientRect().top - 40)
+            : 0;
+        finish(choicesDelayAfterSkip);
+      };
+      typingTimer = setInterval(() => {
         index++;
-      } else {
-        clearInterval(typingTimer);
-        setIsTyping(false);
-        choicesTimer = setTimeout(() => setChoicesReadyFor(scene), choicesDelay);
-      }
-    }, typingInterval);
+        if (index <= current.text.length) {
+          setTextDisplayed(current.text.slice(0, index));
+        } else {
+          finish(choicesDelay);
+        }
+      }, typingInterval);
+    }
 
     return () => {
       clearInterval(typingTimer);
       clearTimeout(choicesTimer);
+      finishTypingRef.current = null;
     };
-  }, [scene, current.text]);
+  }, [scene, current.text, textSpeed]);
 
   const updateScrollHints = useCallback(() => {
     const el = scrollerRef.current;
@@ -116,6 +148,8 @@ export default function Scene({ scene, setScene }: SceneProps) {
     if (!el) return;
     if (el.scrollHeight - el.clientHeight - el.scrollTop <= 8) {
       followRef.current = true;
+      // 自分で最後まで進めたら読み終えたとみなす（自動スクロールで着いたときは除く）
+      if (el.scrollTop > lastScrollTopRef.current) unreadTopRef.current = null;
     } else if (el.scrollTop < lastScrollTopRef.current) {
       followRef.current = false;
     }
@@ -123,12 +157,37 @@ export default function Scene({ scene, setScene }: SceneProps) {
     updateScrollHints();
   };
 
-  const scrollToEnd = () => {
+  // 続きを1画面分だけ進める（前の2行ほどを残す）
+  const scrollToNext = useCallback(() => {
     const el = scrollerRef.current;
     if (!el) return;
-    followRef.current = true;
-    el.scrollTop = el.scrollHeight;
+    el.scrollTop += Math.max(el.clientHeight - 80, 80);
+  }, []);
+
+  // 文字送り中なら全文を表示し、表示済みなら続きへ進める
+  const advance = useCallback(() => {
+    if (finishTypingRef.current) finishTypingRef.current();
+    else scrollToNext();
+  }, [scrollToNext]);
+
+  const handleCardClick = (e: React.MouseEvent) => {
+    if ((e.target as HTMLElement).closest('button, a')) return;
+    // 本文を選択してコピーする操作は邪魔しない
+    if (window.getSelection()?.toString()) return;
+    advance();
   };
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.key !== 'Enter' && e.key !== ' ') || e.repeat) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if ((e.target as HTMLElement).closest('button, a, input, select, textarea')) return;
+      e.preventDefault();
+      advance();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [advance]);
 
   // 文字送り・選択肢の表示・画面回転で高さが変わったら、末尾が見えるように追従する
   useEffect(() => {
@@ -137,7 +196,13 @@ export default function Scene({ scene, setScene }: SceneProps) {
     if (!el || !content) return;
 
     const observer = new ResizeObserver(() => {
-      if (followRef.current) el.scrollTop = el.scrollHeight;
+      if (followRef.current) {
+        const end = el.scrollHeight - el.clientHeight;
+        const target = Math.min(end, unreadTopRef.current ?? end);
+        if (target > el.scrollTop) el.scrollTop = target;
+        // このスクロールを利用者の操作と区別するため、先に記録しておく
+        lastScrollTopRef.current = el.scrollTop;
+      }
       updateScrollHints();
     });
     observer.observe(el);
@@ -172,14 +237,23 @@ export default function Scene({ scene, setScene }: SceneProps) {
         <div className="w-full max-w-5xl h-full max-h-[48rem]">
           <div className="relative h-full">
             {/* メインテキストボックス */}
-            <div className="bg-gradient-to-br from-black/90 via-gray-900/85 to-black/90 border-2 border-gray-300/40 rounded-2xl p-5 sm:p-8 shadow-2xl backdrop-blur-md h-full flex flex-col">
+            <div className="bg-gradient-to-br from-black/90 via-gray-900/85 to-black/90 border-2 border-gray-300/40 rounded-2xl p-5 sm:p-8 shadow-2xl backdrop-blur-md h-full flex flex-col" onClick={handleCardClick}>
               {/* ヘッダー装飾 */}
-              <div className="flex items-center justify-start mb-4 sm:mb-6 shrink-0">
+              <div className="flex items-center justify-between h-7 mb-3 sm:mb-5 shrink-0">
                 <div className="flex space-x-2">
                   <div className="w-3 h-3 bg-red-400 rounded-full animate-pulse" />
                   <div className="w-3 h-3 bg-yellow-400 rounded-full animate-pulse delay-100" />
                   <div className="w-3 h-3 bg-green-400 rounded-full animate-pulse delay-200" />
                 </div>
+                {isTyping && (
+                  <button
+                    type="button"
+                    onClick={advance}
+                    className="rounded-full border border-white/30 px-3 py-1 text-xs font-medium text-gray-200 hover:bg-white/10"
+                  >
+                    全文を表示 ▶▶
+                  </button>
+                )}
               </div>
               
               <div className="relative flex-1 min-h-0">
@@ -201,7 +275,7 @@ export default function Scene({ scene, setScene }: SceneProps) {
                       <p className="whitespace-pre-line text-white text-xl md:text-2xl leading-relaxed font-medium tracking-wide">
                         {textDisplayed}
                         {isTyping && (
-                          <span className="inline-block w-3 h-7 bg-white ml-2 animate-pulse" />
+                          <span ref={cursorRef} className="inline-block w-3 h-7 bg-white ml-2 animate-pulse" />
                         )}
                       </p>
                     </div>
@@ -261,7 +335,7 @@ export default function Scene({ scene, setScene }: SceneProps) {
                 {hasMoreBelow && (
                   <button
                     type="button"
-                    onClick={scrollToEnd}
+                    onClick={scrollToNext}
                     className="absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full border border-white/40 bg-black/90 px-4 py-2 text-sm font-semibold text-white shadow-lg"
                   >
                     ▼ 続きを見る

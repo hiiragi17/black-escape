@@ -87,6 +87,7 @@ black-escape/
 ├── e2e/                  # E2Eテスト
 │   ├── scene-layout.spec.ts
 │   ├── story-flow.spec.ts
+│   ├── text-speed.spec.ts
 │   └── story-integrity.spec.ts
 ├── scripts/              # 開発用スクリプト
 │   ├── build-story.ts
@@ -137,6 +138,7 @@ npm run story:build
 
 - **story-flow.spec.ts**: UI動作のテスト
 - **scene-layout.spec.ts**: 長い本文が画面内で読めるかのテスト（スマホ幅を含む）
+- **text-speed.spec.ts**: 文字送りのスキップと文字速度のテスト
 - **story-integrity.spec.ts**: ストーリーデータの整合性チェック
   - 存在しないシーンへの参照がないか
   - 到達不可能なシーンがないか
