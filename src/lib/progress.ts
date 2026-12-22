@@ -1,0 +1,65 @@
+import { useSyncExternalStore } from 'react';
+import { storyData } from '@/data/story';
+
+/**
+ * ゲームの進行状況。最初のシーンから今のシーンまで、通ったシーン ID を順に持つ
+ */
+type Path = readonly string[];
+
+const STORAGE_KEY = 'progress';
+const NEW_GAME: Path = ['start'];
+const listeners = new Set<() => void>();
+// 開いている間はこちらを正とする（保存できない環境でも遊べ、別のタブの進行にも引きずられない）
+let path: Path | undefined;
+
+function load(): Path {
+  try {
+    const saved: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null');
+    // ストーリーの更新でなくなったシーンが混ざっていたら、最初から始める
+    if (
+      Array.isArray(saved) &&
+      saved[0] === NEW_GAME[0] &&
+      saved.every((id) => typeof id === 'string' && Object.hasOwn(storyData, id))
+    ) {
+      return saved;
+    }
+  } catch {
+    // 読めないときは最初から始める
+  }
+  return NEW_GAME;
+}
+
+const read = () => (path ??= load());
+
+function update(next: Path) {
+  path = next;
+  try {
+    if (next.length > 1) localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    else localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // 保存できなくても続ける
+  }
+  listeners.forEach((notify) => notify());
+}
+
+export const goToScene = (id: string) => update([...read(), id]);
+export const goBack = () => update(read().length > 1 ? read().slice(0, -1) : NEW_GAME);
+export const resetProgress = () => update(NEW_GAME);
+
+function subscribe(notify: () => void) {
+  listeners.add(notify);
+  return () => {
+    listeners.delete(notify);
+  };
+}
+
+/** 通ったシーン。サーバー側ではまだ分からないので undefined */
+export function useProgress(): Path | undefined {
+  return useSyncExternalStore(subscribe, read, () => undefined);
+}
+
+/** 続きから遊べる途中経過があるか（エンディングまで終えたものは除く） */
+export function useCanContinue(): boolean {
+  const progress = useProgress();
+  return !!progress && progress.length > 1 && storyData[progress[progress.length - 1]].choices.length > 0;
+}

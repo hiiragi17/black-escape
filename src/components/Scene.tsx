@@ -7,13 +7,17 @@ import { XShareButton } from '@/components/XShareButton';
 import { TEXT_SPEEDS, useTextSpeed } from '@/lib/textSpeed';
 
 interface SceneProps {
-  scene: keyof typeof storyData;
-  setScene: (scene: keyof typeof storyData) => void;
+  scene: string;
+  setScene: (scene: string) => void;
+  /** 1つ前の選択に戻る。戻れないときは渡さない */
+  onBack?: () => void;
+  /** 文字送りをせず、全文と選択肢をすぐに出す */
+  skipTyping?: boolean;
 }
 
-export default function Scene({ scene, setScene }: SceneProps) {
+export default function Scene({ scene, setScene, onBack, skipTyping = false }: SceneProps) {
   // 選択肢を出してよいシーン。シーンが変わった瞬間に次の選択肢が先に見える（連打で飛ばせる）のを防ぐ
-  const [choicesReadyFor, setChoicesReadyFor] = useState<SceneProps['scene'] | null>(null);
+  const [choicesReadyFor, setChoicesReadyFor] = useState<string | null>(null);
   const showChoices = choicesReadyFor === scene;
   const [textDisplayed, setTextDisplayed] = useState('');
   const [isTyping, setIsTyping] = useState(false);
@@ -105,7 +109,9 @@ export default function Scene({ scene, setScene }: SceneProps) {
       choicesTimer = setTimeout(() => setChoicesReadyFor(scene), delay);
     };
 
-    if (typingInterval === 0) {
+    if (skipTyping) {
+      finish(choicesDelayAfterSkip);
+    } else if (typingInterval === 0) {
       unreadTopRef.current = 0;
       finish(choicesDelayAfterSkip);
     } else {
@@ -134,7 +140,7 @@ export default function Scene({ scene, setScene }: SceneProps) {
       clearTimeout(choicesTimer);
       finishTypingRef.current = null;
     };
-  }, [scene, current.text, textSpeed]);
+  }, [scene, current.text, textSpeed, skipTyping]);
 
   const updateScrollHints = useCallback(() => {
     const el = scrollerRef.current;
@@ -240,11 +246,21 @@ export default function Scene({ scene, setScene }: SceneProps) {
             <div className="bg-gradient-to-br from-black/90 via-gray-900/85 to-black/90 border-2 border-gray-300/40 rounded-2xl p-5 sm:p-8 shadow-2xl backdrop-blur-md h-full flex flex-col" onClick={handleCardClick}>
               {/* ヘッダー装飾 */}
               <div className="flex items-center justify-between h-7 mb-3 sm:mb-5 shrink-0">
-                <div className="flex space-x-2">
-                  <div className="w-3 h-3 bg-red-400 rounded-full animate-pulse" />
-                  <div className="w-3 h-3 bg-yellow-400 rounded-full animate-pulse delay-100" />
-                  <div className="w-3 h-3 bg-green-400 rounded-full animate-pulse delay-200" />
-                </div>
+                {onBack && !isEnding ? (
+                  <button
+                    type="button"
+                    onClick={onBack}
+                    className="rounded-full border border-white/30 px-3 py-1 text-xs font-medium text-gray-200 hover:bg-white/10"
+                  >
+                    ↩ 1つ前に戻る
+                  </button>
+                ) : (
+                  <div className="flex space-x-2">
+                    <div className="w-3 h-3 bg-red-400 rounded-full animate-pulse" />
+                    <div className="w-3 h-3 bg-yellow-400 rounded-full animate-pulse delay-100" />
+                    <div className="w-3 h-3 bg-green-400 rounded-full animate-pulse delay-200" />
+                  </div>
+                )}
                 {isTyping && (
                   <button
                     type="button"
@@ -291,7 +307,7 @@ export default function Scene({ scene, setScene }: SceneProps) {
                                 <button
                                   key={index}
                                   className="group block w-full text-left p-5 bg-gradient-to-r from-blue-600/70 to-purple-600/70 hover:from-blue-500/80 hover:to-purple-500/80 text-white text-lg font-semibold rounded-xl shadow-xl transform hover:scale-[1.02] transition-all duration-300 border border-white/20 hover:border-white/50 hover:shadow-blue-500/20"
-                                  onClick={() => setScene(choice.next as keyof typeof storyData)}
+                                  onClick={() => setScene(choice.next)}
                                   style={{ animationDelay: `${index * 100}ms` }}
                                 >
                                   <div className="flex items-center">
@@ -313,6 +329,16 @@ export default function Scene({ scene, setScene }: SceneProps) {
                                 <XShareButton
                                   endingId={endingId}
                                 />
+                              )}
+
+                              {onBack && (
+                                <button
+                                  type="button"
+                                  onClick={onBack}
+                                  className="w-full max-w-80 rounded-xl border-2 border-white/40 py-4 text-lg font-bold text-white transition-colors hover:bg-white/10"
+                                >
+                                  ↩ 1つ前の選択に戻る
+                                </button>
                               )}
 
                               {/* タイトルに戻るボタン */}
