@@ -82,7 +82,8 @@ black-escape/
 │   │   ├── Background.tsx
 │   │   └── Bgm.tsx
 │   └── data/
-│       └── story.ts      # ストーリーデータ（自動生成）
+│       ├── story.ts      # ストーリーデータ（自動生成）
+│       └── endings.ts    # エンディング情報（自動生成）
 ├── story/                # ストーリー本体（YAML）
 ├── e2e/                  # E2Eテスト
 │   ├── scene-layout.spec.ts
@@ -97,7 +98,7 @@ black-escape/
 
 ## ストーリーデータの編集
 
-ストーリーは `story/` の YAML で管理しています。`src/data/story.ts` は YAML から自動生成されるので、直接編集しないでください。
+ストーリーは `story/` の YAML で管理しています。`src/data/story.ts` と `src/data/endings.ts` は YAML から自動生成されるので、直接編集しないでください。
 
 | ファイル | 内容 |
 |---|---|
@@ -122,9 +123,32 @@ scene_id:
       next: next_scene_2
 ```
 
-エンディングは `choices: []` のシーンです。シーンはどのファイルに書いても、別のファイルから `next` でつなげます。
+エンディングは、`choices` の代わりに `ending` を書きます。本文の末尾の「【バッドエンド：…】」は自動で付きます。
 
-編集したら次を実行し、YAML と `src/data/story.ts` を一緒にコミットしてください。
+```yaml
+ending_id:
+  scene: bad_end
+  text: |
+    結末のテキスト。
+  ending:
+    type: bad # good か bad
+    name: エンド名
+    emoji: 💥
+    page_title: シェアされたページの題名
+    share_text: |
+      X に投稿される文。
+    hashtags: [タグ1, タグ2]
+    # シェアから来た人のタイトル画面に出る文
+    visitor_title: 誰かが…してしまいました
+    visitor_subtitle: ひとこと
+    visitor_color: red
+```
+
+ページの説明文は `share_text` から作られます。変えたいときだけ `description` を足してください。
+
+シーンはどのファイルに書いても、別のファイルから `next` でつなげます。
+
+編集したら次を実行し、YAML と、生成された `src/data/story.ts`・`src/data/endings.ts` を一緒にコミットしてください。
 
 ```bash
 npm run story:build

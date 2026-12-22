@@ -1,6 +1,7 @@
 import { Node, Edge } from 'reactflow';
 import dagre from 'dagre';
 import { storyData } from '@/data/story';
+import { endings } from '@/data/endings';
 
 export interface StoryNode {
   id: string;
@@ -19,8 +20,8 @@ export function analyzeStoryData(): Map<string, StoryNode> {
 
   for (const [sceneId, sceneData] of Object.entries(storyData)) {
     const isEnding = sceneData.choices.length === 0;
-    const isGoodEnding = isEnding && sceneData.text.includes('【グッドエンド');
-    const isBadEnding = isEnding && sceneData.text.includes('【バッドエンド');
+    const isGoodEnding = endings[sceneId]?.type === 'good';
+    const isBadEnding = endings[sceneId]?.type === 'bad';
 
     nodes.set(sceneId, {
       id: sceneId,
@@ -46,10 +47,7 @@ export function convertToReactFlowElements(storyNodes: Map<string, StoryNode>) {
     // ノードのラベルを生成
     let label = sceneId;
     if (node.isEnding) {
-      const endingMatch = node.text.match(/【(グッド|バッド)エンド[：:]\s*([^】]+)】/);
-      if (endingMatch) {
-        label = endingMatch[2];
-      }
+      label = endings[sceneId]?.name ?? sceneId;
     }
 
     // ノードのタイプを決定
@@ -187,7 +185,7 @@ export function findPathToEnding(
  * エンディング一覧を取得
  */
 export function getEndingsList(storyNodes: Map<string, StoryNode>) {
-  const endings: Array<{
+  const list: Array<{
     id: string;
     name: string;
     type: 'good' | 'bad';
@@ -195,10 +193,9 @@ export function getEndingsList(storyNodes: Map<string, StoryNode>) {
 
   for (const [id, node] of storyNodes.entries()) {
     if (node.isGoodEnding || node.isBadEnding) {
-      const endingMatch = node.text.match(/【(グッド|バッド)エンド[：:]\s*([^】]+)】/);
-      const name = endingMatch ? endingMatch[2] : id;
+      const name = endings[id]?.name ?? id;
 
-      endings.push({
+      list.push({
         id,
         name,
         type: node.isGoodEnding ? 'good' : 'bad',
@@ -206,7 +203,7 @@ export function getEndingsList(storyNodes: Map<string, StoryNode>) {
     }
   }
 
-  return endings.sort((a, b) => {
+  return list.sort((a, b) => {
     if (a.type !== b.type) return a.type === 'good' ? -1 : 1;
     return a.name.localeCompare(b.name);
   });

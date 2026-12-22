@@ -218,9 +218,19 @@ parting_and_cry_then_jobhunt:
     「やっと......自由になれた」
 
     深く息を吸った。新しい人生の始まりだ。
-
-    【グッドエンド：転職成功で新たな人生へ】
-  choices: []
+  ending:
+    type: good
+    name: 転職成功で新たな人生へ
+    emoji: 🌟
+    page_title: 転職成功で新たな人生へ！
+    share_text: |
+      ついに転職成功！✨
+      後輩との別れを経て決意し、新しい会社で人間らしく働けることに💪
+      深く息を吸った。新しい人生の始まりだ🌈
+    hashtags: [ブラック企業脱出, 転職成功]
+    visitor_title: 誰かが転職で脱出成功しました！
+    visitor_subtitle: 感動的な決意の末、見事に脱出したようです✨
+    visitor_color: green
 
 work_alone_suffer:
   scene: bad_end
@@ -230,17 +240,37 @@ work_alone_suffer:
     「もう無理だ。こんな会社、辞めよう」
 
     翌日、転職活動を本格的に始めることにしたが、すでにメンタルが限界だった。面接でも上手く話すことができず、次々と不採用になった。心が折れた。
-
-    【バッドエンド：過労で限界に達する】
-  choices: []
+  ending:
+    type: bad
+    name: 過労で限界に達する
+    emoji: 😭
+    page_title: 一人で耐えて限界に...
+    share_text: |
+      一人で耐え続けて心身ともに限界に...😭
+      誰にも助けを求めずに倒れてしまいました💔
+      周りに助けを求めることも大切ですね😢
+    hashtags: [孤独な戦い, 限界]
+    visitor_title: 誰かが一人で抱え込んでしまいました...
+    visitor_subtitle: 助けを求める勇気も必要ですね💦
+    visitor_color: gray
 
 thirty_minutes_condition:
   scene: bad_end
   text: |
     「30分〜？意味わからんこと言うなよな。じゃあもういい。おい、お前付き合え」「は、はい……」震える声で連行される後輩。俺が残業に付き合わせたばっかりに。でもここから俺が行きますとは言えなかった。だって俺はもう家に帰りたかったから。そして週明け、後輩はメンタルの不調により退職してしまっていた。俺が後輩を見捨てたんだ……。
-
-    【バッドエンド：部下を潰す】
-  choices: []
+  ending:
+    type: bad
+    name: 部下を潰す
+    emoji: 👹
+    page_title: 部下を潰す側に...
+    share_text: |
+      ブラック企業の価値観に染まって部下を潰す側に...👹
+      環境が人を変える恐ろしさを実感💔
+      気づいた時にはもう遅かった😱
+    hashtags: [ブラック企業の毒, 環境の力]
+    visitor_title: 誰かがブラック企業に毒されてしまいました...
+    visitor_subtitle: 環境の影響力の恐ろしさを実感したようです😱
+    visitor_color: purple
 
 mental_breakdown:
   scene: office_tense
@@ -256,6 +286,16 @@ mental_breakdown:
     労災申請をしたが、会社は「個人的な問題」として認めない。
 
     長期間の治療が必要になり、結局退職することに。
-
-    【バッドエンド：報復で精神を病んで退職】
-  choices: []
+  ending:
+    type: bad
+    name: 報復で精神を病んで退職
+    emoji: 😭
+    page_title: 報復で精神を病んで退職...
+    share_text: |
+      会社からの報復で精神を病んでしまいました...😭
+      労災申請も認められず...💔
+      ブラック企業の恐ろしさを実感😱
+    hashtags: [精神的ダメージ, 報復人事]
+    visitor_title: 誰かが精神的に追い詰められてしまいました...
+    visitor_subtitle: ブラック企業の恐ろしさを実感したようです😱
+    visitor_color: purple

@@ -1,6 +1,7 @@
 #!/usr/bin/env ts-node
 
 import { storyData } from '../src/data/story';
+import { endings } from '../src/data/endings';
 import * as fs from 'fs';
 import * as path from 'path';
 
@@ -22,8 +23,8 @@ function analyzeStoryData(): Map<string, SceneNode> {
 
   for (const [sceneId, sceneData] of Object.entries(storyData)) {
     const isEnding = sceneData.choices.length === 0;
-    const isGoodEnding = isEnding && sceneData.text.includes('【グッドエンド');
-    const isBadEnding = isEnding && sceneData.text.includes('【バッドエンド');
+    const isGoodEnding = endings[sceneId]?.type === 'good';
+    const isBadEnding = endings[sceneId]?.type === 'bad';
 
     // テキストのプレビュー（最初の50文字）
     const textPreview = sceneData.text
@@ -105,10 +106,7 @@ function generateMermaidChart(
 
     if (showTextPreview && node.isEnding) {
       // エンディングの場合は、エンディング名を抽出
-      const endingMatch = node.text.match(/【(グッド|バッド)エンド[：:]\s*([^】]+)】/);
-      if (endingMatch) {
-        label = endingMatch[2].slice(0, maxLabelLength);
-      }
+      label = (endings[sceneId]?.name ?? sceneId).slice(0, maxLabelLength);
     } else if (showTextPreview) {
       label = node.textPreview.slice(0, maxLabelLength);
     }
@@ -225,10 +223,9 @@ function generateEndingList(
     .filter(([_, node]) => node.isGoodEnding)
     .sort((a, b) => a[0].localeCompare(b[0]));
 
-  for (const [id, node] of goodEndings) {
+  for (const [id] of goodEndings) {
     const isReachable = reachableScenes.has(id);
-    const endingMatch = node.text.match(/【グッドエンド[：:]\s*([^】]+)】/);
-    const endingName = endingMatch ? endingMatch[1] : id;
+    const endingName = endings[id]?.name ?? id;
     const status = isReachable ? '✅' : '❌';
     list += `- ${status} **${endingName}** (\`${id}\`)\n`;
   }
@@ -238,10 +235,9 @@ function generateEndingList(
     .filter(([_, node]) => node.isBadEnding)
     .sort((a, b) => a[0].localeCompare(b[0]));
 
-  for (const [id, node] of badEndings) {
+  for (const [id] of badEndings) {
     const isReachable = reachableScenes.has(id);
-    const endingMatch = node.text.match(/【バッドエンド[：:]\s*([^】]+)】/);
-    const endingName = endingMatch ? endingMatch[1] : id;
+    const endingName = endings[id]?.name ?? id;
     const status = isReachable ? '✅' : '❌';
     list += `- ${status} **${endingName}** (\`${id}\`)\n`;
   }
