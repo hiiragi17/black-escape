@@ -3,10 +3,8 @@
 import { Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Background } from '@/components/Background';
-import { allEndings, getEndingConfig } from '@/data/metadata-config';
+import { getEndingConfig } from '@/data/metadata-config';
 import Link from 'next/link';
-
-const endingCount = allEndings.good.length + allEndings.bad.length;
 
 // シェア経由で来た人へのお知らせ（SearchParamsを使うため分離）
 function SharedEnding() {
@@ -48,7 +46,7 @@ export default function Home() {
           自由を手に入れろ！
         </p>
         <p className="mt-4 max-w-xl leading-relaxed text-gray-300">
-          残業、無茶振り、パワハラ。あなたの選択で結末が変わるノベルゲームです。たどり着くエンディングは全{endingCount}種類。
+          残業、無茶振り、パワハラ。あなたの選択で結末が変わるノベルゲームです。
         </p>
 
         <nav className="mt-10 flex max-w-xs flex-col gap-3">
