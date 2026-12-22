@@ -11,7 +11,7 @@ export default function NovelPage() {
   const current = storyData[scene];
 
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center">
+    <main className="relative h-dvh overflow-hidden flex flex-col items-center justify-center">
       <Scene scene={scene} setScene={setScene} />
       {current.background && <Background src={current.background} />}
       {current.bgm && <Bgm src={current.bgm} />}

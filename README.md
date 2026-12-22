@@ -84,6 +84,7 @@ black-escape/
 │   └── data/
 │       └── story.ts      # ストーリーデータ
 ├── e2e/                  # E2Eテスト
+│   ├── scene-layout.spec.ts
 │   ├── story-flow.spec.ts
 │   └── story-integrity.spec.ts
 ├── scripts/              # 開発用スクリプト
@@ -116,6 +117,7 @@ black-escape/
 このプロジェクトには包括的なE2Eテストが含まれています：
 
 - **story-flow.spec.ts**: UI動作のテスト
+- **scene-layout.spec.ts**: 長い本文が画面内で読めるかのテスト（スマホ幅を含む）
 - **story-integrity.spec.ts**: ストーリーデータの整合性チェック
   - 存在しないシーンへの参照がないか
   - 到達不可能なシーンがないか
