@@ -1,4 +1,5 @@
 import { storyData } from '@/data/story';
+import { endings } from '@/data/endings';
 
 /**
  * ストーリーデータの完全性を検証するユーティリティ
@@ -208,13 +209,10 @@ export function validateStoryData(): ValidationResult {
 }
 
 /**
- * グッドエンドのシーンキーを取得（本文に「グッドエンド」を含む終端シーン）
+ * グッドエンドのシーンキーを取得
  */
 export function getGoodEndingScenes(): string[] {
-  return getEndingScenes().filter((key) => {
-    const scene = storyData[key as keyof typeof storyData];
-    return typeof scene?.text === 'string' && scene.text.includes('グッドエンド');
-  });
+  return getEndingScenes().filter((key) => endings[key]?.type === 'good');
 }
 
 export interface RouteStep {

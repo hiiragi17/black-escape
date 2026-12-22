@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { useAudio } from '@/components/AudioComponents';
 import { Background } from '@/components/Background';
+import { TEXT_SPEEDS, setTextSpeed, useTextSpeed } from '@/lib/textSpeed';
 
 export default function SettingsPage() {
   const { 
@@ -11,6 +12,7 @@ export default function SettingsPage() {
     setBgmEnabled, 
     setBgmVolume
   } = useAudio();
+  const textSpeed = useTextSpeed();
 
   return (
     <main className="relative min-h-screen overflow-hidden">
@@ -75,6 +77,29 @@ export default function SettingsPage() {
                   />
                 </div>
               </div>
+
+              {/* 文字速度 */}
+              <fieldset className="mt-8">
+                <legend className="text-2xl font-bold mb-4 text-blue-300">💬 文字速度</legend>
+                <div className="grid sm:grid-cols-2 gap-2">
+                  {TEXT_SPEEDS.map(({ id, label }) => (
+                    <label
+                      key={id}
+                      className="flex items-center gap-2 rounded-lg border border-white/20 px-3 py-3 cursor-pointer has-checked:border-blue-400 has-checked:bg-blue-600/40 has-focus-visible:outline-2 has-focus-visible:outline-blue-300"
+                    >
+                      <input
+                        type="radio"
+                        name="textSpeed"
+                        value={id}
+                        checked={textSpeed === id}
+                        onChange={() => setTextSpeed(id)}
+                        className="accent-blue-500"
+                      />
+                      {label}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
             </div>
 
             {/* クレジット情報 */}

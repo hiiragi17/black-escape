@@ -1,8 +1,8 @@
 /**
- * story/*.yaml を検査し、src/data/story.ts を生成する
+ * story/*.yaml を検査し、src/data/story.ts と src/data/endings.ts を生成する
  *
  *   npm run story:build   生成する
- *   npm run story:check   検査し、story.ts が YAML と一致しているかだけを確かめる（CI 用）
+ *   npm run story:check   検査し、生成済みのファイルが YAML と一致しているかだけを確かめる（CI 用）
  */
 import * as fs from 'fs';
 import * as path from 'path';
@@ -13,17 +13,29 @@ interface Choice {
   next: string;
 }
 
+interface Ending {
+  type: 'good' | 'bad';
+  name: string;
+  title: string;
+  description: string;
+  shareText: string;
+  emoji: string;
+  shareMessage: { icon: string; title: string; subtitle: string; color: string };
+}
+
 interface Scene {
   background: string;
   bgm: string;
   text: string;
   choices: Choice[];
+  ending?: Ending;
 }
 
 const ROOT = path.join(__dirname, '..');
 const STORY_DIR = path.join(ROOT, 'story');
 const PRESETS_FILE = '_scenes.yaml';
-const OUTPUT = path.join(ROOT, 'src', 'data', 'story.ts');
+const STORY_OUTPUT = path.join(ROOT, 'src', 'data', 'story.ts');
+const ENDINGS_OUTPUT = path.join(ROOT, 'src', 'data', 'endings.ts');
 const START = 'start';
 
 const errors: string[] = [];
@@ -87,6 +99,60 @@ function loadPresets(): Map<string, { background: string; bgm: string }> {
   return presets;
 }
 
+const ENDING_LABELS = { good: 'グッドエンド', bad: 'バッドエンド' };
+const ENDING_TEXTS = [
+  'name',
+  'emoji',
+  'page_title',
+  'share_text',
+  'visitor_title',
+  'visitor_subtitle',
+  'visitor_color',
+] as const;
+
+function loadEnding(where: string, value: unknown): Ending | undefined {
+  if (!isDict(value)) {
+    errors.push(`${where}: ending に type, ${ENDING_TEXTS.join(', ')}, hashtags が必要です`);
+    return undefined;
+  }
+  const before = errors.length;
+  checkKeys(`${where} ending`, value, ['type', ...ENDING_TEXTS, 'description', 'hashtags']);
+  if (value.type !== 'good' && value.type !== 'bad') {
+    errors.push(`${where} ending: type は good か bad にしてください`);
+  }
+  for (const key of ENDING_TEXTS) {
+    if (!isText(value[key])) errors.push(`${where} ending: ${key} が必要です`);
+  }
+  if (value.description !== undefined && !isText(value.description)) {
+    errors.push(`${where} ending: description が空です（不要なら行ごと消してください）`);
+  }
+  if (!/^[a-z]+$/.test(String(value.visitor_color))) {
+    errors.push(`${where} ending: visitor_color は red, blue などの色名にしてください`);
+  }
+  const tags = value.hashtags;
+  if (!Array.isArray(tags) || tags.length === 0 || !tags.every((t) => isText(t) && !/[#\s]/.test(t))) {
+    errors.push(`${where} ending: hashtags は # と空白を除いた言葉の一覧にしてください`);
+  }
+  if (errors.length > before) return undefined;
+
+  const v = value as Record<(typeof ENDING_TEXTS)[number], string>;
+  const shareText = v.share_text.trimEnd();
+  return {
+    type: value.type as Ending['type'],
+    name: v.name,
+    title: `${v.page_title} - ブラック企業からの脱出`,
+    description: isText(value.description) ? value.description : shareText.replace(/\n/g, ' '),
+    shareText: `${shareText}\n\n${(tags as string[]).map((t) => `#${t}`).join(' ')}`,
+    emoji: v.emoji,
+    shareMessage: {
+      icon: v.emoji,
+      title: v.visitor_title,
+      subtitle: v.visitor_subtitle,
+      color: `text-${v.visitor_color}-300`,
+    },
+  };
+}
+
 function loadScenes(): Map<string, Scene> {
   const presets = loadPresets();
   const scenes = new Map<string, Scene>();
@@ -107,19 +173,22 @@ function loadScenes(): Map<string, Scene> {
       places.set(id, where);
 
       if (!isDict(value)) {
-        errors.push(`${where}: scene, text, choices が必要です`);
+        errors.push(`${where}: scene と text、それに choices か ending が必要です`);
         continue;
       }
-      checkKeys(where, value, ['scene', 'text', 'choices']);
+      checkKeys(where, value, ['scene', 'text', 'choices', 'ending']);
 
       const preset = presets.get(String(value.scene));
       if (!preset) {
         errors.push(`${where}: scene「${value.scene}」が ${PRESETS_FILE} にありません`);
       }
       if (!isText(value.text)) errors.push(`${where}: text が空です`);
-      if (!Array.isArray(value.choices)) {
-        errors.push(`${where}: choices が必要です（エンディングは choices: []）`);
+      const hasChoices = Array.isArray(value.choices) && value.choices.length > 0;
+      const hasEnding = 'ending' in value;
+      if (hasChoices === hasEnding) {
+        errors.push(`${where}: choices（選択肢）か ending（エンディング）のどちらか1つが必要です`);
       }
+      const ending = hasEnding ? loadEnding(where, value.ending) : undefined;
 
       const choices: Choice[] = [];
       for (const [i, choice] of (Array.isArray(value.choices) ? value.choices : []).entries()) {
@@ -132,10 +201,14 @@ function loadScenes(): Map<string, Scene> {
       }
 
       scenes.set(id, {
-        text: String(value.text ?? '').trimEnd(),
+        // エンド名は ending から本文の末尾に付ける
+        text:
+          String(value.text ?? '').trimEnd() +
+          (ending ? `\n\n【${ENDING_LABELS[ending.type]}：${ending.name}】` : ''),
         background: preset?.background ?? '',
         bgm: preset?.bgm ?? '',
         choices,
+        ending,
       });
     }
   }
@@ -165,7 +238,7 @@ function loadScenes(): Map<string, Scene> {
   return scenes;
 }
 
-function render(scenes: Map<string, Scene>): string {
+function renderStory(scenes: Map<string, Scene>): string {
   const s = JSON.stringify;
   const body = [...scenes].map(([id, scene]) => {
     const choices = scene.choices.map((c) => `      { "text": ${s(c.text)}, "next": ${s(c.next)} }`);
@@ -202,6 +275,24 @@ ${body.join('\n\n')}
 `;
 }
 
+function renderEndings(scenes: Map<string, Scene>): string {
+  const entries = [...scenes].flatMap(([id, { ending }]) =>
+    ending ? [`  ${JSON.stringify(id)}: ${JSON.stringify(ending, null, 2).replace(/\n/g, '\n  ')},`] : []
+  );
+  return `// このファイルは自動生成です。直接編集せず、story/*.yaml を直して npm run story:build を実行してください。
+import type { EndingConfig } from './metadata-config';
+
+export interface Ending extends EndingConfig {
+  type: 'good' | 'bad';
+  name: string;
+}
+
+export const endings: Record<string, Ending> = {
+${entries.join('\n\n')}
+};
+`;
+}
+
 const scenes = loadScenes();
 if (errors.length > 0) {
   console.error(`❌ ストーリーに ${errors.length} 件の問題があります\n`);
@@ -209,17 +300,24 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-const output = render(scenes);
-const current = fs.existsSync(OUTPUT) ? fs.readFileSync(OUTPUT, 'utf-8') : '';
-const endings = [...scenes.values()].filter((v) => v.choices.length === 0).length;
+const outputs: Array<[string, string]> = [
+  [STORY_OUTPUT, renderStory(scenes)],
+  [ENDINGS_OUTPUT, renderEndings(scenes)],
+];
+const stale = outputs.filter(
+  ([file, output]) => !fs.existsSync(file) || fs.readFileSync(file, 'utf-8') !== output
+);
+const endingCount = [...scenes.values()].filter((v) => v.ending).length;
+const summary = `${scenes.size}シーン・${endingCount}エンディング`;
 
 if (process.argv.includes('--check')) {
-  if (current !== output) {
-    console.error('❌ src/data/story.ts が story/*.yaml と一致しません。npm run story:build を実行してコミットしてください。');
+  if (stale.length > 0) {
+    const names = stale.map(([file]) => path.relative(ROOT, file)).join(', ');
+    console.error(`❌ ${names} が story/*.yaml と一致しません。npm run story:build を実行してコミットしてください。`);
     process.exit(1);
   }
-  console.log(`✅ ストーリーに問題はありません（${scenes.size}シーン・${endings}エンディング）`);
+  console.log(`✅ ストーリーに問題はありません（${summary}）`);
 } else {
-  if (current !== output) fs.writeFileSync(OUTPUT, output);
-  console.log(`✅ src/data/story.ts を生成しました（${scenes.size}シーン・${endings}エンディング）`);
+  for (const [file, output] of stale) fs.writeFileSync(file, output);
+  console.log(`✅ ストーリーを生成しました（${summary}）`);
 }
