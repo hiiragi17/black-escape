@@ -35,8 +35,13 @@ test.describe('本文の表示（スマホ幅）', () => {
     await scroller(page).evaluate((el) => { el.scrollTop = 0; });
     const more = page.getByRole('button', { name: '続きを見る' });
     await expect(more).toBeVisible();
+    // 1画面分ずつ進み、最後まで行くとボタンが消える
     await more.click();
-    await expect(more).toBeHidden();
+    expect(await scrollTop(page)).toBeGreaterThan(0);
+    await expect(async () => {
+      if (await more.isVisible()) await more.click();
+      await expect(more).toBeHidden({ timeout: 200 });
+    }).toPass({ timeout: 5000 });
     await expect(page.getByRole('button', { name: choices.at(-1)!.text })).toBeInViewport({ ratio: 1 });
   });
 
