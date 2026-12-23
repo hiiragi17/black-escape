@@ -71,7 +71,8 @@ export const storyData: StoryDataType = {
     "choices": [
       { "text": "手帳を持って、弁護士に相談する", "next": "consult_lawyer_first" },
       { "text": "一人では勝てない。労働組合の作り方を調べる", "next": "research_union" },
-      { "text": "労働基準監督署に相談する", "next": "labor_inspection" }
+      { "text": "労働基準監督署に相談する", "next": "labor_inspection" },
+      { "text": "手帳を鞄に入れて、転職先を探す", "next": "job_hunt_start" }
     ]
   },
 
@@ -129,7 +130,7 @@ export const storyData: StoryDataType = {
   },
 
   "work_with_junior": {
-    "text": "「できました……」\n\n結局0時前までかかって、部長に資料を提出する。\n\n「おお、やるじゃないか」\n\n部長が褒めるが、全く嬉しくない。残っているのは、もう俺と後輩だけだ。\n\nやっと終わった。これで帰れる。終電に間に合うかな……。そう考えていた時、驚くような言葉が部長から飛び出た。\n\n「よし。明日休みだし飲み行くか」\n\n……はっ？",
+    "text": "「できました……」\n\n結局0時前までかかって、部長に資料を提出する。\n\n「おお、やるじゃないか」\n\n部長が褒めるが、全く嬉しくない。残っているのは、もう俺と後輩だけだ。\n\nやっと終わった。これで帰れる。終電に間に合うかな……。そう考えていた時、驚くような言葉が部長から飛び出た。\n\n「よし。飲み行くか」\n\n……はっ？",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
@@ -185,7 +186,52 @@ export const storyData: StoryDataType = {
     "text": "「お互い頑張ろうな」\n\n「はい。先輩も」\n\n後輩は小さく頭を下げて、歩いていった。\n\n後輩が角を曲がって見えなくなった。\n\nその瞬間、俺は泣き崩れた。\n\nずっと、限界だったのだ。頑張ろうなんて、いちばん自分に言ってはいけない言葉だった。\n\nこの会社に居続けたら、きっと壊れていた。\n\n季節が変わる頃、俺は新しい会社にいた。退職届を出したときの部長の顔は、自分の記憶から消してしまった。\n\n初出勤の朝、携帯に後輩からメッセージが届いた。\n\n「俺も、次が決まりました」\n\n朝日が眩しい。深く息を吸った。新しい人生の始まりだ。\n\n【グッドエンド：転職成功で新たな人生へ】",
     "background": "/images/bg/beach.jpg",
     "bgm": "/bgm/n99.mp3",
-    "choices": []
+    "choices": [],
+    "traces": {
+      "at": 234,
+      "lines": [
+        {
+          "ifPassed": "junior_next_day",
+          "text": "「今日は、一本目の電車に乗りました」と続いていた。"
+        },
+        {
+          "ifPassed": "job_hunt_together",
+          "text": "「長所は、忍耐力以外で書きました」と続いていた。"
+        },
+        {
+          "ifPassed": "colleague_recording",
+          "text": "同期からも、音声が届いていた。「お前、やればできるじゃん」。部長の口まねをした、同期の声だった。"
+        },
+        {
+          "ifPassed": "job_own_terms",
+          "text": "鞄には、求人票の裏に書いた三つが入っている。もう、書き足すことはなかった。"
+        },
+        {
+          "ifPassed": "resign_call_first",
+          "text": "次の会社の人が言っていた。「電話、一度も来ませんでしたよ」"
+        },
+        {
+          "ifPassed": "quick_offer_window",
+          "text": "電車の窓から、夜に見上げたあのビルが見えた。朝なのに、もう全部の明かりがついていた。"
+        },
+        {
+          "ifPassed": "run_away_quickly",
+          "text": "下げられた分の給料は、最後まで戻らなかった。それでも、次の給料日は楽しみだ。"
+        },
+        {
+          "ifPassed": "resign_one_more_month",
+          "text": "同期によると、ひと月かけた引き継ぎの書類は、まだ誰も開いていないらしい。"
+        },
+        {
+          "ifPassed": "listen_silently_to_lecture",
+          "text": "もう、朝まで付き合わされることもない。"
+        },
+        {
+          "ifPassed": "resignation_day",
+          "text": "110円の明細は、捨てずに取ってある。もう、見ても怖くない。"
+        }
+      ]
+    }
   },
 
   "work_alone_suffer": {
@@ -376,7 +422,7 @@ export const storyData: StoryDataType = {
   },
 
   "job_hunt_start": {
-    "text": "職務経歴書の画面を開いて、手が止まった。\n\n「成果」の欄に、書けることが見つからない。毎日あれだけ働いているのに、何をしたのかと聞かれると答えられない。\n\nもうひとつ問題があった。面接はどこも、平日の昼間だ。\n\n転職は、時間のある人のためにできている。いちばん逃げたい人間が、いちばん逃げにくい。\n\nそれでも、登録のボタンを押した。",
+    "text": "職務経歴書の画面を開いて、手が止まった。\n\n「成果」の欄に、書けることが見つからない。毎日あれだけ働いているのに、何をしたのかと聞かれると答えられない。\n\nそれに、面接はどこも平日の昼間だ。\n\n転職は、時間のある人のためにできている。いちばん逃げたい人間が、いちばん逃げにくい。\n\nそれでも、登録のボタンを押した。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
@@ -403,8 +449,18 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/d6.mp3",
     "choices": [
       { "text": "隣に座って、後輩の話を聞く", "next": "junior_confession" },
-      { "text": "今は自分のことに集中し、本命の一社に絞る", "next": "first_interview" },
-      { "text": "眠る時間を削って、応募の数を増やす", "next": "job_search_burnout" }
+      { "text": "「遅れるなよ」とだけ言って、本命の一社に絞る", "next": "first_interview" },
+      { "text": "眠る時間を削って、応募の数を増やす", "next": "job_hunt_sleepless" }
+    ]
+  },
+
+  "job_hunt_sleepless": {
+    "text": "4時に送って、6時半に起きる。一週間で、12社に出した。\n\n昼休みに、返事が一通だけ来ていた。\n\n「宛名が、別の会社のお名前になっているようです」\n\n読み返すと、ほかの三通も同じだった。\n\n「よろしければ、直したものをお送りください」",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/d6.mp3",
+    "choices": [
+      { "text": "今夜は寝て、この一社だけ、明日書き直す", "next": "first_interview" },
+      { "text": "悪いのは宛名だけだ。今夜のうちに、全部送り直す", "next": "job_search_burnout" }
     ]
   },
 
@@ -414,12 +470,22 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "その会社に応募してもらう", "next": "quick_offer" },
-      { "text": "譲れない条件を紙に書き、別の会社を探す", "next": "first_interview" }
+      { "text": "返事は待ってもらい、譲れない条件を紙に書く", "next": "job_own_terms" }
+    ]
+  },
+
+  "job_own_terms": {
+    "text": "もらった求人票の裏に、書いてみた。\n\n休みの日は、休めること。\n\n残業した分は、払われること。\n\n三つ目が、なかなか出てこなかった。駅を二つ過ぎてから、書いた。\n\n人を、笑わないこと。",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/n43.mp3",
+    "choices": [
+      { "text": "この三つを持って、別の会社の面接に行く", "next": "first_interview" },
+      { "text": "高望みかもしれない。来週決まるほうに応募する", "next": "quick_offer" }
     ]
   },
 
   "first_interview": {
-    "text": "平日の昼間に、会社の外にいる。それだけで、悪いことをしている気がした。\n\n面接の部屋は静かだった。向かいに座った二人は、書類を丁寧に読んでから顔を上げた。\n\n「今の会社を辞めたい理由を、教えてください」\n\n用意してきた答えがある。成長できる環境で、新しいことに挑戦したい。何度も練習した。\n\nけれど鞄の中には、残業代110円の明細が入っている。本当の理由は、そっちだ。",
+    "text": "平日の昼間に、会社の外にいる。それだけで、悪いことをしている気がした。\n\n面接の部屋は静かだった。向かいに座った二人は、書類を丁寧に読んでから顔を上げた。\n\n「今の会社を辞めたい理由を、教えてください」\n\n用意してきた答えがある。成長できる環境で、新しいことに挑戦したい。何度も練習した。\n\nけれど鞄の中には、給与明細が入っている。毎日3時間は残業して、残業代は110円。これは、出していいものなのだろうか。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
@@ -433,7 +499,7 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "鞄から、明細を取り出す", "next": "interview_honest" },
+      { "text": "「残業代が、110円なんです」と打ち明ける", "next": "interview_honest" },
       { "text": "「それだけです」と言い張る", "next": "interview_rejected" }
     ]
   },
@@ -444,7 +510,7 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/d6.mp3",
     "choices": [
       { "text": "話を聞いてみる", "next": "quick_offer" },
-      { "text": "もう疲れた。応募をやめる", "next": "job_search_burnout" }
+      { "text": "しばらく応募は休んで、仕事に集中する", "next": "job_search_burnout" }
     ]
   },
 
@@ -453,18 +519,38 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "承諾する", "next": "another_black_company" },
+      { "text": "夜の窓のことを、担当者に聞く", "next": "quick_offer_window" },
+      { "text": "働く条件を、書面で出してほしいと頼む", "next": "offer_withdrawn" }
+    ]
+  },
+
+  "quick_offer_window": {
+    "text": "「ああ、あの日はたまたまですよ」\n\n担当者は、すぐに答えた。「入る頃には、落ち着いてます」\n\nほっとした。ほっとしたかったのだと思う。\n\n求人の画面を、もう一度開いた。「急募」の文字の横に、載せ始めた日が書いてある。去年の日付だった。",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/n43.mp3",
+    "choices": [
+      { "text": "どこも、似たようなものだ。承諾する", "next": "another_black_company" },
       { "text": "働く条件を、書面で出してほしいと頼む", "next": "offer_withdrawn" }
     ]
   },
 
   "offer_withdrawn": {
-    "text": "「そこまで細かい方だと、うちには合わないかもしれませんね」\n\n内定は、その日のうちになくなった。\n\nまた最初からだ。会社を休む言い訳も、もう残っていない。「お前もそんな若くないんだな」。部長の声が、頭の中で笑う。\n\n危ない会社に入らずに済んだのだ。そう思おうとした。\n\n受信箱には、もう一社、面接の案内が残っている。",
+    "text": "「そこまで細かい方だと、うちには合わないかもしれませんね」\n\n内定は、その日のうちになくなった。\n\nまた最初からだ。会社を休む言い訳も、もう残っていない。\n\n危ない会社に入らずに済んだのだ。そう思おうとした。\n\n受信箱には、もう一社、面接の案内が残っている。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "次の面接では、本当のことを話す", "next": "interview_honest" },
-      { "text": "案内のメールを、消す", "next": "job_search_burnout" }
+      { "text": "次は、条件のことは聞かないでおく", "next": "interview_no_questions" }
+    ]
+  },
+
+  "interview_no_questions": {
+    "text": "次の面接では、何も聞かなかった。\n\n「ご質問はありますか」\n\n「いえ、ありません」\n\n面接官は、書類から顔を上げた。\n\n「前の会社で、何かありましたか。聞いてはいけないと、思っているように見えたので」",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/n43.mp3",
+    "choices": [
+      { "text": "鞄から、明細を取り出す", "next": "interview_honest" },
+      { "text": "「何もありません」と答える", "next": "job_search_burnout" }
     ]
   },
 
@@ -479,12 +565,33 @@ export const storyData: StoryDataType = {
   },
 
   "offer_hesitation": {
-    "text": "返事の期限は、1週間。\n\n3日目の夕方、部長に会議室へ呼ばれた。どこかで聞きつけたらしい。\n\n「来月から、お前を主任にしてやるよ」\n\n「……はっ？」\n\n「25で主任だぞ。早いほうだろ。お前が上に立てば、新人の仕事も減らしてやれるんじゃないか」\n\nいつも後輩に雑用を押し付けているのは、誰だよ。\n\nそう思ったのに、すぐには断れなかった。俺が残れば、二人を守れるのかもしれない。",
+    "text": "返事の期限は、1週間。\n\n3日目の夕方、部長に会議室へ呼ばれた。面接のことは、もう耳に入っていた。\n\n「来月から、お前を主任にしてやるよ」\n\n「……はっ？」\n\n「25で主任だぞ。早いほうだろ。お前が上に立てば、新人の仕事も減らしてやれるんじゃないか」\n\nいつも後輩に雑用を押し付けているのは、誰だよ。\n\nそう思ったのに、すぐには断れなかった。俺が残れば、二人を守れるのかもしれない。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": [
-      { "text": "主任になって、二人を守る", "next": "promised_raise" },
+      { "text": "「二人の残業を減らしてくれるなら」と条件を付ける", "next": "raise_promise" },
+      { "text": "求人票の裏の三つを、思い出す", "next": "raise_own_terms", "ifPassed": "job_own_terms" },
       { "text": "「いえ、辞めます」と、退職届を書く", "next": "resignation_day" }
+    ]
+  },
+
+  "raise_own_terms": {
+    "text": "休みの日は、休めること。残業した分は、払われること。人を、笑わないこと。\n\n主任という言葉は、どこにも書かなかった。\n\n「で、どうすんだよ」と部長が言った。胸のポケットで、煙草の箱がふくらんでいる。",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/d6.mp3",
+    "choices": [
+      { "text": "「その三つを、約束してもらえますか」", "next": "raise_promise" },
+      { "text": "「辞めます」と、退職届を書く", "next": "resignation_day" }
+    ]
+  },
+
+  "raise_promise": {
+    "text": "「いいよ、いいよ。約束する」\n\n部長は、最後まで聞かずに言った。\n\n「減らした分は、誰がやるんですか」\n\n「そこを考えるのが、主任だろ」\n\n肩を叩かれた。入社してから、初めてのことだった。",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/d6.mp3",
+    "choices": [
+      { "text": "俺が引き受ければ、二人は帰れる。主任になる", "next": "promised_raise" },
+      { "text": "「それなら、辞めます」と、退職届を書く", "next": "resignation_day" }
     ]
   },
 
@@ -493,9 +600,19 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": [
-      { "text": "「すみませんでした」と謝る", "next": "job_search_burnout" },
+      { "text": "「すみませんでした」と謝る", "next": "boss_forgives" },
       { "text": "「面接には行きます」と告げる", "next": "first_interview" },
       { "text": "同期の録音を持って、弁護士を探す", "next": "consult_lawyer_first" }
+    ]
+  },
+
+  "boss_forgives": {
+    "text": "「分かればいいんだよ」\n\n部長は機嫌よく、煙草を持って出ていった。\n\nその日は、誰も怒鳴られなかった。17時を過ぎても、新しい束は来ない。\n\n謝っただけで、こんなに静かになるのか。\n\n携帯には、面接の案内が残っている。返事の期限は、今日だ。",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/d6.mp3",
+    "choices": [
+      { "text": "廊下に出て、「伺います」と電話をかける", "next": "first_interview" },
+      { "text": "落ち着いてから、また探そう。今回は断る", "next": "job_search_burnout" }
     ]
   },
 
@@ -505,7 +622,18 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "「慣れてない。一緒に転職活動しようか」", "next": "job_hunt_together" },
-      { "text": "「大丈夫。そのうち慣れるよ」", "next": "told_junior_to_endure" }
+      { "text": "「今日は休め。部長には、俺が言っておく」", "next": "junior_sent_home" },
+      { "text": "「俺は、慣れたよ」と笑ってみせる", "next": "told_junior_to_endure" }
+    ]
+  },
+
+  "junior_sent_home": {
+    "text": "「新人、休み？ いい身分だなあ」\n\n部長は、後輩の机にあった束を、俺の机に移した。\n\n夜、後輩からメッセージが届いた。\n\n「今日はすみませんでした。明日は行きます」\n\n今日は休ませた。でも、明日の朝も、後輩はあのホームに座るのだろう。",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/d6.mp3",
+    "choices": [
+      { "text": "「謝るな。それより、一緒に次を探さないか」と返す", "next": "job_hunt_together" },
+      { "text": "「無理するなよ」と返して、自分の面接の準備をする", "next": "first_interview" }
     ]
   },
 
@@ -544,13 +672,67 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": [
-      { "text": "退職届を机に置き、最後の日まで働く", "next": "walk_home_last_day" },
-      { "text": "「後任が決まるまでなら」と言ってしまう", "next": "resignation_dragged" }
+      { "text": "退職届を机に置き、最後の日まで働く", "next": "resign_phone_threat" },
+      { "text": "「ひと月だけなら」と、辞める日を延ばす", "next": "resign_one_more_month" }
+    ]
+  },
+
+  "resign_phone_threat": {
+    "text": "「次の会社、どこだよ。電話して、よーく話しといてやるよ」\n\n部長は、もう携帯を手に持っていた。\n\n誰も、顔を上げない。",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/d6.mp3",
+    "choices": [
+      { "text": "「言いません」とだけ答えて、仕事に戻る", "next": "walk_home_together", "ifPassed": "job_hunt_together" },
+      { "text": "「言いません」とだけ答えて、仕事に戻る", "next": "walk_home_last_day", "unlessPassed": "job_hunt_together" },
+      { "text": "廊下に出て、次の会社に自分から先に電話する", "next": "resign_call_first" },
+      { "text": "同期が、自分の携帯を机に置く", "next": "colleague_recording", "ifPassed": "boss_finds_out" }
+    ]
+  },
+
+  "resign_call_first": {
+    "text": "「前の会社から、電話があるかもしれません」\n\n電話の向こうの人は、少し黙った。\n\n「明細を見せてくれた方ですよね」\n\n「はい」\n\n「前の会社のことは、面接で聞きました。うちは、電話では決めません」",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/n43.mp3",
+    "choices": [
+      { "text": "礼を言って、最後の日まで働く", "next": "walk_home_together", "ifPassed": "job_hunt_together" },
+      { "text": "礼を言って、最後の日まで働く", "next": "walk_home_last_day", "unlessPassed": "job_hunt_together" },
+      { "text": "「引き継ぎがあるので、入社をひと月延ばせますか」", "next": "resign_one_more_month" }
+    ]
+  },
+
+  "colleague_recording": {
+    "text": "「それ、前にも聞きましたよ」\n\n同期が、画面を押した。\n\n「俺が電話を一本かけたら、終わりだぞ」\n\n部長の声だった。部屋中に聞こえた。\n\n「……消せよ」\n\n「え、いい声じゃないですか」\n\n部長は、自分の携帯をしまって出ていった。同期の手は、机の下で震えていた。",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/d6.mp3",
+    "choices": [
+      { "text": "「ありがとう」と言って、最後の日まで働く", "next": "walk_home_last_day" },
+      { "text": "「お前も、一緒に辞めないか」", "next": "colleague_stays" }
+    ]
+  },
+
+  "colleague_stays": {
+    "text": "「二人とも抜けたら、あいつはどうすんだよ」\n\nあいつが誰のことかは、聞かなくても分かった。\n\n後輩は、部長に頼まれた雑用で、席にいない。",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/n43.mp3",
+    "choices": [
+      { "text": "「あいつのこと、頼む」", "next": "walk_home_last_day" },
+      { "text": "「やっぱり、ひと月だけ延ばすよ」", "next": "resign_one_more_month" }
+    ]
+  },
+
+  "resign_one_more_month": {
+    "text": "「さすが、先輩だなあ」\n\n部長は、初めて退職届を手に取った。「日付だけ、直しといて」\n\n次の会社には、入社の日を延ばしてもらった。引き継ぎの書類は、ひと月で全部そろえた。\n\n最後の日の朝、部長が机に来た。\n\n「後任、まだなんだわ。もうちょっとだけ、な」",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/d6.mp3",
+    "choices": [
+      { "text": "「今日で、最後です」", "next": "walk_home_together", "ifPassed": "job_hunt_together" },
+      { "text": "「今日で、最後です」", "next": "walk_home_last_day", "unlessPassed": "job_hunt_together" },
+      { "text": "「後任が決まるまでなら」", "next": "resignation_dragged" }
     ]
   },
 
   "job_search_burnout": {
-    "text": "応募した会社の数は、もう覚えていない。\n\n最後に届いた不採用のメールを読んで、何も感じなかった。悲しくも、悔しくもない。便利になったものだと思った。\n\n転職サイトから、毎朝メールが届く。「あなたにぴったりの求人があります」\n\n配信を止めるボタンを押した。携帯が静かになった。\n\n「だから言ったろ。お前もそんな若くないんだって」\n\n部長が笑う。「ははは……そうですね」と、俺も笑った。\n\n誰かに負けたわけではない。ただ、自分をかばう力が残っていなかった。\n\n次の給料日、明細を開けずに引き出しへ入れた。もう、おかしいとは思わなかった。\n\n【バッドエンド：もう、おかしいと思わない】",
+    "text": "それから何社に応募したのか、覚えていない。\n\n最後に届いた不採用のメールを読んで、何も感じなかった。悲しくも、悔しくもない。便利になったものだと思った。\n\n転職サイトから、毎朝メールが届く。「あなたにぴったりの求人があります」\n\n配信を止めるボタンを押した。携帯が静かになった。\n\n「お前、25だろ。もうそんな若くないんだって」\n\n部長が笑う。「ははは……そうですね」と、俺も笑った。\n\n誰かに負けたわけではない。ただ、自分をかばう力が残っていなかった。\n\n次の給料日、明細を開けずに引き出しへ入れた。もう、おかしいとは思わなかった。\n\n【バッドエンド：もう、おかしいと思わない】",
     "background": "/images/bg/bad_end_office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": []
@@ -564,19 +746,50 @@ export const storyData: StoryDataType = {
   },
 
   "promised_raise": {
-    "text": "主任の手当は、月に5千円だった。代わりに、残業代の欄が明細から消えた。110円さえ、なくなった。\n\n「主任なんだから当たり前だろ。会社、赤字なんだぞ」\n\n最初の仕事は、後輩に残業を頼むことだった。\n\n「悪いけど、今日も残れるか」\n\n「……勿論っすよ」\n\n守るために残ったはずの場所で、俺は毎晩それを言わせている。「お前もそんな若くないんだから」と言いかけて、口を押さえた。\n\nある朝、後輩の席は空いていた。人事部長が、書類を一枚持ってきた。\n\n「先月の、彼の勤務時間です。ここに、主任の印を」\n\n実際より、80時間少ない数字が並んでいた。\n\n【バッドエンド：守るために残った席で】",
+    "text": "主任の手当は、月に5千円だった。代わりに、残業代の欄が明細から消えた。110円さえ、なくなった。\n\n「主任なんだから当たり前だろ。会社、赤字なんだぞ」\n\n最初の仕事は、後輩に残業を頼むことだった。\n\n「悪いけど、今日も残れるか」\n\n「……勿論っすよ」\n\n守るために残ったはずの場所で、俺は毎晩それを言わせている。部長みたいな言い方をしかけて、口を押さえた。\n\nある朝、後輩の席は空いていた。人事部長が、書類を一枚持ってきた。\n\n「先月の、彼の勤務時間です。ここに、主任の印を」\n\n実際より、80時間少ない数字が並んでいた。\n\n【バッドエンド：守るために残った席で】",
     "background": "/images/bg/bad_end_office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": []
   },
 
   "walk_home_last_day": {
-    "text": "2週間後、最後の日。後輩と一緒に、歩いて帰った。\n\n受け取らないと言った退職届のことを、部長はもう何も言わなくなっていた。\n\n「先輩がいなくなると、さびしいっす」\n\n「お前なら大丈夫だよ」\n\n本当は、置いていくようで苦しかった。でも、後輩の前では先輩らしくいないと。\n\n分かれ道まで来て、後輩が足を止めた。",
+    "text": "最後の日。後輩と一緒に、歩いて帰った。\n\n退職届のことも、次の会社のことも、部長はもう何も言わなかった。\n\n「先輩がいなくなると、さびしいっす」\n\n「お前なら大丈夫だよ」\n\n本当は、置いていくようで苦しかった。でも、後輩の前では先輩らしくいないと。\n\n分かれ道まで来て、後輩が足を止めた。鞄の紐を、両手で握っている。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "「お互い頑張ろうな」", "next": "parting_and_cry_then_jobhunt" },
-      { "text": "何も言えずに、背を向ける", "next": "left_junior_behind" }
+      { "text": "「元気でな」と手を振って、先に歩き出す", "next": "junior_still_standing" },
+      { "text": "「あの朝、眠れたか」と聞く", "next": "junior_next_day", "ifPassed": "junior_sent_home" }
+    ]
+  },
+
+  "junior_next_day": {
+    "text": "「はい。昼まで寝ました」\n\n後輩は、少し笑った。\n\n「でも、休んでも、次の日は来るんすよね」",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/n43.mp3",
+    "choices": [
+      { "text": "「今度は、休むんじゃなくて、辞めていい」", "next": "parting_and_cry_then_jobhunt" },
+      { "text": "「体だけは、気をつけろよ」", "next": "junior_still_standing" }
+    ]
+  },
+
+  "walk_home_together": {
+    "text": "最後の日。後輩と一緒に、歩いて帰った。\n\n「この前の面接、だめでした」\n\n後輩は、前を見たまま言った。\n\n「でも、来週、もう一社受けます。長所の忍耐力は、消しました」\n\n分かれ道まで来て、足を止めた。\n\n「先輩、先に行っててください」\n\nそう言って、後輩は笑った。鞄の紐を、両手で握ったままだった。",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/n43.mp3",
+    "choices": [
+      { "text": "「お互い頑張ろうな」", "next": "parting_and_cry_then_jobhunt" },
+      { "text": "「わかった。先に行ってる」と、歩き出す", "next": "junior_still_standing" }
+    ]
+  },
+
+  "junior_still_standing": {
+    "text": "少し歩いて、振り返った。\n\n後輩は、まだ同じ所に立っていた。目が合うと、慌てて笑った。\n\n「大丈夫っす。行ってください」\n\n大丈夫な顔には、見えなかった。",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/n43.mp3",
+    "choices": [
+      { "text": "引き返して、もう一度だけ隣に立つ", "next": "parting_and_cry_then_jobhunt" },
+      { "text": "手を振って、そのまま帰る", "next": "left_junior_behind" }
     ]
   },
 
@@ -588,7 +801,7 @@ export const storyData: StoryDataType = {
   },
 
   "left_junior_behind": {
-    "text": "そのまま、振り返らずに帰った。会社を辞めたのは、正しい判断だったと今でも思う。\n\n新しい会社では、残業をすれば、その分の金が出る。よく眠れるようになった。\n\n同期から電話が来たのは、3か月後だった。\n\n「あいつ、倒れた」\n\n後輩のことだと、すぐに分かった。\n\n命に別状はない。もう会社には戻らないらしい。\n\n「あいつさ、お前が辞めた日、聞いてきたんだ。俺、何かしましたかって」\n\n電話を切ったあと、台所で、鍋が吹きこぼれていた。\n\nあの分かれ道で、後輩は何か言いたそうだった。気づいていたのに、背を向けた。\n\n俺は逃げ切った。それは嘘ではない。\n\n【バッドエンド：逃げ切った、ひとりで】",
+    "text": "もう、振り返らずに帰った。会社を辞めたのは、正しい判断だったと今でも思う。\n\n新しい会社では、残業をすれば、その分の金が出る。よく眠れるようになった。\n\n同期から電話が来たのは、3か月後だった。\n\n「あいつ、倒れた」\n\n後輩のことだと、すぐに分かった。\n\n命に別状はない。もう会社には戻らないらしい。\n\n「あいつさ、お前が辞めた日、言ってたんだ。俺は大丈夫っすって」\n\n電話を切ったあと、台所で、鍋が吹きこぼれていた。\n\nあの分かれ道で、後輩は何か言いたそうだった。気づいていたのに、背を向けた。\n\n俺は逃げ切った。それは嘘ではない。\n\n【バッドエンド：逃げ切った、ひとりで】",
     "background": "/images/bg/bad_end_office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": []
@@ -602,7 +815,7 @@ export const storyData: StoryDataType = {
   },
 
   "consult_lawyer_first": {
-    "text": "弁護士に頼む。言葉にすると、急に大ごとに思えた。\n\n検索すると、事務所の名前がいくつも並んだ。初回無料。即日解決。どこも頼もしく見えて、どこも同じに見える。\n\n費用の欄で指が止まる。残業代110円の会社で働く人間に、払える額なのだろうか。\n\n迷っている間にも、毎日は続く。早く誰かに預けて、楽になりたかった。",
+    "text": "弁護士に頼む。言葉にすると、急に大ごとに思えた。\n\n検索すると、事務所の名前がいくつも並んだ。初回無料。即日解決。どこも頼もしく見えて、どこも同じに見える。\n\n費用の欄で指が止まる。残業代もろくに出ない会社で働く人間に、払える額なのだろうか。\n\n迷っている間にも、毎日は続く。早く誰かに預けて、楽になりたかった。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
@@ -996,7 +1209,7 @@ export const storyData: StoryDataType = {
   },
 
   "union_member_recruitment": {
-    "text": "給湯室で、同期と後輩に話した。\n\n「組合を作りたい。一緒にやってくれないか」\n\n「勿論っすよ。俺に出来ることなら」\n\n後輩は、いつもと同じ返事をした。意味を分かっているのか、不安になるくらい早かった。\n\n同期は、しばらく黙っていた。\n\n「部長の耳に入ったら、終わりだぞ」\n\n「分かってる」\n\n「……まあ、もう終わってるようなもんか。この会社」",
+    "text": "給湯室に、同期と後輩を呼んだ。\n\n「組合、本気で作らないか」\n\n「勿論っすよ。俺に出来ることなら」\n\n後輩は、いつもと同じ返事をした。意味を分かっているのか、不安になるくらい早かった。\n\n同期は、しばらく黙っていた。\n\n「部長の耳に入ったら、終わりだぞ」\n\n「分かってる」\n\n「……まあ、もう終わってるようなもんか。この会社」",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
@@ -1221,7 +1434,7 @@ export const storyData: StoryDataType = {
   },
 
   "union_ready_paper": {
-    "text": "団体交渉の日が来た。\n\n会議室の向かいには、人事部長、専務、部長、それに会社の弁護士。専務は、俺と目を合わせない。\n\n「残業代の、未払い分の支払いを求めます」\n\n言い終わる前に、人事部長が紙を一枚、机に置いた。\n\n「残業には、部長の許可が要ります。許可のない残業に、お支払いはできません」\n\n初めて見る決まりだった。紙の日付は、俺が専務に相談した、次の週だった。",
+    "text": "団体交渉の日が来た。\n\n会議室の向かいには、人事部長、専務、部長、それに会社の弁護士。専務は、俺と目を合わせない。\n\n俺たちの隣には、相談に乗ってくれた弁護士が座った。\n\n「残業代の、未払い分の支払いを求めます」\n\n言い終わる前に、人事部長が紙を一枚、机に置いた。\n\n「残業には、部長の許可が要ります。許可のない残業に、お支払いはできません」\n\n初めて見る決まりだった。紙の日付は、俺が専務に相談した、次の週だった。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": [
@@ -1231,7 +1444,7 @@ export const storyData: StoryDataType = {
   },
 
   "demand_overtime_pay": {
-    "text": "団体交渉の日が来た。\n\n会議室の向かいには、人事部長、専務、部長、それに会社の弁護士。専務は話が始まってからずっと、部長の顔ばかり見ている。\n\n「残業代の、未払い分の支払いを求めます」\n\n声が裏返った。部長が鼻で笑う。\n\n「払ってるだろ、残業代。明細に110円って書いてあるじゃん」\n\n専務が、小さくうなずいた。\n\n「だいたい、好きで残ってたんだろ？」",
+    "text": "団体交渉の日が来た。\n\n会議室の向かいには、人事部長、専務、部長、それに会社の弁護士。専務は話が始まってからずっと、部長の顔ばかり見ている。\n\n俺たちの隣には、相談に乗ってくれた弁護士が座った。\n\n「残業代の、未払い分の支払いを求めます」\n\n声が裏返った。部長が鼻で笑う。\n\n「払ってるだろ、残業代。明細に110円って書いてあるじゃん」\n\n専務が、小さくうなずいた。\n\n「だいたい、好きで残ってたんだろ？」",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": [
