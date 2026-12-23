@@ -68,12 +68,48 @@ union_member_recruitment:
 
     「……まあ、もう終わってるようなもんか。この会社」
   choices:
-    - text: まず、この三人だけで始める
+    - text: 二人は巻き込まず、まず一人で人事部に聞いてみる
+      next: union_ask_alone
+    - text: この三人で、日曜に集まる
       next: union_preparation_meeting
-    - text: 三人では心細い。会社中に声をかける
-      next: union_info_leak
-    - text: やっぱり二人は巻き込めない。一人でやる
+    - text: 信用できそうな人にも、声をかけておく
+      next: union_nice_replies
+
+union_ask_alone:
+  title: 一人で人事部へ
+  scene: office_tense
+  text: |
+    二人の名前が出る前に、俺だけで確かめておきたかった。
+
+    「残業代が110円なのは、なぜですか」
+
+    人事部長は、手帳を開いた。
+
+    「それは、あなた一人のご意見ですか」
+
+    丁寧な声だった。ペン先が、紙の上で止まっている。
+  choices:
+    - text: 「俺一人の意見です」
       next: union_solo_failure
+    - text: 「また来ます」と、答えずに部屋を出る
+      next: union_preparation_meeting
+
+union_nice_replies:
+  title: 「いいね」
+  scene: office
+  text: |
+    三日で、五人に声をかけた。みんな「いいね」と言ってくれた。
+
+    「で、誰が入るって？」と同期が聞く。
+
+    思い返してみる。「いいね」とは言われた。「入る」とは、誰も言っていない。
+
+    「まあ、断られてもいないけどな」
+  choices:
+    - text: 返事は待たず、三人で日曜に集まる
+      next: union_preparation_meeting
+    - text: 五人の返事を、もう少し待つ
+      next: union_info_leak
 
 union_preparation_meeting:
   title: 日曜のファミレス
@@ -91,12 +127,48 @@ union_preparation_meeting:
 
     三人とも、法律のことはほとんど知らない。何から始めればいいのだろう。
   choices:
-    - text: 組合の作り方を、きちんと勉強する
+    - text: 明細はもうある。明日、三人で会社に言いに行く
+      next: union_ask_total
+    - text: 専務に、先に話しておく
+      next: union_senmu_listens
+    - text: ひと月かけて、組合の作り方を勉強する
       next: union_registration_process
-    - text: 勉強は後回しにして、明日すぐ会社に言う
+
+union_ask_total:
+  title: 「全部で、おいくらですか」
+  scene: office
+  text: |
+    「未払いの残業代を、払ってください」
+
+    人事部長は、うなずきながら聞いていた。
+
+    「全部で、おいくらですか」
+
+    三人で顔を見合わせた。誰も計算していなかった。
+
+    「では、金額が分かったらまた。これは、今日お話しした記録です。三人とも、お名前だけ」
+
+    怒られると思っていたから、拍子抜けした。
+  choices:
+    - text: 「持ち帰って読みます」と、紙を鞄に入れる
+      next: union_registration_process
+    - text: 名前を書いて、計算してから出直す
       next: union_legal_mistake
-    - text: 専務に、先に話を通しておく
+
+union_senmu_listens:
+  title: 「悪いようにはしない」
+  scene: office
+  text: |
+    「君たちの気持ちは、よく分かるよ」
+
+    専務は、最後まで話を聞いてくれた。この会社で、初めてのことだった。
+
+    「私から、うまく言っておく。ところで、君のほかには、誰が困っているのかな」
+  choices:
+    - text: 「同期と、後輩です」と答える
       next: union_crushed_early
+    - text: 「みんな困っています」とだけ答える
+      next: union_registration_process
 
 union_registration_process:
   title: ひと月の勉強
@@ -112,16 +184,31 @@ union_registration_process:
 
     「知らせないと、話し合いを申し込めない」
 
-    後輩が、ドリンクバーのコップを両手で握った。
+    後輩は、ドリンクバーのコップを持ったまま、目を閉じかけていた。この一週間、毎日23時まで残っている。
 
-    知らせたら、もう後戻りはできない。
+    規約は、まだ半分しかできていない。
   choices:
-    - text: 規約を作り、組合ができたことを会社に知らせる
+    - text: 後輩がもたない。規約はあとにして、要求だけ先に出す
+      next: union_rules_unfinished
+    - text: 規約を作り終えてから、会社に知らせる
       next: form_union_three
-    - text: 規約はまだだが、要求だけ先に伝える
+
+union_rules_unfinished:
+  title: 「規約を見せていただけますか」
+  scene: office
+  text: |
+    「組合として、残業代の話をしに来ました」
+
+    「規約を見せていただけますか」
+
+    「……まだ、作っている途中です」
+
+    「では、まだ組合ではなく、どなたかのご相談ですね」
+  choices:
+    - text: 「できたら、また来ます」
+      next: form_union_three
+    - text: 「みんなの相談です」
       next: informal_group_failure
-    - text: 知らせるのは後にして、こっそり仲間を増やす
-      next: union_info_leak
 
 form_union_three:
   title: 三人の組合
@@ -143,10 +230,27 @@ form_union_three:
 
     丁寧な声だった。その日の昼には、部屋の誰も俺たちと目を合わせなくなった。
   choices:
-    - text: 残業代について、団体交渉を申し入れる
+    - text: すぐに、残業代の団体交渉を申し入れる
       next: company_union_busting
-    - text: 怖くなって、組合をやめようと言う
+    - text: 空気が落ち着くまで、少し待つ
+      next: union_quiet_weeks
+
+union_quiet_weeks:
+  title: 静かな二週間
+  scene: office
+  text: |
+    二週間、何も起きなかった。誰も何も言わない。仕事だけが、少しずつ増えた。
+
+    人事部長が、机の横で足を止めた。
+
+    「組合の形だと、こちらも構えてしまいます。いったん解散していただければ、ゆっくりお話を聞けるのですが」
+
+    待っていた言葉に、聞こえた。
+  choices:
+    - text: 話を聞いてもらえるなら、いったん解散する
       next: union_dissolution
+    - text: 解散はせず、日を決めて団体交渉を申し入れる
+      next: company_union_busting
 
 company_union_busting:
   title: 呼ばれた後輩
@@ -164,12 +268,25 @@ company_union_busting:
 
     一番断れない人間から、先に狙われた。
   choices:
-    - text: 日付と言われたことを、三人で記録する
+    - text: 二度と後輩を呼び出さないよう、人事部長に言いに行く
+      next: union_future_talk
+    - text: 言われたことを、日付と一緒に三人で書き残す
       next: union_member_wavering
-    - text: 怒って、人事部長の部屋に向かう
+
+union_future_talk:
+  title: 「将来の相談です」
+  scene: office_tense
+  text: |
+    「脅してなどいませんよ。将来の相談に乗っただけです」
+
+    人事部長は、書類から目を上げない。
+
+    「あの子は、少し要領が悪いでしょう。来年も、ここにいられるといいですね」
+  choices:
+    - text: 何も言い返さず、手帳に今の言葉を書く
+      next: union_member_wavering
+    - text: 「もう一度言ってください」と、机の向こうへ回る
       next: violent_confrontation
-    - text: 後輩を守るために、組合を解散する
-      next: union_dissolution
 
 union_member_wavering:
   title: 切り崩し
@@ -191,12 +308,42 @@ union_member_wavering:
 
     金はあったのだ。俺たちに払う気がなかっただけで。
   choices:
-    - text: なぜ組合を作ったのか、三人でもう一度話す
+    - text: 「二人の気持ちで決めていい」と言う
+      next: union_up_to_you
+    - text: 「どうして組合を作ったんだっけ」と聞く
       next: gather_union_evidence
-    - text: 「受けたほうがいいよ」と言う
+    - text: 「受けるふりをして、会社の考えを探ってほしい」と頼む
+      next: union_failed_bluff
+
+union_up_to_you:
+  title: 「どっちでもいいのか」
+  scene: office
+  text: |
+    「決めていいって」と同期が言った。「それ、俺たちがいなくても、いいってことか」
+
+    そんなつもりではなかった。押しつけたくなかっただけだ。
+
+    後輩が、こちらを見ている。
+  choices:
+    - text: 「いてほしい。でも、決めるのは二人だ」
+      next: gather_union_evidence
+    - text: 「無理に付き合わせて、悪かった」
       next: union_split
-    - text: 「裏切るのか」と責める
+
+union_failed_bluff:
+  title: ばれた嘘
+  scene: office_tense
+  text: |
+    人事部に行った後輩は、30分で戻ってきた。
+
+    「すみません。俺、嘘つくの下手で。全部、ばれました」
+
+    会社に、こちらの手の内を知られた。交渉の日は、もう近い。
+  choices:
+    - text: 「次は、もっとうまくやってくれ」
       next: union_internal_conflict
+    - text: 「頼んだ俺が悪い」
+      next: gather_union_evidence
 
 gather_union_evidence:
   title: 三枚の明細
@@ -214,12 +361,25 @@ gather_union_evidence:
 
     次は、働いた時間を証明するものが要る。
   choices:
-    - text: 三人で手分けして、記録を集める
+    - text: 三人で、自分の手元にある記録を持ち寄る
       next: union_legal_support
-    - text: 二人を危ない目にあわせず、一人で集める
+    - text: 二人を危ない目にあわせないよう、俺が夜に残って記録を写す
+      next: union_night_copy
+
+union_night_copy:
+  title: 夜のフロア
+  scene: office_tense
+  text: |
+    誰もいないフロアで、棚の勤怠表を開いた。自分の名前の行を、一日ずつ書き写す。
+
+    三か月分で、手が痛くなった。あと半年分ある。
+
+    エレベーターの音がした。
+  choices:
+    - text: 次はいつ見られるか分からない。残りも写す
       next: evidence_discovered
-    - text: 明細があれば十分だ。すぐ交渉に臨む
-      next: union_legal_mistake
+    - text: ここまでにして、足りない分は三人で持ち寄る
+      next: union_legal_support
 
 union_legal_support:
   title: 段ボール箱ひとつの記録
@@ -237,11 +397,26 @@ union_legal_support:
 
     会社側は、弁護士を連れてくるらしい。
   choices:
-    - text: こちらも、労働問題に詳しい弁護士に同席を頼む
+    - text: 弁護士に払う金はない。三人だけで行く
+      next: union_day_before
+    - text: 「欲しいけど、断ろう」と言って、弁護士を探す
       next: demand_overtime_pay
-    - text: お金がかかる。三人だけで交渉に臨む
-      next: union_legal_mistake
-    - text: 5万円で、終わりにする
+
+union_day_before:
+  title: 前の日の打ち合わせ
+  scene: office_tense
+  text: |
+    交渉の前の日、「打ち合わせ」と言われて会議室に呼ばれた。会社の弁護士が座っていた。
+
+    「計算を見ました。割増の分が抜けていますね」
+
+    どこが抜けているのか、三人とも分からなかった。
+
+    「一人5万円は、今日までのお話です。明日からは、一円も約束できません」
+  choices:
+    - text: こちらも弁護士に見せてから、返事をする
+      next: demand_overtime_pay
+    - text: 明日ゼロになるよりはいい。5万円で決める
       next: weak_union_settlement
 
 demand_overtime_pay:
@@ -262,12 +437,27 @@ demand_overtime_pay:
 
     「だいたい、好きで残ってたんだろ？」
   choices:
-    - text: 記録を並べ、一日ずつ説明する
+    - text: 「残れと言ったのは、部長です」と言い返す
+      next: union_he_said
+    - text: 部長には答えず、記録を一日ずつ読み上げる
       next: first_negotiation_tactics
-    - text: 「ふざけるな」と怒鳴る
+
+union_he_said:
+  title: 言った、言わない
+  scene: office_tense
+  text: |
+    「残れなんて、一度も言ってないぞ」
+
+    部長は、本当に不思議そうな顔をした。
+
+    「今日中にやれ、とは言ったけどな」
+
+    専務がうなずく。時計は、もう30分進んでいた。
+  choices:
+    - text: 「認めるまで、次の話には進みません」
       next: union_bargaining_breakdown
-    - text: 気圧されて、「半分でもいいです」と言う
-      next: weak_union_settlement
+    - text: 「では、記録を見てください」と、箱を開ける
+      next: first_negotiation_tactics
 
 first_negotiation_tactics:
   title: 一日ずつ読み上げる
@@ -283,16 +473,50 @@ first_negotiation_tactics:
 
     「お気持ちは分かります。ですが、会社は赤字です。払えば、会社が潰れます。そうなれば、皆さんの仕事もなくなりますよ」
   choices:
-    - text: 「本当に払えないのか、資料を見せてください」
+    - text: 「分割でもいいので、全額払ってください」
+      next: union_smiling_promise
+    - text: 「次までに、払える額を出してください」
+      next: union_same_amount
+    - text: 「赤字だと分かる資料を見せてください」
       next: company_divide_strategy
-    - text: 「では、払える分だけでいいです」
+
+union_smiling_promise:
+  title: 笑顔の約束
+  scene: office
+  text: |
+    弁護士が先に帰ったあと、人事部長が追いかけてきた。
+
+    「分割で、全額お支払いします。来月からで、いかがですか」
+
+    後輩が、小さく拳を握った。
+
+    「書類は、あとでお送りしますね」
+  choices:
+    - text: 「書類を見てから、お返事します」
+      next: company_divide_strategy
+    - text: 「ありがとうございます」と頭を下げる
+      next: union_verbal_promise
+
+union_same_amount:
+  title: 同じ額
+  scene: office_tense
+  text: |
+    「精一杯の額です」と出された紙には、一人5万円とあった。交渉の前に聞いた額と、同じだった。
+
+    「俺、もうそれでもいいかもしれないです」
+
+    後輩の目の下が、黒かった。
+  choices:
+    - text: 後輩を休ませたい。ここで決める
       next: weak_union_settlement
+    - text: 「なぜ前と同じ額なのか、説明してください」
+      next: company_divide_strategy
 
 company_divide_strategy:
   title: 後輩だけへの誘い
   scene: office_tense
   text: |
-    資料は出てこないまま、休憩になった。
+    次の交渉でも、頼んだ答えは出てこないまま、休憩になった。
 
     廊下で、人事部長が後輩に何か話している。戻ってきた後輩は、椅子に座らなかった。
 
@@ -302,11 +526,22 @@ company_divide_strategy:
 
     手が震えていた。それでも、「は、はい」とは答えてこなかったのだ。
   choices:
+    - text: 抗議して、今日の交渉を打ち切る
+      next: union_walkout
     - text: 三人一緒でなければ受けない、と会社に返す
       next: cut_executive_pay
-    - text: 「もらっておけよ」と、後輩に言う
-      next: union_split
-    - text: 「もう話すことはない」と席を立つ
+
+union_walkout:
+  title: 次の日程
+  scene: office_tense
+  text: |
+    立ち上がると、弁護士が小声で言った。「次の日を決めずに帰ると、長引きます」
+
+    人事部長は、もう書類をそろえ始めている。
+  choices:
+    - text: 「誘いをやめるなら、続けます」と席に戻る
+      next: cut_executive_pay
+    - text: 「後輩に謝るまで、次の日は決めません」
       next: union_bargaining_breakdown
 
 cut_executive_pay:
@@ -325,18 +560,33 @@ cut_executive_pay:
 
     会議室が静かになった。机の上では、始まる前に断って置いた録音機が、赤く光っている。
   choices:
-    - text: 「今の発言も、記録に残します」とだけ言う
+    - text: 「今の発言も、記録に残してください」と言う
       next: recording_evidence_timing
-    - text: 「これ、ネットに流しますよ」と迫る
+    - text: 休憩を取って、三人で録音を聞き直す
+      next: union_recording_power
+
+union_recording_power:
+  title: 切り札
+  scene: office_tense
+  text: |
+    部長の怒鳴り声が、小さな機械から流れた。
+
+    「これを流したら、部長は終わりだな」と同期が言った。
+
+    「みんなにも、聞いてほしいっす」
+
+    俺も、そう思った。
+  choices:
+    - text: 払わなければ公開する、と会社に伝える
       next: evidence_backfire
-    - text: 「やれるもんならやってみろ」と言い返す
-      next: union_bargaining_breakdown
+    - text: 録音は弁護士に預けて、交渉に戻る
+      next: recording_evidence_timing
 
 recording_evidence_timing:
   title: 専務が口を開く
   scene: office
   text: |
-    二回目の交渉に、部長はいなかった。
+    次の交渉に、部長はいなかった。
 
     「部長には、席を外してもらいました」
 
@@ -346,9 +596,24 @@ recording_evidence_timing:
 
     部長の一言で、立場が入れ替わっていた。
   choices:
-    - text: なかったことにはせず、未払い分の全額を求める
+    - text: 「なかったことにする代わりに、部長を辞めさせてください」
+      next: union_boss_first
+    - text: 「なかったことにはしません。未払い分の全額を払ってください」
       next: negotiation_final_stage
-    - text: 今のうちに、慰謝料も部長のクビも全部求める
+
+union_boss_first:
+  title: 「金額の話なら」
+  scene: office_tense
+  text: |
+    専務は、しばらく黙っていた。
+
+    「……それは、私一人では」
+
+    会社の弁護士が続けた。「金額の話なら、今日まとまります。部長の処分は、お約束できません」
+  choices:
+    - text: 「では、全額を払ってください」
+      next: negotiation_final_stage
+    - text: 「部長が先です。金額は、そのあとで」
       next: union_bargaining_breakdown
 
 negotiation_final_stage:
@@ -367,15 +632,34 @@ negotiation_final_stage:
 
     「お三方には、悪い話ではないでしょう」
   choices:
+    - text: 「三人で考えさせてください」と持ち帰る
+      next: union_way_home
     - text: 「その条件は、受けられません」
       next: win_overtime_pay
-    - text: 三人のために、条件を受け入れる
+
+union_way_home:
+  title: 帰り道
+  scene: office
+  text: |
+    「俺たち、よくやったよな」と同期が言った。
+
+    全額だ。断る理由を探すほうが、難しい。
+
+    「違う部署の人たち、俺たちが目を付けられてたとき、何も言わなかったっすよね」
+
+    後輩は、責めるふうでもなく言った。
+  choices:
+    - text: 「三人で始めたことだ。三人で終わろう」
       next: small_union_success
+    - text: 「俺たちも、少し前までは何も言わなかった」
+      next: win_overtime_pay
 
 win_overtime_pay:
   title: 桁の違う明細
   scene: office_hope
   text: |
+    条件は受けられない、と伝えた。
+
     長い沈黙のあと、専務が言った。
 
     「……条件は、外してください。払いましょう」
@@ -390,10 +674,23 @@ win_overtime_pay:
   choices:
     - text: 一人ずつ会って、話を聞く
       next: union_expansion_planning
-    - text: 勢いに乗って、全社員にメールを送る
+    - text: 熱が冷めないうちに、全社員へメールを書く
+      next: union_before_send
+
+union_before_send:
+  title: 送信の前
+  scene: office
+  text: |
+    書き終えたころ、廊下で声をかけてきた人が、机の横に来た。
+
+    「あの。俺が聞いたこと、誰にも言ってないですよね」
+
+    声が、少し震えていた。
+  choices:
+    - text: 「名前は出さないので、大丈夫です」と言って送る
       next: premature_expansion
-    - text: 「俺たちは、もう終わったので」と断る
-      next: small_union_success
+    - text: 送らずに、その人の話を聞く
+      next: union_expansion_planning
 
 union_expansion_planning:
   title: 昼休みに一人ずつ
@@ -411,9 +708,24 @@ union_expansion_planning:
 
     半年で、組合員は20人になった。
   choices:
-    - text: このまま、一人ずつ増やしていく
+    - text: 20人いれば、会社も無視できない。一日、全員で仕事を止めよう
+      next: union_six_hands
+    - text: まだ待つ。このまま一人ずつ増やしていく
       next: management_resistance
-    - text: もう十分だ。明日、全員で仕事を止めよう
+
+union_six_hands:
+  title: 手を挙げた六人
+  scene: office
+  text: |
+    「やりましょう」と手を挙げたのは、六人だった。
+
+    残りの人は、机を見ている。反対とも、怖いとも、言わない。
+
+    「六人でも、やれば変わるんじゃないですか」と後輩が言った。
+  choices:
+    - text: 全員が残れるほうを選び、今回はやめる
+      next: management_resistance
+    - text: やると言ってくれた六人で、仕事を止める
       next: premature_expansion
 
 management_resistance:
@@ -432,18 +744,46 @@ management_resistance:
 
     責められるわけがない。俺だって、怖くなかった日は一日もない。
   choices:
+    - text: 「抜けても大丈夫です」と伝える
+      next: union_empty_desks
     - text: 労働委員会に、組合への嫌がらせだと申し立てる
       next: company_reform_negotiation
-    - text: 「ここで抜けるのは裏切りだ」と引き止める
-      next: union_internal_conflict
-    - text: 新しい人には抜けてもらい、三人に戻る
+    - text: 「家族のためにも、残ったほうがいい」と説得する
+      next: union_right_argument
+
+union_empty_desks:
+  title: 抜けた人の席
+  scene: office_tense
+  text: |
+    三人が抜けた。次の週、もう五人が抜けた。
+
+    抜けた人にも、仕事は戻ってこなかった。何もない机の前に、朝から座っている。
+  choices:
+    - text: これ以上は巻き込めない。三人の組合に戻る
       next: small_union_success
+    - text: 抜けた人のことも、労働委員会に話しに行く
+      next: company_reform_negotiation
+
+union_right_argument:
+  title: 正しい説得
+  scene: office_tense
+  text: |
+    残業代のこと。法律のこと。会社は辞めさせられないこと。全部、正しく説明した。
+
+    「分かってます。正しいのは、分かってるんです」
+
+    その人は、鞄を膝に抱えたままだった。隣で、同期が黙って聞いている。
+  choices:
+    - text: 「分かっているなら、どうして抜けるんですか」
+      next: union_internal_conflict
+    - text: 「すみません。先に、困っていることを聞かせてください」
+      next: company_reform_negotiation
 
 company_reform_negotiation:
   title: 「何から変えればいいですか」
   scene: office_hope
   text: |
-    労働委員会は、組合への嫌がらせがあったかどうかを調べる所だ。会社にも、書類の提出が求められた。
+    労働委員会に申し立てた。組合への嫌がらせがあったかどうかを調べる所だ。会社にも、書類の提出が求められた。
 
     しばらくして、専務が一人で来た。部長は一緒ではなかった。
 
@@ -455,9 +795,24 @@ company_reform_negotiation:
 
     それを聞かれたのは、この会社に入って初めてだった。
   choices:
-    - text: 残業、土曜出勤、飲み会。順番と期限を決めて変える
+    - text: 「全部です。来月までに」
+      next: union_notice_paper
+    - text: 残業、土曜出勤、飲み会。一つずつ、期限を決める
       next: company_wide_union
-    - text: 「来月までに全部変えろ。でなければ話はしない」
+
+union_notice_paper:
+  title: 貼り紙
+  scene: office
+  text: |
+    翌月、廊下に貼り紙が出た。「残業禁止。土曜出勤禁止。飲み会禁止」
+
+    17時に全員が打刻をして、席に戻った。仕事の量は、何も変わっていない。
+
+    「全部、変えました」と専務が言った。本気で、そう思っている顔だった。
+  choices:
+    - text: 「一つずつ、やり直しましょう」
+      next: company_wide_union
+    - text: 「約束と違います。もう話すことはありません」
       next: union_bargaining_breakdown
 
 company_wide_union:
@@ -496,19 +851,11 @@ company_wide_union:
 union_solo_failure:
   scene: bad_end
   text: |
+    「そうですか。他の方からは、伺っていませんね」
+
+    手帳が閉じられた。それで終わりだった。
+
     二人には「やっぱりやめた」と言った。巻き込んで、二人まで潰されたら申し訳ない。
-
-    組合は、二人いないと作れない。だから、一人で人事部に行った。
-
-    「残業代を、払ってください」
-
-    「それは、あなた一人のご意見ですか」
-
-    「……はい」
-
-    「他の方からは、伺っていませんね」
-
-    それで終わりだった。
 
     給湯室の前を通ると、同期と後輩の話し声が聞こえた。
 
@@ -533,9 +880,7 @@ union_solo_failure:
 union_info_leak:
   scene: bad_end
   text: |
-    声をかけた人は、みんな「いいね」と言ってくれた。
-
-    3日後、部長が俺の机に来た。
+    返事の代わりに、部長が俺の机に来た。
 
     「組合、作るんだって？ 俺も入れてくれよw」
 
@@ -562,30 +907,22 @@ union_info_leak:
 union_legal_mistake:
   scene: bad_end
   text: |
-    「未払いの残業代を、払ってください」
+    三人とも、名前を書いた。早く部屋を出たかった。
 
-    会社の弁護士が、穏やかに聞いた。
+    「思ったより、話の分かる人だったな」と同期が言った。
 
-    「全部で、おいくらですか。計算の根拠も教えてください」
+    帰りの電車で、控えの紙を読み返した。いちばん下に、小さな字があった。
 
-    三人で顔を見合わせた。働いた時間に、いくらを掛けて、何割を足すのか。誰も計算していなかった。
+    「今後、残業代の請求はしません」
 
-    「毎日、遅くまで働いて、110円なんです」
-
-    「お気持ちは分かります。ですが、それでは検討のしようがありませんね」
-
-    部長が、机の下で携帯をいじっている。
-
-    「本日の話し合いの記録です。ここに署名を」
-
-    早く部屋を出たくて、三人とも名前を書いた。小さな字で「今後、残業代の請求はしません」とあるのに気づいたのは、帰りの電車の中だった。
+    隣で、後輩が眠っている。起こせなかった。
   ending:
     type: bad
     name: 法的知識不足で組合活動失敗
     emoji: 🖊️
     page_title: 法的知識不足で組合活動失敗
     share_text: |
-      「計算の根拠も教えてください」
+      「全部で、おいくらですか」
       答えられないまま、読まずに署名した。
     hashtags: [準備不足, ノベルゲーム]
     visitor_title: 誰かが、読まずに署名してしまいました
@@ -595,11 +932,7 @@ union_legal_mistake:
 union_crushed_early:
   scene: bad_end
   text: |
-    「組合？ 君たちの気持ちは、よく分かるよ」
-
-    専務は、最後まで話を聞いてくれた。
-
-    「悪いようにはしない。私から、うまく言っておくから」
+    「そうか、あの二人もか。悪いようにはしないよ」
 
     ほっとして部屋を出た。
 
@@ -628,8 +961,6 @@ union_crushed_early:
 informal_group_failure:
   scene: bad_end
   text: |
-    「みんな、残業代のことで困っています」
-
     人事部長は、手帳を開いた。
 
     「みんな、とは。どなたですか」
@@ -659,13 +990,11 @@ informal_group_failure:
 violent_confrontation:
   scene: bad_end
   text: |
-    「後輩を脅すのは、やめてください」
-
-    「脅してなどいませんよ。将来の相談に乗っただけです」
+    「ですから、将来の相談です」
 
     人事部長は、書類から目も上げなかった。
 
-    気づいたら、机越しに胸ぐらをつかんでいた。湯気の立つ茶が、床にこぼれた。
+    気づいたら、胸ぐらをつかんでいた。湯気の立つ茶が、床にこぼれた。
 
     すぐに手を離した。でも、もう遅かった。
 
@@ -692,13 +1021,15 @@ violent_confrontation:
 union_dissolution:
   scene: bad_end
   text: |
-    「やめよう。ここまでにしよう」
+    「いったん、解散しよう」
 
     俺が言うと、同期は「そうか」とだけ言った。後輩は、何か言いかけて、うなずいた。
 
     人事部長に、解散すると伝えた。
 
     「賢明なご判断です」
+
+    ゆっくり話を聞く、という話は、それきり出なかった。
 
     次の日から、部長は機嫌が良かった。
 
@@ -725,8 +1056,6 @@ union_dissolution:
 union_split:
   scene: bad_end
   text: |
-    「そのほうがいいよ。無理に付き合わせて、悪かった」
-
     優しい言葉のつもりだった。
 
     後輩は「……はい」と答えて、しばらく俺の顔を見ていた。引き止めてほしかったのだと気づいたのは、ずっと後だ。
@@ -789,7 +1118,7 @@ weak_union_settlement:
 
     人事部長の返事は、早かった。早すぎた。もっと払うつもりで来ていたのだと、そのとき分かった。
 
-    三人で分けて、一人5万円。
+    一人5万円。
 
     「まあ、ゼロよりはいいよな」と同期が言った。俺も、そう思うことにした。
 
@@ -813,9 +1142,36 @@ weak_union_settlement:
     visitor_subtitle: 翌月の残業代は、また110円だったそうです
     visitor_color: gray
 
+union_verbal_promise:
+  scene: bad_end
+  text: |
+    翌月、一回目が振り込まれた。三人で、残業パンではない夕飯を食べた。
+
+    その次の月、明細はまた110円に戻っていた。
+
+    「分割のお約束？ 書類は、ありますか」
+
+    人事部長は、あの日と同じ笑顔だった。
+
+    頭まで下げたのは、俺のほうだった。
+  ending:
+    type: bad
+    name: 口約束の分割払い
+    emoji: 🤐
+    page_title: 口約束の分割払い
+    share_text: |
+      「分割で、全額お支払いします」
+      振り込まれたのは、一回だけだった。
+    hashtags: [口約束, ノベルゲーム]
+    visitor_title: 誰かが、口約束を信じました
+    visitor_subtitle: 振り込まれたのは、一回だけだったそうです
+    visitor_color: gray
+
 evidence_backfire:
   scene: bad_end
   text: |
+    「払わなければ、これを公開します」
+
     部長の顔から、血の気が引いた。
 
     勝った、と思った。3秒くらいは。

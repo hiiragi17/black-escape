@@ -431,8 +431,8 @@ export const endings: Record<string, Ending> = {
     "type": "bad",
     "name": "法的知識不足で組合活動失敗",
     "title": "法的知識不足で組合活動失敗 - ブラック企業からの脱出",
-    "description": "「計算の根拠も教えてください」 答えられないまま、読まずに署名した。",
-    "shareText": "「計算の根拠も教えてください」\n答えられないまま、読まずに署名した。\n\n#準備不足 #ノベルゲーム",
+    "description": "「全部で、おいくらですか」 答えられないまま、読まずに署名した。",
+    "shareText": "「全部で、おいくらですか」\n答えられないまま、読まずに署名した。\n\n#準備不足 #ノベルゲーム",
     "emoji": "🖊️",
     "shareMessage": {
       "icon": "🖊️",
@@ -543,6 +543,21 @@ export const endings: Record<string, Ending> = {
       "icon": "💴",
       "title": "誰かが、5万円で終わりにしました",
       "subtitle": "翌月の残業代は、また110円だったそうです",
+      "color": "text-gray-300"
+    }
+  },
+
+  "union_verbal_promise": {
+    "type": "bad",
+    "name": "口約束の分割払い",
+    "title": "口約束の分割払い - ブラック企業からの脱出",
+    "description": "「分割で、全額お支払いします」 振り込まれたのは、一回だけだった。",
+    "shareText": "「分割で、全額お支払いします」\n振り込まれたのは、一回だけだった。\n\n#口約束 #ノベルゲーム",
+    "emoji": "🤐",
+    "shareMessage": {
+      "icon": "🤐",
+      "title": "誰かが、口約束を信じました",
+      "subtitle": "振り込まれたのは、一回だけだったそうです",
       "color": "text-gray-300"
     }
   },

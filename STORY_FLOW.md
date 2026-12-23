@@ -5,12 +5,12 @@
 
 ## ストーリー統計
 
-- **総シーン数**: 134
-- **到達可能シーン数**: 134
+- **総シーン数**: 158
+- **到達可能シーン数**: 158
 - **到達不可能シーン数**: 0
-- **総エンディング数**: 40
+- **総エンディング数**: 41
   - グッドエンド: 3 (到達可能: 3)
-  - バッドエンド: 37 (到達可能: 37)
+  - バッドエンド: 38 (到達可能: 38)
 
 ## エンディング一覧
 
@@ -56,6 +56,7 @@
 - ✅ **法的知識不足で組合活動失敗** (`union_legal_mistake`)
 - ✅ **一人で抱え込み組合が成立せず空回り** (`union_solo_failure`)
 - ✅ **組合分裂で孤立無援** (`union_split`)
+- ✅ **口約束の分割払い** (`union_verbal_promise`)
 - ✅ **暴力沙汰で解雇** (`violent_confrontation`)
 - ✅ **不利な和解で組合の威信失墜** (`weak_union_settlement`)
 - ✅ **過労で限界に達する** (`work_alone_suffer`)
@@ -173,23 +174,46 @@ graph TD
   union_route{"「労働組合とか、ないのかなあ」  「うち"}
   research_union{"組合は、二人いれば作れる。役所への届け出"}
   union_member_recruitment{"給湯室で、同期と後輩に話した。  「組合"}
+  union_ask_alone{"二人の名前が出る前に、俺だけで確かめてお"}
+  union_nice_replies{"三日で、五人に声をかけた。みんな「いいね"}
   union_preparation_meeting{"日曜の昼、ファミレスに三人で集まった。本"}
+  union_ask_total{"「未払いの残業代を、払ってください」  "}
+  union_senmu_listens{"「君たちの気持ちは、よく分かるよ」  専"}
   union_registration_process{"日曜のたびに集まって、ひと月かけて勉強し"}
+  union_rules_unfinished{"「組合として、残業代の話をしに来ました」"}
   form_union_three{"俺と、同期と、後輩。三人で労働組合を作っ"}
+  union_quiet_weeks{"二週間、何も起きなかった。誰も何も言わな"}
   company_union_busting{"交渉を申し入れた次の日、後輩が人事部に呼"}
+  union_future_talk{"「脅してなどいませんよ。将来の相談に乗っ"}
   union_member_wavering{"次の週、同期が給湯室で言った。  「主任"}
+  union_up_to_you{"「決めていいって」と同期が言った。「それ"}
+  union_failed_bluff{"人事部に行った後輩は、30分で戻ってきた"}
   gather_union_evidence{"ファミレスの机に、三人の給与明細を並べた"}
+  union_night_copy{"誰もいないフロアで、棚の勤怠表を開いた。"}
   union_legal_support{"退社の時刻。深夜に送ったメール。タクシー"}
+  union_day_before{"交渉の前の日、「打ち合わせ」と言われて会"}
   demand_overtime_pay{"団体交渉の日が来た。  会議室の向かいに"}
+  union_he_said{"「残れなんて、一度も言ってないぞ」  部"}
   first_negotiation_tactics{"4月3日、23時12分。4月4日、22時"}
-  company_divide_strategy{"資料は出てこないまま、休憩になった。  "}
+  union_smiling_promise{"弁護士が先に帰ったあと、人事部長が追いか"}
+  union_same_amount{"「精一杯の額です」と出された紙には、一人"}
+  company_divide_strategy{"次の交渉でも、頼んだ答えは出てこないまま"}
+  union_walkout{"立ち上がると、弁護士が小声で言った。「次"}
   cut_executive_pay{"「赤字なら、役員の報酬は減らしたんですか"}
-  recording_evidence_timing{"二回目の交渉に、部長はいなかった。  「"}
+  union_recording_power{"部長の怒鳴り声が、小さな機械から流れた。"}
+  recording_evidence_timing{"次の交渉に、部長はいなかった。  「部長"}
+  union_boss_first{"専務は、しばらく黙っていた。  「……そ"}
   negotiation_final_stage{"「全額、お支払いします」  人事部長が言"}
-  win_overtime_pay{"長い沈黙のあと、専務が言った。  「……"}
+  union_way_home{"「俺たち、よくやったよな」と同期が言った"}
+  win_overtime_pay{"条件は受けられない、と伝えた。  長い沈"}
+  union_before_send{"書き終えたころ、廊下で声をかけてきた人が"}
   union_expansion_planning{"昼休みに一人ずつ会った。話を聞くだけの日"}
+  union_six_hands{"「やりましょう」と手を挙げたのは、六人だ"}
   management_resistance{"部長が、違う部署の部長を廊下で問い詰めて"}
-  company_reform_negotiation{"労働委員会は、組合への嫌がらせがあったか"}
+  union_empty_desks{"三人が抜けた。次の週、もう五人が抜けた。"}
+  union_right_argument{"残業代のこと。法律のこと。会社は辞めさせ"}
+  company_reform_negotiation{"労働委員会に申し立てた。組合への嫌がらせ"}
+  union_notice_paper{"翌月、廊下に貼り紙が出た。「残業禁止。土"}
   company_wide_union["労働組合で会社改革成功"]
   union_solo_failure["一人で抱え込み組合が成立せず空回り"]
   union_info_leak["情報漏洩で組合が潰される"]
@@ -201,6 +225,7 @@ graph TD
   union_split["組合分裂で孤立無援"]
   union_internal_conflict["内部対立で組合崩壊"]
   weak_union_settlement["不利な和解で組合の威信失墜"]
+  union_verbal_promise["口約束の分割払い"]
   evidence_backfire["切り札の使い方を間違える"]
   premature_expansion["拙速な拡大で管理職の反撃"]
   small_union_success["小さな成功に満足して全社改革を放棄"]
@@ -396,59 +421,98 @@ graph TD
   research_union -->|"信頼できる人に、声をかける"| union_member_recruitment
   research_union -->|"巻き込む怖さが勝ち、一人で会社..."| job_hunt_start
   research_union -->|"労基署で、会社のしていることを..."| labor_inspection
-  union_member_recruitment -->|"まず、この三人だけで始める"| union_preparation_meeting
-  union_member_recruitment -->|"三人では心細い。会社中に声をか..."| union_info_leak
-  union_member_recruitment -->|"やっぱり二人は巻き込めない。一..."| union_solo_failure
-  union_preparation_meeting -->|"組合の作り方を、きちんと勉強す..."| union_registration_process
-  union_preparation_meeting -->|"勉強は後回しにして、明日すぐ会..."| union_legal_mistake
-  union_preparation_meeting -->|"専務に、先に話を通しておく"| union_crushed_early
-  union_registration_process -->|"規約を作り、組合ができたことを..."| form_union_three
-  union_registration_process -->|"規約はまだだが、要求だけ先に伝..."| informal_group_failure
-  union_registration_process -->|"知らせるのは後にして、こっそり..."| union_info_leak
-  form_union_three -->|"残業代について、団体交渉を申し..."| company_union_busting
-  form_union_three -->|"怖くなって、組合をやめようと言..."| union_dissolution
-  company_union_busting -->|"日付と言われたことを、三人で記..."| union_member_wavering
-  company_union_busting -->|"怒って、人事部長の部屋に向かう"| violent_confrontation
-  company_union_busting -->|"後輩を守るために、組合を解散す..."| union_dissolution
-  union_member_wavering -->|"なぜ組合を作ったのか、三人でも..."| gather_union_evidence
-  union_member_wavering -->|"「受けたほうがいいよ」と言う"| union_split
-  union_member_wavering -->|"「裏切るのか」と責める"| union_internal_conflict
-  gather_union_evidence -->|"三人で手分けして、記録を集める"| union_legal_support
-  gather_union_evidence -->|"二人を危ない目にあわせず、一人..."| evidence_discovered
-  gather_union_evidence -->|"明細があれば十分だ。すぐ交渉に..."| union_legal_mistake
-  union_legal_support -->|"こちらも、労働問題に詳しい弁護..."| demand_overtime_pay
-  union_legal_support -->|"お金がかかる。三人だけで交渉に..."| union_legal_mistake
-  union_legal_support -->|"5万円で、終わりにする"| weak_union_settlement
-  demand_overtime_pay -->|"記録を並べ、一日ずつ説明する"| first_negotiation_tactics
-  demand_overtime_pay -->|"「ふざけるな」と怒鳴る"| union_bargaining_breakdown
-  demand_overtime_pay -->|"気圧されて、「半分でもいいです..."| weak_union_settlement
-  first_negotiation_tactics -->|"「本当に払えないのか、資料を見..."| company_divide_strategy
-  first_negotiation_tactics -->|"「では、払える分だけでいいです..."| weak_union_settlement
+  union_member_recruitment -->|"二人は巻き込まず、まず一人で人..."| union_ask_alone
+  union_member_recruitment -->|"この三人で、日曜に集まる"| union_preparation_meeting
+  union_member_recruitment -->|"信用できそうな人にも、声をかけ..."| union_nice_replies
+  union_ask_alone -->|"「俺一人の意見です」"| union_solo_failure
+  union_ask_alone -->|"「また来ます」と、答えずに部屋..."| union_preparation_meeting
+  union_nice_replies -->|"返事は待たず、三人で日曜に集ま..."| union_preparation_meeting
+  union_nice_replies -->|"五人の返事を、もう少し待つ"| union_info_leak
+  union_preparation_meeting -->|"明細はもうある。明日、三人で会..."| union_ask_total
+  union_preparation_meeting -->|"専務に、先に話しておく"| union_senmu_listens
+  union_preparation_meeting -->|"ひと月かけて、組合の作り方を勉..."| union_registration_process
+  union_ask_total -->|"「持ち帰って読みます」と、紙を..."| union_registration_process
+  union_ask_total -->|"名前を書いて、計算してから出直..."| union_legal_mistake
+  union_senmu_listens -->|"「同期と、後輩です」と答える"| union_crushed_early
+  union_senmu_listens -->|"「みんな困っています」とだけ答..."| union_registration_process
+  union_registration_process -->|"後輩がもたない。規約はあとにし..."| union_rules_unfinished
+  union_registration_process -->|"規約を作り終えてから、会社に知..."| form_union_three
+  union_rules_unfinished -->|"「できたら、また来ます」"| form_union_three
+  union_rules_unfinished -->|"「みんなの相談です」"| informal_group_failure
+  form_union_three -->|"すぐに、残業代の団体交渉を申し..."| company_union_busting
+  form_union_three -->|"空気が落ち着くまで、少し待つ"| union_quiet_weeks
+  union_quiet_weeks -->|"話を聞いてもらえるなら、いった..."| union_dissolution
+  union_quiet_weeks -->|"解散はせず、日を決めて団体交渉..."| company_union_busting
+  company_union_busting -->|"二度と後輩を呼び出さないよう、..."| union_future_talk
+  company_union_busting -->|"言われたことを、日付と一緒に三..."| union_member_wavering
+  union_future_talk -->|"何も言い返さず、手帳に今の言葉..."| union_member_wavering
+  union_future_talk -->|"「もう一度言ってください」と、..."| violent_confrontation
+  union_member_wavering -->|"「二人の気持ちで決めていい」と..."| union_up_to_you
+  union_member_wavering -->|"「どうして組合を作ったんだっけ..."| gather_union_evidence
+  union_member_wavering -->|"「受けるふりをして、会社の考え..."| union_failed_bluff
+  union_up_to_you -->|"「いてほしい。でも、決めるのは..."| gather_union_evidence
+  union_up_to_you -->|"「無理に付き合わせて、悪かった..."| union_split
+  union_failed_bluff -->|"「次は、もっとうまくやってくれ..."| union_internal_conflict
+  union_failed_bluff -->|"「頼んだ俺が悪い」"| gather_union_evidence
+  gather_union_evidence -->|"三人で、自分の手元にある記録を..."| union_legal_support
+  gather_union_evidence -->|"二人を危ない目にあわせないよう..."| union_night_copy
+  union_night_copy -->|"次はいつ見られるか分からない。..."| evidence_discovered
+  union_night_copy -->|"ここまでにして、足りない分は三..."| union_legal_support
+  union_legal_support -->|"弁護士に払う金はない。三人だけ..."| union_day_before
+  union_legal_support -->|"「欲しいけど、断ろう」と言って..."| demand_overtime_pay
+  union_day_before -->|"こちらも弁護士に見せてから、返..."| demand_overtime_pay
+  union_day_before -->|"明日ゼロになるよりはいい。5万..."| weak_union_settlement
+  demand_overtime_pay -->|"「残れと言ったのは、部長です」..."| union_he_said
+  demand_overtime_pay -->|"部長には答えず、記録を一日ずつ..."| first_negotiation_tactics
+  union_he_said -->|"「認めるまで、次の話には進みま..."| union_bargaining_breakdown
+  union_he_said -->|"「では、記録を見てください」と..."| first_negotiation_tactics
+  first_negotiation_tactics -->|"「分割でもいいので、全額払って..."| union_smiling_promise
+  first_negotiation_tactics -->|"「次までに、払える額を出してく..."| union_same_amount
+  first_negotiation_tactics -->|"「赤字だと分かる資料を見せてく..."| company_divide_strategy
+  union_smiling_promise -->|"「書類を見てから、お返事します..."| company_divide_strategy
+  union_smiling_promise -->|"「ありがとうございます」と頭を..."| union_verbal_promise
+  union_same_amount -->|"後輩を休ませたい。ここで決める"| weak_union_settlement
+  union_same_amount -->|"「なぜ前と同じ額なのか、説明し..."| company_divide_strategy
+  company_divide_strategy -->|"抗議して、今日の交渉を打ち切る"| union_walkout
   company_divide_strategy -->|"三人一緒でなければ受けない、と..."| cut_executive_pay
-  company_divide_strategy -->|"「もらっておけよ」と、後輩に言..."| union_split
-  company_divide_strategy -->|"「もう話すことはない」と席を立..."| union_bargaining_breakdown
-  cut_executive_pay -->|"「今の発言も、記録に残します」..."| recording_evidence_timing
-  cut_executive_pay -->|"「これ、ネットに流しますよ」と..."| evidence_backfire
-  cut_executive_pay -->|"「やれるもんならやってみろ」と..."| union_bargaining_breakdown
-  recording_evidence_timing -->|"なかったことにはせず、未払い分..."| negotiation_final_stage
-  recording_evidence_timing -->|"今のうちに、慰謝料も部長のクビ..."| union_bargaining_breakdown
+  union_walkout -->|"「誘いをやめるなら、続けます」..."| cut_executive_pay
+  union_walkout -->|"「後輩に謝るまで、次の日は決め..."| union_bargaining_breakdown
+  cut_executive_pay -->|"「今の発言も、記録に残してくだ..."| recording_evidence_timing
+  cut_executive_pay -->|"休憩を取って、三人で録音を聞き..."| union_recording_power
+  union_recording_power -->|"払わなければ公開する、と会社に..."| evidence_backfire
+  union_recording_power -->|"録音は弁護士に預けて、交渉に戻..."| recording_evidence_timing
+  recording_evidence_timing -->|"「なかったことにする代わりに、..."| union_boss_first
+  recording_evidence_timing -->|"「なかったことにはしません。未..."| negotiation_final_stage
+  union_boss_first -->|"「では、全額を払ってください」"| negotiation_final_stage
+  union_boss_first -->|"「部長が先です。金額は、そのあ..."| union_bargaining_breakdown
+  negotiation_final_stage -->|"「三人で考えさせてください」と..."| union_way_home
   negotiation_final_stage -->|"「その条件は、受けられません」"| win_overtime_pay
-  negotiation_final_stage -->|"三人のために、条件を受け入れる"| small_union_success
+  union_way_home -->|"「三人で始めたことだ。三人で終..."| small_union_success
+  union_way_home -->|"「俺たちも、少し前までは何も言..."| win_overtime_pay
   win_overtime_pay -->|"一人ずつ会って、話を聞く"| union_expansion_planning
-  win_overtime_pay -->|"勢いに乗って、全社員にメールを..."| premature_expansion
-  win_overtime_pay -->|"「俺たちは、もう終わったので」..."| small_union_success
-  union_expansion_planning -->|"このまま、一人ずつ増やしていく"| management_resistance
-  union_expansion_planning -->|"もう十分だ。明日、全員で仕事を..."| premature_expansion
+  win_overtime_pay -->|"熱が冷めないうちに、全社員へメ..."| union_before_send
+  union_before_send -->|"「名前は出さないので、大丈夫で..."| premature_expansion
+  union_before_send -->|"送らずに、その人の話を聞く"| union_expansion_planning
+  union_expansion_planning -->|"20人いれば、会社も無視できな..."| union_six_hands
+  union_expansion_planning -->|"まだ待つ。このまま一人ずつ増や..."| management_resistance
+  union_six_hands -->|"全員が残れるほうを選び、今回は..."| management_resistance
+  union_six_hands -->|"やると言ってくれた六人で、仕事..."| premature_expansion
+  management_resistance -->|"「抜けても大丈夫です」と伝える"| union_empty_desks
   management_resistance -->|"労働委員会に、組合への嫌がらせ..."| company_reform_negotiation
-  management_resistance -->|"「ここで抜けるのは裏切りだ」と..."| union_internal_conflict
-  management_resistance -->|"新しい人には抜けてもらい、三人..."| small_union_success
-  company_reform_negotiation -->|"残業、土曜出勤、飲み会。順番と..."| company_wide_union
-  company_reform_negotiation -->|"「来月までに全部変えろ。でなけ..."| union_bargaining_breakdown
+  management_resistance -->|"「家族のためにも、残ったほうが..."| union_right_argument
+  union_empty_desks -->|"これ以上は巻き込めない。三人の..."| small_union_success
+  union_empty_desks -->|"抜けた人のことも、労働委員会に..."| company_reform_negotiation
+  union_right_argument -->|"「分かっているなら、どうして抜..."| union_internal_conflict
+  union_right_argument -->|"「すみません。先に、困っている..."| company_reform_negotiation
+  company_reform_negotiation -->|"「全部です。来月までに」"| union_notice_paper
+  company_reform_negotiation -->|"残業、土曜出勤、飲み会。一つず..."| company_wide_union
+  union_notice_paper -->|"「一つずつ、やり直しましょう」"| company_wide_union
+  union_notice_paper -->|"「約束と違います。もう話すこと..."| union_bargaining_breakdown
 
   %% スタイルクラスの適用
   class start start
   class parting_and_cry_then_jobhunt,receive_settlement_money,company_wide_union goodEnding
-  class work_alone_suffer,thirty_minutes_condition,mental_breakdown,health_breakdown,punch_boss,job_search_burnout,another_black_company,promised_raise,resignation_dragged,left_junior_behind,told_junior_to_endure,incompetent_lawyer,lawyer_initial_consultation_bad,lawyer_refuses_case,client_lawyer_conflict,lawyer_negotiation_breakdown,intimidation_success,quick_low_settlement,unfair_contract_terms,judgment_too_late,moderate_improvement_ending,transfer_regret,evidence_discovered,union_solo_failure,union_info_leak,union_legal_mistake,union_crushed_early,informal_group_failure,violent_confrontation,union_dissolution,union_split,union_internal_conflict,weak_union_settlement,evidence_backfire,premature_expansion,small_union_success,union_bargaining_breakdown badEnding
+  class work_alone_suffer,thirty_minutes_condition,mental_breakdown,health_breakdown,punch_boss,job_search_burnout,another_black_company,promised_raise,resignation_dragged,left_junior_behind,told_junior_to_endure,incompetent_lawyer,lawyer_initial_consultation_bad,lawyer_refuses_case,client_lawyer_conflict,lawyer_negotiation_breakdown,intimidation_success,quick_low_settlement,unfair_contract_terms,judgment_too_late,moderate_improvement_ending,transfer_regret,evidence_discovered,union_solo_failure,union_info_leak,union_legal_mistake,union_crushed_early,informal_group_failure,violent_confrontation,union_dissolution,union_split,union_internal_conflict,weak_union_settlement,union_verbal_promise,evidence_backfire,premature_expansion,small_union_success,union_bargaining_breakdown badEnding
 ```
 
 ## 凡例
