@@ -666,4 +666,19 @@ export const endings: Record<string, Ending> = {
       "color": "text-orange-300"
     }
   },
+
+  "union_poster_reform": {
+    "type": "bad",
+    "name": "貼り紙だけの改革",
+    "title": "貼り紙だけの改革 - ブラック企業からの脱出",
+    "description": "「残業禁止」の貼り紙が出た。 17時に打刻をして、全員が席に戻った。",
+    "shareText": "「残業禁止」の貼り紙が出た。\n17時に打刻をして、全員が席に戻った。\n\n#貼り紙 #ノベルゲーム",
+    "emoji": "📋",
+    "shareMessage": {
+      "icon": "📋",
+      "title": "誰かの会社に、貼り紙が出ました",
+      "subtitle": "17時に打刻をして、みんな席に戻ったそうです",
+      "color": "text-gray-300"
+    }
+  },
 };

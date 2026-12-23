@@ -14,6 +14,8 @@ interface StoryNode {
   background: string;
   bgm: string;
   choices: Choice[];
+  /** エンディングに足す、通ってきた場面の文。at は本文に差し込む位置（文字数） */
+  traces?: { at: number; lines: Array<{ ifPassed: string; text: string }> };
 }
 
 interface StoryDataType {
@@ -117,7 +119,7 @@ export const storyData: StoryDataType = {
   },
 
   "ask_colleague_for_help": {
-    "text": "「ちょっと、手伝ってくれないか？ この量は一人じゃ無理だ」\n\n同期は自分の仕事の手を止めて、こちらの資料を見た。\n\n「……またかよ、部長の無茶振り」\n\nそう言いながら、束を半分持っていく。後輩も寄ってきた。\n\n「俺もやりますよ」\n\n一人じゃないと思うだけで、少し気が楽になった。ただ、これで三人とも、今日は帰れない。",
+    "text": "「ちょっと、手伝ってくれないか？ この量は一人じゃ無理だ」\n\n同期は自分の仕事の手を止めて、こちらの資料を見た。\n\n「……またかよ、部長の無茶振り」\n\nそう言いながら、束を半分持っていく。後輩も寄ってきた。\n\n「俺もやりますよ」\n\n一人じゃないと思うだけで、少し気が楽になった。\n\n「終電が早いから、23時までな」と、同期が言った。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
@@ -1050,8 +1052,18 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "「持ち帰って読みます」と、紙を鞄に入れる", "next": "union_registration_process" },
+      { "text": "「持ち帰って読みます」と、紙を鞄に入れる", "next": "union_small_print" },
       { "text": "名前を書いて、計算してから出直す", "next": "union_legal_mistake" }
+    ]
+  },
+
+  "union_small_print": {
+    "text": "帰りの電車で、持ち帰った紙を三人で読んだ。\n\nいちばん下に、小さな字があった。\n\n「今後、残業代の請求はしません」\n\n「……名前、書かなくてよかったっすね」と後輩が言った。\n\n怒られなかったから、いい人だと思いかけていた。",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/n43.mp3",
+    "choices": [
+      { "text": "返事はしない。ひと月かけて、組合の作り方を勉強する", "next": "union_registration_process" },
+      { "text": "この紙のことを、専務に話しに行く", "next": "union_senmu_listens" }
     ]
   },
 
@@ -1066,7 +1078,7 @@ export const storyData: StoryDataType = {
   },
 
   "union_registration_process": {
-    "text": "日曜のたびに集まって、ひと月かけて勉強した。\n\n「登録って、どこかに出しに行くのか？」\n\n「いらないらしい。その代わり、規約を作って、誰が組合員かをはっきりさせる。それから、会社に書面で知らせる」\n\n「会社に知らせるのか。わざわざ？」\n\n「知らせないと、話し合いを申し込めない」\n\n後輩は、ドリンクバーのコップを持ったまま、目を閉じかけていた。この一週間、毎日23時まで残っている。\n\n規約は、まだ半分しかできていない。",
+    "text": "日曜のたびに集まって、ひと月かけて勉強した。\n\n「登録って、どこかに出しに行くんすか」\n\n「いらないんだってさ。その代わり、規約を作って、誰が組合員かをはっきりさせる。それから、会社に書面で知らせる」\n\n「会社に知らせるのか。わざわざ？」\n\n「知らせないと、話し合いを申し込めない」\n\n後輩は、ドリンクバーのコップを持ったまま、目を閉じかけていた。この一週間、毎日23時まで残っている。\n\n規約は、まだ半分しかできていない。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
@@ -1214,7 +1226,7 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/d6.mp3",
     "choices": [
       { "text": "「では、この日付より前の分から始めます」と、記録を読み上げる", "next": "first_negotiation_tactics" },
-      { "text": "「許可なんて、誰も取っていません。部長も知っているはずです」", "next": "union_he_said" }
+      { "text": "「許可も何も、残れと言ったのは部長です」", "next": "union_he_said" }
     ]
   },
 
@@ -1545,7 +1557,7 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "「一つずつ、やり直しましょう」", "next": "company_wide_union" },
-      { "text": "「約束と違います。もう話すことはありません」", "next": "union_bargaining_breakdown" }
+      { "text": "「約束と違います。もう話すことはありません」", "next": "union_poster_reform" }
     ]
   },
 
@@ -1553,7 +1565,48 @@ export const storyData: StoryDataType = {
     "text": "1年たった。\n\n組合員は、社員の半分を超えた。残業代は働いた分だけ明細に載る。土曜出勤はなくなった。飲み会は、行きたい人だけが行く。なぜか夏にやっていた忘年会も、なくなった。\n\n全部が良くなったわけではない。忙しい日はあるし、部長はまだ部長だ。ただ、煙草休憩から15分で戻ってくるようになった。\n\n17時。後輩が席を立った。\n\n「お先に失礼します」\n\n大きな声だった。何人かが「お疲れ」と返す。\n\n同期が囁く。「今週の土曜、何する？」\n\nしばらく考えて、笑ってしまった。休みの日に何をするのか、すぐには思いつかなかった。\n\n「海でも行くか。三人で」\n\n【グッドエンド：労働組合で会社改革成功】",
     "background": "/images/bg/beach.jpg",
     "bgm": "/bgm/n99.mp3",
-    "choices": []
+    "choices": [],
+    "traces": {
+      "at": 149,
+      "lines": [
+        {
+          "ifPassed": "union_notebook_line",
+          "text": "あの手帳は、後輩が使っている。来年の予定が、もう書いてあった。"
+        },
+        {
+          "ifPassed": "union_junior_tells",
+          "text": "後輩は、何か言われると、その日のうちに話しに来る。「どうせばれるんで、先に言います」"
+        },
+        {
+          "ifPassed": "union_same_numbers",
+          "text": "月の終わりに、勤怠表が全員に配られるようになった。もう、夜に書き写さなくていい。"
+        },
+        {
+          "ifPassed": "union_blank_paper",
+          "text": "白い紙を返した人が、組合の名簿に、自分の字で名前を書いた。"
+        },
+        {
+          "ifPassed": "union_empty_desks",
+          "text": "抜けた八人のうち、五人が戻ってきた。戻らなかった三人とも、廊下で会えば「お疲れさまです」と言い合う。"
+        },
+        {
+          "ifPassed": "union_step_in",
+          "text": "廊下で動けずにいた人が、今は、新しく入った人の話を聞いている。"
+        },
+        {
+          "ifPassed": "union_senmu_listens",
+          "text": "専務は、もう「うまく言っておく」とは言わない。聞いたことはその場で紙に書いて、俺たちにも渡す。"
+        },
+        {
+          "ifPassed": "union_right_argument",
+          "text": "鞄を膝に抱えていた人は、組合を抜けた。それでも昼休みに、ときどき隣で弁当を食べている。"
+        },
+        {
+          "ifPassed": "management_resistance",
+          "text": "仕事を外されていた人の机に、また書類が積まれている。「多すぎますよ」と、少しうれしそうに言う。"
+        }
+      ]
+    }
   },
 
   "union_solo_failure": {
@@ -1677,6 +1730,13 @@ export const storyData: StoryDataType = {
 
   "union_bargaining_breakdown": {
     "text": "「話し合いになりませんね」\n\n人事部長が書類をそろえた。その手つきが、どこかほっとして見えた。\n\n次の交渉の日は、なかなか決まらなかった。「担当者の都合がつかない」という返事が、何度も届く。\n\nふた月が過ぎた。同期は「まだやるのか」と言い、後輩は何も言わなくなった。\n\n会社は、俺たちが疲れるのを待っている。分かっているのに、怒る力がもう残っていない。\n\n部長が煙草を持って、机の横を通り過ぎた。\n\n「組合ごっこ、もう終わり？w」\n\n言い返す言葉は、あの日に全部使ってしまっていた。\n\n【バッドエンド：話し合いの席を失う】",
+    "background": "/images/bg/bad_end_office.jpg",
+    "bgm": "/bgm/d6.mp3",
+    "choices": []
+  },
+
+  "union_poster_reform": {
+    "text": "専務は、うなずいて帰っていった。次の週も、その次の週も、来なかった。\n\n話し合いを申し込むと、人事部長が出てきた。\n\n「残業も、土曜出勤も、飲み会も、もう禁止しました。ほかに、何か」\n\n17時に打刻をして、席に戻る。明細から、残業代の行が消えた。\n\n「前は、110円ついてたよな」と、同期が言った。\n\n後輩が、貼り紙の前で足を止めた。\n\n「これ、俺たちが頼んだんすよね」\n\n【バッドエンド：貼り紙だけの改革】",
     "background": "/images/bg/bad_end_office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": []

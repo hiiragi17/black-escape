@@ -5,12 +5,12 @@
 
 ## ストーリー統計
 
-- **総シーン数**: 174
-- **到達可能シーン数**: 174
+- **総シーン数**: 176
+- **到達可能シーン数**: 176
 - **到達不可能シーン数**: 0
-- **総エンディング数**: 44
+- **総エンディング数**: 45
   - グッドエンド: 3 (到達可能: 3)
-  - バッドエンド: 41 (到達可能: 41)
+  - バッドエンド: 42 (到達可能: 42)
 
 ## エンディング一覧
 
@@ -56,6 +56,7 @@
 - ✅ **言えなかった誘い** (`union_junior_alone`)
 - ✅ **あと少しだから** (`union_just_a_little`)
 - ✅ **法的知識不足で組合活動失敗** (`union_legal_mistake`)
+- ✅ **貼り紙だけの改革** (`union_poster_reform`)
 - ✅ **六人のストライキ** (`union_six_strike`)
 - ✅ **一人で抱え込み組合が成立せず空回り** (`union_solo_failure`)
 - ✅ **組合分裂で孤立無援** (`union_split`)
@@ -182,6 +183,7 @@ graph TD
   union_nice_replies{"三日で、五人に声をかけた。みんな「いいね"}
   union_preparation_meeting{"日曜の昼、ファミレスに三人で集まった。本"}
   union_ask_total{"「未払いの残業代を、払ってください」  "}
+  union_small_print{"帰りの電車で、持ち帰った紙を三人で読んだ"}
   union_senmu_listens{"「君たちの気持ちは、よく分かるよ」  専"}
   union_registration_process{"日曜のたびに集まって、ひと月かけて勉強し"}
   union_rules_unfinished{"「組合として、残業代の話をしに来ました」"}
@@ -249,6 +251,7 @@ graph TD
   union_six_strike["六人のストライキ"]
   small_union_success["小さな成功に満足して全社改革を放棄"]
   union_bargaining_breakdown["話し合いの席を失う"]
+  union_poster_reform["貼り紙だけの改革"]
 
   %% エッジの定義
   talk_to_boss_comment_break -->|"「これ」を見る"| receive_document_task
@@ -452,8 +455,10 @@ graph TD
   union_preparation_meeting -->|"明細はもうある。明日、三人で会..."| union_ask_total
   union_preparation_meeting -->|"専務に、先に話しておく"| union_senmu_listens
   union_preparation_meeting -->|"ひと月かけて、組合の作り方を勉..."| union_registration_process
-  union_ask_total -->|"「持ち帰って読みます」と、紙を..."| union_registration_process
+  union_ask_total -->|"「持ち帰って読みます」と、紙を..."| union_small_print
   union_ask_total -->|"名前を書いて、計算してから出直..."| union_legal_mistake
+  union_small_print -->|"返事はしない。ひと月かけて、組..."| union_registration_process
+  union_small_print -->|"この紙のことを、専務に話しに行..."| union_senmu_listens
   union_senmu_listens -->|"「同期と、後輩です」と答える"| union_crushed_early
   union_senmu_listens -->|"「みんな困っています」とだけ答..."| union_registration_process
   union_registration_process -->|"後輩がもたない。規約はあとにし..."| union_rules_unfinished
@@ -488,7 +493,7 @@ graph TD
   union_day_before -.->|"こちらも弁護士に見せてから、返..."| demand_overtime_pay
   union_day_before -->|"明日ゼロになるよりはいい。5万..."| weak_union_settlement
   union_ready_paper -->|"「では、この日付より前の分から..."| first_negotiation_tactics
-  union_ready_paper -->|"「許可なんて、誰も取っていませ..."| union_he_said
+  union_ready_paper -->|"「許可も何も、残れと言ったのは..."| union_he_said
   demand_overtime_pay -->|"「残れと言ったのは、部長です」..."| union_he_said
   demand_overtime_pay -->|"部長には答えず、記録を一日ずつ..."| first_negotiation_tactics
   union_he_said -->|"「認めるまで、次の話には進みま..."| union_bargaining_breakdown
@@ -563,12 +568,12 @@ graph TD
   company_reform_negotiation -->|"「全部です。来月までに」"| union_notice_paper
   company_reform_negotiation -->|"残業、土曜出勤、飲み会。一つず..."| company_wide_union
   union_notice_paper -->|"「一つずつ、やり直しましょう」"| company_wide_union
-  union_notice_paper -->|"「約束と違います。もう話すこと..."| union_bargaining_breakdown
+  union_notice_paper -->|"「約束と違います。もう話すこと..."| union_poster_reform
 
   %% スタイルクラスの適用
   class start start
   class parting_and_cry_then_jobhunt,receive_settlement_money,company_wide_union goodEnding
-  class work_alone_suffer,thirty_minutes_condition,mental_breakdown,health_breakdown,punch_boss,job_search_burnout,another_black_company,promised_raise,resignation_dragged,left_junior_behind,told_junior_to_endure,incompetent_lawyer,lawyer_initial_consultation_bad,lawyer_refuses_case,client_lawyer_conflict,lawyer_negotiation_breakdown,intimidation_success,quick_low_settlement,unfair_contract_terms,judgment_too_late,moderate_improvement_ending,transfer_regret,evidence_discovered,union_solo_failure,union_info_leak,union_legal_mistake,union_crushed_early,informal_group_failure,violent_confrontation,union_dissolution,union_split,union_junior_alone,union_internal_conflict,weak_union_settlement,union_just_a_little,union_verbal_promise,evidence_backfire,premature_expansion,union_six_strike,small_union_success,union_bargaining_breakdown badEnding
+  class work_alone_suffer,thirty_minutes_condition,mental_breakdown,health_breakdown,punch_boss,job_search_burnout,another_black_company,promised_raise,resignation_dragged,left_junior_behind,told_junior_to_endure,incompetent_lawyer,lawyer_initial_consultation_bad,lawyer_refuses_case,client_lawyer_conflict,lawyer_negotiation_breakdown,intimidation_success,quick_low_settlement,unfair_contract_terms,judgment_too_late,moderate_improvement_ending,transfer_regret,evidence_discovered,union_solo_failure,union_info_leak,union_legal_mistake,union_crushed_early,informal_group_failure,violent_confrontation,union_dissolution,union_split,union_junior_alone,union_internal_conflict,weak_union_settlement,union_just_a_little,union_verbal_promise,evidence_backfire,premature_expansion,union_six_strike,small_union_success,union_bargaining_breakdown,union_poster_reform badEnding
 ```
 
 ## 凡例

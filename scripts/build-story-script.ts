@@ -6,11 +6,14 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import { parse } from 'yaml';
+import { MAX_TRACES } from '../src/lib/maxTraces';
 
 interface Scene {
   title?: string;
   text: string;
   choices?: Array<{ text: string; next: string; if_passed?: string; unless_passed?: string }>;
+  /** 通ってきた場面によって、本文の {通ってきた道} に入る文 */
+  traces?: Array<{ if_passed: string; text: string }>;
   ending?: { type: 'good' | 'bad'; name: string };
 }
 
@@ -119,14 +122,14 @@ for (const id of scenes.keys()) {
 
 const titleOf = (id: string) => scene(id).ending?.name ?? scene(id).title ?? id;
 const kindOf = (id: string) => scene(id).ending?.type ?? 'scene';
+const linkTo = (id: string) => `<a href="#${id}">${numbers.get(id)} ${esc(titleOf(id))}</a>`;
 const KIND_LABEL: Record<string, string> = { good: 'グッドエンド', bad: 'バッドエンド' };
 
 /** 前に通った場面によって出る選択肢の、出る条件 */
 function condition(choice: NonNullable<Scene['choices']>[number]): string {
-  const link = (id: string) => `<a href="#${id}">${numbers.get(id)} ${esc(titleOf(id))}</a>`;
   const notes = [
-    choice.if_passed ? `${link(choice.if_passed)} を通ったときだけ` : '',
-    choice.unless_passed ? `${link(choice.unless_passed)} を通っていないときだけ` : '',
+    choice.if_passed ? `${linkTo(choice.if_passed)} を通ったときだけ` : '',
+    choice.unless_passed ? `${linkTo(choice.unless_passed)} を通っていないときだけ` : '',
   ].filter(Boolean);
   return notes.length ? `<small class="when">${notes.join('・')}</small>` : '';
 }
@@ -154,12 +157,15 @@ ${side.length ? `<ul>${side.map((c) => `<li>${target(c.next, route)}</li>`).join
 }
 
 function renderScene(id: string, route: Route, main: string[]): string {
-  const { text, choices = [], ending } = scene(id);
+  const { text, choices = [], traces = [], ending } = scene(id);
   const from = incoming.get(id) ?? [];
+  const added = traces
+    .map((t) => `<li>${esc(t.text)}<small class="when">${linkTo(t.if_passed)} を通ったとき</small></li>`)
+    .join('');
   const paragraphs = text
     .trim()
     .split(/\n{2,}/)
-    .map((p) => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`)
+    .map((p) => p === '{通ってきた道}' ? `<p>（ここに、通ってきた場面の文が、上から順に${MAX_TRACES}つまで入る）</p><ul>${added}</ul>` : `<p>${esc(p).replace(/\n/g, '<br>')}</p>`)
     .join('');
   const label = ending ? KIND_LABEL[ending.type] : main.includes(id) ? '主な流れ' : '分かれ道';
   return `<article id="${id}" class="${kindOf(id)}">
@@ -228,7 +234,7 @@ article.good:target h3{text-decoration-color:currentColor}
 .from{font-size:14px;margin:4px 0;color:var(--soft)}article.good .from{color:inherit}.from a{display:inline-block}
 .text p{margin:12px 0;max-width:38em}
 .choices{gap:14px;margin-top:20px}.choices span{display:block;font-weight:700}.choices .to{margin:4px 0 0 14px}
-.when{display:block;margin-left:14px;color:var(--soft)}
+.when{display:block;margin-left:14px;color:var(--soft)}article.good .when{color:inherit}.text li{margin:8px 0}.text .when{margin-left:0}
 </style></head><body>
 <div class="top"><h1>ブラック企業からの脱出 台本</h1>
 <p>場面には「転3」のような番号が付いています。ルートは転職・組合・弁護士の3つで、グッドエンドも1つずつです。直したい所は、番号で教えてください。</p></div>

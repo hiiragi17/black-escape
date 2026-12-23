@@ -8,7 +8,7 @@ import { GameLoading } from '@/components/GameLoading';
 import { storyData } from "@/data/story";
 import { endings } from '@/data/endings';
 import { goBack, goToScene, NEW_GAME_URL, resetProgress, useProgress } from '@/lib/progress';
-import { choicesFor } from '@/lib/storyChoices';
+import { choicesFor, textFor } from '@/lib/storyChoices';
 import { markEndingSeen } from '@/lib/seenEndings';
 
 export default function NovelPage() {
@@ -42,6 +42,7 @@ export default function NovelPage() {
     <main className="relative h-dvh overflow-hidden flex flex-col items-center justify-center">
       <Scene
         scene={scene}
+        text={textFor(scene, path)}
         choices={choicesFor(scene, path)}
         setScene={goToScene}
         onRestart={resetProgress}

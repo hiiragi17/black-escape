@@ -8,6 +8,8 @@ import { TEXT_SPEEDS, useTextSpeed } from '@/lib/textSpeed';
 
 interface SceneProps {
   scene: string;
+  /** この場面の本文 */
+  text: string;
   /** この場面で出す選択肢 */
   choices: Choice[];
   setScene: (scene: string) => void;
@@ -19,7 +21,7 @@ interface SceneProps {
   skipTyping?: boolean;
 }
 
-export default function Scene({ scene, choices, setScene, onRestart, onBack, skipTyping = false }: SceneProps) {
+export default function Scene({ scene, text: fullText, choices, setScene, onRestart, onBack, skipTyping = false }: SceneProps) {
   // 選択肢を出してよいシーン。シーンが変わった瞬間に次の選択肢が先に見える（連打で飛ばせる）のを防ぐ
   const [choicesReadyFor, setChoicesReadyFor] = useState<string | null>(null);
   const showChoices = choicesReadyFor === scene;
@@ -75,7 +77,7 @@ export default function Scene({ scene, choices, setScene, onRestart, onBack, ski
   const isEnding = current.choices.length === 0;
   
   // エンド名は見出しとして大きく出すので、本文の末尾からは外す
-  const text = isEnding ? current.text.replace(/\s*【[^【】]*】\s*$/, '') : current.text;
+  const text = isEnding ? fullText.replace(/\s*【[^【】]*】\s*$/, '') : fullText;
 
   // 途中で速度を変えても、本文を最初から流し直さず続きから反映するため、ref で渡す
   const typingRef = useRef({ interval: 0, choicesDelay: 0 });
