@@ -436,7 +436,7 @@ graph TD
   resign_one_more_month -.->|"「今日で、最後です」"| walk_home_together
   resign_one_more_month -.->|"「今日で、最後です」"| walk_home_last_day
   resign_one_more_month -->|"「来月の締めまでなら」"| resignation_dragged
-  walk_home_last_day -->|"「お互い頑張ろうな」"| parting_and_cry_then_jobhunt
+  walk_home_last_day -->|"「お互い頑張ろうな」と言って、..."| parting_and_cry_then_jobhunt
   walk_home_last_day -->|"「元気でな」と手を振って、先に..."| junior_still_standing
   walk_home_last_day -.->|"「あの朝、眠れたか」と聞く"| junior_next_day
   walk_home_last_day -.->|"「あの朝、置いていって悪かった..."| platform_apology
