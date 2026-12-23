@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Background } from "@/components/Background";
 import Scene from "@/components/Scene";
 import { Bgm } from '@/components/Bgm';
+import { GameLoading } from '@/components/GameLoading';
 import { storyData } from "@/data/story";
 import { endings } from '@/data/endings';
 import { goBack, goToScene, NEW_GAME_URL, resetProgress, useProgress } from '@/lib/progress';
@@ -27,7 +28,7 @@ export default function NovelPage() {
   }, [reached]);
 
   // 保存を読み終える前に最初のシーンを一瞬出さない
-  if (!path) return <main className="h-dvh bg-slate-950" />;
+  if (!path) return <GameLoading />;
 
   const scene = path[path.length - 1];
   const current = storyData[scene];
