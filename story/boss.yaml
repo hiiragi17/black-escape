@@ -358,12 +358,22 @@ parting_and_cry_then_jobhunt:
 
     朝日が眩しい。深く息を吸った。新しい人生の始まりだ。
   traces:
+    - if_passed: platform_apology
+      text: 「今日は、一本目に乗れました」と続いていた。
     - if_passed: junior_next_day
       text: 「今日は、一本目の電車に乗りました」と続いていた。
     - if_passed: job_hunt_together
       text: 「長所は、忍耐力以外で書きました」と続いていた。
+    - if_passed: resign_one_more_month
+      text: 「教わったこと、次の会社でも使えそうです」と続いていた。
     - if_passed: colleague_recording
       text: 同期からも、音声が届いていた。「お前、やればできるじゃん」。部長の口まねをした、同期の声だった。
+    - if_passed: resign_phone_notebook
+      text: 手帳は、引き出しにしまってきた。今日は、まだ何も書いていない。
+    - if_passed: junior_left_on_platform
+      text: 駅のベンチの前を通るたび、あの朝の後輩を思い出す。
+    - if_passed: boss_called_company
+      text: 前の会社からの電話は、あの10分が最後だったらしい。
     - if_passed: job_own_terms
       text: 鞄には、求人票の裏に書いた三つが入っている。もう、書き足すことはなかった。
     - if_passed: resign_call_first
@@ -372,8 +382,6 @@ parting_and_cry_then_jobhunt:
       text: 電車の窓から、夜に見上げたあのビルが見えた。朝なのに、もう全部の明かりがついていた。
     - if_passed: run_away_quickly
       text: 下げられた分の給料は、最後まで戻らなかった。それでも、次の給料日は楽しみだ。
-    - if_passed: resign_one_more_month
-      text: 同期によると、ひと月かけた引き継ぎの書類は、まだ誰も開いていないらしい。
     - if_passed: listen_silently_to_lecture
       text: もう、朝まで付き合わされることもない。
     - if_passed: resignation_day

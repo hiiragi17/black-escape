@@ -67,9 +67,28 @@ job_hunt_in_secret:
     - text: 隣に座って、後輩の話を聞く
       next: junior_confession
     - text: 「遅れるなよ」とだけ言って、本命の一社に絞る
-      next: first_interview
+      next: junior_left_on_platform
     - text: 眠る時間を削って、応募の数を増やす
       next: job_hunt_sleepless
+
+junior_left_on_platform:
+  title: 昼前に来た後輩
+  scene: office_tense
+  text: |
+    扉が閉まった。窓の外で、後輩はまだ座っていた。
+
+    会社に着いても、後輩の席は空いたままだった。来たのは、昼前だった。
+
+    「寝坊か？ いいご身分だな」
+
+    部長の声に、後輩は「すみません」とだけ言った。
+
+    朝、駅にいたことは、俺しか知らない。
+  choices:
+    - text: 昼休みに、後輩へ求人票を見せる
+      next: job_hunt_together
+    - text: 黙って、自分の画面に目を戻す
+      next: first_interview
 
 job_hunt_sleepless:
   title: 宛名
@@ -518,10 +537,12 @@ resignation_day:
     「受け取らないからな。あと、夏の忘年会の準備、終わってないぞ」
 
     それだけ言って、部長は煙草休憩に出ていった。
+
+    後輩が、俺の席の書類の山を見ていた。来月から、あれを一人でやるのだ。
   choices:
     - text: 退職届を机に置き、最後の日まで働く
       next: resign_phone_threat
-    - text: 「ひと月だけなら」と、辞める日を延ばす
+    - text: ひと月あれば、後輩に全部教えられる。辞める日を延ばす
       next: resign_one_more_month
 
 resign_phone_threat:
@@ -535,16 +556,84 @@ resign_phone_threat:
     誰も、顔を上げない。
   choices:
     - text: 「言いません」とだけ答えて、仕事に戻る
-      next: walk_home_together
-      if_passed: job_hunt_together
-    - text: 「言いません」とだけ答えて、仕事に戻る
-      next: walk_home_last_day
-      unless_passed: job_hunt_together
+      next: boss_called_company
     - text: 廊下に出て、次の会社に自分から先に電話する
       next: resign_call_first
+    - text: 手帳を開いて、今の言葉を書く
+      next: resign_phone_notebook
+      if_passed: refuse_boss_task
     - text: 同期が、自分の携帯を机に置く
       next: colleague_recording
       if_passed: boss_finds_out
+
+boss_called_company:
+  title: 10分の電話
+  scene: office_tense
+  text: |
+    夕方、次の会社から着信があった。廊下に出て、折り返した。
+
+    「入社の日の、持ち物のご連絡です。それと」
+
+    電話の向こうの人は、少し言いにくそうにした。
+
+    「今の会社の方から、お電話がありました。あなたのことを、10分ほど」
+
+    足元が冷たくなった。どうやって調べたのだろう。
+
+    「明細を見せてくださった理由が、よく分かりました。入社の日、お待ちしています」
+  choices:
+    - text: 席に戻って、最後の日まで働く
+      next: walk_home_together
+      if_passed: job_hunt_together
+    - text: 席に戻って、最後の日まで働く
+      next: walk_home_last_day
+      unless_passed: job_hunt_together
+    - text: 部長に「えらく長い電話でしたね」と言う
+      next: boss_long_call
+
+boss_long_call:
+  title: えらく長い
+  scene: office_tense
+  text: |
+    部長の手が、煙草の箱の上で止まった。
+
+    「……なんの話だよ」
+
+    「いえ。10分も、俺の話をしてくれたそうで」
+
+    部長は何も言わずに出ていった。その日の煙草休憩は、いつもより長かった。
+  choices:
+    - text: 最後の日まで働く
+      next: walk_home_together
+      if_passed: job_hunt_together
+    - text: 最後の日まで働く
+      next: walk_home_last_day
+      unless_passed: job_hunt_together
+    - text: 同期に「お前も、一緒に辞めないか」と聞く
+      next: colleague_stays
+
+resign_phone_notebook:
+  title: 今日の日付
+  scene: office_tense
+  text: |
+    「何書いてんだ」
+
+    「今、言われたことです。日付も」
+
+    部長は手帳をのぞき込んだ。ページは、もう半分以上埋まっている。
+
+    「……冗談だろ、冗談」
+
+    携帯は、胸のポケットに戻った。
+  choices:
+    - text: 「冗談も、書いておきます」
+      next: walk_home_together
+      if_passed: job_hunt_together
+    - text: 「冗談も、書いておきます」
+      next: walk_home_last_day
+      unless_passed: job_hunt_together
+    - text: 手帳を閉じて、同期に「お前も、一緒に辞めないか」と聞く
+      next: colleague_stays
 
 resign_call_first:
   title: 先に、かける
@@ -566,8 +655,8 @@ resign_call_first:
     - text: 礼を言って、最後の日まで働く
       next: walk_home_last_day
       unless_passed: job_hunt_together
-    - text: 「引き継ぎがあるので、入社をひと月延ばせますか」
-      next: resign_one_more_month
+    - text: 電話を切って、同期に「お前も、一緒に辞めないか」と聞く
+      next: colleague_stays
 
 colleague_recording:
   title: 前にも聞きました
@@ -603,23 +692,25 @@ colleague_stays:
     後輩は、部長に頼まれた雑用で、席にいない。
   choices:
     - text: 「あいつのこと、頼む」
+      next: walk_home_together
+      if_passed: job_hunt_together
+    - text: 「あいつのこと、頼む」
       next: walk_home_last_day
-    - text: 「やっぱり、ひと月だけ延ばすよ」
+      unless_passed: job_hunt_together
+    - text: 「あいつに教える時間だけ、もらうよ」
       next: resign_one_more_month
 
 resign_one_more_month:
   title: ひと月だけ
   scene: office_tense
   text: |
-    「さすが、先輩だなあ」
-
     部長は、初めて退職届を手に取った。「日付だけ、直しといて」
 
-    次の会社には、入社の日を延ばしてもらった。引き継ぎの書類は、ひと月で全部そろえた。
+    次の会社には、入社の日を延ばしてもらった。後輩には、毎日ひとつずつ教えた。ひと月で、後輩は俺に聞かなくなった。
 
     最後の日の朝、部長が机に来た。
 
-    「後任、まだなんだわ。もうちょっとだけ、な」
+    「後任、まだなんだわ。来月の締め、こいつ一人だぞ。かわいそうだと思わないの？」
   choices:
     - text: 「今日で、最後です」
       next: walk_home_together
@@ -627,7 +718,7 @@ resign_one_more_month:
     - text: 「今日で、最後です」
       next: walk_home_last_day
       unless_passed: job_hunt_together
-    - text: 「後任が決まるまでなら」
+    - text: 「来月の締めまでなら」
       next: resignation_dragged
 
 job_search_burnout:
@@ -748,6 +839,24 @@ walk_home_last_day:
     - text: 「あの朝、眠れたか」と聞く
       next: junior_next_day
       if_passed: junior_sent_home
+    - text: 「あの朝、置いていって悪かった」
+      next: platform_apology
+      if_passed: junior_left_on_platform
+
+platform_apology:
+  title: 六本
+  scene: office
+  text: |
+    後輩は、しばらく黙っていた。
+
+    「六本です。見送ったの」
+
+    「遅れるなよって、心配してくれたんだと思うことにしてました」
+  choices:
+    - text: 「次に乗れない朝は、電話しろ」
+      next: parting_and_cry_then_jobhunt
+    - text: 「そうか。なら、よかった」
+      next: junior_still_standing
 
 junior_next_day:
   title: 次の日
