@@ -101,7 +101,7 @@ black-escape/
 | `boss.yaml` | 部長の無茶振り〜後輩との帰り道 |
 | `job.yaml` | 転職ルート（求人を探す〜退職の日） |
 | `union.yaml` | 労働組合ルート |
-| `report.yaml` | 労働基準監督署・証拠集めルート |
+| `report.yaml` | 労基署（3つのルートへ進む途中で頼る場所） |
 | `lawyer.yaml` | 弁護士ルート |
 | `_scenes.yaml` | 背景と BGM の組み合わせ |
 

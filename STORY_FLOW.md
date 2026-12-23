@@ -5,8 +5,8 @@
 
 ## ストーリー統計
 
-- **総シーン数**: 138
-- **到達可能シーン数**: 138
+- **総シーン数**: 134
+- **到達可能シーン数**: 134
 - **到達不可能シーン数**: 0
 - **総エンディング数**: 40
   - グッドエンド: 3 (到達可能: 3)
@@ -37,7 +37,7 @@
 - ✅ **大したことじゃないんですが** (`lawyer_refuses_case`)
 - ✅ **逃げ切った、ひとりで** (`left_junior_behind`)
 - ✅ **報復で精神を病んで退職** (`mental_breakdown`)
-- ✅ **中途半端な改善で妥協** (`moderate_improvement_ending`)
+- ✅ **記録の上では、もう誰もいない** (`moderate_improvement_ending`)
 - ✅ **拙速な拡大で管理職の反撃** (`premature_expansion`)
 - ✅ **守るために残った席で** (`promised_raise`)
 - ✅ **衝動的暴行で人生破綻** (`punch_boss`)
@@ -46,7 +46,7 @@
 - ✅ **小さな成功に満足して全社改革を放棄** (`small_union_success`)
 - ✅ **後輩を見捨てる** (`thirty_minutes_condition`)
 - ✅ **「そのうち慣れるよ」** (`told_junior_to_endure`)
-- ✅ **改善された職場を手放して後悔** (`transfer_regret`)
+- ✅ **一つずつ、条件を消していく** (`transfer_regret`)
 - ✅ **11ページ目の一文** (`unfair_contract_terms`)
 - ✅ **話し合いの席を失う** (`union_bargaining_breakdown`)
 - ✅ **会社に先手を打たれて組合潰される** (`union_crushed_early`)
@@ -161,18 +161,14 @@ graph TD
   unfair_contract_terms["11ページ目の一文"]
   judgment_too_late["勝訴、払う相手なし"]
   labor_inspection{"労働基準監督署の窓口は、思っていたより静"}
-  plan_anonymous_report{"匿名申告について考えることにした。  署"}
-  gather_evidence_carefully{"慎重に証拠を集めることにした。  ・給与"}
-  gather_evidence_with_colleague{"同期に証拠集めを手伝ってもらうことにした"}
-  report_with_minimal_evidence{"給与明細だけで申告することにした。  「"}
-  gather_more_evidence{"さらに追加で証拠を集めることにした。  "}
-  multi_person_report{"複数人での申告で力を強めることにした。 "}
-  rush_evidence_submission{"追加の証拠をすぐに労働基準監督署に送るこ"}
-  submit_evidence_report{"十分な証拠を集めて申告書を提出した。  "}
-  wait_investigation_results{"労働基準監督署の調査が進んだ。  2週間"}
-  continue_improved_company{"改善された会社で、しばらく働き続けること"}
-  moderate_improvement_ending["中途半端な改善で妥協"]
-  transfer_regret["改善された職場を手放して後悔"]
+  plan_anonymous_report{"「会社に、誰が言ったか知られますか」  "}
+  gather_evidence_with_colleague{"「労基に行ったのか。お前が？」  同期は"}
+  submit_evidence_report{"ひと月後、会社に労基署の人が来た。  会"}
+  admit_report{"「……へえ。お前が」  部長は、それ以上"}
+  wait_investigation_results{"会社に、是正勧告が出た。法律に違反してい"}
+  continue_improved_company{"三か月は、本当に良かった。20時には、部"}
+  moderate_improvement_ending["記録の上では、もう誰もいない"]
+  transfer_regret["一つずつ、条件を消していく"]
   evidence_discovered["証拠集めがバレて退職勧告"]
   union_route{"「労働組合とか、ないのかなあ」  「うち"}
   research_union{"組合は、二人いれば作れる。役所への届け出"}
@@ -376,35 +372,24 @@ graph TD
   company_counteroffer -->|"早く終わらせたい。その場で「お..."| unfair_contract_terms
   settlement_agreement_review -->|"額が下がっても、一文を外しても..."| receive_settlement_money
   settlement_agreement_review -->|"お金のほうが大事だ。このまま署..."| unfair_contract_terms
-  labor_inspection -->|"一人では心細い。仲間を集めて、..."| form_union_three
+  labor_inspection -->|"一人では心細い。同期と後輩に、..."| union_member_recruitment
   labor_inspection -->|"自分の分を取り返すため、弁護士..."| consult_lawyer_first
   labor_inspection -->|"名前を伏せて申告できないか、聞..."| plan_anonymous_report
-  plan_anonymous_report -->|"証拠を集める"| gather_evidence_carefully
-  plan_anonymous_report -->|"給与明細だけで申告する"| report_with_minimal_evidence
-  plan_anonymous_report -->|"同期にも証拠集めを手伝ってもら..."| gather_evidence_with_colleague
-  gather_evidence_carefully -->|"申告書を提出する"| submit_evidence_report
-  gather_evidence_carefully -->|"さらに追加で証拠を集める"| gather_more_evidence
-  gather_evidence_carefully -->|"証拠集めがバレてしまう"| evidence_discovered
-  gather_evidence_with_colleague -->|"申告書を提出する"| submit_evidence_report
-  gather_evidence_with_colleague -->|"複数人で申告の力を強める"| multi_person_report
-  gather_evidence_with_colleague -->|"複数人での証拠集めがバレてしま..."| evidence_discovered
-  report_with_minimal_evidence -->|"追加の証拠をすぐに送る"| rush_evidence_submission
-  report_with_minimal_evidence -->|"調査の進行を見守る"| wait_investigation_results
-  gather_more_evidence -->|"完全な証拠とともに申告"| submit_evidence_report
-  gather_more_evidence -->|"同僚と共に複数人で申告"| multi_person_report
-  multi_person_report -->|"この機会に労働組合を正式に結成"| form_union_three
-  multi_person_report -->|"自分の分を取り返すため、弁護士..."| consult_lawyer_first
-  multi_person_report -->|"調査結果だけで満足する"| moderate_improvement_ending
-  rush_evidence_submission -->|"是正勧告を見守る"| continue_improved_company
-  rush_evidence_submission -->|"弁護士に依頼して慰謝料請求"| consult_lawyer_first
-  rush_evidence_submission -->|"労働組合を結成する"| form_union_three
-  submit_evidence_report -->|"会社の改善状況を見守る"| continue_improved_company
-  submit_evidence_report -->|"払われなかった分を取り返すため..."| consult_lawyer_first
-  submit_evidence_report -->|"この機会に転職活動を始める"| first_interview
-  wait_investigation_results -->|"弁護士に依頼して個人で戦う"| consult_lawyer_first
-  wait_investigation_results -->|"この程度の改善で満足する"| moderate_improvement_ending
-  continue_improved_company -->|"今の改善で十分だと、ここで区切..."| moderate_improvement_ending
-  continue_improved_company -->|"安定した今のうちに、より良い会..."| transfer_regret
+  plan_anonymous_report -->|"手元の明細だけで、今日申告する"| submit_evidence_report
+  plan_anonymous_report -->|"いったん持ち帰り、同期と記録を..."| gather_evidence_with_colleague
+  gather_evidence_with_colleague -->|"二人の手帳を持って、申告に行く"| submit_evidence_report
+  gather_evidence_with_colleague -->|"会社のパソコンの記録も、写して..."| evidence_discovered
+  submit_evidence_report -->|"「俺です」と手を挙げる"| admit_report
+  submit_evidence_report -->|"黙ったまま、調査の結果を待つ"| wait_investigation_results
+  admit_report -->|"何かされる前に、弁護士を探す"| consult_lawyer_first
+  admit_report -->|"「三人で、組合を作らないか」と..."| union_member_recruitment
+  admit_report -->|"ここまでにして、次の会社を探す"| job_hunt_start
+  wait_investigation_results -->|"これまでの分も取り返すため、弁..."| consult_lawyer_first
+  wait_investigation_results -->|"元に戻されないよう、組合を作る..."| union_member_recruitment
+  wait_investigation_results -->|"少しは良くなった。しばらく様子..."| continue_improved_company
+  continue_improved_company -->|"前よりはましだと、打刻をして席..."| moderate_improvement_ending
+  continue_improved_company -->|"もう無理だ。その場で辞めると言..."| transfer_regret
+  continue_improved_company -->|"残りながら、転職活動を始める"| job_hunt_start
   union_route -->|"それでも、作り方を調べてみる"| research_union
   union_route -->|"会社を変えるより、自分が移る道..."| job_hunt_start
   union_route -->|"まず、外の窓口である労基署に聞..."| labor_inspection

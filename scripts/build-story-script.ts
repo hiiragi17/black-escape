@@ -27,11 +27,10 @@ interface Route {
 }
 
 const ROUTES: Route[] = [
-  { key: 'opening', mark: '冒', name: '冒頭', files: ['daily', 'boss'], start: 'start', goal: 'listen_silently_to_lecture', status: '確認済み', about: 'いつもの会社の一日。ここから3つのルートに分かれる。' },
+  { key: 'opening', mark: '冒', name: '冒頭（共通）', files: ['daily', 'boss', 'report'], start: 'start', goal: 'listen_silently_to_lecture', status: '労基署だけ確認中', about: 'いつもの会社の一日。ここから3つのルートに分かれる。労基署は、その途中で頼る場所。' },
   { key: 'job', mark: '転', name: '転職ルート', files: ['job'], start: 'job_hunt_start', goal: 'parting_and_cry_then_jobhunt', status: '確認済み', about: '会社を出る話。面接で本当のことを言えるか。後輩を置いていくのか。' },
   { key: 'union', mark: '組', name: '組合ルート', files: ['union'], start: 'union_route', goal: 'company_wide_union', status: '確認済み', about: '会社を変える話。同期と後輩の三人で組合を作り、会社と話し合う。' },
   { key: 'lawyer', mark: '弁', name: '弁護士ルート', files: ['lawyer'], start: 'consult_lawyer_first', goal: 'receive_settlement_money', status: '確認中', about: '会社と争う話。払われなかった分を取り戻す。会社に残って争うのか、どこで終わりにするのか。' },
-  { key: 'report', mark: '労', name: '労基署', files: ['report'], start: 'labor_inspection', goal: 'submit_evidence_report', status: 'これから書き直す', about: '入口のほかは、まだ前の文章のまま。3つのルートの途中で頼る場所に変える予定。' },
 ];
 
 const ROOT = path.join(__dirname, '..');
@@ -214,7 +213,7 @@ article.good:target h3{text-decoration-color:currentColor}
 .choices{gap:14px;margin-top:20px}.choices span{display:block;font-weight:700}.choices .to{margin:4px 0 0 14px}
 </style></head><body>
 <div class="top"><h1>ブラック企業からの脱出 台本</h1>
-<p>場面には「転3」のような番号が付いています。直したい所は、番号で教えてください。</p></div>
+<p>場面には「転3」のような番号が付いています。ルートは転職・組合・弁護士の3つで、グッドエンドも1つずつです。直したい所は、番号で教えてください。</p></div>
 <nav aria-label="ルート">${ROUTES.map((r) => `<a href="#route-${r.key}">${r.name}</a>`).join('')}</nav>
 <main>${sections.join('\n')}</main>
 <script>{

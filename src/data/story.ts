@@ -877,127 +877,84 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "一人では心細い。仲間を集めて、組合を作る", "next": "form_union_three" },
+      { "text": "一人では心細い。同期と後輩に、組合の話をする", "next": "union_member_recruitment" },
       { "text": "自分の分を取り返すため、弁護士を探す", "next": "consult_lawyer_first" },
       { "text": "名前を伏せて申告できないか、聞いてみる", "next": "plan_anonymous_report" }
     ]
   },
 
   "plan_anonymous_report": {
-    "text": "匿名申告について考えることにした。\n\n署員「申告者の特定は不要です。ただし、できれば証拠があると調査が進みやすくなります」\n\n「どんな証拠が必要ですか？」\n\n署員「給与明細、勤務時間の記録、パワハラの録音など、違反を証明するものなら何でもいいです」\n\n「準備して来月申告します」",
+    "text": "「会社に、誰が言ったか知られますか」\n\n「お名前を伏せて調べることはできます。申告したことを理由に、会社が不利益な扱いをすることも、法律で禁じられています」\n\n職員は、少し間を置いた。\n\n「ただ、会社の側で、誰だろうと探すことはあるかもしれません」\n\n部長の顔が浮かんだ。間違いなく、探すだろう。\n\n申告の用紙が、目の前に置かれている。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "証拠を集める", "next": "gather_evidence_carefully" },
-      { "text": "給与明細だけで申告する", "next": "report_with_minimal_evidence" },
-      { "text": "同期にも証拠集めを手伝ってもらう", "next": "gather_evidence_with_colleague" }
-    ]
-  },
-
-  "gather_evidence_carefully": {
-    "text": "慎重に証拠を集めることにした。\n\n・給与明細をコピー\n・勤務時間の記録をつける\n・パワハラ発言を録音\n・メールでの不当な指示を保存\n\n1ヶ月かけて、しっかりした証拠を集めた。\n\n「これなら申告しても大丈夫だろう」",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "申告書を提出する", "next": "submit_evidence_report" },
-      { "text": "さらに追加で証拠を集める", "next": "gather_more_evidence" },
-      { "text": "証拠集めがバレてしまう", "next": "evidence_discovered" }
+      { "text": "手元の明細だけで、今日申告する", "next": "submit_evidence_report" },
+      { "text": "いったん持ち帰り、同期と記録を集める", "next": "gather_evidence_with_colleague" }
     ]
   },
 
   "gather_evidence_with_colleague": {
-    "text": "同期に証拠集めを手伝ってもらうことにした。\n\n同期「俺たちでやるんだ」\n「そう。一人より二人の方が証拠も集めやすいし」\n\n給与明細、勤務記録、録音、メール...\n\n二人で手分けして、2週間で十分な証拠を集めた。\n\n「これで大丈夫」",
+    "text": "「労基に行ったのか。お前が？」\n\n同期は、しばらく俺の顔を見ていた。それから、手帳を出した。\n\n「じゃあ、俺も書く。帰った時間だけでいいんだよな」\n\nその日から、会社を出るたびに二人で時刻を書いた。23時5分。22時40分。土曜日、19時。\n\nふた月で、手帳が埋まっていく。並べて見ると、自分たちの生活がどこにもなかった。\n\n「会社のパソコンにも、記録が残ってるはずだよな」と同期が言った。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "申告書を提出する", "next": "submit_evidence_report" },
-      { "text": "複数人で申告の力を強める", "next": "multi_person_report" },
-      { "text": "複数人での証拠集めがバレてしまう", "next": "evidence_discovered" }
-    ]
-  },
-
-  "report_with_minimal_evidence": {
-    "text": "給与明細だけで申告することにした。\n\n「早く動いた方が得策だ」\n\n労働基準監督署に申告を提出。\n\n署員「証拠は給与明細だけですか？」\n「はい。他の証拠は...」\n\n「少し弱いですが、調査は開始します」\n\n会社への調査は始まったが、強制力は弱いかもしれない。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "追加の証拠をすぐに送る", "next": "rush_evidence_submission" },
-      { "text": "調査の進行を見守る", "next": "wait_investigation_results" }
-    ]
-  },
-
-  "gather_more_evidence": {
-    "text": "さらに追加で証拠を集めることにした。\n\n弁護士に相談しながら、より詳しい記録を集める。\n\n・具体的な業務内容と時間\n・パワハラの詳細な記録\n・他の従業員の被害証言\n\nさらに1ヶ月かけて、圧倒的な証拠量を集めた。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "完全な証拠とともに申告", "next": "submit_evidence_report" },
-      { "text": "同僚と共に複数人で申告", "next": "multi_person_report" }
-    ]
-  },
-
-  "multi_person_report": {
-    "text": "複数人での申告で力を強めることにした。\n\n同期の他に、後輩も申告に参加することにした。\n\n3人での申告により、労働基準監督署も全社調査に乗り出した。\n\n「複数人だと説得力が違う」\n\nさらに行動を起こすべきか？",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "この機会に労働組合を正式に結成", "next": "form_union_three" },
-      { "text": "自分の分を取り返すため、弁護士を探す", "next": "consult_lawyer_first" },
-      { "text": "調査結果だけで満足する", "next": "moderate_improvement_ending" }
-    ]
-  },
-
-  "rush_evidence_submission": {
-    "text": "追加の証拠をすぐに労働基準監督署に送ることにした。\n\n署員「ああ、これで強制力が出てきますね」\n\n追加の録音やメール記録で、会社の違法性が明確になった。\n\n署員「これは指導だけでは済みませんね。最低でも是正勧告を出します」",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "是正勧告を見守る", "next": "continue_improved_company" },
-      { "text": "弁護士に依頼して慰謝料請求", "next": "consult_lawyer_first" },
-      { "text": "労働組合を結成する", "next": "form_union_three" }
+      { "text": "二人の手帳を持って、申告に行く", "next": "submit_evidence_report" },
+      { "text": "会社のパソコンの記録も、写しておく", "next": "evidence_discovered" }
     ]
   },
 
   "submit_evidence_report": {
-    "text": "十分な証拠を集めて申告書を提出した。\n\n署員「このような詳しい記録はいいですね。調査が進みやすくなります」\n\n2週間後、会社に是正勧告が届いた。\n\n会社側も無視できない状況になった。",
+    "text": "ひと月後、会社に労基署の人が来た。\n\n会議室のドアが閉まり、部長の声が低くなった。あの人が敬語で話すのを、初めて聞いた。\n\n調査が帰った後、部長は部屋の真ん中に立った。\n\n「誰だよ。言ったやつ」\n\n誰も答えない。部長は一人ずつ顔を見て、後輩の前で止まった。\n\n「お前か？ 最近、元気なかったもんなあ」\n\n「お、俺じゃないです」\n\n後輩の声が、震えていた。",
     "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
+    "bgm": "/bgm/d6.mp3",
     "choices": [
-      { "text": "会社の改善状況を見守る", "next": "continue_improved_company" },
-      { "text": "払われなかった分を取り返すため、弁護士を探す", "next": "consult_lawyer_first" },
-      { "text": "この機会に転職活動を始める", "next": "first_interview" }
+      { "text": "「俺です」と手を挙げる", "next": "admit_report" },
+      { "text": "黙ったまま、調査の結果を待つ", "next": "wait_investigation_results" }
+    ]
+  },
+
+  "admit_report": {
+    "text": "「……へえ。お前が」\n\n部長は、それ以上何も言わなかった。怒鳴られるより、ずっと怖かった。\n\n帰り道、同期と後輩が追いかけてきた。\n\n「お前なあ。一人で背負うなよ」\n\n「先輩。俺、言えませんでした。すみません」\n\n謝らなくていい、と言った。俺だって、手を挙げるまで足が震えていた。\n\n明日から、何をされるか分からない。\n\nけれど、もう隠すものがない。そう思ったら、少しだけ息がしやすかった。",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/d6.mp3",
+    "choices": [
+      { "text": "何かされる前に、弁護士を探す", "next": "consult_lawyer_first" },
+      { "text": "「三人で、組合を作らないか」と言う", "next": "union_member_recruitment" },
+      { "text": "ここまでにして、次の会社を探す", "next": "job_hunt_start" }
     ]
   },
 
   "wait_investigation_results": {
-    "text": "労働基準監督署の調査が進んだ。\n\n2週間後、是正勧告が会社に届いた。\n\n「残業代の支払い、パワハラの改善、有給取得の推進」\n\n会社側も改善にようやく動き始めた。\n\nただし、これだけでは不十分かもしれない。さらに行動するべきか？",
+    "text": "会社に、是正勧告が出た。法律に違反している所を直しなさい、という文書だ。\n\n次の給料日、明細を開いた。残業代の桁が、増えている。\n\n「これで文句ないだろ」と、部長は明細を配って回った。\n\n払われたのは、先月の分からだけだった。その前の夜のことは、何も書かれていない。\n\n労基署に電話で聞くと、職員は申し訳なさそうに言った。\n\n「これまでの分を取り返すには、ご自身で会社に請求していただくことになります」",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "弁護士に依頼して個人で戦う", "next": "consult_lawyer_first" },
-      { "text": "この程度の改善で満足する", "next": "moderate_improvement_ending" }
+      { "text": "これまでの分も取り返すため、弁護士を探す", "next": "consult_lawyer_first" },
+      { "text": "元に戻されないよう、組合を作る話をする", "next": "union_member_recruitment" },
+      { "text": "少しは良くなった。しばらく様子を見る", "next": "continue_improved_company" }
     ]
   },
 
   "continue_improved_company": {
-    "text": "改善された会社で、しばらく働き続けることにした。\n\n是正勧告や交渉のおかげで、残業代は前より支払われるようになり、定時で帰れる日も増えてきた。\n\nだが、根っこの体質が変わったわけではない。上司の高圧的な態度はふとした時に顔を出すし、有給はまだ取りづらい空気が残っている。\n\n「ここで満足していいのか、それとも――」\n\nまだ、できることはあるのかもしれない。",
+    "text": "三か月は、本当に良かった。20時には、部屋の電気が消えた。\n\n四か月目に、部長が言った。\n\n「これからは、20時になったら全員、退社の打刻をしろ。労基がうるさいからな」\n\nみんなが打刻をした。そして、席に戻った。\n\n「ほら、今日中の分、残ってるぞ」\n\n記録の上では、もう誰も会社にいない。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "今の改善で十分だと、ここで区切りをつける", "next": "moderate_improvement_ending" },
-      { "text": "安定した今のうちに、より良い会社へ転職する", "next": "transfer_regret" }
+      { "text": "前よりはましだと、打刻をして席に戻る", "next": "moderate_improvement_ending" },
+      { "text": "もう無理だ。その場で辞めると言う", "next": "transfer_regret" },
+      { "text": "残りながら、転職活動を始める", "next": "job_hunt_start" }
     ]
   },
 
   "moderate_improvement_ending": {
-    "text": "ある程度の改善が見られたので、これで満足することにした。\n\n・残業代は一部支払われるようになった（ただし法定基準には届かず）\n・パワハラは多少マシになった（完全には無くならず）\n・有給は年に数回取れるようになった（取りづらい空気は残る）\n\n半年後、また新しい問題が出てきた。\n根本的な改革をしなかったため、会社の体質は変わらないまま。\n\n「もっと徹底的に戦えば良かったのかな...」\n\n中途半端な改善で妥協してしまった自分に、後悔が残る。\n\n【バッドエンド：中途半端な改善で妥協】",
+    "text": "20時に打刻をして、22時まで働く。\n\n明細には、正しい残業代が載っている。20時までの分だけが。\n\n半年後、労基署の人がもう一度来た。記録を見て、うなずいた。\n\n「きちんと、改善されていますね」\n\n人事部長が、にこやかに頭を下げる。\n\n違うんです。そう言えばよかった。席を立てば、五歩で届く距離だった。\n\nけれど、打刻をしたのは俺だ。毎晩、自分の手で。\n\n「お疲れ様でした」と、その人は帰っていった。外は、まだ明るかった。\n\n【バッドエンド：記録の上では、もう誰もいない】",
     "background": "/images/bg/bad_end_office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": []
   },
 
   "transfer_regret": {
-    "text": "せっかく改善されてきた職場を、自ら手放すことにした。\n\n「もっと良い会社が、どこかにあるはずだ」\n\nそう信じて退職し、転職活動に踏み切った。だが、現実は甘くなかった。\n\n書類選考はなかなか通らず、面接でも前職への不満ばかりが口をついて出てしまう。手応えのないまま、時間と貯金だけが減っていく。\n\n気づけば、ようやく変わり始めていたあの職場は、もう戻れない場所になっていた。\n\n「あの時、せっかく良くなりかけていたのに……」\n\n隣の芝生を求めて足場を手放した後悔だけが、静かに残った。\n\n【バッドエンド：改善された職場を手放して後悔】",
+    "text": "「辞めます」\n\n言えた。鞄を持って、外に出た。夜の風が気持ちよかった。\n\nよく眠れたのは、最初の一週間だけだった。\n\n次を決めていなかった。貯金は、ふた月分もない。110円の残業代では、貯まるわけがなかった。\n\n家賃の日が近づくたびに、応募する会社の条件を、一つずつ消していった。土日休み。残業なし。残業代、全額支給。\n\n最後に残った求人に、電話をかけた。\n\n「うちは8時から20時までだけど、大丈夫？」\n\n「……大丈夫です」\n\n聞き覚えのある時間だった。\n\n【バッドエンド：一つずつ、条件を消していく】",
     "background": "/images/bg/bad_end_office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": []
