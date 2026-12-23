@@ -1,13 +1,15 @@
 'use client';
 
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { storyData } from '@/data/story';
+import { storyData, type Choice } from '@/data/story';
 import { EndingResult } from '@/components/EndingResult';
 import { GameMenu } from '@/components/GameMenu';
 import { TEXT_SPEEDS, useTextSpeed } from '@/lib/textSpeed';
 
 interface SceneProps {
   scene: string;
+  /** この場面で出す選択肢 */
+  choices: Choice[];
   setScene: (scene: string) => void;
   /** 最初からやり直す */
   onRestart: () => void;
@@ -17,7 +19,7 @@ interface SceneProps {
   skipTyping?: boolean;
 }
 
-export default function Scene({ scene, setScene, onRestart, onBack, skipTyping = false }: SceneProps) {
+export default function Scene({ scene, choices, setScene, onRestart, onBack, skipTyping = false }: SceneProps) {
   // 選択肢を出してよいシーン。シーンが変わった瞬間に次の選択肢が先に見える（連打で飛ばせる）のを防ぐ
   const [choicesReadyFor, setChoicesReadyFor] = useState<string | null>(null);
   const showChoices = choicesReadyFor === scene;
@@ -320,7 +322,7 @@ export default function Scene({ scene, setScene, onRestart, onBack, skipTyping =
                           {current.choices.length > 0 ? (
                             <div ref={choicesRef} className="space-y-4 animate-in fade-in duration-700">
                               <div className="text-gray-300 text-sm mb-4 font-medium">▼ 選択してください</div>
-                              {current.choices.map((choice, index) => (
+                              {choices.map((choice, index) => (
                                 <button
                                   key={index}
                                   className="group block w-full text-left p-5 bg-gradient-to-r from-blue-600/70 to-purple-600/70 hover:from-blue-500/80 hover:to-purple-500/80 text-white text-lg font-semibold rounded-xl shadow-xl transform motion-safe:hover:scale-[1.02] transition-all motion-reduce:transition-none duration-300 border border-white/20 hover:border-white/50 hover:shadow-blue-500/20"

@@ -11,6 +11,10 @@ import { LineCounter, parseDocument } from 'yaml';
 interface Choice {
   text: string;
   next: string;
+  /** この場面を通ってきたときだけ出す */
+  ifPassed?: string;
+  /** この場面を通ってきたときは出さない */
+  unlessPassed?: string;
 }
 
 interface Ending {
@@ -154,6 +158,66 @@ function loadEnding(where: string, value: unknown): Ending | undefined {
   };
 }
 
+/**
+ * 最初から実際に遊べる道をすべてたどり、どの道でも行き止まりにならないことを確かめる。
+ * 選択肢の条件に使う場面を通ったかどうかで、同じ場面でも出る選択肢が変わるので、その組み合わせごとに見る
+ */
+function checkPaths(scenes: Map<string, Scene>, places: Map<string, string>) {
+  const watched = new Set([...scenes.values()].flatMap((s) => s.choices.flatMap((c) => [c.ifPassed, c.unlessPassed])));
+  interface State {
+    id: string;
+    passed: string[];
+    from: State[];
+  }
+  const states = new Map<string, State>();
+  const shown = new Set<Choice>();
+  const enter = (id: string, from?: State) => {
+    const passed = [...new Set([...(from?.passed ?? []), ...(watched.has(id) ? [id] : [])])].sort();
+    const key = [id, ...passed].join(' ');
+    if (!states.has(key)) states.set(key, { id, passed, from: [] });
+    if (from) states.get(key)!.from.push(from);
+  };
+  const report = (state: State, message: string) => {
+    const when = state.passed.length > 0 ? `（${state.passed.join(', ')} を通ったとき）` : '';
+    errors.push(`${places.get(state.id)}: ${message}${when}`);
+  };
+
+  enter(START);
+  for (const state of states.values()) {
+    const scene = scenes.get(state.id)!;
+    if (scene.ending) continue;
+    const choices = scene.choices.filter(
+      (c) =>
+        (!c.ifPassed || state.passed.includes(c.ifPassed)) && (!c.unlessPassed || !state.passed.includes(c.unlessPassed))
+    );
+    if (choices.length === 0) report(state, '選択肢が1つも出ません');
+    if (new Set(choices.map((c) => c.text)).size < choices.length) report(state, '同じ文の選択肢が並びます');
+    for (const choice of choices) {
+      shown.add(choice);
+      enter(choice.next, state);
+    }
+  }
+
+  const reached = new Set([...states.values()].map((s) => s.id));
+  for (const [id, scene] of scenes) {
+    if (!reached.has(id)) {
+      errors.push(`${places.get(id)}: ${START} からたどり着けません`);
+      continue;
+    }
+    for (const choice of scene.choices) {
+      if (!shown.has(choice)) errors.push(`${places.get(id)}: 選択肢「${choice.text}」が出る道がありません`);
+    }
+  }
+
+  // ほかの道からならグッドエンドに行ける場面で、前の選択だけのために行けなくなっていないか
+  const hopeful = new Set([...states.values()].filter((s) => scenes.get(s.id)!.ending?.type === 'good'));
+  for (const state of hopeful) state.from.forEach((s) => hopeful.add(s));
+  const hopefulIds = new Set([...hopeful].map((s) => s.id));
+  for (const state of states.values()) {
+    if (hopefulIds.has(state.id) && !hopeful.has(state)) report(state, 'グッドエンドに行けなくなります');
+  }
+}
+
 function loadScenes(): Map<string, Scene> {
   const presets = loadPresets();
   const scenes = new Map<string, Scene>();
@@ -200,8 +264,18 @@ function loadScenes(): Map<string, Scene> {
           errors.push(`${where}: ${i + 1}番目の選択肢に text と next が必要です`);
           continue;
         }
-        checkKeys(`${where}: ${i + 1}番目の選択肢`, choice, ['text', 'next']);
-        choices.push({ text: choice.text, next: choice.next });
+        checkKeys(`${where}: ${i + 1}番目の選択肢`, choice, ['text', 'next', 'if_passed', 'unless_passed']);
+        const { if_passed: ifPassed, unless_passed: unlessPassed } = choice;
+        if ([ifPassed, unlessPassed].some((v) => v !== undefined && !isText(v))) {
+          errors.push(`${where}: ${i + 1}番目の選択肢の if_passed と unless_passed には、シーン ID を1つ書いてください`);
+          continue;
+        }
+        choices.push({
+          text: choice.text,
+          next: choice.next,
+          ...(isText(ifPassed) && { ifPassed }),
+          ...(isText(unlessPassed) && { unlessPassed }),
+        });
       }
       if (choices.length === 1) warnings.push(`${where}: 選択肢が1つだけです`);
 
@@ -227,18 +301,17 @@ function loadScenes(): Map<string, Scene> {
       if (!places.has(choice.next)) {
         errors.push(`${places.get(id)}: 選択肢「${choice.text}」の行き先「${choice.next}」がありません`);
       }
+      for (const passed of [choice.ifPassed, choice.unlessPassed]) {
+        if (passed && !scenes.has(passed)) {
+          errors.push(`${places.get(id)}: 選択肢「${choice.text}」の条件のシーン「${passed}」がありません`);
+        }
+      }
     }
   }
   if (!scenes.has(START)) {
     errors.push(`最初のシーン「${START}」がありません`);
-  } else {
-    const reachable = new Set([START]);
-    for (const id of reachable) {
-      for (const choice of scenes.get(id)?.choices ?? []) reachable.add(choice.next);
-    }
-    for (const id of scenes.keys()) {
-      if (!reachable.has(id)) errors.push(`${places.get(id)}: ${START} からたどり着けません`);
-    }
+  } else if (errors.length === 0) {
+    checkPaths(scenes, places);
   }
   if (![...scenes.values()].some((scene) => scene.ending)) errors.push('エンディングが1つもありません');
   return scenes;
@@ -247,7 +320,13 @@ function loadScenes(): Map<string, Scene> {
 function renderStory(scenes: Map<string, Scene>): string {
   const s = JSON.stringify;
   const body = [...scenes].map(([id, scene]) => {
-    const choices = scene.choices.map((c) => `      { "text": ${s(c.text)}, "next": ${s(c.next)} }`);
+    const choices = scene.choices.map((c) => {
+      const conditions = [
+        c.ifPassed ? `, "ifPassed": ${s(c.ifPassed)}` : '',
+        c.unlessPassed ? `, "unlessPassed": ${s(c.unlessPassed)}` : '',
+      ].join('');
+      return `      { "text": ${s(c.text)}, "next": ${s(c.next)}${conditions} }`;
+    });
     return [
       `  ${s(id)}: {`,
       `    "text": ${s(scene.text)},`,
@@ -259,9 +338,13 @@ function renderStory(scenes: Map<string, Scene>): string {
   });
   return `// このファイルは自動生成です。直接編集せず、story/*.yaml を直して npm run story:build を実行してください。
 
-interface Choice {
+export interface Choice {
   text: string;
   next: string;
+  /** この場面を通ってきたときだけ出す */
+  ifPassed?: string;
+  /** この場面を通ってきたときは出さない */
+  unlessPassed?: string;
 }
 
 interface StoryNode {

@@ -1,12 +1,13 @@
 import { Node, Edge } from 'reactflow';
 import dagre from 'dagre';
-import { storyData } from '@/data/story';
+import { storyData, type Choice } from '@/data/story';
 import { endings } from '@/data/endings';
+import { choicesFor, stateOf } from '@/lib/storyChoices';
 
 export interface StoryNode {
   id: string;
   text: string;
-  choices: Array<{ text: string; next: string }>;
+  choices: Choice[];
   isEnding: boolean;
   isGoodEnding: boolean;
   isBadEnding: boolean;
@@ -164,13 +165,11 @@ export function findPathToEnding(
       return path;
     }
 
-    if (visited.has(id)) continue;
-    visited.add(id);
+    const state = stateOf(path);
+    if (visited.has(state) || !storyNodes.has(id)) continue;
+    visited.add(state);
 
-    const node = storyNodes.get(id);
-    if (!node) continue;
-
-    for (const choice of node.choices) {
+    for (const choice of choicesFor(id, path)) {
       queue.push({
         id: choice.next,
         path: [...path, choice.next],

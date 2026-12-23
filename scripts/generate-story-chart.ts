@@ -5,7 +5,7 @@
  *   npm run story:check   STORY_FLOW.md が最新かどうかだけを確かめる（CI 用）
  */
 
-import { storyData } from '../src/data/story';
+import { storyData, type Choice } from '../src/data/story';
 import { endings } from '../src/data/endings';
 import * as fs from 'fs';
 import * as path from 'path';
@@ -13,7 +13,7 @@ import * as path from 'path';
 interface SceneNode {
   id: string;
   text: string;
-  choices: Array<{ text: string; next: string }>;
+  choices: Choice[];
   isEnding: boolean;
   isGoodEnding: boolean;
   isBadEnding: boolean;
@@ -146,7 +146,8 @@ function generateMermaidChart(
       const choiceLabel = choice.text.slice(0, 15) + (choice.text.length > 15 ? '...' : '');
       const escapedLabel = choiceLabel.replace(/"/g, '#quot;');
 
-      mermaid += `  ${sceneId} -->|"${escapedLabel}"| ${choice.next}\n`;
+      const arrow = choice.ifPassed || choice.unlessPassed ? '-.->' : '-->';
+      mermaid += `  ${sceneId} ${arrow}|"${escapedLabel}"| ${choice.next}\n`;
     }
   }
 
@@ -283,6 +284,7 @@ function main() {
   markdown += '- ⚪ **灰色（点線）**: 到達不可能なシーン\n';
   markdown += '- ◇ **ひし形**: 分岐点（複数の選択肢）\n';
   markdown += '- ▭ **長方形**: 通常シーン\n';
+  markdown += '- ┈ **点線の矢印**: 前に通った場面によって出る選択肢\n';
 
   const isStale = !fs.existsSync(outputPath) || fs.readFileSync(outputPath, 'utf-8') !== markdown;
   if (process.argv.includes('--check')) {

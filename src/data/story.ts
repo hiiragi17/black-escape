@@ -1,8 +1,12 @@
 // このファイルは自動生成です。直接編集せず、story/*.yaml を直して npm run story:build を実行してください。
 
-interface Choice {
+export interface Choice {
   text: string;
   next: string;
+  /** この場面を通ってきたときだけ出す */
+  ifPassed?: string;
+  /** この場面を通ってきたときは出さない */
+  unlessPassed?: string;
 }
 
 interface StoryNode {

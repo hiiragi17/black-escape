@@ -13,6 +13,7 @@ import ReactFlow, {
 } from 'reactflow';
 import 'reactflow/dist/style.css';
 import StoryNode from '@/components/StoryNode';
+import type { Choice } from '@/data/story';
 import {
   analyzeStoryData,
   convertToReactFlowElements,
@@ -390,7 +391,7 @@ export default function StoryVisualizerPage() {
                     選択肢 ({selectedNode.data.choices.length}個)
                   </div>
                   <div className="space-y-2">
-                    {selectedNode.data.choices.map((choice: { text: string; next: string }, index: number) => (
+                    {selectedNode.data.choices.map((choice: Choice, index: number) => (
                       <div
                         key={index}
                         className="bg-gray-900 px-3 py-2 rounded text-sm"
@@ -401,6 +402,12 @@ export default function StoryVisualizerPage() {
                         <div className="text-gray-400 text-xs">
                           → {choice.next}
                         </div>
+                        {(choice.ifPassed || choice.unlessPassed) && (
+                          <div className="text-amber-300 text-xs">
+                            {choice.ifPassed && `${choice.ifPassed} を通ったときだけ出る`}
+                            {choice.unlessPassed && `${choice.unlessPassed} を通ると出ない`}
+                          </div>
+                        )}
                       </div>
                     ))}
                   </div>
