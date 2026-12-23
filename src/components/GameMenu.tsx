@@ -12,7 +12,7 @@ export function GameMenu() {
       <button
         type="button"
         onClick={() => dialogRef.current?.showModal()}
-        className="rounded-full border border-white/30 px-3 py-1 text-xs font-medium text-gray-200 hover:bg-white/10"
+        className="min-h-11 min-w-11 whitespace-nowrap rounded-full border border-white/30 px-3 text-xs font-medium text-gray-200 hover:bg-white/10"
       >
         ☰<span className="max-sm:sr-only"> メニュー</span>
       </button>

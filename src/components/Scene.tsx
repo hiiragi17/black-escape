@@ -251,13 +251,13 @@ export default function Scene({ scene, setScene, onRestart, onBack, skipTyping =
             {/* メインテキストボックス */}
             <div className="bg-gradient-to-br from-black/90 via-gray-900/85 to-black/90 border-2 border-gray-300/40 rounded-2xl p-5 sm:p-8 shadow-2xl backdrop-blur-md h-full flex flex-col" onClick={handleCardClick}>
               {/* ヘッダー装飾 */}
-              <div className="flex items-center justify-between h-7 mb-3 sm:mb-5 shrink-0">
+              <div className="flex items-center justify-between h-11 mb-2 sm:mb-3 shrink-0">
                 {onBack && !isEnding ? (
                   <button
                     type="button"
                     onClick={onBack}
                     aria-label="1つ前に戻る"
-                    className="rounded-full border border-white/30 px-3 py-1 text-xs font-medium text-gray-200 hover:bg-white/10"
+                    className="min-h-11 min-w-11 whitespace-nowrap rounded-full border border-white/30 px-3 text-xs font-medium text-gray-200 hover:bg-white/10"
                   >
                     ↩ <span className="max-[359px]:hidden">1つ前に</span>戻る
                   </button>
@@ -273,7 +273,7 @@ export default function Scene({ scene, setScene, onRestart, onBack, skipTyping =
                     <button
                       type="button"
                       onClick={advance}
-                      className="rounded-full border border-white/30 px-3 py-1 text-xs font-medium text-gray-200 hover:bg-white/10"
+                      className="min-h-11 min-w-11 whitespace-nowrap rounded-full border border-white/30 px-3 text-xs font-medium text-gray-200 hover:bg-white/10"
                     >
                       全文を表示 ▶▶
                     </button>

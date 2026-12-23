@@ -68,9 +68,8 @@ test('タイトルへ戻っても、途中経過が残る', async ({ page }) => 
 });
 
 test.describe('文字送り中', () => {
-  test.use({ viewport: { width: 320, height: 568 } });
-
-  test('小さいスマホでも上のボタンが重ならず、メニューの操作で本文が進まない', async ({ page }) => {
+  for (const width of [320, 360]) test(`幅${width}pxでも上のボタンが押しやすく重ならず、メニューの操作で本文が進まない`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 568 });
     await page.addInitScript((path) => {
       localStorage.setItem('textSpeed', 'slow');
       localStorage.setItem('progress', JSON.stringify(path));
@@ -81,7 +80,9 @@ test.describe('文字送り中', () => {
     for (const button of buttons) {
       await expect(button).toBeInViewport({ ratio: 1 });
       const box = (await button.boundingBox())!;
-      expect(box.height).toBeLessThan(32);
+      // 指で押しやすい大きさがあり、文字が折り返していない
+      expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
+      expect(box.height).toBeLessThan(48);
       expect(box.x).toBeGreaterThan(right);
       right = box.x + box.width;
     }
