@@ -18,7 +18,7 @@ labor_inspection:
 
     「働いた時間が分かるものは、ありますか」
 
-    答えられなかった。働いた証拠を残そうなんて、考えたこともなかった。
+    答えられなかった。何時に帰ったかなんて、どこにも残していない。
   choices:
     - text: 一人では心細い。同期と後輩に、組合の話をする
       next: union_member_recruitment
@@ -117,7 +117,7 @@ admit_report:
     - text: 何かされる前に、弁護士を探す
       next: consult_lawyer_first
     - text: 「三人で、組合を作らないか」と言う
-      next: union_member_recruitment
+      next: union_after_report
     - text: ここまでにして、次の会社を探す
       next: job_hunt_start
 

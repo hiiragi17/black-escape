@@ -63,7 +63,7 @@ export const storyData: StoryDataType = {
   },
 
   "refuse_boss_task": {
-    "text": "部長の顔から、笑いが消えた。\n\n「……ふーん。お前、そういうスタンスなんだ」\n\n短く返されただけだったが、空気が凍るのが分かった。\n\n翌週から、部長の態度はあからさまに変わった。\n\n大事な会議には呼ばれない。評価面談では「協調性に欠ける」と書かれる。誰でもできる雑用ばかり押し付けられ、本来の仕事からは外された。同期も、部長を恐れて目を合わせなくなった。\n\n一度、逆らっただけで、これだ。\n\n家に帰ってから、日付と、されたことを手帳に書いた。書いてみると、思っていたより多かった。\n\n最後の行に、残業代110円、と書き足す。\n\nおかしいのは、俺じゃない。文字にすると、それが分かった。",
+    "text": "部長の顔から、笑いが消えた。\n\n「……ふーん。お前、そういうスタンスなんだ」\n\n短く返されただけだったが、空気が凍るのが分かった。\n\n翌週から、部長の態度はあからさまに変わった。\n\n大事な会議には呼ばれない。評価面談では「協調性に欠ける」と書かれる。誰でもできる雑用ばかり押し付けられ、本来の仕事からは外された。同期も、部長を恐れて目を合わせなくなった。\n\n一度、逆らっただけで、これだ。\n\n家に帰ってから、日付と、されたことを手帳に書いた。書いてみると、思っていたより多かった。\n\n最後の行に、明細にあった残業代も書き足す。110円。\n\nおかしいのは、俺じゃない。文字にすると、それが分かった。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": [
@@ -877,7 +877,7 @@ export const storyData: StoryDataType = {
   },
 
   "labor_inspection": {
-    "text": "労働基準監督署の窓口は、思っていたより静かだった。\n\n向かいに座った職員は、給与明細の「残業代 110円」を見て、もう一度見た。\n\n「残業は、月にどのくらいですか」\n\n「平日は20時か23時までで、土曜も出ています。80時間は超えていると思います」\n\n「残業には、2割5分以上の割増賃金が必要です。これは、話を聞かせてもらう必要がありますね」\n\n責められているわけではないのに、泣きそうになった。\n\n「働いた時間が分かるものは、ありますか」\n\n答えられなかった。働いた証拠を残そうなんて、考えたこともなかった。",
+    "text": "労働基準監督署の窓口は、思っていたより静かだった。\n\n向かいに座った職員は、給与明細の「残業代 110円」を見て、もう一度見た。\n\n「残業は、月にどのくらいですか」\n\n「平日は20時か23時までで、土曜も出ています。80時間は超えていると思います」\n\n「残業には、2割5分以上の割増賃金が必要です。これは、話を聞かせてもらう必要がありますね」\n\n責められているわけではないのに、泣きそうになった。\n\n「働いた時間が分かるものは、ありますか」\n\n答えられなかった。何時に帰ったかなんて、どこにも残していない。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
@@ -923,7 +923,7 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/d6.mp3",
     "choices": [
       { "text": "何かされる前に、弁護士を探す", "next": "consult_lawyer_first" },
-      { "text": "「三人で、組合を作らないか」と言う", "next": "union_member_recruitment" },
+      { "text": "「三人で、組合を作らないか」と言う", "next": "union_after_report" },
       { "text": "ここまでにして、次の会社を探す", "next": "job_hunt_start" }
     ]
   },
@@ -999,6 +999,16 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "二人は巻き込まず、まず一人で人事部に聞いてみる", "next": "union_ask_alone" },
+      { "text": "この三人で、日曜に集まる", "next": "union_preparation_meeting" },
+      { "text": "信用できそうな人にも、声をかけておく", "next": "union_nice_replies" }
+    ]
+  },
+
+  "union_after_report": {
+    "text": "「三人で、組合を作らないか」\n\n「部長に名乗った、その日にか」と同期が言った。\n\n「もう、隠すものもないしな」\n\n同期が、吹き出した。\n\n「……まあ、そうだな」\n\n「勿論っすよ」と後輩が言った。「今度は、俺も言います」",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/n43.mp3",
+    "choices": [
       { "text": "この三人で、日曜に集まる", "next": "union_preparation_meeting" },
       { "text": "信用できそうな人にも、声をかけておく", "next": "union_nice_replies" }
     ]
@@ -1111,7 +1121,17 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/d6.mp3",
     "choices": [
       { "text": "何も言い返さず、手帳に今の言葉を書く", "next": "union_member_wavering" },
-      { "text": "「もう一度言ってください」と、机の向こうへ回る", "next": "violent_confrontation" }
+      { "text": "「もう一度言ってください」と、机の向こうへ回る", "next": "union_behind_desk" }
+    ]
+  },
+
+  "union_behind_desk": {
+    "text": "俺は、机の向こうへ回った。人事部長が、初めて書類から目を上げた。\n\n「……何の、ことでしょう」\n\nさっきより、声が小さい。\n\n手が震えていた。怒っているのか、怖いのか、自分でも分からない。",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/d6.mp3",
+    "choices": [
+      { "text": "「あいつに謝れ」と、胸ぐらをつかむ", "next": "violent_confrontation" },
+      { "text": "「今の言葉を、書きます」と、手帳を開く", "next": "union_member_wavering" }
     ]
   },
 
@@ -1147,7 +1167,7 @@ export const storyData: StoryDataType = {
   },
 
   "gather_union_evidence": {
-    "text": "ファミレスの机に、三人の給与明細を並べた。\n\n残業代、110円。110円。110円。\n\n「見事にそろってるな」と同期が言った。それから、長い息を吐いた。\n\n「主任になったら、これを誰かに渡す側になるんだよな」\n\n「俺、断ってきます」と後輩が言った。「一人だけもらっても、使えないっすよ」\n\n次は、働いた時間を証明するものが要る。",
+    "text": "ファミレスの机に、三人の給与明細を並べた。\n\n残業代、110円。110円。110円。\n\n「見事にそろってるな」と同期が言った。それから、長い息を吐いた。\n\n「主任になったら、これを誰かに渡す側になるんだよな」\n\n「俺、断ってきます」と後輩が言った。「一人だけもらっても、使えないっすよ」\n\n次は、働いた時間が分かる記録を、三人分そろえる。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
@@ -1258,8 +1278,29 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/d6.mp3",
     "choices": [
       { "text": "後輩を休ませたい。ここで決める", "next": "weak_union_settlement" },
+      { "text": "「三人で決めたことだ。最後まで聞こう」と続ける", "next": "union_junior_tired" },
+      { "text": "後輩を先に帰して、二人で続ける", "next": "union_two_remain" }
+    ]
+  },
+
+  "union_junior_tired": {
+    "text": "説明は、一時間たっても同じ所を回っていた。\n\n隣で、椅子が鳴った。後輩が、机に手をついている。\n\n「大丈夫っす。三人でって、決めたんで」",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/d6.mp3",
+    "choices": [
+      { "text": "今日はもう止めて、三人で帰る", "next": "union_walkout" },
+      { "text": "「あと少しだから」と、続ける", "next": "union_just_a_little" }
+    ]
+  },
+
+  "union_two_remain": {
+    "text": "「先に帰って、寝ろ。ここは二人でやる」\n\n「でも、三人でって」\n\n「三人で続けるために、今日は帰れ」\n\n後輩が出ていくと、人事部長がペンを置いた。\n\n「お一人、減りましたね」\n\n「寝に行っただけです」と同期が言った。「続き、どうぞ」",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/d6.mp3",
+    "choices": [
       { "text": "「なぜ前と同じ額なのか、説明してください」", "next": "union_junior_hides", "ifPassed": "union_failed_bluff" },
-      { "text": "「なぜ前と同じ額なのか、説明してください」", "next": "company_divide_strategy", "unlessPassed": "union_failed_bluff" }
+      { "text": "「なぜ前と同じ額なのか、説明してください」", "next": "company_divide_strategy", "unlessPassed": "union_failed_bluff" },
+      { "text": "二人では決められない。今日はここまでにする", "next": "union_walkout" }
     ]
   },
 
@@ -1335,11 +1376,11 @@ export const storyData: StoryDataType = {
   },
 
   "union_notebook_line": {
-    "text": "「『あの子は、少し要領が悪いでしょう。来年も、ここにいられるといいですね』」\n\n日付と時刻も読んだ。後輩が、顔を上げた。後輩には、話していない言葉だった。\n\n「将来の相談ですよ」と人事部長が言った。\n\n「相談だったんですか」\n\n聞いたのは、専務だった。人事部長は、答えなかった。",
+    "text": "「『あの子は、少し要領が悪いでしょう。来年も、ここにいられるといいですね』」\n\n日付と時刻も読んだ。後輩が、顔を上げた。後輩には、話していない言葉だった。\n\n「将来の相談ですよ」と人事部長が言った。\n\n「相談だったんですか」\n\n聞いたのは、専務だった。人事部長は、答えなかった。\n\n「……もう、一人では呼ばせません」と、専務が言った。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": [
-      { "text": "「全額の支払いと、後輩を二度と一人で呼ばない約束を」", "next": "negotiation_final_stage" },
+      { "text": "「それも書類に入れてください。未払い分の全額と一緒に」", "next": "negotiation_final_stage" },
       { "text": "「後輩に謝ってください。お金の話は、そのあとです」", "next": "union_bargaining_breakdown" }
     ]
   },
@@ -1359,8 +1400,19 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
+      { "text": "休憩をもらって、弁護士の意見を聞く", "next": "union_safe_answer" },
       { "text": "「三人で考えさせてください」と持ち帰る", "next": "union_way_home" },
       { "text": "「その条件は、受けられません」", "next": "win_overtime_pay" }
+    ]
+  },
+
+  "union_safe_answer": {
+    "text": "「全額です。受けたほうが、安全です」\n\n弁護士は、迷わなかった。\n\n「断れば、裁判になるかもしれません。長くかかります」\n\n正しいことを言っているのは、分かった。この人は、俺たち三人のために来ている。",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/n43.mp3",
+    "choices": [
+      { "text": "「三人のほかの人は、どうなりますか」と聞いて、条件を断る", "next": "win_overtime_pay" },
+      { "text": "「安全なほうで、お願いします」", "next": "small_union_success" }
     ]
   },
 
@@ -1400,7 +1452,7 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n99.mp3",
     "choices": [
       { "text": "20人いれば、会社も無視できない。一日、全員で仕事を止めよう", "next": "union_six_hands" },
-      { "text": "まだ待つ。このまま一人ずつ増やしていく", "next": "management_resistance" }
+      { "text": "まだ待つ。このまま一人ずつ増やしていく", "next": "union_hallway_voice" }
     ]
   },
 
@@ -1409,13 +1461,33 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "全員が残れるほうを選び、今回はやめる", "next": "management_resistance" },
-      { "text": "やると言ってくれた六人で、仕事を止める", "next": "premature_expansion" }
+      { "text": "全員が残れるほうを選び、今回はやめる", "next": "union_hallway_voice" },
+      { "text": "やると言ってくれた六人で、仕事を止める", "next": "union_six_strike" }
+    ]
+  },
+
+  "union_hallway_voice": {
+    "text": "廊下で、部長の声がした。違う部署の部長を、壁ぎわで問い詰めている。\n\n「お前んとこの若いのも、組合に入ったらしいな。誰だよ。名前、言えよ」\n\n通りかかった人が足を止めて、すぐに目をそらしていく。\n\nその部署の組合員が、動けずに立っていた。俺と、目が合った。",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/d6.mp3",
+    "choices": [
+      { "text": "今は騒ぎを大きくしない。あとで、その人に声をかける", "next": "management_resistance" },
+      { "text": "「組合のことなら、委員長の俺に聞いてください」と割って入る", "next": "union_step_in" }
+    ]
+  },
+
+  "union_step_in": {
+    "text": "廊下が、静かになった。\n\n「……お前には、関係ないだろ」\n\n「組合のことなら、関係あります」\n\n通りかかった人たちが、もう目をそらしていなかった。部長は舌打ちをして、煙草を持って出ていった。\n\n次の日、仕事を外されたのは、俺だけだった。",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/d6.mp3",
+    "choices": [
+      { "text": "労働委員会に、組合への嫌がらせだと申し立てる", "next": "company_reform_negotiation" },
+      { "text": "俺だけで済むなら、黙って座っている", "next": "management_resistance" }
     ]
   },
 
   "management_resistance": {
-    "text": "部長が、違う部署の部長を廊下で問い詰めていた。\n\n「お前んとこの若いのも、組合に入ったらしいな。管理できてないんじゃないか？」\n\n次の日から、その部署の組合員だけ、仕事を外された。\n\n「抜けたい」という連絡が、三人から続けて来た。\n\n「すみません。家族がいるので」\n\n責められるわけがない。俺だって、怖くなかった日は一日もない。",
+    "text": "次の週から、違う部署の組合員も、仕事を外された。\n\n「抜けたい」という連絡が、三人から続けて来た。\n\n「すみません。家族がいるので」\n\n責められるわけがない。俺だって、怖くなかった日は一日もない。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": [
@@ -1431,7 +1503,18 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/d6.mp3",
     "choices": [
       { "text": "これ以上は巻き込めない。三人の組合に戻る", "next": "small_union_success" },
-      { "text": "抜けた人のことも、労働委員会に話しに行く", "next": "company_reform_negotiation" }
+      { "text": "抜けた人のことも、労働委員会に話しに行く", "next": "company_reform_negotiation" },
+      { "text": "されたことを、日付と名前を付けて書いてもらう", "next": "union_blank_paper" }
+    ]
+  },
+
+  "union_blank_paper": {
+    "text": "抜けた人に、紙を渡した。されたことを、日付と名前を付けて書いてほしい、と頼んだ。\n\n夕方、紙は白いまま戻ってきた。\n\n「名前を書いたら、今度こそ席がなくなります」\n\n俺たちには、記録が味方だった。この人には、書き残すことが怖いのだ。",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/d6.mp3",
+    "choices": [
+      { "text": "「みんなのためなんです」と、もう一度頼む", "next": "union_internal_conflict" },
+      { "text": "「俺が見たことを、俺の名前で書きます」", "next": "company_reform_negotiation" }
     ]
   },
 
@@ -1508,7 +1591,7 @@ export const storyData: StoryDataType = {
   },
 
   "violent_confrontation": {
-    "text": "「ですから、将来の相談です」\n\n人事部長は、書類から目も上げなかった。\n\n気づいたら、胸ぐらをつかんでいた。湯気の立つ茶が、床にこぼれた。\n\nすぐに手を離した。でも、もう遅かった。\n\n俺は解雇された。組合の委員長が人事部長につかみかかった。その話だけが会社に残り、残業代の話は消えた。\n\n後輩からメッセージが届いた。\n\n「俺のせいで、すみません」\n\n違う、と打った。送る前に、画面が涙で見えなくなった。\n\n【バッドエンド：暴力沙汰で解雇】",
+    "text": "湯気の立つ茶が、床にこぼれた。\n\nすぐに手を離した。でも、もう遅かった。\n\n俺は解雇された。組合の委員長が人事部長につかみかかった。その話だけが会社に残り、残業代の話は消えた。\n\n後輩からメッセージが届いた。\n\n「俺のせいで、すみません」\n\n違う、と打った。送る前に、画面が涙で見えなくなった。\n\n【バッドエンド：暴力沙汰で解雇】",
     "background": "/images/bg/bad_end_office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": []
@@ -1549,6 +1632,13 @@ export const storyData: StoryDataType = {
     "choices": []
   },
 
+  "union_just_a_little": {
+    "text": "後輩は、うなずいた。\n\n20分後、椅子から落ちた。\n\n救急車を呼んだのは、専務だった。\n\n病院の廊下で、同期が言った。\n\n「あいつ、昨日も23時まで残ってたんだぞ。知ってたか」\n\n知っていた。知っていて、あの椅子に座らせていた。\n\n「今日中に」と部長は言う。「あと少しだから」と、俺は言った。どちらも、後輩が断れない言い方だった。\n\n【バッドエンド：あと少しだから】",
+    "background": "/images/bg/bad_end_office.jpg",
+    "bgm": "/bgm/d6.mp3",
+    "choices": []
+  },
+
   "union_verbal_promise": {
     "text": "翌月、一回目が振り込まれた。三人で、残業パンではない夕飯を食べた。\n\nその次の月、明細はまた110円に戻っていた。\n\n「分割のお約束？ 書類は、ありますか」\n\n人事部長は、あの日と同じ笑顔だった。\n\n頭まで下げたのは、俺のほうだった。\n\n【バッドエンド：口約束の分割払い】",
     "background": "/images/bg/bad_end_office.jpg",
@@ -1565,6 +1655,13 @@ export const storyData: StoryDataType = {
 
   "premature_expansion": {
     "text": "「みんなで会社を変えましょう」\n\n呼びかけに、返事はほとんど来なかった。\n\n代わりに、部長が動いた。一人ずつ呼び出して、名前を聞いていく。\n\n「お前も、あいつらの仲間か？」\n\n「違います」\n\n「だよなあ」\n\n入ろうとしていた人たちは、次の日から俺たちを避けるようになった。目が合うと、怯えた顔をする。\n\n怒っていたのは、俺だけではなかったはずだ。ただ、怖いのも、俺だけではなかった。\n\n俺は、それを聞かずに走り出してしまった。\n\n【バッドエンド：拙速な拡大で管理職の反撃】",
+    "background": "/images/bg/bad_end_office.jpg",
+    "bgm": "/bgm/d6.mp3",
+    "choices": []
+  },
+
+  "union_six_strike": {
+    "text": "月曜の朝、六人は席に着かなかった。会社の前に、並んで立った。\n\n窓から、残った組合員がこちらを見ていた。六人分の仕事は、その人たちに回されていた。\n\n「あいつらのせいで、今日は帰れないなあ」\n\n部長は、そう言って席を回ったらしい。\n\n次の週、「抜けたい」という連絡が、続けて来た。\n\n六人とも、間違ったことをしたとは思っていない。ただ、机を見ていた人たちに、どうして黙っているのかを、誰も聞かなかった。\n\n【バッドエンド：六人のストライキ】",
     "background": "/images/bg/bad_end_office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": []
