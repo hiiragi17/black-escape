@@ -4,7 +4,13 @@ import { Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Background } from '@/components/Background';
 import { getEndingConfig } from '@/data/metadata-config';
+import { NEW_GAME_URL, resetProgress, useCanContinue } from '@/lib/progress';
 import Link from 'next/link';
+
+const PRIMARY =
+  'rounded-lg bg-amber-400 px-8 py-4 text-center text-xl font-bold text-slate-950 transition-colors hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300';
+const SECONDARY =
+  'rounded-lg border border-white/40 px-8 py-3 text-center font-semibold transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white';
 
 // シェア経由で来た人へのお知らせ（SearchParamsを使うため分離）
 function SharedEnding() {
@@ -23,6 +29,8 @@ function SharedEnding() {
 }
 
 export default function Home() {
+  const canContinue = useCanContinue();
+
   return (
     <main className="relative flex min-h-dvh flex-col justify-center overflow-hidden">
       <Background src="/images/bg/night_office.jpg" />
@@ -49,17 +57,16 @@ export default function Home() {
           残業、無茶振り、パワハラ。あなたの選択で結末が変わるノベルゲームです。
         </p>
 
-        <nav className="mt-10 flex max-w-xs flex-col gap-3">
-          <Link
-            href="/novel"
-            className="rounded-lg bg-amber-400 px-8 py-4 text-center text-xl font-bold text-slate-950 transition-colors hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300"
-          >
-            ゲームスタート
+        <nav className="mt-6 flex sm:mt-10 max-w-xs flex-col gap-3">
+          {canContinue && (
+            <Link href="/novel" className={PRIMARY}>
+              つづきから
+            </Link>
+          )}
+          <Link href={NEW_GAME_URL} onClick={resetProgress} className={canContinue ? SECONDARY : PRIMARY}>
+            {canContinue ? 'はじめから' : 'ゲームスタート'}
           </Link>
-          <Link
-            href="/settings"
-            className="rounded-lg border border-white/40 px-8 py-3 text-center font-semibold transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-          >
+          <Link href="/settings" className={SECONDARY}>
             設定
           </Link>
           {/* 開発環境のみ表示 */}
