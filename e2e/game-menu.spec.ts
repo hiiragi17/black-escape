@@ -40,6 +40,27 @@ test('音量とオン・オフが、鳴っている曲にすぐ反映される',
   await expect.poll(() => playingVolumes(page)).toEqual([]);
 });
 
+test('文字速度が、流れている本文に続きから反映される', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('textSpeed', 'slow'));
+  await page.goto('/novel');
+  const body = page.locator('main p').first();
+  await expect(body).toContainText('ここは片田舎');
+  await openMenu(page);
+  const before = (await body.innerText()).trim().length;
+  await menu(page).getByRole('radio', { name: 'はやい' }).check();
+  // 最初から流し直さない
+  expect((await body.innerText()).trim().length).toBeGreaterThanOrEqual(before);
+  await menu(page).getByRole('radio', { name: '一括表示' }).check();
+  await expect.poll(async () => (await body.innerText()).trim(), { timeout: 1000 }).toBe(start.text);
+
+  // 選択肢が出た後に変えても、選択肢は消えない
+  const choice = page.getByRole('button', { name: firstChoice.text, includeHidden: true });
+  await expect(choice).toBeVisible();
+  await menu(page).getByRole('radio', { name: 'ゆっくり' }).check();
+  expect((await body.innerText()).trim()).toBe(start.text);
+  await expect(choice).toBeVisible();
+});
+
 test('閉じると、続きから遊べる', async ({ page }) => {
   await page.goto('/novel');
   await expect(page.getByRole('button', { name: firstChoice.text })).toBeVisible({ timeout: 15000 });

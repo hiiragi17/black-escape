@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { useRef } from 'react';
 import { BgmControls } from '@/components/BgmControls';
+import { TextSpeedField } from '@/components/TextSpeedField';
 
 /** ゲーム中のメニュー。開いている間、うしろの画面は操作できない */
 export function GameMenu() {
@@ -31,6 +32,7 @@ export function GameMenu() {
           <div>
             <BgmControls />
           </div>
+          <TextSpeedField legendClassName="mb-2 font-semibold" />
           <div className="space-y-3 text-center font-semibold">
             <button
               type="button"

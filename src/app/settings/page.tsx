@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { Background } from '@/components/Background';
 import { BgmControls } from '@/components/BgmControls';
-import { TEXT_SPEEDS, setTextSpeed, useTextSpeed } from '@/lib/textSpeed';
+import { TextSpeedField } from '@/components/TextSpeedField';
 
 const FOCUS = 'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300';
 const HEADING = 'mb-4 border-b border-white/20 pb-2 text-xl font-bold';
@@ -22,8 +22,6 @@ function CreditLink({ href, children }: { href: string; children: React.ReactNod
 }
 
 export default function SettingsPage() {
-  const textSpeed = useTextSpeed();
-
   return (
     <main className="relative min-h-dvh overflow-hidden">
       <Background src="/images/bg/night_office.jpg" />
@@ -41,27 +39,7 @@ export default function SettingsPage() {
             <BgmControls />
           </section>
 
-          <fieldset>
-            <legend className={`${HEADING} w-full`}>文字速度</legend>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-              {TEXT_SPEEDS.map(({ id, label }) => (
-                <label
-                  key={id}
-                  className="flex cursor-pointer items-center gap-2 rounded-lg border border-white/30 px-3 py-3 has-checked:border-amber-400 has-checked:bg-amber-400/15 has-focus-visible:outline-2 has-focus-visible:outline-amber-300"
-                >
-                  <input
-                    type="radio"
-                    name="textSpeed"
-                    value={id}
-                    checked={textSpeed === id}
-                    onChange={() => setTextSpeed(id)}
-                    className="accent-amber-400"
-                  />
-                  {label}
-                </label>
-              ))}
-            </div>
-          </fieldset>
+          <TextSpeedField legendClassName={`${HEADING} w-full`} />
 
           <section className="leading-relaxed text-gray-300">
             <h2 className={`${HEADING} text-white`}>クレジット</h2>
