@@ -23,7 +23,7 @@ export function BgmControls() {
           }`}
         >
           <span
-            className={`h-6 w-6 rounded-full transition-transform ${
+            className={`h-6 w-6 rounded-full transition-transform motion-reduce:transition-none ${
               settings.bgmEnabled ? 'translate-x-7 bg-slate-950' : 'translate-x-1 bg-white/70'
             }`}
           />
