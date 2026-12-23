@@ -66,7 +66,7 @@ job_hunt_in_secret:
   choices:
     - text: 隣に座って、後輩の話を聞く
       next: junior_confession
-    - text: 今は自分のことに集中し、本命の一社に絞る
+    - text: 「遅れるなよ」とだけ言って、本命の一社に絞る
       next: first_interview
     - text: 眠る時間を削って、応募の数を増やす
       next: job_hunt_sleepless
@@ -123,7 +123,7 @@ job_own_terms:
 
     三つ目が、なかなか出てこなかった。駅を二つ過ぎてから、書いた。
 
-    倒れた人を、笑わないこと。
+    人を、笑わないこと。
   choices:
     - text: この三つを持って、別の会社の面接に行く
       next: first_interview
@@ -316,7 +316,7 @@ raise_own_terms:
   title: 書いていない言葉
   scene: office_tense
   text: |
-    休みの日は、休めること。残業した分は、払われること。倒れた人を、笑わないこと。
+    休みの日は、休めること。残業した分は、払われること。人を、笑わないこと。
 
     主任という言葉は、どこにも書かなかった。
 
@@ -782,7 +782,7 @@ walk_home_together:
   choices:
     - text: 「お互い頑張ろうな」
       next: parting_and_cry_then_jobhunt
-    - text: 「急がなくていい。俺が落ち着いたら、また一緒に探そう」
+    - text: 「わかった。先に行ってる」と、歩き出す
       next: left_junior_behind
 
 resignation_dragged:

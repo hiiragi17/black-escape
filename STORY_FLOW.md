@@ -355,7 +355,7 @@ graph TD
   paid_leave_request -->|"「……やっぱり、いいです」"| job_hunt_in_secret
   paid_leave_request -->|"「面接に行くんです」と、正直に..."| boss_finds_out
   job_hunt_in_secret -->|"隣に座って、後輩の話を聞く"| junior_confession
-  job_hunt_in_secret -->|"今は自分のことに集中し、本命の..."| first_interview
+  job_hunt_in_secret -->|"「遅れるなよ」とだけ言って、本..."| first_interview
   job_hunt_in_secret -->|"眠る時間を削って、応募の数を増..."| job_hunt_sleepless
   job_hunt_sleepless -->|"今夜は寝て、この一社だけ、明日..."| first_interview
   job_hunt_sleepless -->|"悪いのは宛名だけだ。今夜のうち..."| job_search_burnout
@@ -424,7 +424,7 @@ graph TD
   junior_next_day -->|"「今度は、休むんじゃなくて、辞..."| parting_and_cry_then_jobhunt
   junior_next_day -->|"「体だけは、気をつけろよ」"| left_junior_behind
   walk_home_together -->|"「お互い頑張ろうな」"| parting_and_cry_then_jobhunt
-  walk_home_together -->|"「急がなくていい。俺が落ち着い..."| left_junior_behind
+  walk_home_together -->|"「わかった。先に行ってる」と、..."| left_junior_behind
   consult_lawyer_first -->|"時間をかけて、労働問題に詳しい..."| research_lawyers
   consult_lawyer_first -->|"今の自分に払える、いちばん安い..."| incompetent_lawyer
   consult_lawyer_first -->|"知り合いが薦めてくれた弁護士に..."| lawyer_initial_consultation_bad

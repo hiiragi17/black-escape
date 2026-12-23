@@ -130,7 +130,7 @@ export const storyData: StoryDataType = {
   },
 
   "work_with_junior": {
-    "text": "「できました……」\n\n結局0時前までかかって、部長に資料を提出する。\n\n「おお、やるじゃないか」\n\n部長が褒めるが、全く嬉しくない。残っているのは、もう俺と後輩だけだ。\n\nやっと終わった。これで帰れる。終電に間に合うかな……。そう考えていた時、驚くような言葉が部長から飛び出た。\n\n「よし。明日休みだし飲み行くか」\n\n……はっ？",
+    "text": "「できました……」\n\n結局0時前までかかって、部長に資料を提出する。\n\n「おお、やるじゃないか」\n\n部長が褒めるが、全く嬉しくない。残っているのは、もう俺と後輩だけだ。\n\nやっと終わった。これで帰れる。終電に間に合うかな……。そう考えていた時、驚くような言葉が部長から飛び出た。\n\n「よし。飲み行くか」\n\n……はっ？",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
@@ -449,7 +449,7 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/d6.mp3",
     "choices": [
       { "text": "隣に座って、後輩の話を聞く", "next": "junior_confession" },
-      { "text": "今は自分のことに集中し、本命の一社に絞る", "next": "first_interview" },
+      { "text": "「遅れるなよ」とだけ言って、本命の一社に絞る", "next": "first_interview" },
       { "text": "眠る時間を削って、応募の数を増やす", "next": "job_hunt_sleepless" }
     ]
   },
@@ -475,7 +475,7 @@ export const storyData: StoryDataType = {
   },
 
   "job_own_terms": {
-    "text": "もらった求人票の裏に、書いてみた。\n\n休みの日は、休めること。\n\n残業した分は、払われること。\n\n三つ目が、なかなか出てこなかった。駅を二つ過ぎてから、書いた。\n\n倒れた人を、笑わないこと。",
+    "text": "もらった求人票の裏に、書いてみた。\n\n休みの日は、休めること。\n\n残業した分は、払われること。\n\n三つ目が、なかなか出てこなかった。駅を二つ過ぎてから、書いた。\n\n人を、笑わないこと。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
@@ -576,7 +576,7 @@ export const storyData: StoryDataType = {
   },
 
   "raise_own_terms": {
-    "text": "休みの日は、休めること。残業した分は、払われること。倒れた人を、笑わないこと。\n\n主任という言葉は、どこにも書かなかった。\n\n「で、どうすんだよ」と部長が言った。胸のポケットで、煙草の箱がふくらんでいる。",
+    "text": "休みの日は、休めること。残業した分は、払われること。人を、笑わないこと。\n\n主任という言葉は、どこにも書かなかった。\n\n「で、どうすんだよ」と部長が言った。胸のポケットで、煙草の箱がふくらんでいる。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": [
@@ -779,7 +779,7 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "「お互い頑張ろうな」", "next": "parting_and_cry_then_jobhunt" },
-      { "text": "「急がなくていい。俺が落ち着いたら、また一緒に探そう」", "next": "left_junior_behind" }
+      { "text": "「わかった。先に行ってる」と、歩き出す", "next": "left_junior_behind" }
     ]
   },
 
@@ -805,7 +805,7 @@ export const storyData: StoryDataType = {
   },
 
   "consult_lawyer_first": {
-    "text": "弁護士に頼む。言葉にすると、急に大ごとに思えた。\n\n検索すると、事務所の名前がいくつも並んだ。初回無料。即日解決。どこも頼もしく見えて、どこも同じに見える。\n\n費用の欄で指が止まる。残業代110円の会社で働く人間に、払える額なのだろうか。\n\n迷っている間にも、毎日は続く。早く誰かに預けて、楽になりたかった。",
+    "text": "弁護士に頼む。言葉にすると、急に大ごとに思えた。\n\n検索すると、事務所の名前がいくつも並んだ。初回無料。即日解決。どこも頼もしく見えて、どこも同じに見える。\n\n費用の欄で指が止まる。残業代もろくに出ない会社で働く人間に、払える額なのだろうか。\n\n迷っている間にも、毎日は続く。早く誰かに預けて、楽になりたかった。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
