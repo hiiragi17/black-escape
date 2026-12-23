@@ -5,8 +5,8 @@
 
 ## ストーリー統計
 
-- **総シーン数**: 192
-- **到達可能シーン数**: 192
+- **総シーン数**: 197
+- **到達可能シーン数**: 197
 - **到達不可能シーン数**: 0
 - **総エンディング数**: 45
   - グッドエンド: 3 (到達可能: 3)
@@ -114,6 +114,7 @@ graph TD
   job_hunt_start{"職務経歴書の画面を開いて、手が止まった。"}
   paid_leave_request{"「有休？ 理由は」  「私用です」  「"}
   job_hunt_in_secret{"23時に会社を出て、帰ってから書類を書く"}
+  junior_left_on_platform{"扉が閉まった。窓の外で、後輩はまだ座って"}
   job_hunt_sleepless{"4時に送って、6時半に起きる。一週間で、"}
   agent_meeting{"エージェントの担当者は、よく笑う人だった"}
   job_own_terms{"もらった求人票の裏に、書いてみた。  休"}
@@ -137,14 +138,18 @@ graph TD
   covered_for_junior{"後輩を送り出し、自分の面接は、次の日の昼"}
   resignation_day{"「なんだこれは」  部長は、退職届に触ろ"}
   resign_phone_threat{"「次の会社、どこだよ。電話して、よーく話"}
+  boss_called_company{"夕方、次の会社から着信があった。廊下に出"}
+  boss_long_call{"部長の手が、煙草の箱の上で止まった。  "}
+  resign_phone_notebook{"「何書いてんだ」  「今、言われたことで"}
   resign_call_first{"「前の会社から、電話があるかもしれません"}
   colleague_recording{"「それ、前にも聞きましたよ」  同期が、"}
   colleague_stays{"「二人とも抜けたら、あいつはどうすんだよ"}
-  resign_one_more_month{"「さすが、先輩だなあ」  部長は、初めて"}
+  resign_one_more_month{"部長は、初めて退職届を手に取った。「日付"}
   job_search_burnout["もう、おかしいと思わない"]
   another_black_company["窓の明かりの、内側"]
   promised_raise["守るために残った席で"]
   walk_home_last_day{"最後の日。後輩と一緒に、歩いて帰った。 "}
+  platform_apology{"後輩は、しばらく黙っていた。  「六本で"}
   junior_next_day{"「はい。昼まで寝ました」  後輩は、少し"}
   walk_home_together{"最後の日。後輩と一緒に、歩いて帰った。 "}
   junior_still_standing{"少し歩いて、振り返った。  後輩は、まだ"}
@@ -356,8 +361,10 @@ graph TD
   paid_leave_request -->|"「……やっぱり、いいです」"| job_hunt_in_secret
   paid_leave_request -->|"「面接に行くんです」と、正直に..."| boss_finds_out
   job_hunt_in_secret -->|"隣に座って、後輩の話を聞く"| junior_confession
-  job_hunt_in_secret -->|"「遅れるなよ」とだけ言って、本..."| first_interview
+  job_hunt_in_secret -->|"「遅れるなよ」とだけ言って、本..."| junior_left_on_platform
   job_hunt_in_secret -->|"眠る時間を削って、応募の数を増..."| job_hunt_sleepless
+  junior_left_on_platform -->|"昼休みに、後輩へ求人票を見せる"| job_hunt_together
+  junior_left_on_platform -->|"黙って、自分の画面に目を戻す"| first_interview
   job_hunt_sleepless -->|"今夜は寝て、この一社だけ、明日..."| first_interview
   job_hunt_sleepless -->|"悪いのは宛名だけだ。今夜のうち..."| job_search_burnout
   agent_meeting -->|"その会社に応募してもらう"| quick_offer
@@ -401,27 +408,40 @@ graph TD
   job_hunt_together -->|"「二人とも、面接があります」と..."| stand_up_together
   stand_up_together -->|"自分も鞄を持ち、面接に向かう"| first_interview
   stand_up_together -->|"後輩だけを行かせて、自分は残る"| covered_for_junior
-  covered_for_junior -->|"束をそのままにして、面接へ向か..."| interview_honest
+  covered_for_junior -->|"束をそのままにして、面接へ向か..."| first_interview
   covered_for_junior -->|"これだけ終わらせてから、と椅子..."| health_breakdown
   resignation_day -->|"退職届を机に置き、最後の日まで..."| resign_phone_threat
-  resignation_day -->|"「ひと月だけなら」と、辞める日..."| resign_one_more_month
-  resign_phone_threat -.->|"「言いません」とだけ答えて、仕..."| walk_home_together
-  resign_phone_threat -.->|"「言いません」とだけ答えて、仕..."| walk_home_last_day
+  resignation_day -->|"ひと月あれば、後輩に全部教えら..."| resign_one_more_month
+  resign_phone_threat -->|"「言いません」とだけ答えて、仕..."| boss_called_company
   resign_phone_threat -->|"廊下に出て、次の会社に自分から..."| resign_call_first
+  resign_phone_threat -.->|"手帳を開いて、今の言葉を書く"| resign_phone_notebook
   resign_phone_threat -.->|"同期が、自分の携帯を机に置く"| colleague_recording
+  boss_called_company -.->|"席に戻って、最後の日まで働く"| walk_home_together
+  boss_called_company -.->|"席に戻って、最後の日まで働く"| walk_home_last_day
+  boss_called_company -->|"部長に「えらく長い電話でしたね..."| boss_long_call
+  boss_long_call -.->|"最後の日まで働く"| walk_home_together
+  boss_long_call -.->|"最後の日まで働く"| walk_home_last_day
+  boss_long_call -->|"同期に「お前も、一緒に辞めない..."| colleague_stays
+  resign_phone_notebook -.->|"「冗談も、書いておきます」"| walk_home_together
+  resign_phone_notebook -.->|"「冗談も、書いておきます」"| walk_home_last_day
+  resign_phone_notebook -->|"手帳を閉じて、同期に「お前も、..."| colleague_stays
   resign_call_first -.->|"礼を言って、最後の日まで働く"| walk_home_together
   resign_call_first -.->|"礼を言って、最後の日まで働く"| walk_home_last_day
-  resign_call_first -->|"「引き継ぎがあるので、入社をひ..."| resign_one_more_month
+  resign_call_first -->|"電話を切って、同期に「お前も、..."| colleague_stays
   colleague_recording -->|"「ありがとう」と言って、最後の..."| walk_home_last_day
   colleague_recording -->|"「お前も、一緒に辞めないか」"| colleague_stays
-  colleague_stays -->|"「あいつのこと、頼む」"| walk_home_last_day
-  colleague_stays -->|"「やっぱり、ひと月だけ延ばすよ..."| resign_one_more_month
+  colleague_stays -.->|"「あいつのこと、頼む」"| walk_home_together
+  colleague_stays -.->|"「あいつのこと、頼む」"| walk_home_last_day
+  colleague_stays -->|"「あいつに教える時間だけ、もら..."| resign_one_more_month
   resign_one_more_month -.->|"「今日で、最後です」"| walk_home_together
   resign_one_more_month -.->|"「今日で、最後です」"| walk_home_last_day
-  resign_one_more_month -->|"「後任が決まるまでなら」"| resignation_dragged
+  resign_one_more_month -->|"「来月の締めまでなら」"| resignation_dragged
   walk_home_last_day -->|"「お互い頑張ろうな」"| parting_and_cry_then_jobhunt
   walk_home_last_day -->|"「元気でな」と手を振って、先に..."| junior_still_standing
   walk_home_last_day -.->|"「あの朝、眠れたか」と聞く"| junior_next_day
+  walk_home_last_day -.->|"「あの朝、置いていって悪かった..."| platform_apology
+  platform_apology -->|"「次に乗れない朝は、電話しろ」"| parting_and_cry_then_jobhunt
+  platform_apology -->|"「そうか。なら、よかった」"| junior_still_standing
   junior_next_day -->|"「今度は、休むんじゃなくて、辞..."| parting_and_cry_then_jobhunt
   junior_next_day -->|"「体だけは、気をつけろよ」"| junior_still_standing
   walk_home_together -->|"「お互い頑張ろうな」"| parting_and_cry_then_jobhunt
