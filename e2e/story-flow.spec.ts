@@ -1,9 +1,13 @@
 import { test, expect } from '@playwright/test';
+import { storyData } from '../src/data/story';
 
 /**
  * ストーリーフローのE2Eテスト
  * 全てのストーリーが破綻なく続いているかを確認します
  */
+
+const start = storyData['start'];
+const firstLine = (id: string) => storyData[id].text.split('\n')[0];
 
 test.describe('ブラック企業からの脱出 - ストーリーフロー', () => {
 
@@ -48,7 +52,7 @@ test.describe('ブラック企業からの脱出 - ストーリーフロー', ()
     await expect(page.getByText(/ここは片田舎のとある会社/)).toBeVisible({ timeout: 10000 });
 
     // 選択肢が表示されることを確認
-    await expect(page.getByRole('button', { name: /そろそろ転職/ })).toBeVisible({ timeout: 15000 });
+    await expect(page.getByRole('button', { name: start.choices[0].text })).toBeVisible({ timeout: 15000 });
   });
 
   test('選択肢ボタンをクリックして次のシーンに進める', async ({ page }) => {
@@ -60,14 +64,14 @@ test.describe('ブラック企業からの脱出 - ストーリーフロー', ()
     await expect(page.getByText(/ここは片田舎のとある会社/)).toBeVisible({ timeout: 10000 });
 
     // 最初の選択肢ボタンが表示されるまで待機（タイピングアニメーション完了を待つ）
-    const firstChoice = page.getByRole('button', { name: /そろそろ転職/ });
+    const firstChoice = page.getByRole('button', { name: start.choices[0].text });
     await expect(firstChoice).toBeVisible({ timeout: 15000 });
 
     // 選択肢をクリック
     await firstChoice.click();
 
     // 次のシーンのテキストが表示されることを確認
-    await expect(page.getByText(/このところずっと脳内にちらついていた/)).toBeVisible({ timeout: 10000 });
+    await expect(page.getByText(firstLine(start.choices[0].next))).toBeVisible({ timeout: 10000 });
   });
 
   test('複数の選択肢が表示される', async ({ page }) => {
@@ -79,9 +83,9 @@ test.describe('ブラック企業からの脱出 - ストーリーフロー', ()
     await expect(page.getByText(/ここは片田舎のとある会社/)).toBeVisible({ timeout: 10000 });
 
     // 複数の選択肢が表示されることを確認（3つの選択肢）
-    await expect(page.getByRole('button', { name: /そろそろ転職/ })).toBeVisible({ timeout: 15000 });
-    await expect(page.getByRole('button', { name: /転職活動面倒/ })).toBeVisible();
-    await expect(page.getByRole('button', { name: /労働組合/ })).toBeVisible();
+    await expect(page.getByRole('button', { name: start.choices[0].text })).toBeVisible({ timeout: 15000 });
+    await expect(page.getByRole('button', { name: start.choices[1].text })).toBeVisible();
+    await expect(page.getByRole('button', { name: start.choices[2].text })).toBeVisible();
   });
 
   test('選択肢ラベルが正しく表示される', async ({ page }) => {
@@ -115,6 +119,6 @@ test.describe('ブラック企業からの脱出 - ストーリーフロー', ()
 
     // テキストが表示されたことを確認（部分一致）
     await expect(page.getByText(/ここは片田舎のとある会社/)).toBeVisible();
-    await expect(page.getByText(/給料は安く、残業時間は多い/)).toBeVisible();
+    await expect(page.getByText(start.text.split('\n').pop()!)).toBeVisible();
   });
 });

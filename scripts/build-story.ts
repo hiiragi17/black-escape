@@ -177,7 +177,7 @@ function loadScenes(): Map<string, Scene> {
         errors.push(`${where}: scene と text、それに choices か ending が必要です`);
         continue;
       }
-      checkKeys(where, value, ['scene', 'text', 'choices', 'ending']);
+      checkKeys(where, value, ['title', 'scene', 'text', 'choices', 'ending']);
 
       const preset = presets.get(String(value.scene));
       if (!preset) {
@@ -189,6 +189,9 @@ function loadScenes(): Map<string, Scene> {
       if (hasChoices === hasEnding) {
         errors.push(`${where}: choices（選択肢）か ending（エンディング）のどちらか1つが必要です`);
       }
+      // 見出しは台本（npm run story:script）で使う。エンディングはエンド名が見出しになる
+      if (hasChoices && !isText(value.title)) errors.push(`${where}: title（場面の見出し）が必要です`);
+      if (hasEnding && value.title !== undefined) errors.push(`${where}: エンディングに title は要りません`);
       const ending = hasEnding ? loadEnding(where, value.ending) : undefined;
 
       const choices: Choice[] = [];

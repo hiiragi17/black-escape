@@ -40,7 +40,9 @@ test('選択肢が出る位置を連打しても選択肢は押されない', as
   // 先に選択肢の位置を調べてから、読み直して同じ位置を連打する
   await expect(body(page)).toContainText('ここは');
   await page.keyboard.press('Enter');
-  const box = (await page.getByRole('button', { name: start.choices[1].text }).boundingBox())!;
+  const choice = page.getByRole('button', { name: start.choices[1].text });
+  await choice.scrollIntoViewIfNeeded();
+  const box = (await choice.boundingBox())!;
   await page.reload();
   await expect(body(page)).toContainText('ここは');
   await page.mouse.dblclick(box.x + box.width / 2, box.y + box.height / 2, { delay: 50 });
@@ -57,9 +59,11 @@ test('スマホ幅で飛ばしても、読んでいた行が画面に残る', as
   // まだ読んでいない冒頭が見えたままで、続きがあることが分かる
   expect(await page.getByTestId('scene-scroller').evaluate((el) => el.scrollTop)).toBeLessThan(10);
   await expect(page.getByRole('button', { name: '続きを見る' })).toBeVisible();
-  // もう一度押すと続きへ進む
-  await page.keyboard.press('Enter');
-  await expect(page.getByRole('button', { name: start.choices.at(-1)!.text })).toBeInViewport({ ratio: 1 });
+  // 押すたびに1画面分ずつ続きへ進み、最後の選択肢まで届く
+  await expect(async () => {
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('button', { name: start.choices.at(-1)!.text })).toBeInViewport({ ratio: 1, timeout: 300 });
+  }).toPass({ timeout: 5000 });
 });
 
 test('設定した文字速度が保存され、ゲームに反映される', async ({ page }) => {

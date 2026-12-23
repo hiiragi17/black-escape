@@ -94,10 +94,15 @@ test.describe('ルート接続性の静的検証', () => {
 // 物語上の矛盾がない（許可済み）合流エッジ。新たな逆行が増えたら
 // このテストが失敗するので、その都度本文の整合性を確認すること。
 const ALLOWED_REGRESSIONS = new Set<string>([
-  'lawyer_low_settlement_accept->continue_improved_company', // 和解後「改善された会社に残る」＝整合的
-  'taxi_home->procrastinate',                               // 「このまま我慢し続ける」＝現状維持で年月が経過
-  'refuse_boss_task->research_union',                       // 上司を拒否→組合を検討（前進）
-  'refuse_boss_task->labor_inspection',                    // 上司を拒否→労基署へ（前進）
+  'taxi_home->procrastinate',                               // 「考えるのをやめて」＝現状維持
+  'joint_job_hunting->procrastinate',                       // 「また今度にする」＝現状維持
+  'work_with_junior->refuse_boss_task',                     // 飲み会を断る→部長の報復が始まる（前進）
+  'attend_drinking_with_boss->refuse_boss_task',            // 反論する→部長の報復が始まる（前進）
+  'tell_junior_the_truth->job_hunt_together',               // 「一緒に転職活動」→二人で転職活動（前進）
+  'tell_junior_to_quit->job_hunt_together',                 // 「俺も辞める」→二人で転職活動（前進）
+  'tell_junior_the_truth->labor_inspection',                // 「二人で労基に」→労基署へ（前進）
+  'admit_report->job_hunt_start',                           // 申告したと名乗った後、次の会社を探す（前進）
+  'continue_improved_company->job_hunt_start',              // 良くなったはずの会社が元に戻り、転職を決める（前進）
 ]);
 
 test.describe('物語整合性リント', () => {
