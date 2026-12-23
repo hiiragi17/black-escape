@@ -1,6 +1,7 @@
 # 弁護士ルート
 
 consult_lawyer_first:
+  title: 弁護士を探す
   scene: office
   text: |
     弁護士に頼む。言葉にすると、急に大ごとに思えた。
@@ -19,6 +20,7 @@ consult_lawyer_first:
       next: lawyer_initial_consultation_bad
 
 research_lawyers:
+  title: 専門の弁護士を調べる
   scene: office
   text: |
     労働問題専門の弁護士事務所を慎重にリサーチした。
@@ -39,6 +41,7 @@ research_lawyers:
       next: incompetent_lawyer
 
 lawyer_initial_consultation:
+  title: 初回の相談
   scene: office
   text: |
     弁護士事務所を訪れた。落ち着いた雰囲気のオフィス。弁護士は40代くらいの女性だ。
@@ -63,6 +66,7 @@ lawyer_initial_consultation:
       next: lawyer_initial_consultation_bad
 
 evidence_collection_phase:
+  title: 証拠集めの期間
   scene: office
   text: |
     弁護士「まずは徹底的に証拠を集めましょう。これが勝負の鍵です」
@@ -85,6 +89,7 @@ evidence_collection_phase:
       next: quick_low_settlement
 
 lawyer_strategy_meeting:
+  title: 作戦会議
   scene: office
   text: |
     1ヶ月後、十分な証拠を集めて再び弁護士事務所へ。
@@ -103,6 +108,7 @@ lawyer_strategy_meeting:
       next: lawyer_individual_negotiation
 
 lawyer_strategy_meeting_rushed:
+  title: 急いだ作戦会議
   scene: office
   text: |
     2週間で集めた証拠を弁護士に見せた。
@@ -121,6 +127,7 @@ lawyer_strategy_meeting_rushed:
       next: gather_more_evidence
 
 lawyer_group_negotiation:
+  title: 団体交渉を頼む
   scene: office
   text: |
     弁護士に団体交渉を依頼することにした。
@@ -140,6 +147,7 @@ lawyer_group_negotiation:
       next: lawyer_listen_first
 
 lawyer_individual_negotiation:
+  title: 会社に請求書を送る
   scene: office
   text: |
     弁護士「会社に内容証明郵便で、未払い残業代全額の請求書を送りました」
@@ -158,6 +166,7 @@ lawyer_individual_negotiation:
       next: quick_low_settlement
 
 company_initial_response:
+  title: 正式な交渉が始まる
   scene: office
   text: |
     弁護士を交えた正式な交渉が始まった。
@@ -174,6 +183,7 @@ company_initial_response:
       next: quick_low_settlement
 
 labor_tribunal:
+  title: 労働審判
   scene: office_tense
   text: |
     会社が和解額を渋り、交渉は平行線をたどった。
@@ -195,6 +205,7 @@ labor_tribunal:
       next: quick_low_settlement
 
 negotiation_pressure_tactics:
+  title: 会社の圧力
   scene: office_tense
   text: |
     交渉が進む中、会社側が圧力をかけてきた。
@@ -213,6 +224,7 @@ negotiation_pressure_tactics:
       next: lawyer_negotiation_breakdown
 
 settlement_amount_negotiation:
+  title: 和解額の交渉
   scene: office
   text: |
     脅迫を記録したことで、会社側の態度が軟化した。
@@ -233,6 +245,7 @@ settlement_amount_negotiation:
       next: lawyer_negotiation_breakdown
 
 company_counteroffer:
+  title: 会社の提案
   scene: office
   text: |
     弁護士「この金額で合意しましょう。これ以上は時間がかかるだけです」
@@ -251,6 +264,7 @@ company_counteroffer:
       next: lawyer_negotiation_breakdown
 
 settlement_agreement_review:
+  title: 契約書の確認
   scene: office
   text: |
     和解契約書が届いた。
@@ -265,6 +279,7 @@ settlement_agreement_review:
       next: unfair_contract_terms
 
 lawyer_demanding_negotiation:
+  title: 全面改善を求める
   scene: office
   text: |
     強気で全面的な改善を要求することにした。
@@ -283,6 +298,7 @@ lawyer_demanding_negotiation:
       next: lawyer_push_further
 
 lawyer_gradual_plan:
+  title: 段階的な改善案
   scene: office
   text: |
     段階的改善案を提示することにした。
@@ -299,6 +315,7 @@ lawyer_gradual_plan:
       next: lawyer_set_deadlines
 
 lawyer_listen_first:
+  title: 会社の提案を聞く
   scene: office
   text: |
     会社の最初の提案を聞くことにした。
@@ -319,6 +336,7 @@ lawyer_listen_first:
       next: assert_own_demands
 
 lawyer_demand_full_amount:
+  title: 全額請求を貫く
   scene: office
   text: |
     全額請求を貫くことにした。
@@ -337,6 +355,7 @@ lawyer_demand_full_amount:
       next: lawyer_negotiation_breakdown
 
 lawyer_litigation_threat:
+  title: 裁判も辞さない
   scene: office
   text: |
     裁判を辞さない姿勢を見せて交渉することにした。
@@ -355,6 +374,7 @@ lawyer_litigation_threat:
       next: lawyer_demand_full_amount
 
 lawyer_accept_compromise:
+  title: 妥協案を軸にする
   scene: office
   text: |
     会社の妥協案を軸に進めることにした。
@@ -373,6 +393,7 @@ lawyer_accept_compromise:
       next: continue_improved_company
 
 lawyer_push_further:
+  title: さらに厳しい条件
   scene: office
   text: |
     さらに厳しい条件を要求することにした。
@@ -389,6 +410,7 @@ lawyer_push_further:
       next: lawyer_litigation_threat
 
 lawyer_gradual_success:
+  title: 段階的に変わる
   scene: office_hope
   text: |
     段階的改善を受け入れることにした。
@@ -407,6 +429,7 @@ lawyer_gradual_success:
       next: monitor_company_improvement
 
 lawyer_set_deadlines:
+  title: 期限を決める
   scene: office
   text: |
     各段階の期限を明記させることにした。
@@ -425,6 +448,7 @@ lawyer_set_deadlines:
       next: first_interview
 
 follow_lawyer_advice:
+  title: 弁護士の指示に従う
   scene: office
   text: |
     弁護士の指示で交渉を進めることにした。
@@ -441,6 +465,7 @@ follow_lawyer_advice:
       next: continue_improved_company
 
 assert_own_demands:
+  title: 自分の主張を押す
   scene: office
   text: |
     自分の主張を強く出すことにした。
@@ -459,6 +484,7 @@ assert_own_demands:
       next: lawyer_negotiation_breakdown
 
 lawyer_additional_claim:
+  title: 慰謝料も請求する
   scene: office
   text: |
     是正勧告だけでは終わらせない。正式に弁護士を雇い、未払い残業代に加えて、報復人事やパワハラへの慰謝料も含めた追加請求をすることにした。
@@ -475,6 +501,7 @@ lawyer_additional_claim:
       next: quick_low_settlement
 
 lawyer_low_settlement:
+  title: 低い和解額
   scene: office
   text: |
     低額の和解を受け入れることにした。
@@ -493,6 +520,7 @@ lawyer_low_settlement:
       next: lawyer_low_settlement_accept
 
 lawyer_low_settlement_accept:
+  title: 低い和解金を受け取る
   scene: beach
   text: |
     低額の和解金を受け取った。

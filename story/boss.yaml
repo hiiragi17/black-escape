@@ -1,6 +1,7 @@
 # 部長の無茶振り〜後輩との帰り道
 
 talk_to_boss_comment_break:
+  title: 部長に呼ばれる
   scene: office
   text: |
     「なんですか」
@@ -21,6 +22,7 @@ talk_to_boss_comment_break:
       next: refuse_boss_task
 
 talk_to_boss_ignore:
+  title: 頭を下げる
   scene: office_tense
   text: |
     「すみません、冗談です」
@@ -39,6 +41,7 @@ talk_to_boss_ignore:
       next: refuse_boss_task
 
 receive_document_task:
+  title: 14時に渡された資料
   scene: office
   text: |
     「……えっ」
@@ -55,6 +58,7 @@ receive_document_task:
       next: refuse_boss_task
 
 ask_boss_why:
+  title: なぜ今日中なのか
   scene: office_tense
   text: |
     「なぜ今日中なんですか？」
@@ -73,6 +77,7 @@ ask_boss_why:
       next: refuse_boss_task
 
 refuse_boss_task:
+  title: 部長の誘いや命令を断る
   scene: office_tense
   text: |
     部長の顔から、笑いが消えた。
@@ -101,6 +106,7 @@ refuse_boss_task:
       next: labor_inspection
 
 accept_task_reluctantly:
+  title: 引き受けるしかない
   scene: office
   text: |
     自分に拒否権などあるわけがない。仕事を引き受けるしかなかった。
@@ -123,6 +129,7 @@ accept_task_reluctantly:
       next: ignore_age_remark
 
 laugh_off_and_work:
+  title: 笑ってごまかす
   scene: office
   text: |
     「ははは……そうですね」
@@ -143,6 +150,7 @@ laugh_off_and_work:
       next: work_alone_suffer
 
 ignore_age_remark:
+  title: 年齢いじりを無視する
   scene: office_tense
   text: |
     聞こえなかったことにして、書類を自分の机に運んだ。
@@ -161,6 +169,7 @@ ignore_age_remark:
       next: work_alone_suffer
 
 ask_junior_for_help:
+  title: 後輩に頼む
   scene: office
   text: |
     今年入ったばかりの新人で、気立てが良い。けれど少し要領が悪いこともあって、部長の使いっ走りにさせられていることが多い。今日は先ほどから、雑用ばかりしていた。少しくらい手を借りても大丈夫だろう。
@@ -181,6 +190,7 @@ ask_junior_for_help:
       next: work_alone_suffer
 
 ask_colleague_for_help:
+  title: 同期に頼む
   scene: office
   text: |
     「ちょっと、手伝ってくれないか？ この量は一人じゃ無理だ」
@@ -201,6 +211,7 @@ ask_colleague_for_help:
       next: work_alone_suffer
 
 work_with_junior:
+  title: 0時前の提出
   scene: office
   text: |
     「できました……」
@@ -225,6 +236,7 @@ work_with_junior:
       next: thirty_minutes_condition
 
 attend_drinking_with_boss:
+  title: 朝まで続く飲み会
   scene: office_tense
   text: |
     ここで断ったら面倒なことになる。俺は後輩と共に、渋々飲み会へ付き合った。
@@ -247,6 +259,7 @@ attend_drinking_with_boss:
       next: mental_breakdown
 
 listen_silently_to_lecture:
+  title: 後輩との帰り道
   scene: office
   text: |
     結局黙って聞き、空が明るくなる少し前に解散になった。部長は繁華街に消えていった。とっくに電車がないため、後輩と一緒に歩いて帰ることにした。
@@ -273,6 +286,7 @@ listen_silently_to_lecture:
       next: tell_junior_to_quit
 
 tell_junior_the_truth:
+  title: 後輩に本音を話す
   scene: office
   text: |
     「……え？」
@@ -295,6 +309,7 @@ tell_junior_the_truth:
       next: labor_inspection
 
 tell_junior_to_quit:
+  title: 「辞めた方がいいよ」
   scene: office
   text: |
     「いや、こんな会社辞めた方がいいよ」

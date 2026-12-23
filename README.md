@@ -52,6 +52,8 @@ npm run test:e2e:headed
 
 ### ストーリーフローチャート
 
+ルートごとに本文を通して読むときは `npm run story:script` を実行し、できた `story-script.html` をブラウザで開きます。場面には「転3」のような番号が付きます（番号は、場面を増やすと変わります）。
+
 ストーリーの全体像は `STORY_FLOW.md` で見られます。`npm run story:build` でストーリーと一緒に作り直され、古いままだと CI が失敗します。以下の情報が含まれます：
 
 - 📊 **統計情報**: 総シーン数、到達可能シーン数、エンディング数
@@ -105,6 +107,7 @@ black-escape/
 
 ```yaml
 scene_id:
+  title: 場面の見出し # 台本に出る。ゲームには出ない
   scene: office # _scenes.yaml の名前
   text: |
     シーンのテキスト。

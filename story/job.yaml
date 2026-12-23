@@ -1,6 +1,7 @@
 # 転職ルート（求人を探す〜退職の日）
 
 job_hunt_start:
+  title: 書けない職務経歴書
   scene: office
   text: |
     職務経歴書の画面を開いて、手が止まった。
@@ -21,6 +22,7 @@ job_hunt_start:
       next: agent_meeting
 
 paid_leave_request:
+  title: 有休の理由
   scene: office_tense
   text: |
     「有休？ 理由は」
@@ -45,6 +47,7 @@ paid_leave_request:
       next: boss_finds_out
 
 job_hunt_in_secret:
+  title: 深夜の応募と、ホームの後輩
   scene: office_tense
   text: |
     23時に会社を出て、帰ってから書類を書く。3時に送信して、6時半に起きる。
@@ -69,6 +72,7 @@ job_hunt_in_secret:
       next: job_search_burnout
 
 agent_meeting:
+  title: よく笑う担当者
   scene: office
   text: |
     エージェントの担当者は、よく笑う人だった。
@@ -89,6 +93,7 @@ agent_meeting:
       next: first_interview
 
 first_interview:
+  title: 平日の昼の面接
   scene: office
   text: |
     平日の昼間に、会社の外にいる。それだけで、悪いことをしている気がした。
@@ -107,6 +112,7 @@ first_interview:
       next: interview_honest
 
 interview_rehearsed:
+  title: 練習した答え
   scene: office
   text: |
     「……新しいことに、挑戦したいと思いました」
@@ -127,6 +133,7 @@ interview_rehearsed:
       next: interview_rejected
 
 interview_rejected:
+  title: 不採用のメール
   scene: office_tense
   text: |
     不採用のメールは、次の日に届いた。
@@ -145,6 +152,7 @@ interview_rejected:
       next: job_search_burnout
 
 quick_offer:
+  title: 早すぎる内定
   scene: office
   text: |
     話は、驚くほど早く進んだ。
@@ -165,6 +173,7 @@ quick_offer:
       next: offer_withdrawn
 
 offer_withdrawn:
+  title: 消えた内定
   scene: office
   text: |
     「そこまで細かい方だと、うちには合わないかもしれませんね」
@@ -183,6 +192,7 @@ offer_withdrawn:
       next: job_search_burnout
 
 interview_honest:
+  title: 110円の明細を見せる
   scene: office
   text: |
     「これが、今の会社の残業代です」
@@ -203,6 +213,7 @@ interview_honest:
       next: offer_hesitation
 
 offer_hesitation:
+  title: 主任への引き止め
   scene: office_tense
   text: |
     返事の期限は、1週間。
@@ -225,6 +236,7 @@ offer_hesitation:
       next: resignation_day
 
 boss_finds_out:
+  title: 部長に知られる
   scene: office_tense
   text: |
     「面接〜？」
@@ -249,6 +261,7 @@ boss_finds_out:
       next: consult_lawyer_first
 
 junior_confession:
+  title: 後輩の本音
   scene: office
   text: |
     また一本、電車が出ていった。始業まで、あと30分。
@@ -269,6 +282,7 @@ junior_confession:
       next: told_junior_to_endure
 
 job_hunt_together:
+  title: 後輩と履歴書を見せ合う
   scene: office
   text: |
     日曜の昼、ファミレスで、後輩と履歴書を見せ合うようになった。
@@ -291,6 +305,7 @@ job_hunt_together:
       next: stand_up_together
 
 stand_up_together:
+  title: 二人で「面接があります」
   scene: office_tense
   text: |
     「面接〜？ 二人そろって？」
@@ -313,6 +328,7 @@ stand_up_together:
       next: covered_for_junior
 
 covered_for_junior:
+  title: 二人分の仕事
   scene: office_tense
   text: |
     後輩を送り出し、自分の面接は、次の日の昼に延ばしてもらった。
@@ -335,6 +351,7 @@ covered_for_junior:
       next: health_breakdown
 
 resignation_day:
+  title: 退職届を出す
   scene: office_tense
   text: |
     「なんだこれは」
@@ -452,6 +469,7 @@ promised_raise:
     visitor_color: purple
 
 walk_home_last_day:
+  title: 最後の日の帰り道
   scene: office
   text: |
     2週間後、最後の日。後輩と一緒に、歩いて帰った。

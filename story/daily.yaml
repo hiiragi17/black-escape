@@ -1,6 +1,7 @@
 # 冒頭と日常の選択（スタート〜転職を考える・残業を続ける）
 
 start:
+  title: 片田舎の会社
   scene: office
   text: |
     ここは片田舎のとある会社。8時出社で20時退社がデフォルト。定時は17時。どうしようもない上司と訳のわからない人しかいない、変人の巣窟。給料は安く、残業時間は多い。なのに売上は伸びていないらしい。
@@ -19,6 +20,7 @@ start:
       next: union_route
 
 consider_job_change:
+  title: 転職が頭をよぎる
   scene: office
   text: |
     このところずっと脳内にちらついていた。でもまだ3年経っていないのに転職なんてできるのだろうか。新卒で入ってまだ2年ちょっと。市場価値なんてそんなになさそうだ。けれどこのままこの会社にいても……。
@@ -37,6 +39,7 @@ consider_job_change:
       next: awkward_smile
 
 consult_senmu:
+  title: 専務に相談してみるか
   scene: office
   text: |
     「専務に相談〜？ あいつ何もしてくれないだろ。部長の言うがままじゃん」
@@ -55,6 +58,7 @@ consult_senmu:
       next: labor_inspection
 
 awkward_smile:
+  title: 聞こえないフリ
   scene: office
   text: |
     聞こえないフリをして、画面を見つめ続ける。
@@ -77,6 +81,7 @@ awkward_smile:
       next: complain_to_colleague
 
 sarcastic_reply:
+  title: 休憩への皮肉
   scene: office_tense
   text: |
     「えらく長い休憩でしたね」
@@ -95,6 +100,7 @@ sarcastic_reply:
       next: run_away_quickly
 
 run_away_quickly:
+  title: 会社を飛び出す
   scene: office_tense
   text: |
     「待てよ！」
@@ -119,6 +125,7 @@ run_away_quickly:
       next: mental_breakdown
 
 leave_on_time:
+  title: 17時、席を立つ人たち
   scene: office
   text: |
     17時。いつもの数人が、当たり前のように席を立つ。
@@ -137,6 +144,7 @@ leave_on_time:
       next: eat_overtime_bread
 
 leave_confidently:
+  title: 明るいうちの帰り道
   scene: office
   text: |
     部長が後ろで何か言っていたが、聞こえないことにした。
@@ -159,6 +167,7 @@ leave_confidently:
       next: eat_overtime_bread
 
 eat_overtime_bread:
+  title: 残業パン
   scene: office
   text: |
     コンビニで買った残業パンを食べながら、黙々と仕事を続ける。
@@ -177,6 +186,7 @@ eat_overtime_bread:
       next: complain_to_colleague
 
 taxi_home:
+  title: 自腹のタクシー
   scene: office_tense
   text: |
     終電がなくなった。タクシーで帰るしかない。もちろん自腹だ。
@@ -195,6 +205,7 @@ taxi_home:
       next: procrastinate
 
 complain_to_colleague:
+  title: 同期と愚痴
   scene: office
   text: |
     「部長、本当にひどいよな」
@@ -217,6 +228,7 @@ complain_to_colleague:
       next: job_hunt_start
 
 joint_job_hunting:
+  title: 同期と転職の約束
   scene: office
   text: |
     同期と一緒に、転職活動を始めることにした。
@@ -239,6 +251,7 @@ joint_job_hunting:
       next: procrastinate
 
 procrastinate:
+  title: また今度でいいや
   scene: office
   text: |
     履歴書を書いて、休みを取って、面接に行って。考えただけで疲れる。
@@ -259,6 +272,7 @@ procrastinate:
       next: union_route
 
 accept_overtime_daily:
+  title: 残業が当たり前になる
   scene: office_tense
   text: |
     残業は当たり前。そう思うことにしたら、少し楽になった。

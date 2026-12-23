@@ -1,6 +1,7 @@
 # 労働組合ルート
 
 union_route:
+  title: 組合、ないのかなあ
   scene: office
   text: |
     「労働組合とか、ないのかなあ」
@@ -25,6 +26,7 @@ union_route:
       next: labor_inspection
 
 research_union:
+  title: 作り方を調べる
   scene: office
   text: |
     組合は、二人いれば作れる。役所への届け出もいらない。
@@ -47,6 +49,7 @@ research_union:
       next: labor_inspection
 
 union_member_recruitment:
+  title: 給湯室で声をかける
   scene: office
   text: |
     給湯室で、同期と後輩に話した。
@@ -73,6 +76,7 @@ union_member_recruitment:
       next: union_solo_failure
 
 union_preparation_meeting:
+  title: 日曜のファミレス
   scene: office
   text: |
     日曜の昼、ファミレスに三人で集まった。本当なら、寝ていたい時間だ。
@@ -95,6 +99,7 @@ union_preparation_meeting:
       next: union_crushed_early
 
 union_registration_process:
+  title: ひと月の勉強
   scene: office
   text: |
     日曜のたびに集まって、ひと月かけて勉強した。
@@ -119,6 +124,7 @@ union_registration_process:
       next: union_info_leak
 
 form_union_three:
+  title: 三人の組合
   scene: office
   text: |
     俺と、同期と、後輩。三人で労働組合を作った。
@@ -143,6 +149,7 @@ form_union_three:
       next: union_dissolution
 
 company_union_busting:
+  title: 呼ばれた後輩
   scene: office_tense
   text: |
     交渉を申し入れた次の日、後輩が人事部に呼ばれた。
@@ -165,6 +172,7 @@ company_union_busting:
       next: union_dissolution
 
 union_member_wavering:
+  title: 切り崩し
   scene: office_tense
   text: |
     次の週、同期が給湯室で言った。
@@ -191,6 +199,7 @@ union_member_wavering:
       next: union_internal_conflict
 
 gather_union_evidence:
+  title: 三枚の明細
   scene: office
   text: |
     ファミレスの机に、三人の給与明細を並べた。
@@ -213,6 +222,7 @@ gather_union_evidence:
       next: union_legal_mistake
 
 union_legal_support:
+  title: 段ボール箱ひとつの記録
   scene: office
   text: |
     退社の時刻。深夜に送ったメール。タクシーの領収書。三人分を合わせると、段ボール箱ひとつになった。
@@ -235,6 +245,7 @@ union_legal_support:
       next: weak_union_settlement
 
 demand_overtime_pay:
+  title: 団体交渉の日
   scene: office_tense
   text: |
     団体交渉の日が来た。
@@ -259,6 +270,7 @@ demand_overtime_pay:
       next: weak_union_settlement
 
 first_negotiation_tactics:
+  title: 一日ずつ読み上げる
   scene: office
   text: |
     4月3日、23時12分。4月4日、22時40分。4月5日は、土曜日。
@@ -277,6 +289,7 @@ first_negotiation_tactics:
       next: weak_union_settlement
 
 company_divide_strategy:
+  title: 後輩だけへの誘い
   scene: office_tense
   text: |
     資料は出てこないまま、休憩になった。
@@ -297,6 +310,7 @@ company_divide_strategy:
       next: union_bargaining_breakdown
 
 cut_executive_pay:
+  title: 「全員クビにしてやる！」
   scene: office_tense
   text: |
     「赤字なら、役員の報酬は減らしたんですか」
@@ -319,6 +333,7 @@ cut_executive_pay:
       next: union_bargaining_breakdown
 
 recording_evidence_timing:
+  title: 専務が口を開く
   scene: office
   text: |
     二回目の交渉に、部長はいなかった。
@@ -337,6 +352,7 @@ recording_evidence_timing:
       next: union_bargaining_breakdown
 
 negotiation_final_stage:
+  title: 口止めの条件
   scene: office
   text: |
     「全額、お支払いします」
@@ -357,6 +373,7 @@ negotiation_final_stage:
       next: small_union_success
 
 win_overtime_pay:
+  title: 桁の違う明細
   scene: office_hope
   text: |
     長い沈黙のあと、専務が言った。
@@ -379,6 +396,7 @@ win_overtime_pay:
       next: small_union_success
 
 union_expansion_planning:
+  title: 昼休みに一人ずつ
   scene: office_hope
   text: |
     昼休みに一人ずつ会った。話を聞くだけの日もあった。
@@ -399,6 +417,7 @@ union_expansion_planning:
       next: premature_expansion
 
 management_resistance:
+  title: 仕事を外される仲間
   scene: office_tense
   text: |
     部長が、違う部署の部長を廊下で問い詰めていた。
@@ -421,6 +440,7 @@ management_resistance:
       next: small_union_success
 
 company_reform_negotiation:
+  title: 「何から変えればいいですか」
   scene: office_hope
   text: |
     労働委員会は、組合への嫌がらせがあったかどうかを調べる所だ。会社にも、書類の提出が求められた。

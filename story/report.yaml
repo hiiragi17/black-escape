@@ -1,6 +1,7 @@
 # 労働基準監督署・証拠集めルート
 
 labor_inspection:
+  title: 労基署の窓口
   scene: office
   text: |
     労働基準監督署の窓口は、思っていたより静かだった。
@@ -27,6 +28,7 @@ labor_inspection:
       next: plan_anonymous_report
 
 plan_anonymous_report:
+  title: 匿名で申告するか
   scene: office
   text: |
     匿名申告について考えることにした。
@@ -47,6 +49,7 @@ plan_anonymous_report:
       next: gather_evidence_with_colleague
 
 gather_evidence_carefully:
+  title: 慎重に証拠を集める
   scene: office
   text: |
     慎重に証拠を集めることにした。
@@ -68,6 +71,7 @@ gather_evidence_carefully:
       next: evidence_discovered
 
 gather_evidence_with_colleague:
+  title: 同期と証拠を集める
   scene: office
   text: |
     同期に証拠集めを手伝ってもらうことにした。
@@ -89,6 +93,7 @@ gather_evidence_with_colleague:
       next: evidence_discovered
 
 report_with_minimal_evidence:
+  title: 明細だけで申告する
   scene: office
   text: |
     給与明細だけで申告することにした。
@@ -110,6 +115,7 @@ report_with_minimal_evidence:
       next: wait_investigation_results
 
 gather_more_evidence:
+  title: 証拠をさらに集める
   scene: office
   text: |
     さらに追加で証拠を集めることにした。
@@ -128,6 +134,7 @@ gather_more_evidence:
       next: multi_person_report
 
 multi_person_report:
+  title: 三人で申告する
   scene: office
   text: |
     複数人での申告で力を強めることにした。
@@ -148,6 +155,7 @@ multi_person_report:
       next: moderate_improvement_ending
 
 rush_evidence_submission:
+  title: 証拠を急いで送る
   scene: office
   text: |
     追加の証拠をすぐに労働基準監督署に送ることにした。
@@ -166,6 +174,7 @@ rush_evidence_submission:
       next: form_union_three
 
 submit_evidence_report:
+  title: 申告書を出す
   scene: office
   text: |
     十分な証拠を集めて申告書を提出した。
@@ -184,6 +193,7 @@ submit_evidence_report:
       next: first_interview
 
 wait_investigation_results:
+  title: 調査の結果
   scene: office
   text: |
     労働基準監督署の調査が進んだ。
@@ -202,6 +212,7 @@ wait_investigation_results:
       next: moderate_improvement_ending
 
 monitor_company_improvement:
+  title: 会社の改善を見張る
   scene: office_hope
   text: |
     会社の改善状況を監視することにした。
@@ -220,6 +231,7 @@ monitor_company_improvement:
       next: transfer_regret
 
 continue_improved_company:
+  title: 改善した会社に残る
   scene: office
   text: |
     改善された会社で、しばらく働き続けることにした。
