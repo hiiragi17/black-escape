@@ -36,6 +36,9 @@ export default function Scene({ scene, setScene, onRestart, onBack, skipTyping =
   const finishTypingRef = useRef<(() => void) | null>(null);
   const [hasMoreAbove, setHasMoreAbove] = useState(false);
   const [hasMoreBelow, setHasMoreBelow] = useState(false);
+  // 本文を最後まで出していて、残りが選択肢だけのときの数
+  const [choicesBelow, setChoicesBelow] = useState(0);
+  const choicesRef = useRef<HTMLDivElement>(null);
   
   // パーティクルエフェクト用の固定位置を生成
   const [particles, setParticles] = useState<Array<{
@@ -141,6 +144,15 @@ export default function Scene({ scene, setScene, onRestart, onBack, skipTyping =
     if (!el) return;
     setHasMoreAbove(el.scrollTop > 8);
     setHasMoreBelow(el.scrollHeight - el.clientHeight - el.scrollTop > 8);
+
+    const bottom = el.getBoundingClientRect().bottom;
+    const choices = choicesRef.current;
+    const textIsShown = !!choices && choices.getBoundingClientRect().top < bottom;
+    setChoicesBelow(
+      textIsShown
+        ? [...choices.querySelectorAll('button')].filter((b) => b.getBoundingClientRect().bottom > bottom + 2).length
+        : 0
+    );
   }, []);
 
   const handleScroll = () => {
@@ -299,7 +311,7 @@ export default function Scene({ scene, setScene, onRestart, onBack, skipTyping =
                       {showChoices && (
                         <>
                           {current.choices.length > 0 ? (
-                            <div className="space-y-4 animate-in fade-in duration-700">
+                            <div ref={choicesRef} className="space-y-4 animate-in fade-in duration-700">
                               <div className="text-gray-300 text-sm mb-4 font-medium">▼ 選択してください</div>
                               {current.choices.map((choice, index) => (
                                 <button
@@ -327,18 +339,18 @@ export default function Scene({ scene, setScene, onRestart, onBack, skipTyping =
                     </div>
                   </div>
                 </div>
-
-                {/* 下に続きがあるときの目印 */}
-                {hasMoreBelow && (
-                  <button
-                    type="button"
-                    onClick={scrollToNext}
-                    className="absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full border border-white/40 bg-black/90 px-4 py-2 text-sm font-semibold text-white shadow-lg"
-                  >
-                    ▼ 続きを見る
-                  </button>
-                )}
               </div>
+
+              {/* 下に続きがあるときの目印。選択肢に重ならないよう、領域の外に置く */}
+              {hasMoreBelow && (
+                <button
+                  type="button"
+                  onClick={scrollToNext}
+                  className="mt-2 shrink-0 self-center rounded-full border border-white/40 px-4 py-2 text-sm font-semibold text-white hover:bg-white/10"
+                >
+                  ▼ {choicesBelow > 0 ? `選択肢があと${choicesBelow}つ` : '続きを見る'}
+                </button>
+              )}
             </div>
 
             {/* 装飾的な影 */}
