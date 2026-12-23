@@ -104,6 +104,8 @@ refuse_boss_task:
       next: research_union
     - text: 労働基準監督署に相談する
       next: labor_inspection
+    - text: 手帳を鞄に入れて、転職先を探す
+      next: job_hunt_start
 
 accept_task_reluctantly:
   title: 引き受けるしかない
@@ -368,6 +370,8 @@ parting_and_cry_then_jobhunt:
       text: 次の会社の人が言っていた。「電話、一度も来ませんでしたよ」
     - if_passed: quick_offer_window
       text: 電車の窓から、夜に見上げたあのビルが見えた。朝なのに、もう全部の明かりがついていた。
+    - if_passed: run_away_quickly
+      text: 下げられた分の給料は、最後まで戻らなかった。それでも、次の給料日は楽しみだ。
     - if_passed: resign_one_more_month
       text: 同期によると、ひと月かけた引き継ぎの書類は、まだ誰も開いていないらしい。
     - if_passed: listen_silently_to_lecture

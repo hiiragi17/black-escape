@@ -192,7 +192,7 @@ graph TD
   evidence_discovered["証拠集めがバレて退職勧告"]
   union_route{"「労働組合とか、ないのかなあ」  「うち"}
   research_union{"組合は、二人いれば作れる。役所への届け出"}
-  union_member_recruitment{"給湯室で、同期と後輩に話した。  「組合"}
+  union_member_recruitment{"給湯室に、同期と後輩を呼んだ。  「組合"}
   union_after_report{"「三人で、組合を作らないか」  「部長に"}
   union_ask_alone{"二人の名前が出る前に、俺だけで確かめてお"}
   union_nice_replies{"三日で、五人に声をかけた。みんな「いいね"}
@@ -281,6 +281,7 @@ graph TD
   refuse_boss_task -->|"手帳を持って、弁護士に相談する"| consult_lawyer_first
   refuse_boss_task -->|"一人では勝てない。労働組合の作..."| research_union
   refuse_boss_task -->|"労働基準監督署に相談する"| labor_inspection
+  refuse_boss_task -->|"手帳を鞄に入れて、転職先を探す"| job_hunt_start
   accept_task_reluctantly -->|"よし殴ろう"| punch_boss
   accept_task_reluctantly -->|"適当に笑って誤魔化す"| laugh_off_and_work
   accept_task_reluctantly -->|"無視して仕事に戻る"| ignore_age_remark
@@ -364,7 +365,7 @@ graph TD
   job_own_terms -->|"高望みかもしれない。来週決まる..."| quick_offer
   first_interview -->|"練習したとおりに答える"| interview_rehearsed
   first_interview -->|"鞄から、明細を取り出す"| interview_honest
-  interview_rehearsed -->|"鞄から、明細を取り出す"| interview_honest
+  interview_rehearsed -->|"「残業代が、110円なんです」..."| interview_honest
   interview_rehearsed -->|"「それだけです」と言い張る"| interview_rejected
   interview_rejected -->|"話を聞いてみる"| quick_offer
   interview_rejected -->|"しばらく応募は休んで、仕事に集..."| job_search_burnout
@@ -409,7 +410,7 @@ graph TD
   resign_phone_threat -.->|"同期が、自分の携帯を机に置く"| colleague_recording
   resign_call_first -.->|"礼を言って、最後の日まで働く"| walk_home_together
   resign_call_first -.->|"礼を言って、最後の日まで働く"| walk_home_last_day
-  resign_call_first -->|"「ご迷惑になるので、やっぱり辞..."| job_search_burnout
+  resign_call_first -->|"「引き継ぎがあるので、入社をひ..."| resign_one_more_month
   colleague_recording -->|"「ありがとう」と言って、最後の..."| walk_home_last_day
   colleague_recording -->|"「お前も、一緒に辞めないか」"| colleague_stays
   colleague_stays -->|"「あいつのこと、頼む」"| walk_home_last_day
