@@ -5,8 +5,8 @@
 
 ## ストーリー統計
 
-- **総シーン数**: 191
-- **到達可能シーン数**: 191
+- **総シーン数**: 192
+- **到達可能シーン数**: 192
 - **到達不可能シーン数**: 0
 - **総エンディング数**: 45
   - グッドエンド: 3 (到達可能: 3)
@@ -147,6 +147,7 @@ graph TD
   walk_home_last_day{"最後の日。後輩と一緒に、歩いて帰った。 "}
   junior_next_day{"「はい。昼まで寝ました」  後輩は、少し"}
   walk_home_together{"最後の日。後輩と一緒に、歩いて帰った。 "}
+  junior_still_standing{"少し歩いて、振り返った。  後輩は、まだ"}
   resignation_dragged["日付を書き直した退職届"]
   left_junior_behind["逃げ切った、ひとりで"]
   told_junior_to_endure["「そのうち慣れるよ」"]
@@ -419,12 +420,14 @@ graph TD
   resign_one_more_month -.->|"「今日で、最後です」"| walk_home_last_day
   resign_one_more_month -->|"「後任が決まるまでなら」"| resignation_dragged
   walk_home_last_day -->|"「お互い頑張ろうな」"| parting_and_cry_then_jobhunt
-  walk_home_last_day -->|"「元気でな」と手を振って、先に..."| left_junior_behind
+  walk_home_last_day -->|"「元気でな」と手を振って、先に..."| junior_still_standing
   walk_home_last_day -.->|"「あの朝、眠れたか」と聞く"| junior_next_day
   junior_next_day -->|"「今度は、休むんじゃなくて、辞..."| parting_and_cry_then_jobhunt
-  junior_next_day -->|"「体だけは、気をつけろよ」"| left_junior_behind
+  junior_next_day -->|"「体だけは、気をつけろよ」"| junior_still_standing
   walk_home_together -->|"「お互い頑張ろうな」"| parting_and_cry_then_jobhunt
-  walk_home_together -->|"「わかった。先に行ってる」と、..."| left_junior_behind
+  walk_home_together -->|"「わかった。先に行ってる」と、..."| junior_still_standing
+  junior_still_standing -->|"引き返して、もう一度だけ隣に立..."| parting_and_cry_then_jobhunt
+  junior_still_standing -->|"手を振って、そのまま帰る"| left_junior_behind
   consult_lawyer_first -->|"時間をかけて、労働問題に詳しい..."| research_lawyers
   consult_lawyer_first -->|"今の自分に払える、いちばん安い..."| incompetent_lawyer
   consult_lawyer_first -->|"知り合いが薦めてくれた弁護士に..."| lawyer_initial_consultation_bad

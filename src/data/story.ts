@@ -753,12 +753,12 @@ export const storyData: StoryDataType = {
   },
 
   "walk_home_last_day": {
-    "text": "最後の日。後輩と一緒に、歩いて帰った。\n\n退職届のことを、部長はもう何も言わなかった。\n\n「先輩がいなくなると、さびしいっす」\n\n「お前なら大丈夫だよ」\n\n本当は、置いていくようで苦しかった。でも、後輩の前では先輩らしくいないと。\n\n分かれ道まで来て、後輩が足を止めた。鞄の紐を、両手で握っている。",
+    "text": "最後の日。後輩と一緒に、歩いて帰った。\n\n退職届のことも、次の会社のことも、部長はもう何も言わなかった。\n\n「先輩がいなくなると、さびしいっす」\n\n「お前なら大丈夫だよ」\n\n本当は、置いていくようで苦しかった。でも、後輩の前では先輩らしくいないと。\n\n分かれ道まで来て、後輩が足を止めた。鞄の紐を、両手で握っている。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "「お互い頑張ろうな」", "next": "parting_and_cry_then_jobhunt" },
-      { "text": "「元気でな」と手を振って、先に歩き出す", "next": "left_junior_behind" },
+      { "text": "「元気でな」と手を振って、先に歩き出す", "next": "junior_still_standing" },
       { "text": "「あの朝、眠れたか」と聞く", "next": "junior_next_day", "ifPassed": "junior_sent_home" }
     ]
   },
@@ -769,7 +769,7 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "「今度は、休むんじゃなくて、辞めていい」", "next": "parting_and_cry_then_jobhunt" },
-      { "text": "「体だけは、気をつけろよ」", "next": "left_junior_behind" }
+      { "text": "「体だけは、気をつけろよ」", "next": "junior_still_standing" }
     ]
   },
 
@@ -779,7 +779,17 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "「お互い頑張ろうな」", "next": "parting_and_cry_then_jobhunt" },
-      { "text": "「わかった。先に行ってる」と、歩き出す", "next": "left_junior_behind" }
+      { "text": "「わかった。先に行ってる」と、歩き出す", "next": "junior_still_standing" }
+    ]
+  },
+
+  "junior_still_standing": {
+    "text": "少し歩いて、振り返った。\n\n後輩は、まだ同じ所に立っていた。目が合うと、慌てて笑った。\n\n「大丈夫っす。行ってください」\n\n大丈夫な顔には、見えなかった。",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/n43.mp3",
+    "choices": [
+      { "text": "引き返して、もう一度だけ隣に立つ", "next": "parting_and_cry_then_jobhunt" },
+      { "text": "手を振って、そのまま帰る", "next": "left_junior_behind" }
     ]
   },
 
@@ -791,7 +801,7 @@ export const storyData: StoryDataType = {
   },
 
   "left_junior_behind": {
-    "text": "そのまま、振り返らずに帰った。会社を辞めたのは、正しい判断だったと今でも思う。\n\n新しい会社では、残業をすれば、その分の金が出る。よく眠れるようになった。\n\n同期から電話が来たのは、3か月後だった。\n\n「あいつ、倒れた」\n\n後輩のことだと、すぐに分かった。\n\n命に別状はない。もう会社には戻らないらしい。\n\n「あいつさ、お前が辞めた日、言ってたんだ。俺は大丈夫っすって」\n\n電話を切ったあと、台所で、鍋が吹きこぼれていた。\n\nあの分かれ道で、後輩は何か言いたそうだった。気づいていたのに、背を向けた。\n\n俺は逃げ切った。それは嘘ではない。\n\n【バッドエンド：逃げ切った、ひとりで】",
+    "text": "もう、振り返らずに帰った。会社を辞めたのは、正しい判断だったと今でも思う。\n\n新しい会社では、残業をすれば、その分の金が出る。よく眠れるようになった。\n\n同期から電話が来たのは、3か月後だった。\n\n「あいつ、倒れた」\n\n後輩のことだと、すぐに分かった。\n\n命に別状はない。もう会社には戻らないらしい。\n\n「あいつさ、お前が辞めた日、言ってたんだ。俺は大丈夫っすって」\n\n電話を切ったあと、台所で、鍋が吹きこぼれていた。\n\nあの分かれ道で、後輩は何か言いたそうだった。気づいていたのに、背を向けた。\n\n俺は逃げ切った。それは嘘ではない。\n\n【バッドエンド：逃げ切った、ひとりで】",
     "background": "/images/bg/bad_end_office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": []

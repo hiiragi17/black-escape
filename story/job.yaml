@@ -731,7 +731,7 @@ walk_home_last_day:
   text: |
     最後の日。後輩と一緒に、歩いて帰った。
 
-    退職届のことを、部長はもう何も言わなかった。
+    退職届のことも、次の会社のことも、部長はもう何も言わなかった。
 
     「先輩がいなくなると、さびしいっす」
 
@@ -744,7 +744,7 @@ walk_home_last_day:
     - text: 「お互い頑張ろうな」
       next: parting_and_cry_then_jobhunt
     - text: 「元気でな」と手を振って、先に歩き出す
-      next: left_junior_behind
+      next: junior_still_standing
     - text: 「あの朝、眠れたか」と聞く
       next: junior_next_day
       if_passed: junior_sent_home
@@ -762,7 +762,7 @@ junior_next_day:
     - text: 「今度は、休むんじゃなくて、辞めていい」
       next: parting_and_cry_then_jobhunt
     - text: 「体だけは、気をつけろよ」
-      next: left_junior_behind
+      next: junior_still_standing
 
 walk_home_together:
   title: 「先に行っててください」
@@ -785,6 +785,23 @@ walk_home_together:
     - text: 「お互い頑張ろうな」
       next: parting_and_cry_then_jobhunt
     - text: 「わかった。先に行ってる」と、歩き出す
+      next: junior_still_standing
+
+junior_still_standing:
+  title: まだ、立っていた
+  scene: office
+  text: |
+    少し歩いて、振り返った。
+
+    後輩は、まだ同じ所に立っていた。目が合うと、慌てて笑った。
+
+    「大丈夫っす。行ってください」
+
+    大丈夫な顔には、見えなかった。
+  choices:
+    - text: 引き返して、もう一度だけ隣に立つ
+      next: parting_and_cry_then_jobhunt
+    - text: 手を振って、そのまま帰る
       next: left_junior_behind
 
 resignation_dragged:
@@ -819,7 +836,7 @@ resignation_dragged:
 left_junior_behind:
   scene: bad_end
   text: |
-    そのまま、振り返らずに帰った。会社を辞めたのは、正しい判断だったと今でも思う。
+    もう、振り返らずに帰った。会社を辞めたのは、正しい判断だったと今でも思う。
 
     新しい会社では、残業をすれば、その分の金が出る。よく眠れるようになった。
 
