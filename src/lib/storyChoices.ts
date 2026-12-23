@@ -11,12 +11,17 @@ export function choicesFor(scene: string, path: Path): Choice[] {
   );
 }
 
-/** その場面の本文。エンディングによっては、通ってきた場面の文が加わる */
+/** その場面の本文。場面によっては、来た道や通ってきた場面に合わせた文が加わる */
 export function textFor(scene: string, path: Path): string {
-  const { text, traces } = storyData[scene];
-  if (!traces) return text;
-  const lines = traces.lines.filter((line) => path.includes(line.ifPassed)).slice(0, MAX_TRACES);
-  return text.slice(0, traces.at) + lines.map((line) => `${line.text}\n\n`).join('') + text.slice(traces.at);
+  const { text, arrival, traces } = storyData[scene];
+  const inserts = [
+    { at: arrival?.at ?? 0, lines: arrival?.lines.filter((l) => !l.ifPassed || path.includes(l.ifPassed)).slice(0, 1) },
+    { at: traces?.at ?? 0, lines: traces?.lines.filter((l) => path.includes(l.ifPassed)).slice(0, MAX_TRACES) },
+  ];
+  // 位置は差し込む前の本文で数えているので、後ろから入れる
+  return inserts
+    .sort((a, b) => b.at - a.at)
+    .reduce((t, { at, lines = [] }) => t.slice(0, at) + lines.map((l) => `${l.text}\n\n`).join('') + t.slice(at), text);
 }
 
 /** 通ったかどうかで、後の選択肢が変わる場面 */

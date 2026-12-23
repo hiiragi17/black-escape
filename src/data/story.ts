@@ -14,6 +14,8 @@ interface StoryNode {
   background: string;
   bgm: string;
   choices: Choice[];
+  /** 来た道ごとに変わる文。最初に当てはまる1つだけを出す。at は本文に差し込む位置（文字数） */
+  arrival?: { at: number; lines: Array<{ ifPassed?: string; text: string }> };
   /** エンディングに足す、通ってきた場面の文。at は本文に差し込む位置（文字数） */
   traces?: { at: number; lines: Array<{ ifPassed: string; text: string }> };
 }
@@ -183,12 +185,32 @@ export const storyData: StoryDataType = {
   },
 
   "parting_and_cry_then_jobhunt": {
-    "text": "「お互い頑張ろうな」\n\n「はい。先輩も」\n\n後輩は小さく頭を下げて、歩いていった。\n\n後輩が角を曲がって見えなくなった。\n\nその瞬間、俺は泣き崩れた。\n\nずっと、限界だったのだ。頑張ろうなんて、いちばん自分に言ってはいけない言葉だった。\n\nこの会社に居続けたら、きっと壊れていた。\n\n季節が変わる頃、俺は新しい会社にいた。退職届を出したときの部長の顔は、自分の記憶から消してしまった。\n\n初出勤の朝、携帯に後輩からメッセージが届いた。\n\n「俺も、次が決まりました」\n\n朝日が眩しい。深く息を吸った。新しい人生の始まりだ。\n\n【グッドエンド：転職成功で新たな人生へ】",
+    "text": "後輩は小さく頭を下げて、歩いていった。\n\n後輩が角を曲がって見えなくなった。\n\nその瞬間、俺は泣き崩れた。\n\nずっと、限界だったのだ。頑張っている間は、気づかないふりをしていた。\n\nこの会社に居続けたら、きっと壊れていた。\n\n季節が変わる頃、俺は新しい会社にいた。退職届を出したときの部長の顔は、自分の記憶から消してしまった。\n\n初出勤の朝、携帯に後輩からメッセージが届いた。\n\n「俺も、次が決まりました」\n\n朝日が眩しい。深く息を吸った。新しい人生の始まりだ。\n\n【グッドエンド：転職成功で新たな人生へ】",
     "background": "/images/bg/beach.jpg",
     "bgm": "/bgm/n99.mp3",
     "choices": [],
+    "arrival": {
+      "at": 0,
+      "lines": [
+        {
+          "ifPassed": "junior_still_standing",
+          "text": "引き返すと、後輩は驚いた顔をした。\n\n「どうした」\n\n「……本当は、全然大丈夫じゃないです」\n\n「知ってる。言ってくれて、よかった」"
+        },
+        {
+          "ifPassed": "platform_apology",
+          "text": "「はい。……六本目までに、かけます」"
+        },
+        {
+          "ifPassed": "junior_next_day",
+          "text": "「辞めて、いいんすか」\n\n「いい。俺も、今日辞めた」"
+        },
+        {
+          "text": "「お互い頑張ろうな」\n\n「はい。先輩も」"
+        }
+      ]
+    },
     "traces": {
-      "at": 234,
+      "at": 205,
       "lines": [
         {
           "ifPassed": "platform_apology",
@@ -521,7 +543,44 @@ export const storyData: StoryDataType = {
     "choices": [
       { "text": "練習したとおりに答える", "next": "interview_rehearsed" },
       { "text": "鞄から、明細を取り出す", "next": "interview_honest" }
-    ]
+    ],
+    "arrival": {
+      "at": 37,
+      "lines": [
+        {
+          "ifPassed": "covered_for_junior",
+          "text": "昨日の朝から眠っていない。駅の階段を、手すりにつかまって上がってきた。"
+        },
+        {
+          "ifPassed": "stand_up_together",
+          "text": "駅で後輩と別れた。「行ってきます」の声が、まだ耳に残っている。"
+        },
+        {
+          "ifPassed": "junior_sent_home",
+          "text": "今朝、後輩は電車に乗れただろうか。"
+        },
+        {
+          "ifPassed": "junior_left_on_platform",
+          "text": "今朝は、ホームのベンチを見ないようにして来た。"
+        },
+        {
+          "ifPassed": "job_hunt_sleepless",
+          "text": "昨日は、久しぶりに寝た。宛名は、三度確かめた。"
+        },
+        {
+          "ifPassed": "boss_finds_out",
+          "text": "「どこも取らないってw」。部長の笑い声が、駅に着くまで離れなかった。"
+        },
+        {
+          "ifPassed": "paid_leave_request",
+          "text": "俺の申請書は、今も部長の煙草の箱の下だろう。"
+        },
+        {
+          "ifPassed": "job_own_terms",
+          "text": "電車の中で、求人票の裏の三つを読み返してきた。"
+        }
+      ]
+    }
   },
 
   "interview_rehearsed": {

@@ -34,11 +34,18 @@ interface Traces {
   lines: Array<{ ifPassed: string; text: string }>;
 }
 
+/** 来た道ごとに変わる文。上から見て、最初に当てはまる1つだけを出す。ifPassed がなければ、いつでも当てはまる */
+interface Arrival {
+  at: number;
+  lines: Array<{ ifPassed?: string; text: string }>;
+}
+
 interface Scene {
   background: string;
   bgm: string;
   text: string;
   choices: Choice[];
+  arrival?: Arrival;
   traces?: Traces;
   ending?: Ending;
 }
@@ -51,7 +58,8 @@ const ENDINGS_OUTPUT = path.join(ROOT, 'src', 'data', 'endings.ts');
 const START = 'start';
 /** エンディングの本文で、通ってきた場面の文（traces）を差し込む所の目印 */
 const TRACES_MARK = '{通ってきた道}\n\n';
-
+/** 本文で、来た道ごとに変わる文（arrival）を差し込む所の目印 */
+const ARRIVAL_MARK = '{来た道}\n\n';
 
 const errors: string[] = [];
 const warnings: string[] = [];
@@ -188,6 +196,26 @@ function loadTraces(where: string, value: unknown, text: string): Traces | undef
   return { at, lines };
 }
 
+function loadArrival(where: string, value: unknown, text: string): Arrival | undefined {
+  const at = text.indexOf(ARRIVAL_MARK);
+  if (value === undefined && at < 0) return undefined;
+  if (!Array.isArray(value) || value.length === 0 || at < 0) {
+    errors.push(`${where}: arrival と、本文の「${ARRIVAL_MARK.trim()}」だけの段落は、両方書いてください`);
+    return undefined;
+  }
+  const lines: Arrival['lines'] = [];
+  for (const [i, line] of value.entries()) {
+    const isLast = i === value.length - 1;
+    if (!isDict(line) || !isText(line.text) || !(isText(line.if_passed) || (isLast && line.if_passed === undefined))) {
+      errors.push(`${where}: ${i + 1}番目の arrival に if_passed と text が必要です（if_passed を省けるのは最後の1つだけ）`);
+      continue;
+    }
+    checkKeys(`${where}: ${i + 1}番目の arrival`, line, ['if_passed', 'text']);
+    lines.push({ ...(isText(line.if_passed) && { ifPassed: line.if_passed }), text: line.text.trimEnd() });
+  }
+  return { at, lines };
+}
+
 /**
  * 最初から実際に遊べる道をすべてたどり、どの道でも行き止まりにならないことを確かめる。
  * 選択肢の条件に使う場面を通ったかどうかで、同じ場面でも出る選択肢が変わるので、その組み合わせごとに見る
@@ -197,6 +225,7 @@ function checkPaths(scenes: Map<string, Scene>, places: Map<string, string>) {
     [...scenes.values()].flatMap((s) => [
       ...s.choices.flatMap((c) => [c.ifPassed, c.unlessPassed]),
       ...(s.traces?.lines.map((line) => line.ifPassed) ?? []),
+      ...(s.arrival?.lines.map((line) => line.ifPassed) ?? []),
     ])
   );
   interface State {
@@ -207,6 +236,7 @@ function checkPaths(scenes: Map<string, Scene>, places: Map<string, string>) {
   const states = new Map<string, State>();
   const shown = new Set<Choice>();
   const shownTraces = new Set<string>();
+  const shownArrivals = new Set<Arrival['lines'][number]>();
   const enter = (id: string, from?: State) => {
     const passed = [...new Set([...(from?.passed ?? []), ...(watched.has(id) ? [id] : [])])].sort();
     const key = [id, ...passed].join(' ');
@@ -225,6 +255,11 @@ function checkPaths(scenes: Map<string, Scene>, places: Map<string, string>) {
       const lines = scene.traces.lines.filter((line) => state.passed.includes(line.ifPassed)).slice(0, MAX_TRACES);
       if (lines.length === 0) report(state, 'traces が1つも出ません');
       lines.forEach((line) => shownTraces.add(line.text));
+    }
+    if (scene.arrival) {
+      const line = scene.arrival.lines.find(({ ifPassed }) => !ifPassed || state.passed.includes(ifPassed));
+      if (line) shownArrivals.add(line);
+      else report(state, 'arrival が1つも出ません');
     }
     if (scene.ending) continue;
     const choices = scene.choices.filter(
@@ -250,6 +285,9 @@ function checkPaths(scenes: Map<string, Scene>, places: Map<string, string>) {
     }
     for (const { text } of scene.traces?.lines ?? []) {
       if (!shownTraces.has(text)) errors.push(`${places.get(id)}: traces「${text}」が出る道がありません`);
+    }
+    for (const line of scene.arrival?.lines ?? []) {
+      if (!shownArrivals.has(line)) errors.push(`${places.get(id)}: arrival「${line.text}」が出る道がありません`);
     }
   }
 
@@ -285,7 +323,7 @@ function loadScenes(): Map<string, Scene> {
         errors.push(`${where}: scene と text、それに choices か ending が必要です`);
         continue;
       }
-      checkKeys(where, value, ['title', 'scene', 'text', 'choices', 'traces', 'ending']);
+      checkKeys(where, value, ['title', 'scene', 'text', 'choices', 'arrival', 'traces', 'ending']);
 
       const preset = presets.get(String(value.scene));
       if (!preset) {
@@ -304,7 +342,9 @@ function loadScenes(): Map<string, Scene> {
 
       if (hasChoices && value.traces !== undefined) errors.push(`${where}: traces はエンディングにだけ書けます`);
       const source = String(value.text ?? '').trimEnd();
-      const traces = loadTraces(where, value.traces, source);
+      // 差し込む位置は、もう一方の目印を除いた本文で数える
+      const traces = loadTraces(where, value.traces, source.replace(ARRIVAL_MARK, ''));
+      const arrival = loadArrival(where, value.arrival, source.replace(TRACES_MARK, ''));
 
       const choices: Choice[] = [];
       for (const [i, choice] of (Array.isArray(value.choices) ? value.choices : []).entries()) {
@@ -330,11 +370,12 @@ function loadScenes(): Map<string, Scene> {
       scenes.set(id, {
         // エンド名は ending から本文の末尾に付ける
         text:
-          source.replace(TRACES_MARK, '') +
+          source.replace(TRACES_MARK, '').replace(ARRIVAL_MARK, '') +
           (ending ? `\n\n【${ENDING_LABELS[ending.type]}：${ending.name}】` : ''),
         background: preset?.background ?? '',
         bgm: preset?.bgm ?? '',
         choices,
+        arrival,
         traces,
         ending,
       });
@@ -359,6 +400,11 @@ function loadScenes(): Map<string, Scene> {
     for (const { ifPassed } of scene.traces?.lines ?? []) {
       if (!scenes.has(ifPassed)) errors.push(`${places.get(id)}: traces の条件のシーン「${ifPassed}」がありません`);
     }
+    for (const { ifPassed } of scene.arrival?.lines ?? []) {
+      if (ifPassed && !scenes.has(ifPassed)) {
+        errors.push(`${places.get(id)}: arrival の条件のシーン「${ifPassed}」がありません`);
+      }
+    }
   }
   if (!scenes.has(START)) {
     errors.push(`最初のシーン「${START}」がありません`);
@@ -379,14 +425,17 @@ function renderStory(scenes: Map<string, Scene>): string {
       ].join('');
       return `      { "text": ${s(c.text)}, "next": ${s(c.next)}${conditions} }`;
     });
-    const end = scene.traces ? ',' : '';
+    const extras = (['arrival', 'traces'] as const).flatMap((key) =>
+      scene[key] ? [`    "${key}": ${s(scene[key], null, 2).replace(/\n/g, '\n    ')}`] : []
+    );
+    const end = extras.length > 0 ? ',' : '';
     return [
       `  ${s(id)}: {`,
       `    "text": ${s(scene.text)},`,
       `    "background": ${s(scene.background)},`,
       `    "bgm": ${s(scene.bgm)},`,
       choices.length > 0 ? `    "choices": [\n${choices.join(',\n')}\n    ]${end}` : `    "choices": []${end}`,
-      ...(scene.traces ? [`    "traces": ${s(scene.traces, null, 2).replace(/\n/g, '\n    ')}`] : []),
+      ...(extras.length > 0 ? [extras.join(',\n')] : []),
       '  },',
     ].join('\n');
   });
@@ -406,6 +455,8 @@ interface StoryNode {
   background: string;
   bgm: string;
   choices: Choice[];
+  /** 来た道ごとに変わる文。最初に当てはまる1つだけを出す。at は本文に差し込む位置（文字数） */
+  arrival?: { at: number; lines: Array<{ ifPassed?: string; text: string }> };
   /** エンディングに足す、通ってきた場面の文。at は本文に差し込む位置（文字数） */
   traces?: { at: number; lines: Array<{ ifPassed: string; text: string }> };
 }

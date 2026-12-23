@@ -67,3 +67,26 @@ test('通っていない場面の文は、結末に出ない', async ({ page }) 
     else await expect(body).not.toContainText(line.text);
   }
 });
+
+for (const [label, before, shown] of [
+  ['引き返したとき', ['platform_apology', 'junior_still_standing'], 0],
+  ['どれにも当てはまらないとき', [], 3],
+] as const) {
+  test(`来た道に合わせた文が1つだけ出る（${label}）`, async ({ page }) => {
+    const { lines } = storyData['parting_and_cry_then_jobhunt'].arrival!;
+    await continueFrom(page, ['start', ...before, 'resignation_day', 'parting_and_cry_then_jobhunt']);
+    const body = page.locator('main p').first();
+    await expect(body).toContainText('新しい人生の始まりだ', { timeout: 15000 });
+    for (const [i, line] of lines.entries()) {
+      if (i === shown) await expect(body).toContainText(line.text);
+      else await expect(body).not.toContainText(line.text);
+    }
+    await expect(body).not.toContainText('来た道');
+  });
+}
+
+test('来た道に合わせた文は、途中の場面にも出る', async ({ page }) => {
+  await continueFrom(page, ['start', 'job_hunt_together', 'covered_for_junior', 'first_interview']);
+  await expect(page.locator('main p').first()).toContainText('昨日の朝から眠っていない。', { timeout: 15000 });
+  await expect(choice(page, storyData['first_interview'].choices[0].text)).toBeVisible({ timeout: 15000 });
+});
