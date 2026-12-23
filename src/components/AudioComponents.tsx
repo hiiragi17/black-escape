@@ -23,25 +23,22 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
 
   // ローカルストレージから設定を読み込み
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const savedSettings = localStorage.getItem('audioSettings');
-      if (savedSettings) {
-        try {
-          const parsed = JSON.parse(savedSettings);
-          // localStorage は SSR で読めないため、マウント後に一度だけ取り込む
-          // eslint-disable-next-line react-hooks/set-state-in-effect
-          setSettings(parsed);
-        } catch (error) {
-          console.error('音声設定の読み込みエラー:', error);
-        }
-      }
+    try {
+      const saved = JSON.parse(localStorage.getItem('audioSettings') ?? '{}');
+      // localStorage は SSR で読めないため、マウント後に一度だけ取り込む
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setSettings((prev) => ({ ...prev, ...saved }));
+    } catch {
+      // 読めないときは初期設定のまま続ける
     }
   }, []);
 
   // 設定変更時にローカルストレージに保存
   useEffect(() => {
-    if (typeof window !== 'undefined') {
+    try {
       localStorage.setItem('audioSettings', JSON.stringify(settings));
+    } catch {
+      // 保存できなくても続ける
     }
   }, [settings]);
 
