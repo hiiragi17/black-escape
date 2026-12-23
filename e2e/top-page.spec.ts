@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { endings } from '@/data/endings';
 
 /**
  * トップページの表示テスト
@@ -20,5 +21,5 @@ for (const [name, width, height] of [['スマホ', 375, 667], ['小さいスマ�
 
 test('シェアから来た人に、そのエンドのお知らせが出る', async ({ page }) => {
   await page.goto('/?ending=punch_boss');
-  await expect(page.getByText('誰かが衝動的に行動してしまいました')).toBeVisible();
+  await expect(page.getByText(endings['punch_boss'].shareMessage.title)).toBeVisible();
 });
