@@ -75,6 +75,18 @@ export default function Scene({ scene, setScene, onRestart, onBack, skipTyping =
   // エンド名は見出しとして大きく出すので、本文の末尾からは外す
   const text = isEnding ? current.text.replace(/\s*【[^【】]*】\s*$/, '') : current.text;
 
+  // 途中で速度を変えても、本文を最初から流し直さず続きから反映するため、ref で渡す
+  const typingRef = useRef({ interval: 0, choicesDelay: 0 });
+  useEffect(() => {
+    // E2Eテスト環境では、速度を変えていない限り高速化（1ms間隔、遅延100ms）
+    const isE2ETest = process.env.NEXT_PUBLIC_E2E_TEST === 'true' && textSpeed === 'normal';
+    typingRef.current = {
+      interval: isE2ETest ? 1 : TEXT_SPEEDS.find((s) => s.id === textSpeed)!.interval,
+      choicesDelay: isE2ETest ? 100 : 800,
+    };
+    if (typingRef.current.interval === 0) finishTypingRef.current?.();
+  }, [textSpeed]);
+
   // タイピングアニメーション
   useEffect(() => {
     // シーンが変わるたびにタイピング表示を先頭からやり直す
@@ -87,19 +99,15 @@ export default function Scene({ scene, setScene, onRestart, onBack, skipTyping =
     unreadTopRef.current = null;
     if (scrollerRef.current) scrollerRef.current.scrollTop = 0;
 
-    // E2Eテスト環境では、速度を変えていない限り高速化（1ms間隔、遅延100ms）
-    const isE2ETest = process.env.NEXT_PUBLIC_E2E_TEST === 'true' && textSpeed === 'normal';
-    const typingInterval = isE2ETest ? 1 : TEXT_SPEEDS.find((s) => s.id === textSpeed)!.interval;
-    const choicesDelay = isE2ETest ? 100 : 800;
     // 飛ばす操作の連打が、直後に出る選択肢に当たらない長さにする
     const choicesDelayAfterSkip = 400;
 
     let index = 0;
-    let typingTimer: ReturnType<typeof setInterval> | undefined;
+    let typingTimer: ReturnType<typeof setTimeout> | undefined;
     let choicesTimer: ReturnType<typeof setTimeout> | undefined;
 
     const finish = (delay: number) => {
-      clearInterval(typingTimer);
+      clearTimeout(typingTimer);
       finishTypingRef.current = null;
       setTextDisplayed(text);
       setIsTyping(false);
@@ -108,7 +116,7 @@ export default function Scene({ scene, setScene, onRestart, onBack, skipTyping =
 
     if (skipTyping) {
       finish(choicesDelayAfterSkip);
-    } else if (typingInterval === 0) {
+    } else if (typingRef.current.interval === 0) {
       unreadTopRef.current = 0;
       finish(choicesDelayAfterSkip);
     } else {
@@ -122,22 +130,24 @@ export default function Scene({ scene, setScene, onRestart, onBack, skipTyping =
             : 0;
         finish(choicesDelayAfterSkip);
       };
-      typingTimer = setInterval(() => {
+      const typeNext = () => {
         index++;
         if (index <= text.length) {
           setTextDisplayed(text.slice(0, index));
+          typingTimer = setTimeout(typeNext, typingRef.current.interval);
         } else {
-          finish(choicesDelay);
+          finish(typingRef.current.choicesDelay);
         }
-      }, typingInterval);
+      };
+      typingTimer = setTimeout(typeNext, typingRef.current.interval);
     }
 
     return () => {
-      clearInterval(typingTimer);
+      clearTimeout(typingTimer);
       clearTimeout(choicesTimer);
       finishTypingRef.current = null;
     };
-  }, [scene, text, textSpeed, skipTyping]);
+  }, [scene, text, skipTyping]);
 
   const updateScrollHints = useCallback(() => {
     const el = scrollerRef.current;
