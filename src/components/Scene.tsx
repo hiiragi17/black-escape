@@ -242,7 +242,7 @@ export default function Scene({ scene, setScene, onRestart, onBack, skipTyping =
         {particles.map((particle, i) => (
           <div
             key={i}
-            className="absolute w-1 h-1 bg-white/30 rounded-full animate-pulse"
+            className="absolute w-1 h-1 bg-white/30 rounded-full animate-pulse motion-reduce:animate-none"
             style={{
               left: particle.left,
               top: particle.top,
@@ -311,7 +311,7 @@ export default function Scene({ scene, setScene, onRestart, onBack, skipTyping =
                       <p className="whitespace-pre-line text-white text-xl md:text-2xl leading-relaxed font-medium tracking-wide">
                         {textDisplayed}
                         {isTyping && (
-                          <span ref={cursorRef} className="inline-block w-3 h-7 bg-white ml-2 animate-pulse" />
+                          <span ref={cursorRef} className="inline-block w-3 h-7 bg-white ml-2 animate-pulse motion-reduce:animate-none" />
                         )}
                       </p>
                     </div>
@@ -326,7 +326,7 @@ export default function Scene({ scene, setScene, onRestart, onBack, skipTyping =
                               {current.choices.map((choice, index) => (
                                 <button
                                   key={index}
-                                  className="group block w-full text-left p-5 bg-gradient-to-r from-blue-600/70 to-purple-600/70 hover:from-blue-500/80 hover:to-purple-500/80 text-white text-lg font-semibold rounded-xl shadow-xl transform hover:scale-[1.02] transition-all duration-300 border border-white/20 hover:border-white/50 hover:shadow-blue-500/20"
+                                  className="group block w-full text-left p-5 bg-gradient-to-r from-blue-600/70 to-purple-600/70 hover:from-blue-500/80 hover:to-purple-500/80 text-white text-lg font-semibold rounded-xl shadow-xl transform motion-safe:hover:scale-[1.02] transition-all motion-reduce:transition-none duration-300 border border-white/20 hover:border-white/50 hover:shadow-blue-500/20"
                                   onClick={() => setScene(choice.next)}
                                   style={{ animationDelay: `${index * 100}ms` }}
                                 >
@@ -334,7 +334,7 @@ export default function Scene({ scene, setScene, onRestart, onBack, skipTyping =
                                     <span className="text-blue-200 mr-4 text-xl group-hover:text-white transition-colors duration-300">
                                       {String.fromCharCode(65 + index)}.
                                     </span>
-                                    <span className="group-hover:translate-x-1 transition-transform duration-300">
+                                    <span className="motion-safe:group-hover:translate-x-1 transition-transform duration-300">
                                       {choice.text}
                                     </span>
                                   </div>
