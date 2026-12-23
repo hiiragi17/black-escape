@@ -149,8 +149,8 @@ multi_person_report:
   choices:
     - text: この機会に労働組合を正式に結成
       next: form_union_three
-    - text: 弁護士を立てて団体交渉
-      next: lawyer_group_negotiation
+    - text: 自分の分を取り返すため、弁護士を探す
+      next: consult_lawyer_first
     - text: 調査結果だけで満足する
       next: moderate_improvement_ending
 
@@ -187,8 +187,8 @@ submit_evidence_report:
   choices:
     - text: 会社の改善状況を見守る
       next: continue_improved_company
-    - text: 弁護士を雇って追加請求する
-      next: lawyer_additional_claim
+    - text: 払われなかった分を取り返すため、弁護士を探す
+      next: consult_lawyer_first
     - text: この機会に転職活動を始める
       next: first_interview
 
@@ -210,25 +210,6 @@ wait_investigation_results:
       next: consult_lawyer_first
     - text: この程度の改善で満足する
       next: moderate_improvement_ending
-
-monitor_company_improvement:
-  title: 会社の改善を見張る
-  scene: office_hope
-  text: |
-    会社の改善状況を監視することにした。
-
-    ・残業代の支払い: 完全に支払われるように改善
-    ・パワハラの相談窓口: 設置完了
-    ・有給取得率: 80%以上に改善
-
-    ようやく普通の労働環境になり始めた。
-
-    しかし、これで本当に十分だろうか？
-  choices:
-    - text: この成果で妥協する
-      next: moderate_improvement_ending
-    - text: せっかくの改善を捨てて転職に踏み切る
-      next: transfer_regret
 
 continue_improved_company:
   title: 改善した会社に残る
@@ -311,25 +292,30 @@ transfer_regret:
 evidence_discovered:
   scene: bad_end
   text: |
-    証拠集めをしていたことが、ついに会社にバレた。
+    「それは、何の写しですか」
 
-    人事部「給与明細のコピー、勤務記録、録音...何のつもりだ？」
+    振り返ると、人事部長が立っていた。いつからそこにいたのか、分からない。
 
-    「...それは...」
+    「自分の、働いた時間です」
 
-    人事部長「君は我が社の秘密を外部に漏らそうとしている。もう来なくていい」
+    「会社の情報ですよね。持ち出そうとしていた、ということになりますが」
 
-    退職勧告を突きつけられた。証拠を集めようとしたことが、逆に自分の首を締めた。
+    丁寧な声だった。怒鳴られるほうが、まだよかった。
+
+    会議室で、退職届の用紙を渡された。「大ごとにしたくないのは、お互い様でしょう」
+
+    書いている間、廊下から部長の笑い声が聞こえた。
+
+    自分が何時まで働いたか。それを知ろうとしただけだった。
   ending:
     type: bad
     name: 証拠集めがバレて退職勧告
     emoji: 📱
-    page_title: 証拠集めがバレて退職勧告...
+    page_title: 証拠集めがバレて退職勧告
     share_text: |
-      証拠集めが会社にバレてしまいました...📱
-      退職勧告を突きつけられました😱
-      慎重さが足りませんでした💦
-    hashtags: [証拠集め, バレた]
-    visitor_title: 誰かが証拠集めでバレてしまいました...
-    visitor_subtitle: 慎重さの大切さを学んだようです😱
+      「会社の情報ですよね」
+      自分が何時まで働いたか、知ろうとしただけだった。
+    hashtags: [証拠集め, ノベルゲーム]
+    visitor_title: 誰かの証拠集めが、会社に知られました
+    visitor_subtitle: 自分の働いた時間を、写していただけだそうです
     visitor_color: cyan

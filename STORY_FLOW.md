@@ -5,12 +5,12 @@
 
 ## ストーリー統計
 
-- **総シーン数**: 146
-- **到達可能シーン数**: 146
+- **総シーン数**: 138
+- **到達可能シーン数**: 138
 - **到達不可能シーン数**: 0
-- **総エンディング数**: 39
+- **総エンディング数**: 40
   - グッドエンド: 3 (到達可能: 3)
-  - バッドエンド: 36 (到達可能: 36)
+  - バッドエンド: 37 (到達可能: 37)
 
 ## エンディング一覧
 
@@ -23,30 +23,31 @@
 ### バッドエンド
 
 - ✅ **窓の明かりの、内側** (`another_black_company`)
-- ✅ **弁護士と対立して契約解除** (`client_lawyer_conflict`)
+- ✅ **怒る相手を間違えた** (`client_lawyer_conflict`)
 - ✅ **切り札の使い方を間違える** (`evidence_backfire`)
 - ✅ **証拠集めがバレて退職勧告** (`evidence_discovered`)
 - ✅ **過労で体調崩して強制退職** (`health_breakdown`)
-- ✅ **無能な弁護士で大損失** (`incompetent_lawyer`)
+- ✅ **払えたのは、それだけだった** (`incompetent_lawyer`)
 - ✅ **名前を言えなかった組合** (`informal_group_failure`)
-- ✅ **会社の脅迫に屈して低額和解** (`intimidation_success`)
+- ✅ **期限を過ぎていく夜** (`intimidation_success`)
 - ✅ **もう、おかしいと思わない** (`job_search_burnout`)
-- ✅ **専門外の弁護士で失敗** (`lawyer_initial_consultation_bad`)
-- ✅ **交渉破裂で退職勧告** (`lawyer_negotiation_breakdown`)
-- ✅ **準備不足で弁護士に受任拒否される** (`lawyer_refuses_case`)
+- ✅ **勝訴、払う相手なし** (`judgment_too_late`)
+- ✅ **話せば分かる、と言われて** (`lawyer_initial_consultation_bad`)
+- ✅ **怒鳴ったのは、一度だけ** (`lawyer_negotiation_breakdown`)
+- ✅ **大したことじゃないんですが** (`lawyer_refuses_case`)
 - ✅ **逃げ切った、ひとりで** (`left_junior_behind`)
 - ✅ **報復で精神を病んで退職** (`mental_breakdown`)
 - ✅ **中途半端な改善で妥協** (`moderate_improvement_ending`)
 - ✅ **拙速な拡大で管理職の反撃** (`premature_expansion`)
 - ✅ **守るために残った席で** (`promised_raise`)
 - ✅ **衝動的暴行で人生破綻** (`punch_boss`)
-- ✅ **安易な妥協で大幅に損をする** (`quick_low_settlement`)
+- ✅ **一晩、500円** (`quick_low_settlement`)
 - ✅ **日付を書き直した退職届** (`resignation_dragged`)
 - ✅ **小さな成功に満足して全社改革を放棄** (`small_union_success`)
 - ✅ **後輩を見捨てる** (`thirty_minutes_condition`)
 - ✅ **「そのうち慣れるよ」** (`told_junior_to_endure`)
 - ✅ **改善された職場を手放して後悔** (`transfer_regret`)
-- ✅ **契約書の不利な条項を見落とす** (`unfair_contract_terms`)
+- ✅ **11ページ目の一文** (`unfair_contract_terms`)
 - ✅ **話し合いの席を失う** (`union_bargaining_breakdown`)
 - ✅ **会社に先手を打たれて組合潰される** (`union_crushed_early`)
 - ✅ **会社の圧力に屈して組合解散** (`union_dissolution`)
@@ -130,42 +131,35 @@ graph TD
   left_junior_behind["逃げ切った、ひとりで"]
   told_junior_to_endure["「そのうち慣れるよ」"]
   consult_lawyer_first{"弁護士に頼む。言葉にすると、急に大ごとに"}
-  research_lawyers{"労働問題専門の弁護士事務所を慎重にリサー"}
-  lawyer_initial_consultation{"弁護士事務所を訪れた。落ち着いた雰囲気の"}
-  evidence_collection_phase{"弁護士「まずは徹底的に証拠を集めましょう"}
-  lawyer_strategy_meeting{"1ヶ月後、十分な証拠を集めて再び弁護士事"}
-  lawyer_strategy_meeting_rushed{"2週間で集めた証拠を弁護士に見せた。  "}
-  lawyer_group_negotiation{"弁護士に団体交渉を依頼することにした。 "}
-  lawyer_individual_negotiation{"弁護士「会社に内容証明郵便で、未払い残業"}
-  company_initial_response{"弁護士を交えた正式な交渉が始まった。  "}
-  labor_tribunal{"会社が和解額を渋り、交渉は平行線をたどっ"}
-  negotiation_pressure_tactics{"交渉が進む中、会社側が圧力をかけてきた。"}
-  settlement_amount_negotiation{"脅迫を記録したことで、会社側の態度が軟化"}
-  company_counteroffer{"弁護士「この金額で合意しましょう。これ以"}
-  settlement_agreement_review{"和解契約書が届いた。  弁護士「署名の前"}
-  lawyer_demanding_negotiation{"強気で全面的な改善を要求することにした。"}
-  lawyer_gradual_plan{"段階的改善案を提示することにした。  弁"}
-  lawyer_listen_first{"会社の最初の提案を聞くことにした。  会"}
-  lawyer_demand_full_amount{"全額請求を貫くことにした。  弁護士「未"}
-  lawyer_litigation_threat{"裁判を辞さない姿勢を見せて交渉することに"}
-  lawyer_accept_compromise{"会社の妥協案を軸に進めることにした。  "}
-  lawyer_push_further{"さらに厳しい条件を要求することにした。 "}
-  lawyer_gradual_success{"段階的改善を受け入れることにした。  第"}
-  lawyer_set_deadlines{"各段階の期限を明記させることにした。  "}
-  follow_lawyer_advice{"弁護士の指示で交渉を進めることにした。 "}
-  assert_own_demands{"自分の主張を強く出すことにした。  「こ"}
-  lawyer_additional_claim{"是正勧告だけでは終わらせない。正式に弁護"}
-  lawyer_low_settlement{"低額の和解を受け入れることにした。  こ"}
-  lawyer_low_settlement_accept{"低額の和解金を受け取った。  「少ないけ"}
+  research_lawyers{"昼休みのたびに、携帯で調べた。残業代の相"}
+  lawyer_initial_consultation{"弁護士は、給与明細を長いこと見ていた。 "}
+  evidence_collection_phase{"「働いた時間が分かるものを集めてください"}
+  lawyer_strategy_meeting_rushed{"机に並べると、思ったより少なかった。領収"}
+  lawyer_strategy_meeting{"弁護士が、計算した紙を差し出した。  一"}
+  lawyer_group_negotiation{"帰り道、二人に話した。  同期は、しばら"}
+  lawyer_demanding_negotiation{"後輩が書いた紙を添えて、会社に請求書を送"}
+  lawyer_individual_negotiation{"弁護士の名前が入った封筒が、会社に届いた"}
+  lawyer_listen_first{"「30万円、今日お支払いできます」  人"}
+  company_initial_response{"会社の弁護士から、書面が届いた。  「残"}
+  negotiation_pressure_tactics{"申し立てた次の週、俺の席は、部屋の一番奥"}
+  leave_while_fighting{"「辞めても、請求は続けられます」  弁護"}
+  labor_tribunal{"裁判所の部屋は、思っていたより狭かった。"}
+  lawyer_low_settlement{"「はい」「23時10分です」「その日も残"}
+  settlement_amount_negotiation{"断った同期が、飲み会のたびに標的になった"}
+  ask_for_apology{"「はっ？ なんで俺が」  部長は、本当に"}
+  lawyer_demand_full_amount{"話し合いはまとまらず、裁判になった。  "}
+  company_counteroffer{"合意の書類は、12ページあった。これに署"}
+  settlement_agreement_review{"弁護士の指が、11ページ目で止まった。 "}
   receive_settlement_money["弁護士による和解成功"]
-  lawyer_negotiation_breakdown["交渉破裂で退職勧告"]
-  incompetent_lawyer["無能な弁護士で大損失"]
-  lawyer_refuses_case["準備不足で弁護士に受任拒否される"]
-  lawyer_initial_consultation_bad["専門外の弁護士で失敗"]
-  client_lawyer_conflict["弁護士と対立して契約解除"]
-  intimidation_success["会社の脅迫に屈して低額和解"]
-  quick_low_settlement["安易な妥協で大幅に損をする"]
-  unfair_contract_terms["契約書の不利な条項を見落とす"]
+  incompetent_lawyer["払えたのは、それだけだった"]
+  lawyer_initial_consultation_bad["話せば分かる、と言われて"]
+  lawyer_refuses_case["大したことじゃないんですが"]
+  client_lawyer_conflict["怒る相手を間違えた"]
+  lawyer_negotiation_breakdown["怒鳴ったのは、一度だけ"]
+  intimidation_success["期限を過ぎていく夜"]
+  quick_low_settlement["一晩、500円"]
+  unfair_contract_terms["11ページ目の一文"]
+  judgment_too_late["勝訴、払う相手なし"]
   labor_inspection{"労働基準監督署の窓口は、思っていたより静"}
   plan_anonymous_report{"匿名申告について考えることにした。  署"}
   gather_evidence_carefully{"慎重に証拠を集めることにした。  ・給与"}
@@ -176,7 +170,6 @@ graph TD
   rush_evidence_submission{"追加の証拠をすぐに労働基準監督署に送るこ"}
   submit_evidence_report{"十分な証拠を集めて申告書を提出した。  "}
   wait_investigation_results{"労働基準監督署の調査が進んだ。  2週間"}
-  monitor_company_improvement{"会社の改善状況を監視することにした。  "}
   continue_improved_company{"改善された会社で、しばらく働き続けること"}
   moderate_improvement_ending["中途半端な改善で妥協"]
   transfer_regret["改善された職場を手放して後悔"]
@@ -339,71 +332,50 @@ graph TD
   consult_lawyer_first -->|"時間をかけて、労働問題に詳しい..."| research_lawyers
   consult_lawyer_first -->|"今の自分に払える、いちばん安い..."| incompetent_lawyer
   consult_lawyer_first -->|"知り合いが薦めてくれた弁護士に..."| lawyer_initial_consultation_bad
-  research_lawyers -->|"実績重視で初回相談に行く"| lawyer_initial_consultation
-  research_lawyers -->|"やはり費用が惜しくなり、安い事..."| incompetent_lawyer
-  lawyer_initial_consultation -->|"詳細に状況を説明し証拠も見せる"| evidence_collection_phase
-  lawyer_initial_consultation -->|"曖昧な説明だけにする"| lawyer_refuses_case
-  lawyer_initial_consultation -->|"感情的に訴える"| lawyer_initial_consultation_bad
-  evidence_collection_phase -->|"1ヶ月かけて徹底的に証拠収集"| lawyer_strategy_meeting
-  evidence_collection_phase -->|"2週間で基本的な証拠のみ"| lawyer_strategy_meeting_rushed
-  evidence_collection_phase -->|"すぐに交渉開始してほしい"| quick_low_settlement
-  lawyer_strategy_meeting -->|"弁護士の戦略に完全に従う"| lawyer_individual_negotiation
-  lawyer_strategy_meeting -->|"自分の意見を強く主張する"| client_lawyer_conflict
-  lawyer_strategy_meeting -->|"弁護士にすべてを任せて交渉に進..."| lawyer_individual_negotiation
-  lawyer_strategy_meeting_rushed -->|"この条件のまま交渉を開始する"| lawyer_individual_negotiation
-  lawyer_strategy_meeting_rushed -->|"やはり不安なので、追加で証拠を..."| gather_more_evidence
-  lawyer_group_negotiation -->|"強気で全面的な改善を要求"| lawyer_demanding_negotiation
-  lawyer_group_negotiation -->|"段階的改善案を提示"| lawyer_gradual_plan
-  lawyer_group_negotiation -->|"会社の最初の提案を聞く"| lawyer_listen_first
-  lawyer_individual_negotiation -->|"追加証拠を冷静に提示"| company_initial_response
-  lawyer_individual_negotiation -->|"感情的に反論する"| lawyer_negotiation_breakdown
-  lawyer_individual_negotiation -->|"引き下がって妥協する"| quick_low_settlement
-  company_initial_response -->|"ひるまず粘り強く交渉を続ける"| labor_tribunal
-  company_initial_response -->|"提示された額で早期に和解してし..."| quick_low_settlement
-  labor_tribunal -->|"弁護士とともに証拠を示して堂々..."| negotiation_pressure_tactics
-  labor_tribunal -->|"場の空気に飲まれて会社の提示額..."| quick_low_settlement
-  negotiation_pressure_tactics -->|"脅迫として記録し交渉継続"| settlement_amount_negotiation
-  negotiation_pressure_tactics -->|"怖くなって妥協する"| intimidation_success
-  negotiation_pressure_tactics -->|"激怒して交渉打ち切り"| lawyer_negotiation_breakdown
-  settlement_amount_negotiation -->|"弁護士と相談して妥当な金額で合..."| company_counteroffer
-  settlement_amount_negotiation -->|"すぐに会社の提示額で受け入れる"| quick_low_settlement
-  settlement_amount_negotiation -->|"絶対に満額を譲らない"| lawyer_negotiation_breakdown
-  company_counteroffer -->|"弁護士と一緒に契約書を精査"| settlement_agreement_review
-  company_counteroffer -->|"ざっと読んで即座に署名"| unfair_contract_terms
-  company_counteroffer -->|"契約に不満で拒否する"| lawyer_negotiation_breakdown
-  settlement_agreement_review -->|"弁護士と一条ずつ精査し、納得し..."| receive_settlement_money
-  settlement_agreement_review -->|"早く終わらせたくて確認を切り上..."| unfair_contract_terms
-  lawyer_demanding_negotiation -->|"会社の妥協案を受け入れる"| lawyer_accept_compromise
-  lawyer_demanding_negotiation -->|"さらに厳しい条件を要求する"| lawyer_push_further
-  lawyer_gradual_plan -->|"段階的改善を受け入れる"| lawyer_gradual_success
-  lawyer_gradual_plan -->|"各段階の期限を明記させる"| lawyer_set_deadlines
-  lawyer_listen_first -->|"弁護士の指示で交渉を進める"| follow_lawyer_advice
-  lawyer_listen_first -->|"自分の主張を強く出す"| assert_own_demands
-  lawyer_demand_full_amount -->|"弁護士に正式な交渉を一任して詰..."| company_initial_response
-  lawyer_demand_full_amount -->|"それでも足りないと最後までゴネ..."| lawyer_negotiation_breakdown
-  lawyer_litigation_threat -->|"弁護士に正式な交渉を一任する"| company_initial_response
-  lawyer_litigation_threat -->|"さらに交渉を続ける"| lawyer_demand_full_amount
-  lawyer_accept_compromise -->|"弁護士に正式な交渉を一任して詰..."| company_initial_response
-  lawyer_accept_compromise -->|"ここで打ち切って転職活動を始め..."| first_interview
-  lawyer_accept_compromise -->|"改善された会社で働き続ける"| continue_improved_company
-  lawyer_push_further -->|"最終提案を受け入れる"| lawyer_accept_compromise
-  lawyer_push_further -->|"裁判を決行する"| lawyer_litigation_threat
-  lawyer_gradual_success -->|"ここで戦いを終える"| moderate_improvement_ending
-  lawyer_gradual_success -->|"改善の進捗を監視し続ける"| monitor_company_improvement
-  lawyer_set_deadlines -->|"改善の進捗を確認する"| lawyer_gradual_success
-  lawyer_set_deadlines -->|"毎月の監視体制を整える"| monitor_company_improvement
-  lawyer_set_deadlines -->|"期限を待つ間に転職も検討"| first_interview
-  follow_lawyer_advice -->|"弁護士に正式な交渉を一任して詰..."| company_initial_response
-  follow_lawyer_advice -->|"改善された会社に残る"| continue_improved_company
-  assert_own_demands -->|"低額の和解を受け入れる"| lawyer_low_settlement
-  assert_own_demands -->|"交渉を打ち切る"| lawyer_negotiation_breakdown
-  lawyer_additional_claim -->|"弁護士に交渉を一任して進める"| lawyer_individual_negotiation
-  lawyer_additional_claim -->|"焦って自分から会社に金額を提示..."| quick_low_settlement
-  lawyer_low_settlement -->|"低額の和解金を受け取る"| lawyer_low_settlement_accept
-  lawyer_low_settlement -->|"納得できず、交渉を打ち切ってし..."| lawyer_negotiation_breakdown
-  lawyer_low_settlement -->|"諦めてこれで終わりにする"| lawyer_low_settlement_accept
-  lawyer_low_settlement_accept -->|"転職活動を本格的に始める"| first_interview
-  lawyer_low_settlement_accept -->|"改善された会社に残る"| continue_improved_company
+  research_lawyers -->|"その事務所に、相談を申し込む"| lawyer_initial_consultation
+  research_lawyers -->|"やはり費用が怖い。安い事務所に..."| incompetent_lawyer
+  lawyer_initial_consultation -->|"時間がかかっても、最初から全部..."| evidence_collection_phase
+  lawyer_initial_consultation -->|"「大したことじゃないんですが」..."| lawyer_refuses_case
+  evidence_collection_phase -->|"ひと月続けて、毎日書く"| lawyer_strategy_meeting
+  evidence_collection_phase -->|"早く始めたい。今あるものだけ持..."| lawyer_strategy_meeting_rushed
+  evidence_collection_phase -->|"念のため、会社の勤怠の記録も写..."| evidence_discovered
+  lawyer_strategy_meeting_rushed -->|"ひと月かけて、メモと領収書を集..."| lawyer_strategy_meeting
+  lawyer_strategy_meeting_rushed -->|"これ以上は待てない。このまま請..."| lawyer_individual_negotiation
+  lawyer_strategy_meeting -->|"自分一人の名前で、会社に請求す..."| lawyer_individual_negotiation
+  lawyer_strategy_meeting -->|"請求する前に、同期と後輩に打ち..."| lawyer_group_negotiation
+  lawyer_strategy_meeting -->|"「お金より、部長を辞めさせてく..."| client_lawyer_conflict
+  lawyer_group_negotiation -->|"後輩に、見たことを書いてもらう"| lawyer_demanding_negotiation
+  lawyer_group_negotiation -->|"気持ちだけ受け取って、一人で請..."| lawyer_individual_negotiation
+  lawyer_demanding_negotiation -->|"弁護士を通して、後輩への扱いを..."| company_initial_response
+  lawyer_demanding_negotiation -->|"「もうやめます」と、弁護士に電..."| intimidation_success
+  lawyer_individual_negotiation -->|"「弁護士を通してください」と答..."| company_initial_response
+  lawyer_individual_negotiation -->|"話だけなら、と会議室へ行く"| lawyer_listen_first
+  lawyer_individual_negotiation -->|"「ふざけるな」と、部長に言い返..."| lawyer_negotiation_breakdown
+  lawyer_listen_first -->|"30万円で、名前を書く"| quick_low_settlement
+  lawyer_listen_first -->|"書類を持ち帰って、弁護士に見せ..."| company_initial_response
+  company_initial_response -->|"労働審判を申し立てる"| negotiation_pressure_tactics
+  company_initial_response -->|"裁判所は怖い。30万円で終わり..."| quick_low_settlement
+  negotiation_pressure_tactics -->|"されたことを手帳に書きながら、..."| labor_tribunal
+  negotiation_pressure_tactics -->|"会社を辞めて、外から争う"| leave_while_fighting
+  negotiation_pressure_tactics -->|"「取り下げます」と答える"| intimidation_success
+  leave_while_fighting -->|"節約しながら、審判の日を待つ"| labor_tribunal
+  leave_while_fighting -->|"貯金が尽きる前に、30万円で終..."| quick_low_settlement
+  labor_tribunal -->|"「断れませんでした」と、覚えて..."| settlement_amount_negotiation
+  labor_tribunal -->|"感情は出さず、時刻と金額だけを..."| lawyer_low_settlement
+  labor_tribunal -->|"「嘘をつくな」と、部長に詰め寄..."| lawyer_negotiation_breakdown
+  lawyer_low_settlement -->|"部屋に戻り、もう一度話をさせて..."| settlement_amount_negotiation
+  lawyer_low_settlement -->|"これ以上は話せない。30万円を..."| quick_low_settlement
+  settlement_amount_negotiation -->|"お金で区切りをつける。その案で..."| company_counteroffer
+  settlement_amount_negotiation -->|"「一言だけ、謝ってもらえません..."| ask_for_apology
+  settlement_amount_negotiation -->|"案を断る。全額と、責任を認めさ..."| lawyer_demand_full_amount
+  ask_for_apology -->|"謝罪を受け取り、解決の案で進め..."| company_counteroffer
+  ask_for_apology -->|"謝られても足りない。裁判で白黒..."| lawyer_demand_full_amount
+  lawyer_demand_full_amount -->|"和解に応じる"| company_counteroffer
+  lawyer_demand_full_amount -->|"判決が出るまで続ける"| judgment_too_late
+  company_counteroffer -->|"電話を切って、弁護士と一行ずつ..."| settlement_agreement_review
+  company_counteroffer -->|"早く終わらせたい。その場で「お..."| unfair_contract_terms
+  settlement_agreement_review -->|"額が下がっても、一文を外しても..."| receive_settlement_money
+  settlement_agreement_review -->|"お金のほうが大事だ。このまま署..."| unfair_contract_terms
   labor_inspection -->|"一人では心細い。仲間を集めて、..."| form_union_three
   labor_inspection -->|"自分の分を取り返すため、弁護士..."| consult_lawyer_first
   labor_inspection -->|"名前を伏せて申告できないか、聞..."| plan_anonymous_report
@@ -421,18 +393,16 @@ graph TD
   gather_more_evidence -->|"完全な証拠とともに申告"| submit_evidence_report
   gather_more_evidence -->|"同僚と共に複数人で申告"| multi_person_report
   multi_person_report -->|"この機会に労働組合を正式に結成"| form_union_three
-  multi_person_report -->|"弁護士を立てて団体交渉"| lawyer_group_negotiation
+  multi_person_report -->|"自分の分を取り返すため、弁護士..."| consult_lawyer_first
   multi_person_report -->|"調査結果だけで満足する"| moderate_improvement_ending
   rush_evidence_submission -->|"是正勧告を見守る"| continue_improved_company
   rush_evidence_submission -->|"弁護士に依頼して慰謝料請求"| consult_lawyer_first
   rush_evidence_submission -->|"労働組合を結成する"| form_union_three
   submit_evidence_report -->|"会社の改善状況を見守る"| continue_improved_company
-  submit_evidence_report -->|"弁護士を雇って追加請求する"| lawyer_additional_claim
+  submit_evidence_report -->|"払われなかった分を取り返すため..."| consult_lawyer_first
   submit_evidence_report -->|"この機会に転職活動を始める"| first_interview
   wait_investigation_results -->|"弁護士に依頼して個人で戦う"| consult_lawyer_first
   wait_investigation_results -->|"この程度の改善で満足する"| moderate_improvement_ending
-  monitor_company_improvement -->|"この成果で妥協する"| moderate_improvement_ending
-  monitor_company_improvement -->|"せっかくの改善を捨てて転職に踏..."| transfer_regret
   continue_improved_company -->|"今の改善で十分だと、ここで区切..."| moderate_improvement_ending
   continue_improved_company -->|"安定した今のうちに、より良い会..."| transfer_regret
   union_route -->|"それでも、作り方を調べてみる"| research_union
@@ -493,7 +463,7 @@ graph TD
   %% スタイルクラスの適用
   class start start
   class parting_and_cry_then_jobhunt,receive_settlement_money,company_wide_union goodEnding
-  class work_alone_suffer,thirty_minutes_condition,mental_breakdown,health_breakdown,punch_boss,job_search_burnout,another_black_company,promised_raise,resignation_dragged,left_junior_behind,told_junior_to_endure,lawyer_negotiation_breakdown,incompetent_lawyer,lawyer_refuses_case,lawyer_initial_consultation_bad,client_lawyer_conflict,intimidation_success,quick_low_settlement,unfair_contract_terms,moderate_improvement_ending,transfer_regret,evidence_discovered,union_solo_failure,union_info_leak,union_legal_mistake,union_crushed_early,informal_group_failure,violent_confrontation,union_dissolution,union_split,union_internal_conflict,weak_union_settlement,evidence_backfire,premature_expansion,small_union_success,union_bargaining_breakdown badEnding
+  class work_alone_suffer,thirty_minutes_condition,mental_breakdown,health_breakdown,punch_boss,job_search_burnout,another_black_company,promised_raise,resignation_dragged,left_junior_behind,told_junior_to_endure,incompetent_lawyer,lawyer_initial_consultation_bad,lawyer_refuses_case,client_lawyer_conflict,lawyer_negotiation_breakdown,intimidation_success,quick_low_settlement,unfair_contract_terms,judgment_too_late,moderate_improvement_ending,transfer_regret,evidence_discovered,union_solo_failure,union_info_leak,union_legal_mistake,union_crushed_early,informal_group_failure,violent_confrontation,union_dissolution,union_split,union_internal_conflict,weak_union_settlement,evidence_backfire,premature_expansion,small_union_success,union_bargaining_breakdown badEnding
 ```
 
 ## 凡例
