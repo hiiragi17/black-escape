@@ -225,6 +225,14 @@ export const storyData: StoryDataType = {
           "text": "「長所は、忍耐力以外で書きました」と続いていた。"
         },
         {
+          "ifPassed": "leave_full_day",
+          "text": "「先輩が休んだ日、俺も休んでいいんだって思いました」と続いていた。"
+        },
+        {
+          "ifPassed": "leave_half_day",
+          "text": "「次の会社は、有休の理由を聞かれません」と続いていた。"
+        },
+        {
           "ifPassed": "resign_one_more_month",
           "text": "「教わったこと、次の会社でも使えそうです」とも書いてあった。"
         },
@@ -479,9 +487,40 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": [
-      { "text": "「それでも、休みます」", "next": "first_interview" },
-      { "text": "「……やっぱり、いいです」", "next": "job_hunt_in_secret" },
-      { "text": "「面接に行くんです」と、正直に話す", "next": "boss_finds_out" }
+      { "text": "「それでも、休みます」", "next": "leave_full_day" },
+      { "text": "「午後だけ、休ませてください」", "next": "leave_half_day" },
+      { "text": "「面接に行くんです」と、正直に話す", "next": "boss_finds_out" },
+      { "text": "「……やっぱり、いいです」", "next": "job_hunt_in_secret" }
+    ]
+  },
+
+  "leave_full_day": {
+    "text": "部長は、俺の机の束を、後輩の机に移した。\n\n「じゃあ、これ、お前な」\n\n「勿論っすよ」と、後輩は言った。俺のほうは、見なかった。",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/d6.mp3",
+    "choices": [
+      { "text": "「悪い。頼む」と言って、休みを取る", "next": "first_interview" },
+      { "text": "「半分は、今夜やっておく」と、束を半分戻す", "next": "interview_late" }
+    ]
+  },
+
+  "leave_half_day": {
+    "text": "「午後だけ？ じゃあ、午前中に全部終わるよな」\n\n束が、二つになった。\n\n12時を過ぎて、片方がまだ残っている。後輩が来て、残りに手をかけた。\n\n「やっときます。用事、あるんすよね」",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/d6.mp3",
+    "choices": [
+      { "text": "「頼む」と言って、駅まで走る", "next": "first_interview" },
+      { "text": "「いや、俺の分だ」と、終わらせてから走る", "next": "interview_late" }
+    ]
+  },
+
+  "interview_late": {
+    "text": "自分の分は、終わらせてきた。駅から走ったが、約束には10分遅れた。\n\n「お仕事でしたか」\n\n「はい」\n\n「お休みを取られたと、伺っていましたが」\n\n答えに詰まった。口にすると、おかしな話だった。",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/n43.mp3",
+    "choices": [
+      { "text": "「いつものことなんです」と打ち明ける", "next": "interview_honest" },
+      { "text": "「仕事を、途中で置いてこられなくて」と答える", "next": "interview_rejected" }
     ]
   },
 
@@ -572,8 +611,12 @@ export const storyData: StoryDataType = {
           "text": "「どこも取らないってw」。部長の笑い声が、駅に着くまで離れなかった。"
         },
         {
-          "ifPassed": "paid_leave_request",
-          "text": "俺の申請書は、今も部長の煙草の箱の下だろう。"
+          "ifPassed": "leave_full_day",
+          "text": "後輩の「勿論っすよ」が、駅に着くまで離れなかった。"
+        },
+        {
+          "ifPassed": "leave_half_day",
+          "text": "駅まで走ったので、まだ息が切れている。昼は、食べていない。"
         },
         {
           "ifPassed": "job_own_terms",
