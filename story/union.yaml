@@ -172,9 +172,28 @@ union_ask_total:
     怒られると思っていたから、拍子抜けした。
   choices:
     - text: 「持ち帰って読みます」と、紙を鞄に入れる
-      next: union_registration_process
+      next: union_small_print
     - text: 名前を書いて、計算してから出直す
       next: union_legal_mistake
+
+union_small_print:
+  title: 小さな字
+  scene: office
+  text: |
+    帰りの電車で、持ち帰った紙を三人で読んだ。
+
+    いちばん下に、小さな字があった。
+
+    「今後、残業代の請求はしません」
+
+    「……名前、書かなくてよかったっすね」と後輩が言った。
+
+    怒られなかったから、いい人だと思いかけていた。
+  choices:
+    - text: 返事はしない。ひと月かけて、組合の作り方を勉強する
+      next: union_registration_process
+    - text: この紙のことを、専務に話しに行く
+      next: union_senmu_listens
 
 union_senmu_listens:
   title: 「悪いようにはしない」
@@ -197,9 +216,9 @@ union_registration_process:
   text: |
     日曜のたびに集まって、ひと月かけて勉強した。
 
-    「登録って、どこかに出しに行くのか？」
+    「登録って、どこかに出しに行くんすか」
 
-    「いらないらしい。その代わり、規約を作って、誰が組合員かをはっきりさせる。それから、会社に書面で知らせる」
+    「いらないんだってさ。その代わり、規約を作って、誰が組合員かをはっきりさせる。それから、会社に書面で知らせる」
 
     「会社に知らせるのか。わざわざ？」
 
@@ -483,7 +502,7 @@ union_ready_paper:
   choices:
     - text: 「では、この日付より前の分から始めます」と、記録を読み上げる
       next: first_negotiation_tactics
-    - text: 「許可なんて、誰も取っていません。部長も知っているはずです」
+    - text: 「許可も何も、残れと言ったのは部長です」
       next: union_he_said
 
 demand_overtime_pay:
@@ -1088,7 +1107,7 @@ union_notice_paper:
     - text: 「一つずつ、やり直しましょう」
       next: company_wide_union
     - text: 「約束と違います。もう話すことはありません」
-      next: union_bargaining_breakdown
+      next: union_poster_reform
 
 company_wide_union:
   scene: beach
@@ -1098,6 +1117,8 @@ company_wide_union:
     組合員は、社員の半分を超えた。残業代は働いた分だけ明細に載る。土曜出勤はなくなった。飲み会は、行きたい人だけが行く。なぜか夏にやっていた忘年会も、なくなった。
 
     全部が良くなったわけではない。忙しい日はあるし、部長はまだ部長だ。ただ、煙草休憩から15分で戻ってくるようになった。
+
+    {通ってきた道}
 
     17時。後輩が席を立った。
 
@@ -1110,6 +1131,25 @@ company_wide_union:
     しばらく考えて、笑ってしまった。休みの日に何をするのか、すぐには思いつかなかった。
 
     「海でも行くか。三人で」
+  traces:
+    - if_passed: union_notebook_line
+      text: あの手帳は、後輩が使っている。来年の予定が、もう書いてあった。
+    - if_passed: union_junior_tells
+      text: 後輩は、何か言われると、その日のうちに話しに来る。「どうせばれるんで、先に言います」
+    - if_passed: union_same_numbers
+      text: 月の終わりに、勤怠表が全員に配られるようになった。もう、夜に書き写さなくていい。
+    - if_passed: union_blank_paper
+      text: 白い紙を返した人が、組合の名簿に、自分の字で名前を書いた。
+    - if_passed: union_empty_desks
+      text: 抜けた八人のうち、五人が戻ってきた。戻らなかった三人とも、廊下で会えば「お疲れさまです」と言い合う。
+    - if_passed: union_step_in
+      text: 廊下で動けずにいた人が、今は、新しく入った人の話を聞いている。
+    - if_passed: union_senmu_listens
+      text: 専務は、もう「うまく言っておく」とは言わない。聞いたことはその場で紙に書いて、俺たちにも渡す。
+    - if_passed: union_right_argument
+      text: 鞄を膝に抱えていた人は、組合を抜けた。それでも昼休みに、ときどき隣で弁当を食べている。
+    - if_passed: management_resistance
+      text: 仕事を外されていた人の机に、また書類が積まれている。「多すぎますよ」と、少しうれしそうに言う。
   ending:
     type: good
     name: 労働組合で会社改革成功
@@ -1654,3 +1694,32 @@ union_bargaining_breakdown:
     visitor_title: 誰かが、話し合いの席を失いました
     visitor_subtitle: 次の交渉の日は、まだ決まっていないそうです
     visitor_color: orange
+
+union_poster_reform:
+  scene: bad_end
+  text: |
+    専務は、うなずいて帰っていった。次の週も、その次の週も、来なかった。
+
+    話し合いを申し込むと、人事部長が出てきた。
+
+    「残業も、土曜出勤も、飲み会も、もう禁止しました。ほかに、何か」
+
+    17時に打刻をして、席に戻る。明細から、残業代の行が消えた。
+
+    「前は、110円ついてたよな」と、同期が言った。
+
+    後輩が、貼り紙の前で足を止めた。
+
+    「これ、俺たちが頼んだんすよね」
+  ending:
+    type: bad
+    name: 貼り紙だけの改革
+    emoji: 📋
+    page_title: 貼り紙だけの改革
+    share_text: |
+      「残業禁止」の貼り紙が出た。
+      17時に打刻をして、全員が席に戻った。
+    hashtags: [貼り紙, ノベルゲーム]
+    visitor_title: 誰かの会社に、貼り紙が出ました
+    visitor_subtitle: 17時に打刻をして、みんな席に戻ったそうです
+    visitor_color: gray
