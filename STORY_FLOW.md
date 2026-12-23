@@ -5,12 +5,12 @@
 
 ## ストーリー統計
 
-- **総シーン数**: 158
-- **到達可能シーン数**: 158
+- **総シーン数**: 164
+- **到達可能シーン数**: 164
 - **到達不可能シーン数**: 0
-- **総エンディング数**: 41
+- **総エンディング数**: 42
   - グッドエンド: 3 (到達可能: 3)
-  - バッドエンド: 38 (到達可能: 38)
+  - バッドエンド: 39 (到達可能: 39)
 
 ## エンディング一覧
 
@@ -53,6 +53,7 @@
 - ✅ **会社の圧力に屈して組合解散** (`union_dissolution`)
 - ✅ **情報漏洩で組合が潰される** (`union_info_leak`)
 - ✅ **内部対立で組合崩壊** (`union_internal_conflict`)
+- ✅ **言えなかった誘い** (`union_junior_alone`)
 - ✅ **法的知識不足で組合活動失敗** (`union_legal_mistake`)
 - ✅ **一人で抱え込み組合が成立せず空回り** (`union_solo_failure`)
 - ✅ **組合分裂で孤立無援** (`union_split`)
@@ -192,16 +193,21 @@ graph TD
   union_night_copy{"誰もいないフロアで、棚の勤怠表を開いた。"}
   union_legal_support{"退社の時刻。深夜に送ったメール。タクシー"}
   union_day_before{"交渉の前の日、「打ち合わせ」と言われて会"}
+  union_ready_paper{"団体交渉の日が来た。  会議室の向かいに"}
   demand_overtime_pay{"団体交渉の日が来た。  会議室の向かいに"}
   union_he_said{"「残れなんて、一度も言ってないぞ」  部"}
   first_negotiation_tactics{"4月3日、23時12分。4月4日、22時"}
+  union_same_numbers{"会社の弁護士が、勤怠表を開いた。俺の写し"}
   union_smiling_promise{"弁護士が先に帰ったあと、人事部長が追いか"}
   union_same_amount{"「精一杯の額です」と出された紙には、一人"}
   company_divide_strategy{"次の交渉でも、頼んだ答えは出てこないまま"}
+  union_junior_hides{"次の交渉でも、頼んだ答えは出てこないまま"}
+  union_junior_tells{"後輩は、膝の上で手を握っていた。  「俺"}
   union_walkout{"立ち上がると、弁護士が小声で言った。「次"}
   cut_executive_pay{"「赤字なら、役員の報酬は減らしたんですか"}
   union_recording_power{"部長の怒鳴り声が、小さな機械から流れた。"}
   recording_evidence_timing{"次の交渉に、部長はいなかった。  「部長"}
+  union_notebook_line{"「『あの子は、少し要領が悪いでしょう。来"}
   union_boss_first{"専務は、しばらく黙っていた。  「……そ"}
   negotiation_final_stage{"「全額、お支払いします」  人事部長が言"}
   union_way_home{"「俺たち、よくやったよな」と同期が言った"}
@@ -223,6 +229,7 @@ graph TD
   violent_confrontation["暴力沙汰で解雇"]
   union_dissolution["会社の圧力に屈して組合解散"]
   union_split["組合分裂で孤立無援"]
+  union_junior_alone["言えなかった誘い"]
   union_internal_conflict["内部対立で組合崩壊"]
   weak_union_settlement["不利な和解で組合の威信失墜"]
   union_verbal_promise["口約束の分割払い"]
@@ -459,22 +466,36 @@ graph TD
   union_night_copy -->|"次はいつ見られるか分からない。..."| evidence_discovered
   union_night_copy -->|"ここまでにして、足りない分は三..."| union_legal_support
   union_legal_support -->|"弁護士に払う金はない。三人だけ..."| union_day_before
-  union_legal_support -->|"「欲しいけど、断ろう」と言って..."| demand_overtime_pay
-  union_day_before -->|"こちらも弁護士に見せてから、返..."| demand_overtime_pay
+  union_legal_support -.->|"「欲しいけど、断ろう」と言って..."| union_ready_paper
+  union_legal_support -.->|"「欲しいけど、断ろう」と言って..."| demand_overtime_pay
+  union_day_before -.->|"こちらも弁護士に見せてから、返..."| union_ready_paper
+  union_day_before -.->|"こちらも弁護士に見せてから、返..."| demand_overtime_pay
   union_day_before -->|"明日ゼロになるよりはいい。5万..."| weak_union_settlement
+  union_ready_paper -->|"「では、この日付より前の分から..."| first_negotiation_tactics
+  union_ready_paper -->|"「許可なんて、誰も取っていませ..."| union_he_said
   demand_overtime_pay -->|"「残れと言ったのは、部長です」..."| union_he_said
   demand_overtime_pay -->|"部長には答えず、記録を一日ずつ..."| first_negotiation_tactics
   union_he_said -->|"「認めるまで、次の話には進みま..."| union_bargaining_breakdown
   union_he_said -->|"「では、記録を見てください」と..."| first_negotiation_tactics
+  first_negotiation_tactics -.->|"「先に、会社の勤怠表と見比べて..."| union_same_numbers
   first_negotiation_tactics -->|"「分割でもいいので、全額払って..."| union_smiling_promise
   first_negotiation_tactics -->|"「次までに、払える額を出してく..."| union_same_amount
-  first_negotiation_tactics -->|"「赤字だと分かる資料を見せてく..."| company_divide_strategy
-  union_smiling_promise -->|"「書類を見てから、お返事します..."| company_divide_strategy
+  first_negotiation_tactics -.->|"「赤字だと分かる資料を見せてく..."| union_junior_hides
+  first_negotiation_tactics -.->|"「赤字だと分かる資料を見せてく..."| company_divide_strategy
+  union_same_numbers -->|"「時間を認めるなら、いくら払え..."| union_same_amount
+  union_same_numbers -->|"「赤字の話を聞かせてください」..."| cut_executive_pay
+  union_smiling_promise -.->|"「書類を見てから、お返事します..."| union_junior_hides
+  union_smiling_promise -.->|"「書類を見てから、お返事します..."| company_divide_strategy
   union_smiling_promise -->|"「ありがとうございます」と頭を..."| union_verbal_promise
   union_same_amount -->|"後輩を休ませたい。ここで決める"| weak_union_settlement
-  union_same_amount -->|"「なぜ前と同じ額なのか、説明し..."| company_divide_strategy
+  union_same_amount -.->|"「なぜ前と同じ額なのか、説明し..."| union_junior_hides
+  union_same_amount -.->|"「なぜ前と同じ額なのか、説明し..."| company_divide_strategy
   company_divide_strategy -->|"抗議して、今日の交渉を打ち切る"| union_walkout
   company_divide_strategy -->|"三人一緒でなければ受けない、と..."| cut_executive_pay
+  union_junior_hides -->|"「言いたくなったらでいい」と、..."| union_junior_alone
+  union_junior_hides -->|"「俺たちには言うな、って言われ..."| union_junior_tells
+  union_junior_tells -->|"後輩が限界だ。今日はここで切り..."| union_walkout
+  union_junior_tells -->|"三人一緒でなければ受けない、と..."| cut_executive_pay
   union_walkout -->|"「誘いをやめるなら、続けます」..."| cut_executive_pay
   union_walkout -->|"「後輩に謝るまで、次の日は決め..."| union_bargaining_breakdown
   cut_executive_pay -->|"「今の発言も、記録に残してくだ..."| recording_evidence_timing
@@ -483,6 +504,9 @@ graph TD
   union_recording_power -->|"録音は弁護士に預けて、交渉に戻..."| recording_evidence_timing
   recording_evidence_timing -->|"「なかったことにする代わりに、..."| union_boss_first
   recording_evidence_timing -->|"「なかったことにはしません。未..."| negotiation_final_stage
+  recording_evidence_timing -.->|"「人事部長の言葉も、ここにあり..."| union_notebook_line
+  union_notebook_line -->|"「全額の支払いと、後輩を二度と..."| negotiation_final_stage
+  union_notebook_line -->|"「後輩に謝ってください。お金の..."| union_bargaining_breakdown
   union_boss_first -->|"「では、全額を払ってください」"| negotiation_final_stage
   union_boss_first -->|"「部長が先です。金額は、そのあ..."| union_bargaining_breakdown
   negotiation_final_stage -->|"「三人で考えさせてください」と..."| union_way_home
@@ -512,7 +536,7 @@ graph TD
   %% スタイルクラスの適用
   class start start
   class parting_and_cry_then_jobhunt,receive_settlement_money,company_wide_union goodEnding
-  class work_alone_suffer,thirty_minutes_condition,mental_breakdown,health_breakdown,punch_boss,job_search_burnout,another_black_company,promised_raise,resignation_dragged,left_junior_behind,told_junior_to_endure,incompetent_lawyer,lawyer_initial_consultation_bad,lawyer_refuses_case,client_lawyer_conflict,lawyer_negotiation_breakdown,intimidation_success,quick_low_settlement,unfair_contract_terms,judgment_too_late,moderate_improvement_ending,transfer_regret,evidence_discovered,union_solo_failure,union_info_leak,union_legal_mistake,union_crushed_early,informal_group_failure,violent_confrontation,union_dissolution,union_split,union_internal_conflict,weak_union_settlement,union_verbal_promise,evidence_backfire,premature_expansion,small_union_success,union_bargaining_breakdown badEnding
+  class work_alone_suffer,thirty_minutes_condition,mental_breakdown,health_breakdown,punch_boss,job_search_burnout,another_black_company,promised_raise,resignation_dragged,left_junior_behind,told_junior_to_endure,incompetent_lawyer,lawyer_initial_consultation_bad,lawyer_refuses_case,client_lawyer_conflict,lawyer_negotiation_breakdown,intimidation_success,quick_low_settlement,unfair_contract_terms,judgment_too_late,moderate_improvement_ending,transfer_regret,evidence_discovered,union_solo_failure,union_info_leak,union_legal_mistake,union_crushed_early,informal_group_failure,violent_confrontation,union_dissolution,union_split,union_junior_alone,union_internal_conflict,weak_union_settlement,union_verbal_promise,evidence_backfire,premature_expansion,small_union_success,union_bargaining_breakdown badEnding
 ```
 
 ## 凡例

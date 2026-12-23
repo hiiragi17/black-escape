@@ -400,7 +400,11 @@ union_legal_support:
     - text: 弁護士に払う金はない。三人だけで行く
       next: union_day_before
     - text: 「欲しいけど、断ろう」と言って、弁護士を探す
+      next: union_ready_paper
+      if_passed: union_senmu_listens
+    - text: 「欲しいけど、断ろう」と言って、弁護士を探す
       next: demand_overtime_pay
+      unless_passed: union_senmu_listens
 
 union_day_before:
   title: 前の日の打ち合わせ
@@ -415,9 +419,34 @@ union_day_before:
     「一人5万円は、今日までのお話です。明日からは、一円も約束できません」
   choices:
     - text: こちらも弁護士に見せてから、返事をする
+      next: union_ready_paper
+      if_passed: union_senmu_listens
+    - text: こちらも弁護士に見せてから、返事をする
       next: demand_overtime_pay
+      unless_passed: union_senmu_listens
     - text: 明日ゼロになるよりはいい。5万円で決める
       next: weak_union_settlement
+
+union_ready_paper:
+  title: 用意されていた紙
+  scene: office_tense
+  text: |
+    団体交渉の日が来た。
+
+    会議室の向かいには、人事部長、専務、部長、それに会社の弁護士。専務は、俺と目を合わせない。
+
+    「残業代の、未払い分の支払いを求めます」
+
+    言い終わる前に、人事部長が紙を一枚、机に置いた。
+
+    「残業には、部長の許可が要ります。許可のない残業に、お支払いはできません」
+
+    初めて見る決まりだった。紙の日付は、俺が専務に相談した、次の週だった。
+  choices:
+    - text: 「では、この日付より前の分から始めます」と、記録を読み上げる
+      next: first_negotiation_tactics
+    - text: 「許可なんて、誰も取っていません。部長も知っているはずです」
+      next: union_he_said
 
 demand_overtime_pay:
   title: 団体交渉の日
@@ -473,12 +502,38 @@ first_negotiation_tactics:
 
     「お気持ちは分かります。ですが、会社は赤字です。払えば、会社が潰れます。そうなれば、皆さんの仕事もなくなりますよ」
   choices:
+    - text: 「先に、会社の勤怠表と見比べてください」と、夜に写した紙を出す
+      next: union_same_numbers
+      if_passed: union_night_copy
     - text: 「分割でもいいので、全額払ってください」
       next: union_smiling_promise
     - text: 「次までに、払える額を出してください」
       next: union_same_amount
     - text: 「赤字だと分かる資料を見せてください」
+      next: union_junior_hides
+      if_passed: union_failed_bluff
+    - text: 「赤字だと分かる資料を見せてください」
       next: company_divide_strategy
+      unless_passed: union_failed_bluff
+
+union_same_numbers:
+  title: 同じ数字
+  scene: office_tense
+  text: |
+    会社の弁護士が、勤怠表を開いた。俺の写した紙と、一行ずつ見比べていく。
+
+    夜のフロアで写した三か月分だ。どの行も、同じ数字だった。
+
+    「……時間については、争いません」
+
+    人事部長が、驚いて隣を見た。
+
+    「赤字の話、まだ終わってないよな」と、同期が小声で言う。
+  choices:
+    - text: 「時間を認めるなら、いくら払えますか」
+      next: union_same_amount
+    - text: 「赤字の話を聞かせてください」と、同期に任せる
+      next: cut_executive_pay
 
 union_smiling_promise:
   title: 笑顔の約束
@@ -493,7 +548,11 @@ union_smiling_promise:
     「書類は、あとでお送りしますね」
   choices:
     - text: 「書類を見てから、お返事します」
+      next: union_junior_hides
+      if_passed: union_failed_bluff
+    - text: 「書類を見てから、お返事します」
       next: company_divide_strategy
+      unless_passed: union_failed_bluff
     - text: 「ありがとうございます」と頭を下げる
       next: union_verbal_promise
 
@@ -510,7 +569,11 @@ union_same_amount:
     - text: 後輩を休ませたい。ここで決める
       next: weak_union_settlement
     - text: 「なぜ前と同じ額なのか、説明してください」
+      next: union_junior_hides
+      if_passed: union_failed_bluff
+    - text: 「なぜ前と同じ額なのか、説明してください」
       next: company_divide_strategy
+      unless_passed: union_failed_bluff
 
 company_divide_strategy:
   title: 後輩だけへの誘い
@@ -527,6 +590,44 @@ company_divide_strategy:
     手が震えていた。それでも、「は、はい」とは答えてこなかったのだ。
   choices:
     - text: 抗議して、今日の交渉を打ち切る
+      next: union_walkout
+    - text: 三人一緒でなければ受けない、と会社に返す
+      next: cut_executive_pay
+
+union_junior_hides:
+  title: 何でもないっす
+  scene: office_tense
+  text: |
+    次の交渉でも、頼んだ答えは出てこないまま、休憩になった。
+
+    廊下で、人事部長が後輩に何か話している。戻ってきた後輩は、俺のほうを見ないで座った。
+
+    「お前、さっき何か言われたろ」と同期が聞いた。
+
+    「……何でもないっす」
+
+    前に嘘を頼んだとき、後輩は隠しきれなかった。今も、隠しきれていない。
+  choices:
+    - text: 「言いたくなったらでいい」と、交渉に戻る
+      next: union_junior_alone
+    - text: 「俺たちには言うな、って言われたのか」と聞く
+      next: union_junior_tells
+
+union_junior_tells:
+  title: 膝の上の手
+  scene: office_tense
+  text: |
+    後輩は、膝の上で手を握っていた。
+
+    「俺の分だけ、今日払うって。先輩たちには言うなって」
+
+    少し黙ってから、続けた。
+
+    「俺が何かすると、また全部ばれて、負けるって思って」
+
+    休憩は、もう終わる。
+  choices:
+    - text: 後輩が限界だ。今日はここで切り上げる
       next: union_walkout
     - text: 三人一緒でなければ受けない、と会社に返す
       next: cut_executive_pay
@@ -590,7 +691,7 @@ recording_evidence_timing:
 
     「部長には、席を外してもらいました」
 
-    そう言ったのは専務だった。この人が自分から話すのを、初めて聞いた気がした。
+    そう言ったのは専務だった。交渉の席で、この人が自分から話すのは初めてだった。
 
     会社の弁護士が、静かに言う。「組合を理由に辞めさせることは、法律で禁じられています。先日の発言は、なかったことにしていただけませんか」
 
@@ -600,6 +701,28 @@ recording_evidence_timing:
       next: union_boss_first
     - text: 「なかったことにはしません。未払い分の全額を払ってください」
       next: negotiation_final_stage
+    - text: 「人事部長の言葉も、ここにあります」と、手帳を開く
+      next: union_notebook_line
+      if_passed: union_future_talk
+
+union_notebook_line:
+  title: 手帳の一行
+  scene: office_tense
+  text: |
+    「『あの子は、少し要領が悪いでしょう。来年も、ここにいられるといいですね』」
+
+    日付と時刻も読んだ。後輩が、顔を上げた。後輩には、話していない言葉だった。
+
+    「将来の相談ですよ」と人事部長が言った。
+
+    「相談だったんですか」
+
+    聞いたのは、専務だった。人事部長は、答えなかった。
+  choices:
+    - text: 「全額の支払いと、後輩を二度と一人で呼ばない約束を」
+      next: negotiation_final_stage
+    - text: 「後輩に謝ってください。お金の話は、そのあとです」
+      next: union_bargaining_breakdown
 
 union_boss_first:
   title: 「金額の話なら」
@@ -1078,6 +1201,39 @@ union_split:
     hashtags: [ひとりの組合, ノベルゲーム]
     visitor_title: 誰かの組合が、一人になりました
     visitor_subtitle: 引き止める言葉を、言えなかったそうです
+    visitor_color: blue
+
+union_junior_alone:
+  scene: bad_end
+  text: |
+    「……はい」と後輩は答えて、少しだけ笑った。
+
+    次の交渉の日、後輩の席は空いていた。
+
+    「お一人は、もう解決しましたので」
+
+    人事部長が、後輩の名前の入った紙を机に置いた。
+
+    「残りのお二人は、どうされますか」
+
+    同期が、空いた椅子を見ている。
+
+    夜、後輩からメッセージが届いた。
+
+    「俺がいると、また足を引っ張ると思って」
+
+    嘘を頼んだのは、俺だ。あの日、「頼んだ俺が悪い」と言った。それで、伝わったつもりでいた。
+  ending:
+    type: bad
+    name: 言えなかった誘い
+    emoji: 💺
+    page_title: 言えなかった誘い
+    share_text: |
+      「……何でもないっす」
+      次の交渉の日、後輩の席は空いていた。
+    hashtags: [空いた席, ノベルゲーム]
+    visitor_title: 誰かの後輩が、席に来なくなりました
+    visitor_subtitle: 何かを言えずにいたそうです
     visitor_color: blue
 
 union_internal_conflict:

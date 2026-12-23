@@ -1172,7 +1172,8 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "弁護士に払う金はない。三人だけで行く", "next": "union_day_before" },
-      { "text": "「欲しいけど、断ろう」と言って、弁護士を探す", "next": "demand_overtime_pay" }
+      { "text": "「欲しいけど、断ろう」と言って、弁護士を探す", "next": "union_ready_paper", "ifPassed": "union_senmu_listens" },
+      { "text": "「欲しいけど、断ろう」と言って、弁護士を探す", "next": "demand_overtime_pay", "unlessPassed": "union_senmu_listens" }
     ]
   },
 
@@ -1181,8 +1182,19 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": [
-      { "text": "こちらも弁護士に見せてから、返事をする", "next": "demand_overtime_pay" },
+      { "text": "こちらも弁護士に見せてから、返事をする", "next": "union_ready_paper", "ifPassed": "union_senmu_listens" },
+      { "text": "こちらも弁護士に見せてから、返事をする", "next": "demand_overtime_pay", "unlessPassed": "union_senmu_listens" },
       { "text": "明日ゼロになるよりはいい。5万円で決める", "next": "weak_union_settlement" }
+    ]
+  },
+
+  "union_ready_paper": {
+    "text": "団体交渉の日が来た。\n\n会議室の向かいには、人事部長、専務、部長、それに会社の弁護士。専務は、俺と目を合わせない。\n\n「残業代の、未払い分の支払いを求めます」\n\n言い終わる前に、人事部長が紙を一枚、机に置いた。\n\n「残業には、部長の許可が要ります。許可のない残業に、お支払いはできません」\n\n初めて見る決まりだった。紙の日付は、俺が専務に相談した、次の週だった。",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/d6.mp3",
+    "choices": [
+      { "text": "「では、この日付より前の分から始めます」と、記録を読み上げる", "next": "first_negotiation_tactics" },
+      { "text": "「許可なんて、誰も取っていません。部長も知っているはずです」", "next": "union_he_said" }
     ]
   },
 
@@ -1211,9 +1223,21 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
+      { "text": "「先に、会社の勤怠表と見比べてください」と、夜に写した紙を出す", "next": "union_same_numbers", "ifPassed": "union_night_copy" },
       { "text": "「分割でもいいので、全額払ってください」", "next": "union_smiling_promise" },
       { "text": "「次までに、払える額を出してください」", "next": "union_same_amount" },
-      { "text": "「赤字だと分かる資料を見せてください」", "next": "company_divide_strategy" }
+      { "text": "「赤字だと分かる資料を見せてください」", "next": "union_junior_hides", "ifPassed": "union_failed_bluff" },
+      { "text": "「赤字だと分かる資料を見せてください」", "next": "company_divide_strategy", "unlessPassed": "union_failed_bluff" }
+    ]
+  },
+
+  "union_same_numbers": {
+    "text": "会社の弁護士が、勤怠表を開いた。俺の写した紙と、一行ずつ見比べていく。\n\n夜のフロアで写した三か月分だ。どの行も、同じ数字だった。\n\n「……時間については、争いません」\n\n人事部長が、驚いて隣を見た。\n\n「赤字の話、まだ終わってないよな」と、同期が小声で言う。",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/d6.mp3",
+    "choices": [
+      { "text": "「時間を認めるなら、いくら払えますか」", "next": "union_same_amount" },
+      { "text": "「赤字の話を聞かせてください」と、同期に任せる", "next": "cut_executive_pay" }
     ]
   },
 
@@ -1222,7 +1246,8 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "「書類を見てから、お返事します」", "next": "company_divide_strategy" },
+      { "text": "「書類を見てから、お返事します」", "next": "union_junior_hides", "ifPassed": "union_failed_bluff" },
+      { "text": "「書類を見てから、お返事します」", "next": "company_divide_strategy", "unlessPassed": "union_failed_bluff" },
       { "text": "「ありがとうございます」と頭を下げる", "next": "union_verbal_promise" }
     ]
   },
@@ -1233,7 +1258,8 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/d6.mp3",
     "choices": [
       { "text": "後輩を休ませたい。ここで決める", "next": "weak_union_settlement" },
-      { "text": "「なぜ前と同じ額なのか、説明してください」", "next": "company_divide_strategy" }
+      { "text": "「なぜ前と同じ額なのか、説明してください」", "next": "union_junior_hides", "ifPassed": "union_failed_bluff" },
+      { "text": "「なぜ前と同じ額なのか、説明してください」", "next": "company_divide_strategy", "unlessPassed": "union_failed_bluff" }
     ]
   },
 
@@ -1243,6 +1269,26 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/d6.mp3",
     "choices": [
       { "text": "抗議して、今日の交渉を打ち切る", "next": "union_walkout" },
+      { "text": "三人一緒でなければ受けない、と会社に返す", "next": "cut_executive_pay" }
+    ]
+  },
+
+  "union_junior_hides": {
+    "text": "次の交渉でも、頼んだ答えは出てこないまま、休憩になった。\n\n廊下で、人事部長が後輩に何か話している。戻ってきた後輩は、俺のほうを見ないで座った。\n\n「お前、さっき何か言われたろ」と同期が聞いた。\n\n「……何でもないっす」\n\n前に嘘を頼んだとき、後輩は隠しきれなかった。今も、隠しきれていない。",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/d6.mp3",
+    "choices": [
+      { "text": "「言いたくなったらでいい」と、交渉に戻る", "next": "union_junior_alone" },
+      { "text": "「俺たちには言うな、って言われたのか」と聞く", "next": "union_junior_tells" }
+    ]
+  },
+
+  "union_junior_tells": {
+    "text": "後輩は、膝の上で手を握っていた。\n\n「俺の分だけ、今日払うって。先輩たちには言うなって」\n\n少し黙ってから、続けた。\n\n「俺が何かすると、また全部ばれて、負けるって思って」\n\n休憩は、もう終わる。",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/d6.mp3",
+    "choices": [
+      { "text": "後輩が限界だ。今日はここで切り上げる", "next": "union_walkout" },
       { "text": "三人一緒でなければ受けない、と会社に返す", "next": "cut_executive_pay" }
     ]
   },
@@ -1278,12 +1324,23 @@ export const storyData: StoryDataType = {
   },
 
   "recording_evidence_timing": {
-    "text": "次の交渉に、部長はいなかった。\n\n「部長には、席を外してもらいました」\n\nそう言ったのは専務だった。この人が自分から話すのを、初めて聞いた気がした。\n\n会社の弁護士が、静かに言う。「組合を理由に辞めさせることは、法律で禁じられています。先日の発言は、なかったことにしていただけませんか」\n\n部長の一言で、立場が入れ替わっていた。",
+    "text": "次の交渉に、部長はいなかった。\n\n「部長には、席を外してもらいました」\n\nそう言ったのは専務だった。交渉の席で、この人が自分から話すのは初めてだった。\n\n会社の弁護士が、静かに言う。「組合を理由に辞めさせることは、法律で禁じられています。先日の発言は、なかったことにしていただけませんか」\n\n部長の一言で、立場が入れ替わっていた。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "「なかったことにする代わりに、部長を辞めさせてください」", "next": "union_boss_first" },
-      { "text": "「なかったことにはしません。未払い分の全額を払ってください」", "next": "negotiation_final_stage" }
+      { "text": "「なかったことにはしません。未払い分の全額を払ってください」", "next": "negotiation_final_stage" },
+      { "text": "「人事部長の言葉も、ここにあります」と、手帳を開く", "next": "union_notebook_line", "ifPassed": "union_future_talk" }
+    ]
+  },
+
+  "union_notebook_line": {
+    "text": "「『あの子は、少し要領が悪いでしょう。来年も、ここにいられるといいですね』」\n\n日付と時刻も読んだ。後輩が、顔を上げた。後輩には、話していない言葉だった。\n\n「将来の相談ですよ」と人事部長が言った。\n\n「相談だったんですか」\n\n聞いたのは、専務だった。人事部長は、答えなかった。",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/d6.mp3",
+    "choices": [
+      { "text": "「全額の支払いと、後輩を二度と一人で呼ばない約束を」", "next": "negotiation_final_stage" },
+      { "text": "「後輩に謝ってください。お金の話は、そのあとです」", "next": "union_bargaining_breakdown" }
     ]
   },
 
@@ -1466,6 +1523,13 @@ export const storyData: StoryDataType = {
 
   "union_split": {
     "text": "優しい言葉のつもりだった。\n\n後輩は「……はい」と答えて、しばらく俺の顔を見ていた。引き止めてほしかったのだと気づいたのは、ずっと後だ。\n\nひと月後、同期は主任になった。\n\n「悪いな」と同期は言った。「これ、今日中に頼む」\n\n部長の束が、同期の手を通って、俺の机に置かれた。\n\n組合員は、俺一人になった。一人では、もう組合とは呼べない。\n\n【バッドエンド：組合分裂で孤立無援】",
+    "background": "/images/bg/bad_end_office.jpg",
+    "bgm": "/bgm/d6.mp3",
+    "choices": []
+  },
+
+  "union_junior_alone": {
+    "text": "「……はい」と後輩は答えて、少しだけ笑った。\n\n次の交渉の日、後輩の席は空いていた。\n\n「お一人は、もう解決しましたので」\n\n人事部長が、後輩の名前の入った紙を机に置いた。\n\n「残りのお二人は、どうされますか」\n\n同期が、空いた椅子を見ている。\n\n夜、後輩からメッセージが届いた。\n\n「俺がいると、また足を引っ張ると思って」\n\n嘘を頼んだのは、俺だ。あの日、「頼んだ俺が悪い」と言った。それで、伝わったつもりでいた。\n\n【バッドエンド：言えなかった誘い】",
     "background": "/images/bg/bad_end_office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": []
