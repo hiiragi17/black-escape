@@ -272,11 +272,8 @@ export default function Scene({ scene, setScene, onRestart, onBack, skipTyping =
                     ↩ <span className="max-[359px]:hidden">1つ前に</span>戻る
                   </button>
                 ) : (
-                  <div className="flex space-x-2">
-                    <div className="w-3 h-3 bg-red-400 rounded-full animate-pulse" />
-                    <div className="w-3 h-3 bg-yellow-400 rounded-full animate-pulse delay-100" />
-                    <div className="w-3 h-3 bg-green-400 rounded-full animate-pulse delay-200" />
-                  </div>
+                  // 右のボタンの位置を保つための空き
+                  <span />
                 )}
                 <div className="flex gap-2">
                   {isTyping && (
