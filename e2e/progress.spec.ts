@@ -44,10 +44,32 @@ test('トップページから「つづきから」と「はじめから」を�
   await expectScene(page, second.text);
 
   await page.goto('/');
-  await page.getByRole('link', { name: 'はじめから' }).click();
+  await page.getByRole('button', { name: 'はじめから' }).click();
+  await page.getByRole('link', { name: '最初から始める' }).click();
   await expectScene(page, start.text);
   await page.goto('/');
   await expect(page.getByRole('link', { name: 'つづきから' })).toBeHidden();
+});
+
+test('「はじめから」をやめると、途中経過が残る', async ({ page }) => {
+  await page.goto('/novel');
+  await choose(page, firstChoice.text);
+  await expectScene(page, second.text);
+
+  await page.goto('/');
+  const restart = page.getByRole('button', { name: 'はじめから' });
+  const dialog = page.getByRole('dialog', { name: '最初から始めますか？' });
+  await restart.click();
+  await dialog.getByRole('button', { name: 'やめる' }).click();
+  await expect(dialog).toBeHidden();
+
+  // キーボードでも、Enter を続けて押しただけでは消えない
+  await restart.press('Enter');
+  await page.keyboard.press('Enter');
+  await expect(dialog).toBeHidden();
+
+  await page.getByRole('link', { name: 'つづきから' }).click();
+  await expectScene(page, second.text);
 });
 
 test('「はじめから」を新しいタブで開いても、最初から始まる', async ({ page, context }) => {
@@ -55,8 +77,9 @@ test('「はじめから」を新しいタブで開いても、最初から始�
   await choose(page, firstChoice.text);
   await expectScene(page, second.text);
   await page.goto('/');
+  await page.getByRole('button', { name: 'はじめから' }).click();
   const opened = context.waitForEvent('page');
-  await page.getByRole('link', { name: 'はじめから' }).click({ button: 'middle' });
+  await page.getByRole('link', { name: '最初から始める' }).click({ button: 'middle' });
   const tab = await opened;
   await expectScene(tab, start.text);
 
@@ -110,5 +133,5 @@ test('小さいスマホで途中経過があっても、トップページの�
   await page.addInitScript((value) => localStorage.setItem('progress', value), JSON.stringify(['start', firstChoice.next]));
   await page.goto('/?ending=punch_boss');
   await expect(page.getByRole('link', { name: 'つづきから' })).toBeInViewport({ ratio: 1 });
-  await expect(page.getByRole('link', { name: 'はじめから' })).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole('button', { name: 'はじめから' })).toBeInViewport({ ratio: 1 });
 });

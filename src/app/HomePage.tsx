@@ -3,6 +3,7 @@
 import { Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Background } from '@/components/Background';
+import { RestartButton } from '@/components/RestartButton';
 import { getEndingConfig } from '@/data/metadata-config';
 import { NEW_GAME_URL, resetProgress, useCanContinue } from '@/lib/progress';
 import Link from 'next/link';
@@ -58,14 +59,18 @@ export default function Home() {
         </p>
 
         <nav className="mt-6 flex sm:mt-10 max-w-xs flex-col gap-3">
-          {canContinue && (
-            <Link href="/novel" className={PRIMARY}>
-              つづきから
+          {canContinue ? (
+            <>
+              <Link href="/novel" className={PRIMARY}>
+                つづきから
+              </Link>
+              <RestartButton className={SECONDARY} />
+            </>
+          ) : (
+            <Link href={NEW_GAME_URL} onClick={resetProgress} className={PRIMARY}>
+              ゲームスタート
             </Link>
           )}
-          <Link href={NEW_GAME_URL} onClick={resetProgress} className={canContinue ? SECONDARY : PRIMARY}>
-            {canContinue ? 'はじめから' : 'ゲームスタート'}
-          </Link>
           <Link href="/settings" className={SECONDARY}>
             設定
           </Link>
