@@ -1,59 +1,49 @@
 import { useEffect, useRef } from "react";
 import { useAudio } from "@/components/AudioComponents";
 
+// 再生を許可してもらえる操作（スマホのタップは pointerup / click で許可される）
+const UNLOCK_EVENTS = ['pointerup', 'click', 'keydown'] as const;
+
 export function Bgm({ src }: { src: string }) {
+  const { settings: { bgmEnabled, bgmVolume } } = useAudio();
+  // iOS では再生の許可が Audio ごとに要るため、曲が変わっても同じものを使い続ける
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  const { settings } = useAudio();
+
+  // 曲を止めずに音量だけ変える
+  useEffect(() => {
+    audioRef.current ??= new Audio();
+    audioRef.current.volume = bgmVolume;
+  }, [bgmVolume]);
 
   useEffect(() => {
-    // 新しいsrcが来た時の処理
-    if (audioRef.current) {
-      // 既存の音声を停止
-      audioRef.current.pause();
-      audioRef.current.currentTime = 0;
-    }
+    const audio = audioRef.current;
+    if (!audio || !bgmEnabled) return;
 
-    // BGMが無効な場合は何もしない
-    if (!settings.bgmEnabled) {
-      return;
-    }
+    audio.loop = true;
+    if (audio.getAttribute('src') !== src) audio.src = src;
 
-    // 新しいAudioオブジェクトを作成
-    audioRef.current = new Audio(src);
-    audioRef.current.loop = true;
-    audioRef.current.volume = settings.bgmVolume;
-
-    // 音声再生を試行
-    const playAudio = async () => {
-      try {
-        await audioRef.current?.play();
-      } catch (error) {
-        console.error("BGM再生エラー:", error);
-      }
+    const stopWaiting = () => UNLOCK_EVENTS.forEach((e) => window.removeEventListener(e, play));
+    let active = true;
+    const play = () => {
+      audio.play().then(stopWaiting, (error: DOMException) => {
+        if (!active || error.name === 'AbortError') return;
+        if (error.name === 'NotAllowedError') {
+          // ページを直接開いたときは自動再生が止められるので、最初の操作で鳴らし直す
+          UNLOCK_EVENTS.forEach((e) => window.addEventListener(e, play));
+        } else {
+          stopWaiting();
+          console.error("BGM再生エラー:", error);
+        }
+      });
     };
+    play();
 
-    playAudio();
-
-    // クリーンアップ関数
     return () => {
-      if (audioRef.current) {
-        audioRef.current.pause();
-        audioRef.current.currentTime = 0;
-        audioRef.current = null;
-      }
+      active = false;
+      stopWaiting();
+      audio.pause();
     };
-  }, [src, settings.bgmEnabled, settings.bgmVolume]);
-
-  // BGM ON/OFF の監視
-  useEffect(() => {
-    if (audioRef.current) {
-      if (settings.bgmEnabled) {
-        audioRef.current.play().catch(console.error);
-      } else {
-        audioRef.current.pause();
-      }
-    }
-  }, [settings.bgmEnabled]);
+  }, [src, bgmEnabled]);
 
   return null;
 }
