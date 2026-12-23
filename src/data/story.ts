@@ -1288,7 +1288,8 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": [
-      { "text": "今日はもう止めて、三人で帰る", "next": "union_walkout" },
+      { "text": "今日はもう止めて、三人で帰る", "next": "union_junior_hides", "ifPassed": "union_failed_bluff" },
+      { "text": "今日はもう止めて、三人で帰る", "next": "company_divide_strategy", "unlessPassed": "union_failed_bluff" },
       { "text": "「あと少しだから」と、続ける", "next": "union_just_a_little" }
     ]
   },
@@ -1300,7 +1301,7 @@ export const storyData: StoryDataType = {
     "choices": [
       { "text": "「なぜ前と同じ額なのか、説明してください」", "next": "union_junior_hides", "ifPassed": "union_failed_bluff" },
       { "text": "「なぜ前と同じ額なのか、説明してください」", "next": "company_divide_strategy", "unlessPassed": "union_failed_bluff" },
-      { "text": "二人では決められない。今日はここまでにする", "next": "union_walkout" }
+      { "text": "これ以上は長引かせられない。二人で、この額に決める", "next": "weak_union_settlement" }
     ]
   },
 

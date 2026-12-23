@@ -506,11 +506,12 @@ graph TD
   union_same_amount -->|"後輩を休ませたい。ここで決める"| weak_union_settlement
   union_same_amount -->|"「三人で決めたことだ。最後まで..."| union_junior_tired
   union_same_amount -->|"後輩を先に帰して、二人で続ける"| union_two_remain
-  union_junior_tired -->|"今日はもう止めて、三人で帰る"| union_walkout
+  union_junior_tired -.->|"今日はもう止めて、三人で帰る"| union_junior_hides
+  union_junior_tired -.->|"今日はもう止めて、三人で帰る"| company_divide_strategy
   union_junior_tired -->|"「あと少しだから」と、続ける"| union_just_a_little
   union_two_remain -.->|"「なぜ前と同じ額なのか、説明し..."| union_junior_hides
   union_two_remain -.->|"「なぜ前と同じ額なのか、説明し..."| company_divide_strategy
-  union_two_remain -->|"二人では決められない。今日はこ..."| union_walkout
+  union_two_remain -->|"これ以上は長引かせられない。二..."| weak_union_settlement
   company_divide_strategy -->|"抗議して、今日の交渉を打ち切る"| union_walkout
   company_divide_strategy -->|"三人一緒でなければ受けない、と..."| cut_executive_pay
   union_junior_hides -->|"「言いたくなったらでいい」と、..."| union_junior_alone
