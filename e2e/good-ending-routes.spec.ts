@@ -95,10 +95,13 @@ test.describe('ルート接続性の静的検証', () => {
 // このテストが失敗するので、その都度本文の整合性を確認すること。
 const ALLOWED_REGRESSIONS = new Set<string>([
   'lawyer_low_settlement_accept->continue_improved_company', // 和解後「改善された会社に残る」＝整合的
-  'taxi_home->procrastinate',                               // 「考えるのをやめて」＝現状維持で半年が経過
-  'joint_job_hunting->procrastinate',                       // 「もう少し待つ」＝現状維持で半年が経過
-  'attend_drinking_with_boss->refuse_boss_task',            // 店を出た→部長の報復が始まる（前進）
-  'listen_silently_to_lecture->job_hunt_together',          // 「一緒に出よう」→二人で転職活動（前進）
+  'taxi_home->procrastinate',                               // 「考えるのをやめて」＝現状維持
+  'joint_job_hunting->procrastinate',                       // 「また今度にする」＝現状維持
+  'work_with_junior->refuse_boss_task',                     // 飲み会を断る→部長の報復が始まる（前進）
+  'attend_drinking_with_boss->refuse_boss_task',            // 反論する→部長の報復が始まる（前進）
+  'tell_junior_the_truth->job_hunt_together',               // 「一緒に転職活動」→二人で転職活動（前進）
+  'tell_junior_to_quit->job_hunt_together',                 // 「俺も辞める」→二人で転職活動（前進）
+  'tell_junior_the_truth->labor_inspection',                // 「二人で労基に」→労基署へ（前進）
   'lawyer_low_settlement_accept->first_interview',          // 和解後に転職活動→面接（前進）
   'lawyer_accept_compromise->first_interview',              // 交渉を打ち切って転職活動→面接（前進）
   'lawyer_set_deadlines->first_interview',                  // 期限を待つ間に転職活動→面接（前進）

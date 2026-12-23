@@ -5,8 +5,8 @@
 
 ## ストーリー統計
 
-- **総シーン数**: 136
-- **到達可能シーン数**: 136
+- **総シーン数**: 142
+- **到達可能シーン数**: 142
 - **到達不可能シーン数**: 0
 - **総エンディング数**: 38
   - グッドエンド: 3 (到達可能: 3)
@@ -26,7 +26,7 @@
 - ✅ **弁護士と対立して契約解除** (`client_lawyer_conflict`)
 - ✅ **証拠提示のタイミングミスで逆効果** (`evidence_backfire`)
 - ✅ **証拠集めがバレて退職勧告** (`evidence_discovered`)
-- ✅ **倒れても、会社は回る** (`health_breakdown`)
+- ✅ **過労で体調崩して強制退職** (`health_breakdown`)
 - ✅ **無能な弁護士で大損失** (`incompetent_lawyer`)
 - ✅ **非公式グループで団体交渉権なし** (`informal_group_failure`)
 - ✅ **会社の脅迫に屈して低額和解** (`intimidation_success`)
@@ -35,7 +35,7 @@
 - ✅ **交渉破裂で退職勧告** (`lawyer_negotiation_breakdown`)
 - ✅ **準備不足で弁護士に受任拒否される** (`lawyer_refuses_case`)
 - ✅ **逃げ切った、ひとりで** (`left_junior_behind`)
-- ✅ **降りられない駅** (`mental_breakdown`)
+- ✅ **報復で精神を病んで退職** (`mental_breakdown`)
 - ✅ **中途半端な改善で妥協** (`moderate_improvement_ending`)
 - ✅ **拙速な拡大で管理職の反撃** (`premature_expansion`)
 - ✅ **守るために残った席で** (`promised_raise`)
@@ -43,7 +43,7 @@
 - ✅ **安易な妥協で大幅に損をする** (`quick_low_settlement`)
 - ✅ **日付を書き直した退職届** (`resignation_dragged`)
 - ✅ **小さな成功に満足して全社改革を放棄** (`small_union_success`)
-- ✅ **6時間眠れた夜** (`thirty_minutes_condition`)
+- ✅ **後輩を見捨てる** (`thirty_minutes_condition`)
 - ✅ **「頑張ろう」の行き先** (`told_junior_to_endure`)
 - ✅ **改善された職場を手放して後悔** (`transfer_regret`)
 - ✅ **契約書の不利な条項を見落とす** (`unfair_contract_terms`)
@@ -56,7 +56,7 @@
 - ✅ **組合分裂で孤立無援** (`union_split`)
 - ✅ **暴力沙汰で解雇・刑事事件化** (`violent_confrontation`)
 - ✅ **不利な和解で組合の威信失墜** (`weak_union_settlement`)
-- ✅ **誰にも頼まなかった夜** (`work_alone_suffer`)
+- ✅ **過労で限界に達する** (`work_alone_suffer`)
 
 ## フローチャート
 
@@ -69,34 +69,40 @@ graph TD
   classDef unreachable fill:#9ca3af,stroke:#6b7280,stroke-width:2px,color:#fff,stroke-dasharray: 5 5
   classDef start fill:#60a5fa,stroke:#3b82f6,stroke-width:3px,color:#000
 
-  talk_to_boss_comment_break{"「ちょうどいいところに来た」  部長の「"}
-  talk_to_boss_ignore{"部長は、しばらく俺の顔を見ていた。  「"}
-  receive_document_task{"受け取った束は、見た目より重かった。  "}
-  refuse_boss_task{"部長の顔から、表情が消えた。  「……ふ"}
-  accept_task_reluctantly{"「助かるよ」と、部長は俺の肩に手を置いた"}
-  laugh_off_and_work{"「はは、頑張ります」  部長は満足そうに"}
-  ask_junior_for_help{"「もちろんです」と、後輩は俺が言い終わる"}
-  ask_colleague_for_help{"同期は天井を見上げて、長い息を吐いた。 "}
-  work_with_junior{"束がなくなったのは、日付が変わったあとだ"}
-  attend_drinking_with_boss{"「俺が若い頃はな」が、三回目に入った。 "}
-  listen_silently_to_lecture{"店を出ると、空が白くなり始めていた。始発"}
-  work_alone_suffer["誰にも頼まなかった夜"]
-  thirty_minutes_condition["6時間眠れた夜"]
-  mental_breakdown["降りられない駅"]
-  start{"ここは片田舎のとある会社。定時は17時。"}
-  consider_job_change{"入社して3年目。転職には早すぎる気もする"}
-  awkward_smile{"「すみません。何でもないです」  自分で"}
-  sarcastic_reply{"言ってから、部屋が静かになったことに気づ"}
-  run_away_quickly{"背中で名前を呼ばれた。振り返らなかった。"}
-  leave_on_time{"17時ちょうどに、パソコンの画面が暗くな"}
-  leave_confidently{"外は、まだ明るかった。  商店街の惣菜屋"}
-  eat_overtime_bread{"夕飯は、コンビニのパンだった。袋を開ける"}
-  taxi_home{"タクシー代は自腹だった。残業代の、何十倍"}
-  complain_to_colleague{"「部長、また辞めた先輩の話を出してさ」 "}
-  joint_job_hunting{"翌日の昼、同期は弁当のふたを閉めたまま言"}
-  procrastinate{"今月が終わったら考えよう。そう決めると、"}
-  accept_overtime_daily{"働き続けることにした。そう決めた人間は、"}
-  health_breakdown["倒れても、会社は回る"]
+  talk_to_boss_comment_break{"「なんですか」  渋々部長の元へ行く。ど"}
+  talk_to_boss_ignore{"「すみません、冗談です」  頭を下げた。"}
+  receive_document_task{"「……えっ」  渡されたのは大量の資料。"}
+  ask_boss_why{"「なぜ今日中なんですか？」  「俺が今日"}
+  refuse_boss_task{"部長の顔から、笑いが消えた。  「……ふ"}
+  accept_task_reluctantly{"自分に拒否権などあるわけがない。仕事を引"}
+  laugh_off_and_work{"「ははは……そうですね」  適当に笑って"}
+  ignore_age_remark{"聞こえなかったことにして、書類を自分の机"}
+  ask_junior_for_help{"今年入ったばかりの新人で、気立てが良い。"}
+  ask_colleague_for_help{"「ちょっと、手伝ってくれないか？ この量"}
+  work_with_junior{"「できました……」  結局0時前までかか"}
+  attend_drinking_with_boss{"ここで断ったら面倒なことになる。俺は後輩"}
+  listen_silently_to_lecture{"結局黙って聞き、空が明るくなる少し前に解"}
+  tell_junior_the_truth{"「……え？」  「こんな会社、もう嫌だ」"}
+  tell_junior_to_quit{"「いや、こんな会社辞めた方がいいよ」  "}
+  parting_and_cry_then_jobhunt["転職成功で新たな人生へ"]
+  work_alone_suffer["過労で限界に達する"]
+  thirty_minutes_condition["後輩を見捨てる"]
+  mental_breakdown["報復で精神を病んで退職"]
+  start{"ここは片田舎のとある会社。8時出社で20"}
+  consider_job_change{"このところずっと脳内にちらついていた。で"}
+  consult_senmu{"「専務に相談〜？ あいつ何もしてくれない"}
+  awkward_smile{"聞こえないフリをして、画面を見つめ続ける"}
+  sarcastic_reply{"「えらく長い休憩でしたね」  思わず口か"}
+  run_away_quickly{"「待てよ！」  背中で怒鳴り声を聞きなが"}
+  leave_on_time{"17時。いつもの数人が、当たり前のように"}
+  leave_confidently{"部長が後ろで何か言っていたが、聞こえない"}
+  eat_overtime_bread{"コンビニで買った残業パンを食べながら、黙"}
+  taxi_home{"終電がなくなった。タクシーで帰るしかない"}
+  complain_to_colleague{"「部長、本当にひどいよな」  「自分は1"}
+  joint_job_hunting{"同期と一緒に、転職活動を始めることにした"}
+  procrastinate{"履歴書を書いて、休みを取って、面接に行っ"}
+  accept_overtime_daily{"残業は当たり前。そう思うことにしたら、少"}
+  health_breakdown["過労で体調崩して強制退職"]
   punch_boss["衝動的暴行で人生破綻"]
   job_hunt_start{"職務経歴書の画面を開いて、手が止まった。"}
   paid_leave_request{"申請書を見て、部長は長いこと黙っていた。"}
@@ -111,11 +117,11 @@ graph TD
   junior_confession{"駅の外のベンチに、並んで座った。始業まで"}
   job_hunt_together{"週に一度、駅裏のファミレスで、後輩と履歴"}
   covered_for_junior{"後輩を送り出し、朝まで二人分の仕事をした"}
-  resignation_day{"「受け取れないな」  部長は、退職届に触"}
-  parting_and_cry_then_jobhunt["転職成功で新たな人生へ"]
+  resignation_day{"「なんだこれは」  部長は、退職届に触ろ"}
   job_search_burnout["もう、おかしいと思わない"]
   another_black_company["窓の明かりの、内側"]
   promised_raise["守るために残った席で"]
+  walk_home_last_day{"2週間後、最後の日。後輩と一緒に、歩いて"}
   resignation_dragged["日付を書き直した退職届"]
   left_junior_behind["逃げ切った、ひとりで"]
   told_junior_to_endure["「頑張ろう」の行き先"]
@@ -171,7 +177,7 @@ graph TD
   moderate_improvement_ending["中途半端な改善で妥協"]
   transfer_regret["改善された職場を手放して後悔"]
   evidence_discovered["証拠集めがバレて退職勧告"]
-  union_route{"「組合？」同期は声を落とした。「うちには"}
+  union_route{"「労働組合とか、ないのかなあ」  「うち"}
   research_union{"組合は、特別な人でなくても作れるらしい。"}
   union_member_recruitment{"労働組合を作るには、信頼できるメンバーが"}
   union_preparation_meeting{"3人で密かに準備会議を開いた。喫茶店の奥"}
@@ -207,71 +213,84 @@ graph TD
   small_union_success["小さな成功に満足して全社改革を放棄"]
 
   %% エッジの定義
-  talk_to_boss_comment_break -->|"黙って束を受け取る"| receive_document_task
-  talk_to_boss_comment_break -->|"「残業の申請をさせてください」..."| refuse_boss_task
-  talk_to_boss_ignore -->|"付箋をはがさず、束を受け取る"| receive_document_task
-  talk_to_boss_ignore -->|"「これは、嫌がらせですか」と聞..."| refuse_boss_task
-  receive_document_task -->|"「わかりました」と答える"| accept_task_reluctantly
-  receive_document_task -->|"「できません」と答える"| refuse_boss_task
+  talk_to_boss_comment_break -->|"「これ」を見る"| receive_document_task
+  talk_to_boss_comment_break -->|"「自分の仕事が、まだ終わってい..."| refuse_boss_task
+  talk_to_boss_ignore -->|"「これ」を見る"| receive_document_task
+  talk_to_boss_ignore -->|"「暇ではないです」"| refuse_boss_task
+  receive_document_task -->|"「わかりました……」"| accept_task_reluctantly
+  receive_document_task -->|"「なぜ今日中なんですか？」"| ask_boss_why
+  receive_document_task -->|"「無理です」"| refuse_boss_task
+  ask_boss_why -->|"「……わかりました」"| accept_task_reluctantly
+  ask_boss_why -->|"「やっぱり無理です」"| refuse_boss_task
   refuse_boss_task -->|"手帳を持って、弁護士に相談する"| consult_lawyer_first
-  refuse_boss_task -->|"一人にされないために、組合の作..."| research_union
-  refuse_boss_task -->|"国の窓口である、労基署に行く"| labor_inspection
-  accept_task_reluctantly -->|"塊を飲み込んで、席に戻る"| laugh_off_and_work
-  accept_task_reluctantly -->|"飲み込めずに、胸ぐらをつかむ"| punch_boss
-  laugh_off_and_work -->|"後輩に、手を貸してほしいと頼む"| ask_junior_for_help
-  laugh_off_and_work -->|"同期に、手を貸してほしいと頼む"| ask_colleague_for_help
-  laugh_off_and_work -->|"誰にも頼まず、一人で始める"| work_alone_suffer
-  ask_junior_for_help -->|"このまま二人で仕上げる"| work_with_junior
+  refuse_boss_task -->|"一人では勝てない。労働組合の作..."| research_union
+  refuse_boss_task -->|"労働基準監督署に相談する"| labor_inspection
+  accept_task_reluctantly -->|"よし殴ろう"| punch_boss
+  accept_task_reluctantly -->|"適当に笑って誤魔化す"| laugh_off_and_work
+  accept_task_reluctantly -->|"無視して仕事に戻る"| ignore_age_remark
+  laugh_off_and_work -->|"後輩の手も借りよう"| ask_junior_for_help
+  laugh_off_and_work -->|"同期の手も借りよう"| ask_colleague_for_help
+  laugh_off_and_work -->|"けど、一人でやるしかない"| work_alone_suffer
+  ignore_age_remark -->|"後輩の手を借りよう"| ask_junior_for_help
+  ignore_age_remark -->|"誰も巻き込めない。一人でやろう"| work_alone_suffer
+  ask_junior_for_help -->|"後輩と二人で仕上げる"| work_with_junior
   ask_junior_for_help -->|"同期にも声をかける"| ask_colleague_for_help
-  ask_junior_for_help -->|"「やっぱり帰れ」と、束を取り返..."| work_alone_suffer
-  ask_colleague_for_help -->|"同期を先に帰し、後輩と仕上げる"| work_with_junior
-  ask_colleague_for_help -->|"二人とも帰して、残りを引き受け..."| work_alone_suffer
-  work_with_junior -->|"後輩を一人にはできない。付いて..."| attend_drinking_with_boss
+  ask_junior_for_help -->|"やっぱり悪い。一人でやることに..."| work_alone_suffer
+  ask_colleague_for_help -->|"三人で仕上げる"| work_with_junior
+  ask_colleague_for_help -->|"やっぱり二人には帰ってもらう"| work_alone_suffer
+  work_with_junior -->|"断固として断る"| refuse_boss_task
+  work_with_junior -->|"仕方なく付き合う"| attend_drinking_with_boss
   work_with_junior -->|"「30分だけなら」と条件をつけ..."| thirty_minutes_condition
-  attend_drinking_with_boss -->|"朝まで黙って、やり過ごす"| listen_silently_to_lecture
-  attend_drinking_with_boss -->|"後輩の腕を取り、店を出る"| refuse_boss_task
-  attend_drinking_with_boss -->|"後輩に向く言葉を、全部自分で引..."| mental_breakdown
-  listen_silently_to_lecture -->|"「違う。一緒に、ここを出よう」"| job_hunt_together
-  listen_silently_to_lecture -->|"「そうだよ」と、困ったように笑..."| told_junior_to_endure
-  listen_silently_to_lecture -->|"答えられず、週明けも黙って働く"| health_breakdown
-  start -->|"机の下で、求人サイトを開く"| consider_job_change
-  start -->|"明細を引き出しにしまい、仕事に..."| procrastinate
-  start -->|"組合でもあれば、と同期に話して..."| union_route
-  consider_job_change -->|"画面を伏せて、笑ってごまかす"| awkward_smile
-  consider_job_change -->|"「あの人は、続けすぎたんだと思..."| sarcastic_reply
-  consider_job_change -->|"握った拳を、振り上げる"| punch_boss
-  awkward_smile -->|"今日だけは、定時で帰る"| leave_on_time
-  awkward_smile -->|"残りの仕事を片づける"| eat_overtime_bread
-  awkward_smile -->|"給湯室に同期を呼び出す"| complain_to_colleague
-  sarcastic_reply -->|"「冗談です」と頭を下げる"| awkward_smile
-  sarcastic_reply -->|"目をそらさずに、次の言葉を待つ"| talk_to_boss_ignore
-  sarcastic_reply -->|"鞄をつかんで、部屋を出る"| run_away_quickly
-  run_away_quickly -->|"署名せず、紙の写しをもらって専..."| consult_lawyer_first
-  run_away_quickly -->|"署名して、次の仕事を探し始める"| job_hunt_start
-  run_away_quickly -->|"署名して、明日もいつもどおり出..."| mental_breakdown
-  leave_on_time -->|"「お先に」と言って、帰る"| leave_confidently
-  leave_on_time -->|"鞄を置いて、伝票を半分もらう"| eat_overtime_bread
-  leave_confidently -->|"明細を持って、労働基準監督署へ..."| labor_inspection
-  leave_confidently -->|"ベンチで、履歴書を書き始める"| job_hunt_start
-  leave_confidently -->|"後輩の顔が浮かび、会社へ引き返..."| eat_overtime_bread
-  eat_overtime_bread -->|"終電を逃すまで、付き合う"| taxi_home
-  eat_overtime_bread -->|"自販機の前で、同期と話す"| complain_to_colleague
-  eat_overtime_bread -->|"部長に手招きされ、席を立つ"| talk_to_boss_comment_break
+  attend_drinking_with_boss -->|"反論する"| refuse_boss_task
+  attend_drinking_with_boss -->|"黙って聞く"| listen_silently_to_lecture
+  attend_drinking_with_boss -->|"席を立つ"| mental_breakdown
+  listen_silently_to_lecture -->|"「お互い頑張ろうな」"| parting_and_cry_then_jobhunt
+  listen_silently_to_lecture -->|"「こんな会社もう嫌だ」"| tell_junior_the_truth
+  listen_silently_to_lecture -->|"「いや、こんな会社辞めた方がい..."| tell_junior_to_quit
+  tell_junior_the_truth -->|"「一緒に転職活動しようか」"| job_hunt_together
+  tell_junior_the_truth -->|"「二人で、労基に相談してみるか..."| labor_inspection
+  tell_junior_to_quit -->|"「……俺も、辞めるよ」"| job_hunt_together
+  tell_junior_to_quit -->|"「俺はいいんだよ」と笑う"| health_breakdown
+  start -->|"そろそろ転職かなあ"| consider_job_change
+  start -->|"転職活動面倒だしなあ"| procrastinate
+  start -->|"専務に相談かなあ"| consult_senmu
+  start -->|"労働組合とかないのかなあ"| union_route
+  consider_job_change -->|"「なんですか」"| talk_to_boss_comment_break
+  consider_job_change -->|"「えらく長い休憩でしたね」"| sarcastic_reply
+  consider_job_change -->|"気がつかないフリをする"| awkward_smile
+  consult_senmu -->|"「社内改革するしかないのか」"| union_route
+  consult_senmu -->|"「やっぱり転職しかないかあ」"| consider_job_change
+  consult_senmu -->|"「労基に相談してみるか」"| labor_inspection
+  awkward_smile -->|"それでも、今日こそ定時で帰る"| leave_on_time
+  awkward_smile -->|"諦めて残業する"| eat_overtime_bread
+  awkward_smile -->|"同期に愚痴る"| complain_to_colleague
+  sarcastic_reply -->|"「すみません、冗談です」と謝る"| talk_to_boss_ignore
+  sarcastic_reply -->|"そのまま逃げる"| run_away_quickly
+  run_away_quickly -->|"署名せずに、弁護士を探す"| consult_lawyer_first
+  run_away_quickly -->|"署名して、転職活動を始める"| job_hunt_start
+  run_away_quickly -->|"署名して、部長の下で働き続ける"| mental_breakdown
+  leave_on_time -->|"「お先に失礼します」と言って帰..."| leave_confidently
+  leave_on_time -->|"気が引けて、席に戻る"| eat_overtime_bread
+  leave_confidently -->|"明細を持って、労働基準監督署に..."| labor_inspection
+  leave_confidently -->|"このまま転職活動を始める"| job_hunt_start
+  leave_confidently -->|"残してきた仕事が気になって、会..."| eat_overtime_bread
+  eat_overtime_bread -->|"23時まで続ける"| taxi_home
+  eat_overtime_bread -->|"同期に愚痴をこぼす"| complain_to_colleague
   taxi_home -->|"今夜のうちに、転職サイトに登録..."| job_hunt_start
-  taxi_home -->|"会社と話し合う方法を、調べてみ..."| research_union
+  taxi_home -->|"会社と話し合う方法を調べる"| research_union
   taxi_home -->|"考えるのをやめて、目を閉じる"| procrastinate
-  complain_to_colleague -->|"「一緒に、次を探さないか」と誘..."| joint_job_hunting
-  complain_to_colleague -->|"「二人で、会社に言えないかな」..."| research_union
-  complain_to_colleague -->|"何も言わず、一人で動くことに決..."| job_hunt_start
-  joint_job_hunting -->|"同期の言葉に甘えて、転職活動を..."| job_hunt_start
-  joint_job_hunting -->|"同期を置いては行けない。もう少..."| procrastinate
-  joint_job_hunting -->|"残る人のために、この会社を変え..."| research_union
-  procrastinate -->|"波風を立てず、このまま働き続け..."| accept_overtime_daily
-  procrastinate -->|"明細を6枚とも開けて、転職サイ..."| job_hunt_start
-  procrastinate -->|"同期と後輩に、声をかけてみる"| research_union
-  accept_overtime_daily -->|"今の山を越えたら、病院に行く"| health_breakdown
-  accept_overtime_daily -->|"ここを離れる準備を始める"| job_hunt_start
-  accept_overtime_daily -->|"明細と検査結果を持って、労基署..."| labor_inspection
+  complain_to_colleague -->|"「一緒に転職活動しないか」"| joint_job_hunting
+  complain_to_colleague -->|"「会社のほうを変えられないかな..."| union_route
+  complain_to_colleague -->|"何も言わず、一人で転職活動を始..."| job_hunt_start
+  joint_job_hunting -->|"自分だけでも続ける"| job_hunt_start
+  joint_job_hunting -->|"先に、休みが取れる会社に変えら..."| research_union
+  joint_job_hunting -->|"自分も、また今度にする"| procrastinate
+  procrastinate -->|"残業は当たり前だと思うことにす..."| accept_overtime_daily
+  procrastinate -->|"やっぱり、転職活動を始める"| job_hunt_start
+  procrastinate -->|"「労働組合とか、ないのかなあ」..."| union_route
+  accept_overtime_daily -->|"今の仕事が落ち着いたら、病院に..."| health_breakdown
+  accept_overtime_daily -->|"このままではまずい。転職活動を..."| job_hunt_start
+  accept_overtime_daily -->|"検査の結果を持って、労働基準監..."| labor_inspection
   job_hunt_start -->|"有給休暇を申請する"| paid_leave_request
   job_hunt_start -->|"誰にも言わず、深夜に書類を書く"| job_hunt_in_secret
   job_hunt_start -->|"転職エージェントに頼る"| agent_meeting
@@ -302,9 +321,11 @@ graph TD
   job_hunt_together -->|"「二人とも、面接があります」と..."| boss_finds_out
   covered_for_junior -->|"束をそのままにして、面接へ向か..."| interview_honest
   covered_for_junior -->|"これだけ終わらせてから、と椅子..."| health_breakdown
-  resignation_day -->|"退職届を机に置き、後輩の席へ向..."| parting_and_cry_then_jobhunt
+  resignation_day -->|"退職届を机に置き、後輩に声をか..."| walk_home_last_day
   resignation_day -->|"退職届を机に置き、誰の顔も見ず..."| left_junior_behind
   resignation_day -->|"「後任が決まるまでなら」と答え..."| resignation_dragged
+  walk_home_last_day -->|"「お互い頑張ろうな」"| parting_and_cry_then_jobhunt
+  walk_home_last_day -->|"かける言葉が見つからず、黙って..."| left_junior_behind
   consult_lawyer_first -->|"時間をかけて、労働問題に詳しい..."| research_lawyers
   consult_lawyer_first -->|"今の自分に払える、いちばん安い..."| incompetent_lawyer
   consult_lawyer_first -->|"知り合いが薦めてくれた弁護士に..."| lawyer_initial_consultation_bad
