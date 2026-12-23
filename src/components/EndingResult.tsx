@@ -28,7 +28,7 @@ export function EndingResult({ endingId, onRestart, onBack }: EndingResultProps)
           <span className="mt-1 block text-2xl font-black text-balance text-white md:text-3xl">{name}</span>
         </h2>
         <div className="mt-2 text-sm text-gray-300">
-          見つけたエンディング {seenCount} / {Object.keys(endings).length}
+          見つけたエンディング：{seenCount}種類
         </div>
       </div>
 

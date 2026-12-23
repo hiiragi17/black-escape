@@ -6,7 +6,6 @@ import { storyData } from '@/data/story';
  * エンディング画面（エンド名・もう一度・達成数）のテスト
  */
 
-const total = Object.keys(endings).length;
 // 途中経過の保存を使い、そのエンディングを直接開く
 async function openEnding(page: Page, id: string, saved: Record<string, string> = {}) {
   await page.goto('/settings');
@@ -31,7 +30,7 @@ for (const [id, label] of [
 }
 
 test('見つけたエンディングの数が増え、同じものは二重に数えない', async ({ page }) => {
-  const count = (n: number) => page.getByText(`見つけたエンディング ${n} / ${total}`);
+  const count = (n: number) => page.getByText(`見つけたエンディング：${n}種類`, { exact: true });
   await openEnding(page, 'punch_boss');
   await expect(count(1)).toBeVisible({ timeout: 15000 });
   await page.reload();
