@@ -33,8 +33,8 @@ test.describe('本文の表示（スマホ幅）', () => {
     // 上へ戻すと、続きがあることを示すボタンが出る
     expect(await scrollTop(page)).toBeGreaterThan(0);
     await scroller(page).evaluate((el) => { el.scrollTop = 0; });
-    const more = page.getByRole('button', { name: '続きを見る' });
-    await expect(more).toBeVisible();
+    const more = page.getByRole('button', { name: /^▼/ });
+    await expect(more).toHaveText('▼ 続きを見る');
     // 1画面分ずつ進み、最後まで行くとボタンが消える
     await more.click();
     expect(await scrollTop(page)).toBeGreaterThan(0);
@@ -43,6 +43,32 @@ test.describe('本文の表示（スマホ幅）', () => {
       await expect(more).toBeHidden({ timeout: 200 });
     }).toPass({ timeout: 5000 });
     await expect(page.getByRole('button', { name: choices.at(-1)!.text })).toBeInViewport({ ratio: 1 });
+  });
+
+  test('画面に入らない選択肢の数が分かり、ボタンが選択肢に重ならない', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 500 });
+    await page.goto('/novel');
+    await expect(page.getByText('選択してください')).toBeAttached({ timeout: 15000 });
+    const choices = page.getByTestId('scene-scroller').getByRole('button');
+    // 最後の選択肢だけが、下に隠れる位置まで戻す
+    await scroller(page).evaluate((el) => {
+      el.scrollTop = el.scrollHeight - el.clientHeight - 60;
+    });
+    const more = page.getByRole('button', { name: /^▼/ });
+    await expect(more).toHaveText(/^▼ 選択肢があと\dつ$/);
+
+    const area = (await scroller(page).boundingBox())!;
+    expect((await more.boundingBox())!.y).toBeGreaterThanOrEqual(area.y + area.height);
+    const hidden = (await choices.all()).map(async (c) => {
+      const box = (await c.boundingBox())!;
+      return box.y + box.height > area.y + area.height + 2;
+    });
+    const count = (await Promise.all(hidden)).filter(Boolean).length;
+    await expect(more).toHaveText(`▼ 選択肢があと${count}つ`);
+
+    await more.click();
+    await expect(more).toBeHidden();
+    await expect(choices.last()).toBeInViewport({ ratio: 1 });
   });
 
   test('読み返している間は自動スクロールで引き戻さない', async ({ page }) => {
