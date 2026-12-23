@@ -57,18 +57,25 @@ const scene = (id: string): Scene => {
 };
 const nextOf = (id: string) => (scene(id).choices ?? []).map((c) => c.next);
 
-/** start から goal まで、同じルートの中だけを通る一番短い道 */
+/** 選択肢の条件に使われている場面 */
+const remembered = new Set([...scenes.values()].flatMap((s) => (s.choices ?? []).flatMap((c) => [c.if_passed, c.unless_passed])));
+
+/** start から goal まで、同じルートの中だけを通る一番短い道。前に通った場面で出ない選択肢は選ばない */
 function mainPath(route: Route): string[] {
-  const from = new Map<string, string | null>([[route.start, null]]);
-  for (const id of from.keys()) {
-    for (const next of nextOf(id)) {
-      if (routeOf.get(next) === route && !from.has(next)) from.set(next, id);
+  const seen = new Set<string>();
+  const queue = [[route.start]];
+  for (const path of queue) {
+    const id = path[path.length - 1];
+    if (id === route.goal) return path;
+    const state = [id, ...path.filter((p) => remembered.has(p)).sort()].join(' ');
+    if (seen.has(state)) continue;
+    seen.add(state);
+    for (const c of scene(id).choices ?? []) {
+      const shown = (!c.if_passed || path.includes(c.if_passed)) && (!c.unless_passed || !path.includes(c.unless_passed));
+      if (shown && routeOf.get(c.next) === route) queue.push([...path, c.next]);
     }
   }
-  if (!from.has(route.goal)) throw new Error(`${route.name}: ${route.start} から ${route.goal} に行けません`);
-  const result: string[] = [];
-  for (let id: string | null = route.goal; id; id = from.get(id) ?? null) result.unshift(id);
-  return result;
+  throw new Error(`${route.name}: ${route.start} から ${route.goal} に行けません`);
 }
 
 /** 主な流れの順に、分かれ道の先をその場ではさんで並べる */
