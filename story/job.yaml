@@ -69,6 +69,25 @@ job_hunt_in_secret:
     - text: 今は自分のことに集中し、本命の一社に絞る
       next: first_interview
     - text: 眠る時間を削って、応募の数を増やす
+      next: job_hunt_sleepless
+
+job_hunt_sleepless:
+  title: 宛名
+  scene: office_tense
+  text: |
+    4時に送って、6時半に起きる。一週間で、12社に出した。
+
+    昼休みに、返事が一通だけ来ていた。
+
+    「宛名が、別の会社のお名前になっているようです」
+
+    読み返すと、ほかの三通も同じだった。
+
+    「よろしければ、直したものをお送りください」
+  choices:
+    - text: 今夜は寝て、この一社だけ、明日書き直す
+      next: first_interview
+    - text: 悪いのは宛名だけだ。今夜のうちに、全部送り直す
       next: job_search_burnout
 
 agent_meeting:
@@ -89,8 +108,27 @@ agent_meeting:
   choices:
     - text: その会社に応募してもらう
       next: quick_offer
-    - text: 譲れない条件を紙に書き、別の会社を探す
+    - text: 返事は待ってもらい、譲れない条件を紙に書く
+      next: job_own_terms
+
+job_own_terms:
+  title: 譲れないもの
+  scene: office
+  text: |
+    もらった求人票の裏に、書いてみた。
+
+    休みの日は、休めること。
+
+    残業した分は、払われること。
+
+    三つ目が、なかなか出てこなかった。駅を二つ過ぎてから、書いた。
+
+    倒れた人を、笑わないこと。
+  choices:
+    - text: この三つを持って、別の会社の面接に行く
       next: first_interview
+    - text: 高望みかもしれない。来週決まるほうに応募する
+      next: quick_offer
 
 first_interview:
   title: 平日の昼の面接
@@ -148,7 +186,7 @@ interview_rejected:
   choices:
     - text: 話を聞いてみる
       next: quick_offer
-    - text: もう疲れた。応募をやめる
+    - text: しばらく応募は休んで、仕事に集中する
       next: job_search_burnout
 
 quick_offer:
@@ -167,7 +205,24 @@ quick_offer:
 
     見なかったことにもできる。ここより悪い会社なんて、あるわけがないのだから。
   choices:
-    - text: 承諾する
+    - text: 夜の窓のことを、担当者に聞く
+      next: quick_offer_window
+    - text: 働く条件を、書面で出してほしいと頼む
+      next: offer_withdrawn
+
+quick_offer_window:
+  title: たまたま
+  scene: office
+  text: |
+    「ああ、あの日はたまたまですよ」
+
+    担当者は、すぐに答えた。「入る頃には、落ち着いてます」
+
+    ほっとした。ほっとしたかったのだと思う。
+
+    求人の画面を、もう一度開いた。「急募」の文字の横に、載せ始めた日が書いてある。去年の日付だった。
+  choices:
+    - text: どこも、似たようなものだ。承諾する
       next: another_black_company
     - text: 働く条件を、書面で出してほしいと頼む
       next: offer_withdrawn
@@ -188,7 +243,26 @@ offer_withdrawn:
   choices:
     - text: 次の面接では、本当のことを話す
       next: interview_honest
-    - text: 案内のメールを、消す
+    - text: 次は、条件のことは聞かないでおく
+      next: interview_no_questions
+
+interview_no_questions:
+  title: 「ご質問はありますか」
+  scene: office
+  text: |
+    次の面接では、何も聞かなかった。
+
+    「ご質問はありますか」
+
+    「いえ、ありません」
+
+    面接官は、書類から顔を上げた。
+
+    「前の会社で、何かありましたか。聞いてはいけないと、思っているように見えたので」
+  choices:
+    - text: 鞄から、明細を取り出す
+      next: interview_honest
+    - text: 「何もありません」と答える
       next: job_search_burnout
 
 interview_honest:
@@ -218,7 +292,7 @@ offer_hesitation:
   text: |
     返事の期限は、1週間。
 
-    3日目の夕方、部長に会議室へ呼ばれた。どこかで聞きつけたらしい。
+    3日目の夕方、部長に会議室へ呼ばれた。面接のことは、もう耳に入っていた。
 
     「来月から、お前を主任にしてやるよ」
 
@@ -230,9 +304,46 @@ offer_hesitation:
 
     そう思ったのに、すぐには断れなかった。俺が残れば、二人を守れるのかもしれない。
   choices:
-    - text: 主任になって、二人を守る
-      next: promised_raise
+    - text: 「二人の残業を減らしてくれるなら」と条件を付ける
+      next: raise_promise
+    - text: 求人票の裏の三つを、思い出す
+      next: raise_own_terms
+      if_passed: job_own_terms
     - text: 「いえ、辞めます」と、退職届を書く
+      next: resignation_day
+
+raise_own_terms:
+  title: 書いていない言葉
+  scene: office_tense
+  text: |
+    休みの日は、休めること。残業した分は、払われること。倒れた人を、笑わないこと。
+
+    主任という言葉は、どこにも書かなかった。
+
+    「で、どうすんだよ」と部長が言った。胸のポケットで、煙草の箱がふくらんでいる。
+  choices:
+    - text: 「その三つを、約束してもらえますか」
+      next: raise_promise
+    - text: 「辞めます」と、退職届を書く
+      next: resignation_day
+
+raise_promise:
+  title: 「約束する」
+  scene: office_tense
+  text: |
+    「いいよ、いいよ。約束する」
+
+    部長は、最後まで聞かずに言った。
+
+    「減らした分は、誰がやるんですか」
+
+    「そこを考えるのが、主任だろ」
+
+    肩を叩かれた。入社してから、初めてのことだった。
+  choices:
+    - text: 俺が引き受ければ、二人は帰れる。主任になる
+      next: promised_raise
+    - text: 「それなら、辞めます」と、退職届を書く
       next: resignation_day
 
 boss_finds_out:
@@ -254,11 +365,30 @@ boss_finds_out:
     録音している。
   choices:
     - text: 「すみませんでした」と謝る
-      next: job_search_burnout
+      next: boss_forgives
     - text: 「面接には行きます」と告げる
       next: first_interview
     - text: 同期の録音を持って、弁護士を探す
       next: consult_lawyer_first
+
+boss_forgives:
+  title: 「分かればいいんだよ」
+  scene: office_tense
+  text: |
+    「分かればいいんだよ」
+
+    部長は機嫌よく、煙草を持って出ていった。
+
+    その日は、誰も怒鳴られなかった。17時を過ぎても、新しい束は来ない。
+
+    謝っただけで、こんなに静かになるのか。
+
+    携帯には、面接の案内が残っている。返事の期限は、今日だ。
+  choices:
+    - text: 廊下に出て、「伺います」と電話をかける
+      next: first_interview
+    - text: 落ち着いてから、また探そう。今回は断る
+      next: job_search_burnout
 
 junior_confession:
   title: 後輩の本音
@@ -278,8 +408,29 @@ junior_confession:
   choices:
     - text: 「慣れてない。一緒に転職活動しようか」
       next: job_hunt_together
-    - text: 「大丈夫。そのうち慣れるよ」
+    - text: 「今日は休め。部長には、俺が言っておく」
+      next: junior_sent_home
+    - text: 「俺は、慣れたよ」と笑ってみせる
       next: told_junior_to_endure
+
+junior_sent_home:
+  title: 休んだ分
+  scene: office_tense
+  text: |
+    「新人、休み？ いい身分だなあ」
+
+    部長は、後輩の机にあった束を、俺の机に移した。
+
+    夜、後輩からメッセージが届いた。
+
+    「今日はすみませんでした。明日は行きます」
+
+    今日は休ませた。でも、明日の朝も、後輩はあのホームに座るのだろう。
+  choices:
+    - text: 「謝るな。それより、一緒に次を探さないか」と返す
+      next: job_hunt_together
+    - text: 「無理するなよ」と返して、自分の面接の準備をする
+      next: first_interview
 
 job_hunt_together:
   title: 後輩と履歴書を見せ合う
@@ -369,8 +520,114 @@ resignation_day:
     それだけ言って、部長は煙草休憩に出ていった。
   choices:
     - text: 退職届を机に置き、最後の日まで働く
+      next: resign_phone_threat
+    - text: 「ひと月だけなら」と、辞める日を延ばす
+      next: resign_one_more_month
+
+resign_phone_threat:
+  title: 電話を一本
+  scene: office_tense
+  text: |
+    「次の会社、どこだよ。電話して、よーく話しといてやるよ」
+
+    部長は、もう携帯を手に持っていた。
+
+    誰も、顔を上げない。
+  choices:
+    - text: 「言いません」とだけ答えて、仕事に戻る
+      next: walk_home_together
+      if_passed: job_hunt_together
+    - text: 「言いません」とだけ答えて、仕事に戻る
       next: walk_home_last_day
-    - text: 「後任が決まるまでなら」と言ってしまう
+      unless_passed: job_hunt_together
+    - text: 廊下に出て、次の会社に自分から先に電話する
+      next: resign_call_first
+    - text: 同期が、自分の携帯を机に置く
+      next: colleague_recording
+      if_passed: boss_finds_out
+
+resign_call_first:
+  title: 先に、かける
+  scene: office
+  text: |
+    「前の会社から、電話があるかもしれません」
+
+    電話の向こうの人は、少し黙った。
+
+    「明細を見せてくれた方ですよね」
+
+    「はい」
+
+    「それなら、もう聞いています。うちは、電話では決めません」
+  choices:
+    - text: 礼を言って、最後の日まで働く
+      next: walk_home_together
+      if_passed: job_hunt_together
+    - text: 礼を言って、最後の日まで働く
+      next: walk_home_last_day
+      unless_passed: job_hunt_together
+    - text: 「ご迷惑になるので、やっぱり辞退します」
+      next: job_search_burnout
+
+colleague_recording:
+  title: 前にも聞きました
+  scene: office_tense
+  text: |
+    「それ、前にも聞きましたよ」
+
+    同期が、画面を押した。
+
+    「俺が電話を一本かけたら、終わりだぞ」
+
+    部長の声だった。部屋中に聞こえた。
+
+    「……消せよ」
+
+    「え、いい声じゃないですか」
+
+    部長は、自分の携帯をしまって出ていった。同期の手は、机の下で震えていた。
+  choices:
+    - text: 「ありがとう」と言って、最後の日まで働く
+      next: walk_home_last_day
+    - text: 「お前も、一緒に辞めないか」
+      next: colleague_stays
+
+colleague_stays:
+  title: あいつ
+  scene: office
+  text: |
+    「二人とも抜けたら、あいつはどうすんだよ」
+
+    あいつが誰のことかは、聞かなくても分かった。
+
+    後輩は、部長に頼まれた雑用で、席にいない。
+  choices:
+    - text: 「あいつのこと、頼む」
+      next: walk_home_last_day
+    - text: 「やっぱり、ひと月だけ延ばすよ」
+      next: resign_one_more_month
+
+resign_one_more_month:
+  title: ひと月だけ
+  scene: office_tense
+  text: |
+    「さすが、先輩だなあ」
+
+    部長は、初めて退職届を受け取った。
+
+    次の会社には、入社の日を延ばしてもらった。引き継ぎの書類は、ひと月で全部そろえた。
+
+    最後の日の朝、部長が机に来た。
+
+    「後任、まだなんだわ。もうちょっとだけ、な」
+  choices:
+    - text: 「今日で、最後です」
+      next: walk_home_together
+      if_passed: job_hunt_together
+    - text: 「今日で、最後です」
+      next: walk_home_last_day
+      unless_passed: job_hunt_together
+    - text: 「後任が決まるまでなら」
       next: resignation_dragged
 
 job_search_burnout:
@@ -472,9 +729,9 @@ walk_home_last_day:
   title: 最後の日の帰り道
   scene: office
   text: |
-    2週間後、最後の日。後輩と一緒に、歩いて帰った。
+    最後の日。後輩と一緒に、歩いて帰った。
 
-    受け取らないと言った退職届のことを、部長はもう何も言わなくなっていた。
+    退職届のことを、部長はもう何も言わなかった。
 
     「先輩がいなくなると、さびしいっす」
 
@@ -486,7 +743,46 @@ walk_home_last_day:
   choices:
     - text: 「お互い頑張ろうな」
       next: parting_and_cry_then_jobhunt
-    - text: 何も言えずに、背を向ける
+    - text: 「元気でな」と手を振って、先に歩き出す
+      next: left_junior_behind
+    - text: 「あの朝、眠れたか」と聞く
+      next: junior_next_day
+      if_passed: junior_sent_home
+
+junior_next_day:
+  title: 次の日
+  scene: office
+  text: |
+    「はい。昼まで寝ました」
+
+    後輩は、少し笑った。
+
+    「でも、休んでも、次の日は来るんすよね」
+  choices:
+    - text: 「今度は、休むんじゃなくて、辞めていい」
+      next: parting_and_cry_then_jobhunt
+    - text: 「体だけは、気をつけろよ」
+      next: left_junior_behind
+
+walk_home_together:
+  title: 「先に行っててください」
+  scene: office
+  text: |
+    最後の日。後輩と一緒に、歩いて帰った。
+
+    「この前の面接、だめでした」
+
+    後輩は、前を見たまま言った。
+
+    「でも、来週、もう一社受けます。長所の忍耐力は、消しました」
+
+    分かれ道まで来て、足を止めた。
+
+    「先輩、先に行っててください」
+  choices:
+    - text: 「お互い頑張ろうな」
+      next: parting_and_cry_then_jobhunt
+    - text: 「急がなくていい。俺が落ち着いたら、また一緒に探そう」
       next: left_junior_behind
 
 resignation_dragged:
@@ -546,7 +842,7 @@ left_junior_behind:
     emoji: 🚪
     page_title: 逃げ切った、ひとりで
     share_text: |
-      何も言えずに、後輩と別れた。
+      何も聞かずに、後輩と別れた。
       会社を辞めたのは、正しい判断だったと今でも思う。
     hashtags: [置いてきたもの, ノベルゲーム]
     visitor_title: 誰かが、ひとりで逃げ切りました

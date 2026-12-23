@@ -352,7 +352,28 @@ parting_and_cry_then_jobhunt:
 
     「俺も、次が決まりました」
 
+    {通ってきた道}
+
     朝日が眩しい。深く息を吸った。新しい人生の始まりだ。
+  traces:
+    - if_passed: junior_next_day
+      text: 「今日は、一本目の電車に乗りました」と続いていた。
+    - if_passed: job_hunt_together
+      text: 「長所は、忍耐力以外で書きました」と続いていた。
+    - if_passed: colleague_recording
+      text: 同期からも、音声が届いていた。「お前、やればできるじゃん」。部長の口まねをした、同期の声だった。
+    - if_passed: job_own_terms
+      text: 鞄には、求人票の裏に書いた三つが入っている。もう、書き足すことはなかった。
+    - if_passed: resign_call_first
+      text: 次の会社の人が言っていた。「電話、一度も来ませんでしたよ」
+    - if_passed: quick_offer_window
+      text: 電車の窓から、夜に見上げたあのビルが見えた。朝なのに、もう全部の明かりがついていた。
+    - if_passed: resign_one_more_month
+      text: 同期によると、ひと月かけた引き継ぎの書類は、まだ誰も開いていないらしい。
+    - if_passed: listen_silently_to_lecture
+      text: もう、朝まで付き合わされることもない。
+    - if_passed: resignation_day
+      text: 110円の明細は、捨てずに取ってある。もう、見ても怖くない。
   ending:
     type: good
     name: 転職成功で新たな人生へ
