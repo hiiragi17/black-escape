@@ -365,9 +365,11 @@ parting_and_cry_then_jobhunt:
     - if_passed: job_hunt_together
       text: 「長所は、忍耐力以外で書きました」と続いていた。
     - if_passed: resign_one_more_month
-      text: 「教わったこと、次の会社でも使えそうです」と続いていた。
+      text: 「教わったこと、次の会社でも使えそうです」とも書いてあった。
     - if_passed: colleague_recording
       text: 同期からも、音声が届いていた。「お前、やればできるじゃん」。部長の口まねをした、同期の声だった。
+    - if_passed: colleague_stays
+      text: 「俺も一社、受けてみるわ」。同期から、求人票の写真が届いた。
     - if_passed: resign_phone_notebook
       text: 手帳は、引き出しにしまってきた。今日は、まだ何も書いていない。
     - if_passed: junior_left_on_platform

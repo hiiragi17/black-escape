@@ -408,7 +408,7 @@ graph TD
   job_hunt_together -->|"「二人とも、面接があります」と..."| stand_up_together
   stand_up_together -->|"自分も鞄を持ち、面接に向かう"| first_interview
   stand_up_together -->|"後輩だけを行かせて、自分は残る"| covered_for_junior
-  covered_for_junior -->|"束をそのままにして、面接へ向か..."| interview_honest
+  covered_for_junior -->|"束をそのままにして、面接へ向か..."| first_interview
   covered_for_junior -->|"これだけ終わらせてから、と椅子..."| health_breakdown
   resignation_day -->|"退職届を机に置き、最後の日まで..."| resign_phone_threat
   resignation_day -->|"ひと月あれば、後輩に全部教えら..."| resign_one_more_month

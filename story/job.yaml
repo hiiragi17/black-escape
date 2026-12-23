@@ -516,7 +516,7 @@ covered_for_junior:
     「お前、やればできるじゃん。今日もできるよな」
   choices:
     - text: 束をそのままにして、面接へ向かう
-      next: interview_honest
+      next: first_interview
     - text: これだけ終わらせてから、と椅子に座り直す
       next: health_breakdown
 
@@ -822,7 +822,7 @@ walk_home_last_day:
   text: |
     最後の日。後輩と一緒に、歩いて帰った。
 
-    退職届のことも、次の会社のことも、部長はもう何も言わなかった。
+    部長は、煙草休憩に出たまま戻ってこなかった。
 
     「先輩がいなくなると、さびしいっす」
 

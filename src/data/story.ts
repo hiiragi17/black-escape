@@ -204,11 +204,15 @@ export const storyData: StoryDataType = {
         },
         {
           "ifPassed": "resign_one_more_month",
-          "text": "「教わったこと、次の会社でも使えそうです」と続いていた。"
+          "text": "「教わったこと、次の会社でも使えそうです」とも書いてあった。"
         },
         {
           "ifPassed": "colleague_recording",
           "text": "同期からも、音声が届いていた。「お前、やればできるじゃん」。部長の口まねをした、同期の声だった。"
+        },
+        {
+          "ifPassed": "colleague_stays",
+          "text": "「俺も一社、受けてみるわ」。同期から、求人票の写真が届いた。"
         },
         {
           "ifPassed": "resign_phone_notebook",
@@ -688,7 +692,7 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": [
-      { "text": "束をそのままにして、面接へ向かう", "next": "interview_honest" },
+      { "text": "束をそのままにして、面接へ向かう", "next": "first_interview" },
       { "text": "これだけ終わらせてから、と椅子に座り直す", "next": "health_breakdown" }
     ]
   },
@@ -813,7 +817,7 @@ export const storyData: StoryDataType = {
   },
 
   "walk_home_last_day": {
-    "text": "最後の日。後輩と一緒に、歩いて帰った。\n\n退職届のことも、次の会社のことも、部長はもう何も言わなかった。\n\n「先輩がいなくなると、さびしいっす」\n\n「お前なら大丈夫だよ」\n\n本当は、置いていくようで苦しかった。でも、後輩の前では先輩らしくいないと。\n\n分かれ道まで来て、後輩が足を止めた。鞄の紐を、両手で握っている。",
+    "text": "最後の日。後輩と一緒に、歩いて帰った。\n\n部長は、煙草休憩に出たまま戻ってこなかった。\n\n「先輩がいなくなると、さびしいっす」\n\n「お前なら大丈夫だよ」\n\n本当は、置いていくようで苦しかった。でも、後輩の前では先輩らしくいないと。\n\n分かれ道まで来て、後輩が足を止めた。鞄の紐を、両手で握っている。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
