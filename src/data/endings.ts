@@ -562,6 +562,21 @@ export const endings: Record<string, Ending> = {
     }
   },
 
+  "union_just_a_little": {
+    "type": "bad",
+    "name": "あと少しだから",
+    "title": "あと少しだから - ブラック企業からの脱出",
+    "description": "「大丈夫っす。三人でって、決めたんで」 「あと少しだから」と、俺は言った。",
+    "shareText": "「大丈夫っす。三人でって、決めたんで」\n「あと少しだから」と、俺は言った。\n\n#断れない言い方 #ノベルゲーム",
+    "emoji": "🪫",
+    "shareMessage": {
+      "icon": "🪫",
+      "title": "誰かが「あと少しだから」と言いました",
+      "subtitle": "後輩は、断れなかったそうです",
+      "color": "text-red-300"
+    }
+  },
+
   "union_verbal_promise": {
     "type": "bad",
     "name": "口約束の分割払い",
@@ -604,6 +619,21 @@ export const endings: Record<string, Ending> = {
       "title": "誰かが、急ぎすぎてしまいました",
       "subtitle": "会社の人たちは、目を合わせなくなったそうです",
       "color": "text-red-300"
+    }
+  },
+
+  "union_six_strike": {
+    "type": "bad",
+    "name": "六人のストライキ",
+    "title": "六人のストライキ - ブラック企業からの脱出",
+    "description": "月曜の朝、六人は席に着かなかった。 机を見ていた人たちに、理由は聞かなかった。",
+    "shareText": "月曜の朝、六人は席に着かなかった。\n机を見ていた人たちに、理由は聞かなかった。\n\n#六人だけ #ノベルゲーム",
+    "emoji": "🪧",
+    "shareMessage": {
+      "icon": "🪧",
+      "title": "誰かが、六人で仕事を止めました",
+      "subtitle": "六人分の仕事は、残った人に回されたそうです",
+      "color": "text-orange-300"
     }
   },
 

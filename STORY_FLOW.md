@@ -5,12 +5,12 @@
 
 ## ストーリー統計
 
-- **総シーン数**: 164
-- **到達可能シーン数**: 164
+- **総シーン数**: 174
+- **到達可能シーン数**: 174
 - **到達不可能シーン数**: 0
-- **総エンディング数**: 42
+- **総エンディング数**: 44
   - グッドエンド: 3 (到達可能: 3)
-  - バッドエンド: 39 (到達可能: 39)
+  - バッドエンド: 41 (到達可能: 41)
 
 ## エンディング一覧
 
@@ -54,7 +54,9 @@
 - ✅ **情報漏洩で組合が潰される** (`union_info_leak`)
 - ✅ **内部対立で組合崩壊** (`union_internal_conflict`)
 - ✅ **言えなかった誘い** (`union_junior_alone`)
+- ✅ **あと少しだから** (`union_just_a_little`)
 - ✅ **法的知識不足で組合活動失敗** (`union_legal_mistake`)
+- ✅ **六人のストライキ** (`union_six_strike`)
 - ✅ **一人で抱え込み組合が成立せず空回り** (`union_solo_failure`)
 - ✅ **組合分裂で孤立無援** (`union_split`)
 - ✅ **口約束の分割払い** (`union_verbal_promise`)
@@ -175,6 +177,7 @@ graph TD
   union_route{"「労働組合とか、ないのかなあ」  「うち"}
   research_union{"組合は、二人いれば作れる。役所への届け出"}
   union_member_recruitment{"給湯室で、同期と後輩に話した。  「組合"}
+  union_after_report{"「三人で、組合を作らないか」  「部長に"}
   union_ask_alone{"二人の名前が出る前に、俺だけで確かめてお"}
   union_nice_replies{"三日で、五人に声をかけた。みんな「いいね"}
   union_preparation_meeting{"日曜の昼、ファミレスに三人で集まった。本"}
@@ -186,6 +189,7 @@ graph TD
   union_quiet_weeks{"二週間、何も起きなかった。誰も何も言わな"}
   company_union_busting{"交渉を申し入れた次の日、後輩が人事部に呼"}
   union_future_talk{"「脅してなどいませんよ。将来の相談に乗っ"}
+  union_behind_desk{"俺は、机の向こうへ回った。人事部長が、初"}
   union_member_wavering{"次の週、同期が給湯室で言った。  「主任"}
   union_up_to_you{"「決めていいって」と同期が言った。「それ"}
   union_failed_bluff{"人事部に行った後輩は、30分で戻ってきた"}
@@ -200,6 +204,8 @@ graph TD
   union_same_numbers{"会社の弁護士が、勤怠表を開いた。俺の写し"}
   union_smiling_promise{"弁護士が先に帰ったあと、人事部長が追いか"}
   union_same_amount{"「精一杯の額です」と出された紙には、一人"}
+  union_junior_tired{"説明は、一時間たっても同じ所を回っていた"}
+  union_two_remain{"「先に帰って、寝ろ。ここは二人でやる」 "}
   company_divide_strategy{"次の交渉でも、頼んだ答えは出てこないまま"}
   union_junior_hides{"次の交渉でも、頼んだ答えは出てこないまま"}
   union_junior_tells{"後輩は、膝の上で手を握っていた。  「俺"}
@@ -210,13 +216,17 @@ graph TD
   union_notebook_line{"「『あの子は、少し要領が悪いでしょう。来"}
   union_boss_first{"専務は、しばらく黙っていた。  「……そ"}
   negotiation_final_stage{"「全額、お支払いします」  人事部長が言"}
+  union_safe_answer{"「全額です。受けたほうが、安全です」  "}
   union_way_home{"「俺たち、よくやったよな」と同期が言った"}
   win_overtime_pay{"条件は受けられない、と伝えた。  長い沈"}
   union_before_send{"書き終えたころ、廊下で声をかけてきた人が"}
   union_expansion_planning{"昼休みに一人ずつ会った。話を聞くだけの日"}
   union_six_hands{"「やりましょう」と手を挙げたのは、六人だ"}
-  management_resistance{"部長が、違う部署の部長を廊下で問い詰めて"}
+  union_hallway_voice{"廊下で、部長の声がした。違う部署の部長を"}
+  union_step_in{"廊下が、静かになった。  「……お前には"}
+  management_resistance{"次の週から、違う部署の組合員も、仕事を外"}
   union_empty_desks{"三人が抜けた。次の週、もう五人が抜けた。"}
+  union_blank_paper{"抜けた人に、紙を渡した。されたことを、日"}
   union_right_argument{"残業代のこと。法律のこと。会社は辞めさせ"}
   company_reform_negotiation{"労働委員会に申し立てた。組合への嫌がらせ"}
   union_notice_paper{"翌月、廊下に貼り紙が出た。「残業禁止。土"}
@@ -232,9 +242,11 @@ graph TD
   union_junior_alone["言えなかった誘い"]
   union_internal_conflict["内部対立で組合崩壊"]
   weak_union_settlement["不利な和解で組合の威信失墜"]
+  union_just_a_little["あと少しだから"]
   union_verbal_promise["口約束の分割払い"]
   evidence_backfire["切り札の使い方を間違える"]
   premature_expansion["拙速な拡大で管理職の反撃"]
+  union_six_strike["六人のストライキ"]
   small_union_success["小さな成功に満足して全社改革を放棄"]
   union_bargaining_breakdown["話し合いの席を失う"]
 
@@ -414,7 +426,7 @@ graph TD
   submit_evidence_report -->|"「俺です」と手を挙げる"| admit_report
   submit_evidence_report -->|"黙ったまま、調査の結果を待つ"| wait_investigation_results
   admit_report -->|"何かされる前に、弁護士を探す"| consult_lawyer_first
-  admit_report -->|"「三人で、組合を作らないか」と..."| union_member_recruitment
+  admit_report -->|"「三人で、組合を作らないか」と..."| union_after_report
   admit_report -->|"ここまでにして、次の会社を探す"| job_hunt_start
   wait_investigation_results -->|"これまでの分も取り返すため、弁..."| consult_lawyer_first
   wait_investigation_results -->|"元に戻されないよう、組合を作る..."| union_member_recruitment
@@ -431,6 +443,8 @@ graph TD
   union_member_recruitment -->|"二人は巻き込まず、まず一人で人..."| union_ask_alone
   union_member_recruitment -->|"この三人で、日曜に集まる"| union_preparation_meeting
   union_member_recruitment -->|"信用できそうな人にも、声をかけ..."| union_nice_replies
+  union_after_report -->|"この三人で、日曜に集まる"| union_preparation_meeting
+  union_after_report -->|"信用できそうな人にも、声をかけ..."| union_nice_replies
   union_ask_alone -->|"「俺一人の意見です」"| union_solo_failure
   union_ask_alone -->|"「また来ます」と、答えずに部屋..."| union_preparation_meeting
   union_nice_replies -->|"返事は待たず、三人で日曜に集ま..."| union_preparation_meeting
@@ -453,7 +467,9 @@ graph TD
   company_union_busting -->|"二度と後輩を呼び出さないよう、..."| union_future_talk
   company_union_busting -->|"言われたことを、日付と一緒に三..."| union_member_wavering
   union_future_talk -->|"何も言い返さず、手帳に今の言葉..."| union_member_wavering
-  union_future_talk -->|"「もう一度言ってください」と、..."| violent_confrontation
+  union_future_talk -->|"「もう一度言ってください」と、..."| union_behind_desk
+  union_behind_desk -->|"「あいつに謝れ」と、胸ぐらをつ..."| violent_confrontation
+  union_behind_desk -->|"「今の言葉を、書きます」と、手..."| union_member_wavering
   union_member_wavering -->|"「二人の気持ちで決めていい」と..."| union_up_to_you
   union_member_wavering -->|"「どうして組合を作ったんだっけ..."| gather_union_evidence
   union_member_wavering -->|"「受けるふりをして、会社の考え..."| union_failed_bluff
@@ -488,8 +504,14 @@ graph TD
   union_smiling_promise -.->|"「書類を見てから、お返事します..."| company_divide_strategy
   union_smiling_promise -->|"「ありがとうございます」と頭を..."| union_verbal_promise
   union_same_amount -->|"後輩を休ませたい。ここで決める"| weak_union_settlement
-  union_same_amount -.->|"「なぜ前と同じ額なのか、説明し..."| union_junior_hides
-  union_same_amount -.->|"「なぜ前と同じ額なのか、説明し..."| company_divide_strategy
+  union_same_amount -->|"「三人で決めたことだ。最後まで..."| union_junior_tired
+  union_same_amount -->|"後輩を先に帰して、二人で続ける"| union_two_remain
+  union_junior_tired -.->|"今日はもう止めて、三人で帰る"| union_junior_hides
+  union_junior_tired -.->|"今日はもう止めて、三人で帰る"| company_divide_strategy
+  union_junior_tired -->|"「あと少しだから」と、続ける"| union_just_a_little
+  union_two_remain -.->|"「なぜ前と同じ額なのか、説明し..."| union_junior_hides
+  union_two_remain -.->|"「なぜ前と同じ額なのか、説明し..."| company_divide_strategy
+  union_two_remain -->|"これ以上は長引かせられない。二..."| weak_union_settlement
   company_divide_strategy -->|"抗議して、今日の交渉を打ち切る"| union_walkout
   company_divide_strategy -->|"三人一緒でなければ受けない、と..."| cut_executive_pay
   union_junior_hides -->|"「言いたくなったらでいい」と、..."| union_junior_alone
@@ -505,12 +527,15 @@ graph TD
   recording_evidence_timing -->|"「なかったことにする代わりに、..."| union_boss_first
   recording_evidence_timing -->|"「なかったことにはしません。未..."| negotiation_final_stage
   recording_evidence_timing -.->|"「人事部長の言葉も、ここにあり..."| union_notebook_line
-  union_notebook_line -->|"「全額の支払いと、後輩を二度と..."| negotiation_final_stage
+  union_notebook_line -->|"「それも書類に入れてください。..."| negotiation_final_stage
   union_notebook_line -->|"「後輩に謝ってください。お金の..."| union_bargaining_breakdown
   union_boss_first -->|"「では、全額を払ってください」"| negotiation_final_stage
   union_boss_first -->|"「部長が先です。金額は、そのあ..."| union_bargaining_breakdown
+  negotiation_final_stage -->|"休憩をもらって、弁護士の意見を..."| union_safe_answer
   negotiation_final_stage -->|"「三人で考えさせてください」と..."| union_way_home
   negotiation_final_stage -->|"「その条件は、受けられません」"| win_overtime_pay
+  union_safe_answer -->|"「三人のほかの人は、どうなりま..."| win_overtime_pay
+  union_safe_answer -->|"「安全なほうで、お願いします」"| small_union_success
   union_way_home -->|"「三人で始めたことだ。三人で終..."| small_union_success
   union_way_home -->|"「俺たちも、少し前までは何も言..."| win_overtime_pay
   win_overtime_pay -->|"一人ずつ会って、話を聞く"| union_expansion_planning
@@ -518,14 +543,21 @@ graph TD
   union_before_send -->|"「名前は出さないので、大丈夫で..."| premature_expansion
   union_before_send -->|"送らずに、その人の話を聞く"| union_expansion_planning
   union_expansion_planning -->|"20人いれば、会社も無視できな..."| union_six_hands
-  union_expansion_planning -->|"まだ待つ。このまま一人ずつ増や..."| management_resistance
-  union_six_hands -->|"全員が残れるほうを選び、今回は..."| management_resistance
-  union_six_hands -->|"やると言ってくれた六人で、仕事..."| premature_expansion
+  union_expansion_planning -->|"まだ待つ。このまま一人ずつ増や..."| union_hallway_voice
+  union_six_hands -->|"全員が残れるほうを選び、今回は..."| union_hallway_voice
+  union_six_hands -->|"やると言ってくれた六人で、仕事..."| union_six_strike
+  union_hallway_voice -->|"今は騒ぎを大きくしない。あとで..."| management_resistance
+  union_hallway_voice -->|"「組合のことなら、委員長の俺に..."| union_step_in
+  union_step_in -->|"労働委員会に、組合への嫌がらせ..."| company_reform_negotiation
+  union_step_in -->|"俺だけで済むなら、黙って座って..."| management_resistance
   management_resistance -->|"「抜けても大丈夫です」と伝える"| union_empty_desks
   management_resistance -->|"労働委員会に、組合への嫌がらせ..."| company_reform_negotiation
   management_resistance -->|"「家族のためにも、残ったほうが..."| union_right_argument
   union_empty_desks -->|"これ以上は巻き込めない。三人の..."| small_union_success
   union_empty_desks -->|"抜けた人のことも、労働委員会に..."| company_reform_negotiation
+  union_empty_desks -->|"されたことを、日付と名前を付け..."| union_blank_paper
+  union_blank_paper -->|"「みんなのためなんです」と、も..."| union_internal_conflict
+  union_blank_paper -->|"「俺が見たことを、俺の名前で書..."| company_reform_negotiation
   union_right_argument -->|"「分かっているなら、どうして抜..."| union_internal_conflict
   union_right_argument -->|"「すみません。先に、困っている..."| company_reform_negotiation
   company_reform_negotiation -->|"「全部です。来月までに」"| union_notice_paper
@@ -536,7 +568,7 @@ graph TD
   %% スタイルクラスの適用
   class start start
   class parting_and_cry_then_jobhunt,receive_settlement_money,company_wide_union goodEnding
-  class work_alone_suffer,thirty_minutes_condition,mental_breakdown,health_breakdown,punch_boss,job_search_burnout,another_black_company,promised_raise,resignation_dragged,left_junior_behind,told_junior_to_endure,incompetent_lawyer,lawyer_initial_consultation_bad,lawyer_refuses_case,client_lawyer_conflict,lawyer_negotiation_breakdown,intimidation_success,quick_low_settlement,unfair_contract_terms,judgment_too_late,moderate_improvement_ending,transfer_regret,evidence_discovered,union_solo_failure,union_info_leak,union_legal_mistake,union_crushed_early,informal_group_failure,violent_confrontation,union_dissolution,union_split,union_junior_alone,union_internal_conflict,weak_union_settlement,union_verbal_promise,evidence_backfire,premature_expansion,small_union_success,union_bargaining_breakdown badEnding
+  class work_alone_suffer,thirty_minutes_condition,mental_breakdown,health_breakdown,punch_boss,job_search_burnout,another_black_company,promised_raise,resignation_dragged,left_junior_behind,told_junior_to_endure,incompetent_lawyer,lawyer_initial_consultation_bad,lawyer_refuses_case,client_lawyer_conflict,lawyer_negotiation_breakdown,intimidation_success,quick_low_settlement,unfair_contract_terms,judgment_too_late,moderate_improvement_ending,transfer_regret,evidence_discovered,union_solo_failure,union_info_leak,union_legal_mistake,union_crushed_early,informal_group_failure,violent_confrontation,union_dissolution,union_split,union_junior_alone,union_internal_conflict,weak_union_settlement,union_just_a_little,union_verbal_promise,evidence_backfire,premature_expansion,union_six_strike,small_union_success,union_bargaining_breakdown badEnding
 ```
 
 ## 凡例
