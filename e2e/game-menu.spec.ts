@@ -84,6 +84,7 @@ test('タイトルへ戻っても、途中経過が残る', async ({ page }) => 
   await page.goto('/novel');
   await page.getByRole('button', { name: firstChoice.text }).click({ timeout: 15000 });
   await openMenu(page);
+  await expect(menu(page).getByText('途中経過は自動で保存されます')).toBeVisible();
   await menu(page).getByRole('link', { name: 'タイトルへ戻る' }).click();
   await expect(page.getByRole('link', { name: 'つづきから' })).toBeVisible();
 });

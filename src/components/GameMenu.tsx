@@ -2,10 +2,12 @@ import Link from 'next/link';
 import { useRef } from 'react';
 import { BgmControls } from '@/components/BgmControls';
 import { TextSpeedField } from '@/components/TextSpeedField';
+import { useCanSave } from '@/lib/progress';
 
 /** ゲーム中のメニュー。開いている間、うしろの画面は操作できない */
 export function GameMenu() {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const canSave = useCanSave();
   const close = () => dialogRef.current?.close();
 
   return (
@@ -47,7 +49,11 @@ export function GameMenu() {
             >
               タイトルへ戻る
             </Link>
-            <small className="block text-sm font-normal text-gray-300">途中経過は自動で保存されます</small>
+            <small className="block text-sm font-normal text-gray-300">
+              {canSave
+                ? '途中経過は自動で保存されます'
+                : 'このブラウザでは途中経過を保存できません。ページを閉じると、最初からになります'}
+            </small>
           </div>
         </div>
       </dialog>
