@@ -167,7 +167,7 @@ export const endings: Record<string, Ending> = {
     "shareMessage": {
       "icon": "🚪",
       "title": "誰かが、ひとりで逃げ切りました",
-      "subtitle": "後輩は「俺、何かしましたか」と聞いたそうです",
+      "subtitle": "後輩は「俺は大丈夫っす」と言っていたそうです",
       "color": "text-gray-300"
     }
   },

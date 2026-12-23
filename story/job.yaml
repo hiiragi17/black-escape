@@ -779,6 +779,8 @@ walk_home_together:
     分かれ道まで来て、足を止めた。
 
     「先輩、先に行っててください」
+
+    そう言って、後輩は笑った。鞄の紐を、両手で握ったままだった。
   choices:
     - text: 「お互い頑張ろうな」
       next: parting_and_cry_then_jobhunt
@@ -829,7 +831,7 @@ left_junior_behind:
 
     命に別状はない。もう会社には戻らないらしい。
 
-    「あいつさ、お前が辞めた日、聞いてきたんだ。俺、何かしましたかって」
+    「あいつさ、お前が辞めた日、言ってたんだ。俺は大丈夫っすって」
 
     電話を切ったあと、台所で、鍋が吹きこぼれていた。
 
@@ -846,7 +848,7 @@ left_junior_behind:
       会社を辞めたのは、正しい判断だったと今でも思う。
     hashtags: [置いてきたもの, ノベルゲーム]
     visitor_title: 誰かが、ひとりで逃げ切りました
-    visitor_subtitle: 後輩は「俺、何かしましたか」と聞いたそうです
+    visitor_subtitle: 後輩は「俺は大丈夫っす」と言っていたそうです
     visitor_color: gray
 
 told_junior_to_endure:
