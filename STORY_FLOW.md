@@ -5,8 +5,8 @@
 
 ## ストーリー統計
 
-- **総シーン数**: 142
-- **到達可能シーン数**: 142
+- **総シーン数**: 145
+- **到達可能シーン数**: 145
 - **到達不可能シーン数**: 0
 - **総エンディング数**: 38
   - グッドエンド: 3 (到達可能: 3)
@@ -44,7 +44,7 @@
 - ✅ **日付を書き直した退職届** (`resignation_dragged`)
 - ✅ **小さな成功に満足して全社改革を放棄** (`small_union_success`)
 - ✅ **後輩を見捨てる** (`thirty_minutes_condition`)
-- ✅ **「頑張ろう」の行き先** (`told_junior_to_endure`)
+- ✅ **「そのうち慣れるよ」** (`told_junior_to_endure`)
 - ✅ **改善された職場を手放して後悔** (`transfer_regret`)
 - ✅ **契約書の不利な条項を見落とす** (`unfair_contract_terms`)
 - ✅ **会社に先手を打たれて組合潰される** (`union_crushed_early`)
@@ -105,18 +105,21 @@ graph TD
   health_breakdown["過労で体調崩して強制退職"]
   punch_boss["衝動的暴行で人生破綻"]
   job_hunt_start{"職務経歴書の画面を開いて、手が止まった。"}
-  paid_leave_request{"申請書を見て、部長は長いこと黙っていた。"}
-  job_hunt_in_secret{"帰宅してから書類を書き、3時に送信して、"}
+  paid_leave_request{"「有休？ 理由は」  「私用です」  「"}
+  job_hunt_in_secret{"23時に会社を出て、帰ってから書類を書く"}
   agent_meeting{"エージェントの担当者は、よく笑う人だった"}
-  first_interview{"面接の部屋は静かで、窓が大きかった。  "}
-  quick_offer{"内定の電話は、驚くほど早く来た。  「ぜ"}
+  first_interview{"平日の昼間に、会社の外にいる。それだけで"}
+  interview_rehearsed{"「……新しいことに、挑戦したいと思いまし"}
+  interview_rejected{"不採用のメールは、次の日に届いた。  会"}
+  quick_offer{"話は、驚くほど早く進んだ。  「内定です"}
   offer_withdrawn{"「そこまで細かい方だと、うちには合わない"}
   interview_honest{"「これが、今の会社の残業代です」  明細"}
   offer_hesitation{"返事の期限は、1週間。  3日目の夕方、"}
-  boss_finds_out{"「面接」と、部長はくり返した。  「この"}
-  junior_confession{"駅の外のベンチに、並んで座った。始業まで"}
-  job_hunt_together{"週に一度、駅裏のファミレスで、後輩と履歴"}
-  covered_for_junior{"後輩を送り出し、朝まで二人分の仕事をした"}
+  boss_finds_out{"「面接〜？」  部長は、部屋中に聞こえる"}
+  junior_confession{"また一本、電車が出ていった。始業まで、あ"}
+  job_hunt_together{"日曜の昼、ファミレスで、後輩と履歴書を見"}
+  stand_up_together{"「面接〜？ 二人そろって？」  部長は笑"}
+  covered_for_junior{"後輩を送り出し、自分の面接は、次の日の昼"}
   resignation_day{"「なんだこれは」  部長は、退職届に触ろ"}
   job_search_burnout["もう、おかしいと思わない"]
   another_black_company["窓の明かりの、内側"]
@@ -124,7 +127,7 @@ graph TD
   walk_home_last_day{"2週間後、最後の日。後輩と一緒に、歩いて"}
   resignation_dragged["日付を書き直した退職届"]
   left_junior_behind["逃げ切った、ひとりで"]
-  told_junior_to_endure["「頑張ろう」の行き先"]
+  told_junior_to_endure["「そのうち慣れるよ」"]
   consult_lawyer_first{"弁護士に頼む。言葉にすると、急に大ごとに"}
   research_lawyers{"労働問題専門の弁護士事務所を慎重にリサー"}
   lawyer_initial_consultation{"弁護士事務所を訪れた。落ち着いた雰囲気の"}
@@ -294,38 +297,43 @@ graph TD
   job_hunt_start -->|"有給休暇を申請する"| paid_leave_request
   job_hunt_start -->|"誰にも言わず、深夜に書類を書く"| job_hunt_in_secret
   job_hunt_start -->|"転職エージェントに頼る"| agent_meeting
-  paid_leave_request -->|"「それでも、休みます」と言って..."| first_interview
-  paid_leave_request -->|"申請書を返してもらう"| job_hunt_in_secret
-  paid_leave_request -->|"面接に行くのだと、正直に話す"| boss_finds_out
-  job_hunt_in_secret -->|"会社へ向かう足を止めて、後輩の..."| junior_confession
+  paid_leave_request -->|"「それでも、休みます」"| first_interview
+  paid_leave_request -->|"「……やっぱり、いいです」"| job_hunt_in_secret
+  paid_leave_request -->|"「面接に行くんです」と、正直に..."| boss_finds_out
+  job_hunt_in_secret -->|"隣に座って、後輩の話を聞く"| junior_confession
   job_hunt_in_secret -->|"今は自分のことに集中し、本命の..."| first_interview
   job_hunt_in_secret -->|"眠る時間を削って、応募の数を増..."| job_search_burnout
   agent_meeting -->|"その会社に応募してもらう"| quick_offer
   agent_meeting -->|"譲れない条件を紙に書き、別の会..."| first_interview
-  first_interview -->|"練習したとおりに答える"| quick_offer
+  first_interview -->|"練習したとおりに答える"| interview_rehearsed
   first_interview -->|"鞄から、明細を取り出す"| interview_honest
-  quick_offer -->|"ここより悪い場所はないはずだと..."| another_black_company
+  interview_rehearsed -->|"鞄から、明細を取り出す"| interview_honest
+  interview_rehearsed -->|"「それだけです」と言い張る"| interview_rejected
+  interview_rejected -->|"話を聞いてみる"| quick_offer
+  interview_rejected -->|"もう疲れた。応募をやめる"| job_search_burnout
+  quick_offer -->|"承諾する"| another_black_company
   quick_offer -->|"働く条件を、書面で出してほしい..."| offer_withdrawn
   offer_withdrawn -->|"次の面接では、本当のことを話す"| interview_honest
   offer_withdrawn -->|"案内のメールを、消す"| job_search_burnout
   interview_honest -->|"受けると返事をして、退職届を書..."| resignation_day
   interview_honest -->|"同期と後輩の顔が浮かび、返事を..."| offer_hesitation
-  offer_hesitation -->|"主任になって、中から守る"| promised_raise
-  offer_hesitation -->|"「お世話になりました」と、退職..."| resignation_day
-  boss_finds_out -->|"「すみませんでした」と謝り、目..."| job_search_burnout
+  offer_hesitation -->|"主任になって、二人を守る"| promised_raise
+  offer_hesitation -->|"「いえ、辞めます」と、退職届を..."| resignation_day
+  boss_finds_out -->|"「すみませんでした」と謝る"| job_search_burnout
   boss_finds_out -->|"「面接には行きます」と告げる"| first_interview
   boss_finds_out -->|"同期の録音を持って、弁護士を探..."| consult_lawyer_first
-  junior_confession -->|"「慣れてない。一緒に、ここを出..."| job_hunt_together
-  junior_confession -->|"「俺も同じだ。もう少しだけ頑張..."| told_junior_to_endure
+  junior_confession -->|"「慣れてない。一緒に転職活動し..."| job_hunt_together
+  junior_confession -->|"「大丈夫。そのうち慣れるよ」"| told_junior_to_endure
   job_hunt_together -->|"「俺が二人分やります」と手を挙..."| covered_for_junior
-  job_hunt_together -->|"「二人とも、面接があります」と..."| boss_finds_out
+  job_hunt_together -->|"「二人とも、面接があります」と..."| stand_up_together
+  stand_up_together -->|"自分も鞄を持ち、面接に向かう"| first_interview
+  stand_up_together -->|"後輩だけを行かせて、自分は残る"| covered_for_junior
   covered_for_junior -->|"束をそのままにして、面接へ向か..."| interview_honest
   covered_for_junior -->|"これだけ終わらせてから、と椅子..."| health_breakdown
-  resignation_day -->|"退職届を机に置き、後輩に声をか..."| walk_home_last_day
-  resignation_day -->|"退職届を机に置き、誰の顔も見ず..."| left_junior_behind
-  resignation_day -->|"「後任が決まるまでなら」と答え..."| resignation_dragged
+  resignation_day -->|"退職届を机に置き、最後の日まで..."| walk_home_last_day
+  resignation_day -->|"「後任が決まるまでなら」と言っ..."| resignation_dragged
   walk_home_last_day -->|"「お互い頑張ろうな」"| parting_and_cry_then_jobhunt
-  walk_home_last_day -->|"かける言葉が見つからず、黙って..."| left_junior_behind
+  walk_home_last_day -->|"何も言えずに、背を向ける"| left_junior_behind
   consult_lawyer_first -->|"時間をかけて、労働問題に詳しい..."| research_lawyers
   consult_lawyer_first -->|"今の自分に払える、いちばん安い..."| incompetent_lawyer
   consult_lawyer_first -->|"知り合いが薦めてくれた弁護士に..."| lawyer_initial_consultation_bad

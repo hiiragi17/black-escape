@@ -107,7 +107,7 @@ export const endings: Record<string, Ending> = {
     "shareMessage": {
       "icon": "📭",
       "title": "誰かが、転職をあきらめました",
-      "subtitle": "部長には「いい顔になった」と褒められたそうです",
+      "subtitle": "部長と一緒に、笑っていたそうです",
       "color": "text-blue-300"
     }
   },
@@ -137,7 +137,7 @@ export const endings: Record<string, Ending> = {
     "shareMessage": {
       "icon": "🔏",
       "title": "誰かが、主任になりました",
-      "subtitle": "自分の声が、部長に似てきたそうです",
+      "subtitle": "話し方が、部長に似てきたそうです",
       "color": "text-purple-300"
     }
   },
@@ -174,15 +174,15 @@ export const endings: Record<string, Ending> = {
 
   "told_junior_to_endure": {
     "type": "bad",
-    "name": "「頑張ろう」の行き先",
-    "title": "「頑張ろう」の行き先 - ブラック企業からの脱出",
+    "name": "「そのうち慣れるよ」",
+    "title": "「そのうち慣れるよ」 - ブラック企業からの脱出",
     "description": "励ましたつもりだった。 後輩のノートの1ページ目に、俺の言葉が書いてあった。",
     "shareText": "励ましたつもりだった。\n後輩のノートの1ページ目に、俺の言葉が書いてあった。\n\n#届かなかったSOS #ノベルゲーム",
     "emoji": "📒",
     "shareMessage": {
       "icon": "📒",
       "title": "誰かが、後輩を励ましました",
-      "subtitle": "空いた席が、もうひとつ増えたそうです",
+      "subtitle": "ノートには「そのうち慣れる」と書いてあったそうです",
       "color": "text-purple-300"
     }
   },
