@@ -488,7 +488,7 @@ graph TD
   negotiation_final_stage -->|"「三人で考えさせてください」と..."| union_way_home
   negotiation_final_stage -->|"「その条件は、受けられません」"| win_overtime_pay
   union_way_home -->|"「三人で始めたことだ。三人で終..."| small_union_success
-  union_way_home -->|"「俺たちも、去年までは何も言わ..."| win_overtime_pay
+  union_way_home -->|"「俺たちも、少し前までは何も言..."| win_overtime_pay
   win_overtime_pay -->|"一人ずつ会って、話を聞く"| union_expansion_planning
   win_overtime_pay -->|"熱が冷めないうちに、全社員へメ..."| union_before_send
   union_before_send -->|"「名前は出さないので、大丈夫で..."| premature_expansion

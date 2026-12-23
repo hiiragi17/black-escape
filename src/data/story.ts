@@ -1309,7 +1309,7 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "「三人で始めたことだ。三人で終わろう」", "next": "small_union_success" },
-      { "text": "「俺たちも、去年までは何も言わなかった」", "next": "win_overtime_pay" }
+      { "text": "「俺たちも、少し前までは何も言わなかった」", "next": "win_overtime_pay" }
     ]
   },
 
