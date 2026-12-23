@@ -3,21 +3,19 @@
 consult_lawyer_first:
   scene: office
   text: |
-    弁護士に相談することにした。
+    弁護士に頼む。言葉にすると、急に大ごとに思えた。
 
-    でも、どの弁護士がいいんだろう？
+    検索すると、事務所の名前がいくつも並んだ。初回無料。即日解決。どこも頼もしく見えて、どこも同じに見える。
 
-    ネットで検索すると、たくさん出てくる。「初回相談無料」「ブラック企業対応」「勝率95%」...。
+    費用の欄で指が止まる。110円の残業代で暮らしている人間に、払える額なのだろうか。
 
-    値段もピンキリだ。安い弁護士、高い弁護士、専門家、非専門家...。
-
-    慎重に選ばないと。
+    迷っている間にも、毎日は続く。早く誰かに預けて、楽になりたかった。
   choices:
-    - text: 労働問題専門の弁護士を探す
+    - text: 時間をかけて、労働問題に詳しい弁護士を探す
       next: research_lawyers
-    - text: 安い弁護士を選ぶ
+    - text: 今の自分に払える、いちばん安い事務所にする
       next: incompetent_lawyer
-    - text: 知人の紹介で適当に決める
+    - text: 知り合いが薦めてくれた弁護士に、すぐ会う
       next: lawyer_initial_consultation_bad
 
 research_lawyers:
@@ -370,7 +368,7 @@ lawyer_accept_compromise:
     - text: 弁護士に正式な交渉を一任して詰めてもらう
       next: company_initial_response
     - text: ここで打ち切って転職活動を始める
-      next: job_search_burnout
+      next: first_interview
     - text: 改善された会社で働き続ける
       next: continue_improved_company
 
@@ -424,7 +422,7 @@ lawyer_set_deadlines:
     - text: 毎月の監視体制を整える
       next: monitor_company_improvement
     - text: 期限を待つ間に転職も検討
-      next: job_search_burnout
+      next: first_interview
 
 follow_lawyer_advice:
   scene: office
@@ -506,7 +504,7 @@ lawyer_low_settlement_accept:
     和解金で転職活動をサポートしてもらい、新しい会社を探すことにした。
   choices:
     - text: 転職活動を本格的に始める
-      next: job_search_burnout
+      next: first_interview
     - text: 改善された会社に残る
       next: continue_improved_company
 

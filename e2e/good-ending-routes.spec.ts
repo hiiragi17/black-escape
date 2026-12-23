@@ -95,9 +95,13 @@ test.describe('ルート接続性の静的検証', () => {
 // このテストが失敗するので、その都度本文の整合性を確認すること。
 const ALLOWED_REGRESSIONS = new Set<string>([
   'lawyer_low_settlement_accept->continue_improved_company', // 和解後「改善された会社に残る」＝整合的
-  'taxi_home->procrastinate',                               // 「このまま我慢し続ける」＝現状維持で年月が経過
-  'refuse_boss_task->research_union',                       // 上司を拒否→組合を検討（前進）
-  'refuse_boss_task->labor_inspection',                    // 上司を拒否→労基署へ（前進）
+  'taxi_home->procrastinate',                               // 「考えるのをやめて」＝現状維持で半年が経過
+  'joint_job_hunting->procrastinate',                       // 「もう少し待つ」＝現状維持で半年が経過
+  'attend_drinking_with_boss->refuse_boss_task',            // 店を出た→部長の報復が始まる（前進）
+  'listen_silently_to_lecture->job_hunt_together',          // 「一緒に出よう」→二人で転職活動（前進）
+  'lawyer_low_settlement_accept->first_interview',          // 和解後に転職活動→面接（前進）
+  'lawyer_accept_compromise->first_interview',              // 交渉を打ち切って転職活動→面接（前進）
+  'lawyer_set_deadlines->first_interview',                  // 期限を待つ間に転職活動→面接（前進）
 ]);
 
 test.describe('物語整合性リント', () => {

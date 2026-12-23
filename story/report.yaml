@@ -3,21 +3,27 @@
 labor_inspection:
   scene: office
   text: |
-    労働基準監督署に相談することにした。
+    労働基準監督署の窓口は、思っていたより静かだった。
 
-    「残業代110円というのは、どういう計算ですか？」
+    向かいに座った職員は、明細の数字を見て、もう一度見た。
 
-    署員「これはおかしいですね。法定の残業代をちゃんと計算してます？」
+    「残業は、月にどのくらいですか」
 
-    「計算機で割るだけなので...」
+    「80時間は、超えていると思います」
 
-    「それは違法です。最低でも25%割増が必要です」
+    「残業には、2割5分以上の割増賃金が必要です。これは、話を聞かせてもらう必要がありますね」
+
+    責められているわけではないのに、泣きそうになった。
+
+    「働いた時間が分かるものは、ありますか」
+
+    答えられなかった。働いた証拠を残そうなんて、考えたこともなかった。
   choices:
-    - text: 組合を結成して団体交渉する
+    - text: 一人では心細い。仲間を集めて、組合を作る
       next: form_union_three
-    - text: 弁護士に相談するルートを選ぶ
+    - text: 自分の分を取り返すため、弁護士を探す
       next: consult_lawyer_first
-    - text: 会社への匿名申告を検討する
+    - text: 名前を伏せて申告できないか、聞いてみる
       next: plan_anonymous_report
 
 plan_anonymous_report:
@@ -175,7 +181,7 @@ submit_evidence_report:
     - text: 弁護士を雇って追加請求する
       next: lawyer_additional_claim
     - text: この機会に転職活動を始める
-      next: job_search_burnout
+      next: first_interview
 
 wait_investigation_results:
   scene: office
