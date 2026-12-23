@@ -1,0 +1,95 @@
+import { test, expect, type Page } from '@playwright/test';
+import { storyData } from '@/data/story';
+
+/**
+ * ゲーム中のメニュー（音量・タイトルへ戻る）のテスト
+ */
+
+const start = storyData['start'];
+const firstChoice = start.choices[0];
+const openMenu = (page: Page) => page.getByRole('button', { name: 'メニュー' }).click();
+const menu = (page: Page) => page.getByRole('dialog', { name: 'メニュー' });
+// 再生中の曲の音量
+const playingVolumes = (page: Page) =>
+  page.evaluate(() => (window.audios ?? []).filter((a) => !a.paused).map((a) => a.volume));
+
+declare global {
+  interface Window {
+    audios?: HTMLMediaElement[];
+  }
+}
+
+test.beforeEach(async ({ page }) => {
+  // Audio は画面に置かれないので、再生したものを覚えておく
+  await page.addInitScript(() => {
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () {
+      (window.audios ??= []).push(this);
+      return play.call(this);
+    };
+  });
+});
+
+test('音量とオン・オフが、鳴っている曲にすぐ反映される', async ({ page }) => {
+  await page.goto('/novel');
+  await openMenu(page);
+  await menu(page).getByRole('slider', { name: 'BGMの音量' }).fill('0.2');
+  await expect(menu(page).getByText('20%')).toBeVisible();
+  await expect.poll(async () => [...new Set(await playingVolumes(page))]).toEqual([0.2]);
+  await menu(page).getByRole('switch', { name: 'BGM' }).click();
+  await expect.poll(() => playingVolumes(page)).toEqual([]);
+});
+
+test('閉じると、続きから遊べる', async ({ page }) => {
+  await page.goto('/novel');
+  await expect(page.getByRole('button', { name: firstChoice.text })).toBeVisible({ timeout: 15000 });
+  await openMenu(page);
+  await menu(page).getByRole('button', { name: 'ゲームに戻る' }).click();
+  await expect(menu(page)).toBeHidden();
+
+  // Esc と、枠の外を押すことでも閉じる
+  await openMenu(page);
+  await page.keyboard.press('Escape');
+  await expect(menu(page)).toBeHidden();
+  await openMenu(page);
+  await page.mouse.click(5, 5);
+  await expect(menu(page)).toBeHidden();
+
+  await page.getByRole('button', { name: firstChoice.text }).click();
+  await expect(page.getByRole('button', { name: '1つ前に戻る' })).toBeVisible();
+});
+
+test('タイトルへ戻っても、途中経過が残る', async ({ page }) => {
+  await page.goto('/novel');
+  await page.getByRole('button', { name: firstChoice.text }).click({ timeout: 15000 });
+  await openMenu(page);
+  await menu(page).getByRole('link', { name: 'タイトルへ戻る' }).click();
+  await expect(page.getByRole('link', { name: 'つづきから' })).toBeVisible();
+});
+
+test.describe('文字送り中', () => {
+  test.use({ viewport: { width: 320, height: 568 } });
+
+  test('小さいスマホでも上のボタンが重ならず、メニューの操作で本文が進まない', async ({ page }) => {
+    await page.addInitScript((path) => {
+      localStorage.setItem('textSpeed', 'slow');
+      localStorage.setItem('progress', JSON.stringify(path));
+    }, ['start', firstChoice.next]);
+    await page.goto('/novel');
+    const buttons = ['1つ前に戻る', '全文を表示', 'メニュー'].map((name) => page.getByRole('button', { name }));
+    let right = 0;
+    for (const button of buttons) {
+      await expect(button).toBeInViewport({ ratio: 1 });
+      const box = (await button.boundingBox())!;
+      expect(box.height).toBeLessThan(32);
+      expect(box.x).toBeGreaterThan(right);
+      right = box.x + box.width;
+    }
+
+    await openMenu(page);
+    await menu(page).getByRole('heading', { name: 'メニュー' }).click();
+    await expect(menu(page).getByRole('link', { name: 'タイトルへ戻る' })).toBeInViewport({ ratio: 1 });
+    await page.keyboard.press('Escape');
+    await expect(buttons[1]).toBeVisible();
+  });
+});
