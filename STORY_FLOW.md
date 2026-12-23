@@ -5,12 +5,12 @@
 
 ## ストーリー統計
 
-- **総シーン数**: 145
-- **到達可能シーン数**: 145
+- **総シーン数**: 146
+- **到達可能シーン数**: 146
 - **到達不可能シーン数**: 0
-- **総エンディング数**: 38
+- **総エンディング数**: 39
   - グッドエンド: 3 (到達可能: 3)
-  - バッドエンド: 35 (到達可能: 35)
+  - バッドエンド: 36 (到達可能: 36)
 
 ## エンディング一覧
 
@@ -24,11 +24,11 @@
 
 - ✅ **窓の明かりの、内側** (`another_black_company`)
 - ✅ **弁護士と対立して契約解除** (`client_lawyer_conflict`)
-- ✅ **証拠提示のタイミングミスで逆効果** (`evidence_backfire`)
+- ✅ **切り札の使い方を間違える** (`evidence_backfire`)
 - ✅ **証拠集めがバレて退職勧告** (`evidence_discovered`)
 - ✅ **過労で体調崩して強制退職** (`health_breakdown`)
 - ✅ **無能な弁護士で大損失** (`incompetent_lawyer`)
-- ✅ **非公式グループで団体交渉権なし** (`informal_group_failure`)
+- ✅ **名前を言えなかった組合** (`informal_group_failure`)
 - ✅ **会社の脅迫に屈して低額和解** (`intimidation_success`)
 - ✅ **もう、おかしいと思わない** (`job_search_burnout`)
 - ✅ **専門外の弁護士で失敗** (`lawyer_initial_consultation_bad`)
@@ -47,6 +47,7 @@
 - ✅ **「そのうち慣れるよ」** (`told_junior_to_endure`)
 - ✅ **改善された職場を手放して後悔** (`transfer_regret`)
 - ✅ **契約書の不利な条項を見落とす** (`unfair_contract_terms`)
+- ✅ **話し合いの席を失う** (`union_bargaining_breakdown`)
 - ✅ **会社に先手を打たれて組合潰される** (`union_crushed_early`)
 - ✅ **会社の圧力に屈して組合解散** (`union_dissolution`)
 - ✅ **情報漏洩で組合が潰される** (`union_info_leak`)
@@ -54,7 +55,7 @@
 - ✅ **法的知識不足で組合活動失敗** (`union_legal_mistake`)
 - ✅ **一人で抱え込み組合が成立せず空回り** (`union_solo_failure`)
 - ✅ **組合分裂で孤立無援** (`union_split`)
-- ✅ **暴力沙汰で解雇・刑事事件化** (`violent_confrontation`)
+- ✅ **暴力沙汰で解雇** (`violent_confrontation`)
 - ✅ **不利な和解で組合の威信失墜** (`weak_union_settlement`)
 - ✅ **過労で限界に達する** (`work_alone_suffer`)
 
@@ -181,39 +182,40 @@ graph TD
   transfer_regret["改善された職場を手放して後悔"]
   evidence_discovered["証拠集めがバレて退職勧告"]
   union_route{"「労働組合とか、ないのかなあ」  「うち"}
-  research_union{"組合は、特別な人でなくても作れるらしい。"}
-  union_member_recruitment{"労働組合を作るには、信頼できるメンバーが"}
-  union_preparation_meeting{"3人で密かに準備会議を開いた。喫茶店の奥"}
-  union_registration_process{"労働法を勉強し、組合規約を作成した。  "}
-  form_union_three{"正式に労働組合を結成した！  労働基準監"}
-  company_union_busting{"人事部長が組合員を個別に呼び出し始めた。"}
-  union_member_wavering{"不当労働行為を記録していたところ、さらに"}
-  gather_union_evidence{"「みんな、冷静に考えよう。会社は俺たちを"}
-  union_legal_support{"証拠を集めたが、法的な知識が不足している"}
-  demand_overtime_pay{"ついに団体交渉の日が来た。  労働組合側"}
-  first_negotiation_tactics{"弁護士「労働基準法第37条に基づき、時間"}
-  company_divide_strategy{"休憩時間、人事部長が後輩を別室に呼び出し"}
-  cut_executive_pay{"「赤字経営なら、まず役員報酬を削減すべき"}
-  recording_evidence_timing{"交渉は膠着状態に。会社は一部支払いでお茶"}
-  negotiation_final_stage{"録音証拠の威力は絶大だった。  会社側弁"}
-  win_overtime_pay{"ついに残業代全額の支払いを勝ち取った！ "}
-  union_expansion_planning{"他部署に慎重にアプローチした。  営業部"}
-  management_resistance{"管理職たちが組合拡大に激しく抵抗し始めた"}
-  company_reform_negotiation{"労基署と連携し、不当労働行為として正式に"}
+  research_union{"組合は、二人いれば作れる。役所への届け出"}
+  union_member_recruitment{"給湯室で、同期と後輩に話した。  「組合"}
+  union_preparation_meeting{"日曜の昼、ファミレスに三人で集まった。本"}
+  union_registration_process{"日曜のたびに集まって、ひと月かけて勉強し"}
+  form_union_three{"俺と、同期と、後輩。三人で労働組合を作っ"}
+  company_union_busting{"交渉を申し入れた次の日、後輩が人事部に呼"}
+  union_member_wavering{"次の週、同期が給湯室で言った。  「主任"}
+  gather_union_evidence{"ファミレスの机に、三人の給与明細を並べた"}
+  union_legal_support{"退社の時刻。深夜に送ったメール。タクシー"}
+  demand_overtime_pay{"団体交渉の日が来た。  会議室の向かいに"}
+  first_negotiation_tactics{"4月3日、23時12分。4月4日、22時"}
+  company_divide_strategy{"資料は出てこないまま、休憩になった。  "}
+  cut_executive_pay{"「赤字なら、役員の報酬は減らしたんですか"}
+  recording_evidence_timing{"二回目の交渉に、部長はいなかった。  「"}
+  negotiation_final_stage{"「全額、お支払いします」  人事部長が言"}
+  win_overtime_pay{"長い沈黙のあと、専務が言った。  「……"}
+  union_expansion_planning{"昼休みに一人ずつ会った。話を聞くだけの日"}
+  management_resistance{"部長が、違う部署の部長を廊下で問い詰めて"}
+  company_reform_negotiation{"労働委員会は、組合への嫌がらせがあったか"}
   company_wide_union["労働組合で会社改革成功"]
   union_solo_failure["一人で抱え込み組合が成立せず空回り"]
   union_info_leak["情報漏洩で組合が潰される"]
   union_legal_mistake["法的知識不足で組合活動失敗"]
   union_crushed_early["会社に先手を打たれて組合潰される"]
-  informal_group_failure["非公式グループで団体交渉権なし"]
-  violent_confrontation["暴力沙汰で解雇・刑事事件化"]
+  informal_group_failure["名前を言えなかった組合"]
+  violent_confrontation["暴力沙汰で解雇"]
   union_dissolution["会社の圧力に屈して組合解散"]
   union_split["組合分裂で孤立無援"]
   union_internal_conflict["内部対立で組合崩壊"]
   weak_union_settlement["不利な和解で組合の威信失墜"]
-  evidence_backfire["証拠提示のタイミングミスで逆効果"]
+  evidence_backfire["切り札の使い方を間違える"]
   premature_expansion["拙速な拡大で管理職の反撃"]
   small_union_success["小さな成功に満足して全社改革を放棄"]
+  union_bargaining_breakdown["話し合いの席を失う"]
 
   %% エッジの定義
   talk_to_boss_comment_break -->|"「これ」を見る"| receive_document_task
@@ -436,64 +438,62 @@ graph TD
   union_route -->|"それでも、作り方を調べてみる"| research_union
   union_route -->|"会社を変えるより、自分が移る道..."| job_hunt_start
   union_route -->|"まず、外の窓口である労基署に聞..."| labor_inspection
-  research_union -->|"信頼できる人に、一人ずつ声をか..."| union_member_recruitment
+  research_union -->|"信頼できる人に、声をかける"| union_member_recruitment
   research_union -->|"巻き込む怖さが勝ち、一人で会社..."| job_hunt_start
   research_union -->|"労基署で、会社のしていることを..."| labor_inspection
-  union_member_recruitment -->|"信頼できる3人だけで始める"| union_preparation_meeting
-  union_member_recruitment -->|"すぐに大人数を集めて力を見せる"| union_info_leak
-  union_member_recruitment -->|"一人で始めるのが一番安全"| union_solo_failure
-  union_preparation_meeting -->|"労働法の勉強会を開く"| union_registration_process
-  union_preparation_meeting -->|"勉強は後回し、すぐに行動"| union_legal_mistake
-  union_preparation_meeting -->|"会社に事前相談して認めてもらう"| union_crushed_early
-  union_registration_process -->|"正式に労働組合として登録する"| form_union_three
-  union_registration_process -->|"非公式なグループのまま進める"| informal_group_failure
-  union_registration_process -->|"登録は後回しにして先に行動"| company_union_busting
-  form_union_three -->|"様子を見る"| company_union_busting
-  form_union_three -->|"すぐに団体交渉を申し入れる"| company_union_busting
-  company_union_busting -->|"不当労働行為として詳細に記録す..."| union_member_wavering
-  company_union_busting -->|"怒って人事部長に詰め寄る"| violent_confrontation
-  company_union_busting -->|"怖くなって組合を解散する"| union_dissolution
-  union_member_wavering -->|"冷静に組合の意義を説明する"| gather_union_evidence
-  union_member_wavering -->|"『昇進を受けていいよ』と勧める"| union_split
-  union_member_wavering -->|"感情的に『裏切り者！』と非難"| union_internal_conflict
-  gather_union_evidence -->|"組合員全員で組織的に証拠収集"| union_legal_support
-  gather_union_evidence -->|"自分一人で証拠を集める"| evidence_discovered
-  gather_union_evidence -->|"証拠なしですぐ交渉開始"| union_legal_mistake
-  union_legal_support -->|"労働組合専門の弁護士に依頼"| demand_overtime_pay
-  union_legal_support -->|"自力で法律を解釈して進める"| union_legal_mistake
-  union_legal_support -->|"費用をケチって一般の弁護士"| weak_union_settlement
-  demand_overtime_pay -->|"弁護士同席で冷静に法的根拠を説..."| first_negotiation_tactics
-  demand_overtime_pay -->|"感情的に怒りをぶつける"| lawyer_negotiation_breakdown
-  demand_overtime_pay -->|"低い金額から交渉開始する"| weak_union_settlement
-  first_negotiation_tactics -->|"会社の分断工作を警戒する"| company_divide_strategy
-  first_negotiation_tactics -->|"交渉を続行する"| company_divide_strategy
-  company_divide_strategy -->|"団結を守り、個別交渉を拒否"| cut_executive_pay
-  company_divide_strategy -->|"『個別交渉してもいいよ』と言う"| union_split
-  company_divide_strategy -->|"強硬姿勢で即座に交渉打ち切り"| lawyer_negotiation_breakdown
-  cut_executive_pay -->|"交渉が膠着した時まで待つ"| recording_evidence_timing
-  cut_executive_pay -->|"今すぐ録音を提示して優位に立つ"| evidence_backfire
-  cut_executive_pay -->|"録音を隠したまま交渉継続"| union_legal_mistake
-  recording_evidence_timing -->|"この機会に冷静に全額支払いを要..."| negotiation_final_stage
-  recording_evidence_timing -->|"勢いに任せて慰謝料まで一気に上..."| lawyer_negotiation_breakdown
-  negotiation_final_stage -->|"満額の支払いまで粘る"| win_overtime_pay
-  negotiation_final_stage -->|"妥協して一部の支払いで合意"| weak_union_settlement
-  negotiation_final_stage -->|"さらに慰謝料も請求する"| lawyer_negotiation_breakdown
-  win_overtime_pay -->|"慎重に他部署に声をかける"| union_expansion_planning
-  win_overtime_pay -->|"勢いで全社に呼びかける"| premature_expansion
-  win_overtime_pay -->|"3人のままで満足する"| small_union_success
-  union_expansion_planning -->|"管理職の動きを警戒し、慎重に足..."| management_resistance
-  union_expansion_planning -->|"勢いそのままに一気に全社へ呼び..."| premature_expansion
-  management_resistance -->|"労基署と連携して不当労働行為で..."| company_reform_negotiation
-  management_resistance -->|"管理職と直接対決する"| union_internal_conflict
-  management_resistance -->|"引き下がって3人体制に戻る"| small_union_success
-  company_reform_negotiation -->|"段階的な改革案を提示する"| company_wide_union
-  company_reform_negotiation -->|"一気に全ての要求を押し通す"| premature_expansion
-  company_reform_negotiation -->|"現状維持で妥協する"| small_union_success
+  union_member_recruitment -->|"まず、この三人だけで始める"| union_preparation_meeting
+  union_member_recruitment -->|"三人では心細い。会社中に声をか..."| union_info_leak
+  union_member_recruitment -->|"やっぱり二人は巻き込めない。一..."| union_solo_failure
+  union_preparation_meeting -->|"組合の作り方を、きちんと勉強す..."| union_registration_process
+  union_preparation_meeting -->|"勉強は後回しにして、明日すぐ会..."| union_legal_mistake
+  union_preparation_meeting -->|"専務に、先に話を通しておく"| union_crushed_early
+  union_registration_process -->|"規約を作り、組合ができたことを..."| form_union_three
+  union_registration_process -->|"規約はまだだが、要求だけ先に伝..."| informal_group_failure
+  union_registration_process -->|"知らせるのは後にして、こっそり..."| union_info_leak
+  form_union_three -->|"残業代について、団体交渉を申し..."| company_union_busting
+  form_union_three -->|"怖くなって、組合をやめようと言..."| union_dissolution
+  company_union_busting -->|"日付と言われたことを、三人で記..."| union_member_wavering
+  company_union_busting -->|"怒って、人事部長の部屋に向かう"| violent_confrontation
+  company_union_busting -->|"後輩を守るために、組合を解散す..."| union_dissolution
+  union_member_wavering -->|"なぜ組合を作ったのか、三人でも..."| gather_union_evidence
+  union_member_wavering -->|"「受けたほうがいいよ」と言う"| union_split
+  union_member_wavering -->|"「裏切るのか」と責める"| union_internal_conflict
+  gather_union_evidence -->|"三人で手分けして、記録を集める"| union_legal_support
+  gather_union_evidence -->|"二人を危ない目にあわせず、一人..."| evidence_discovered
+  gather_union_evidence -->|"明細があれば十分だ。すぐ交渉に..."| union_legal_mistake
+  union_legal_support -->|"こちらも、労働問題に詳しい弁護..."| demand_overtime_pay
+  union_legal_support -->|"お金がかかる。三人だけで交渉に..."| union_legal_mistake
+  union_legal_support -->|"5万円で、終わりにする"| weak_union_settlement
+  demand_overtime_pay -->|"記録を並べ、一日ずつ説明する"| first_negotiation_tactics
+  demand_overtime_pay -->|"「ふざけるな」と怒鳴る"| union_bargaining_breakdown
+  demand_overtime_pay -->|"気圧されて、「半分でもいいです..."| weak_union_settlement
+  first_negotiation_tactics -->|"「本当に払えないのか、資料を見..."| company_divide_strategy
+  first_negotiation_tactics -->|"「では、払える分だけでいいです..."| weak_union_settlement
+  company_divide_strategy -->|"三人一緒でなければ受けない、と..."| cut_executive_pay
+  company_divide_strategy -->|"「もらっておけよ」と、後輩に言..."| union_split
+  company_divide_strategy -->|"「もう話すことはない」と席を立..."| union_bargaining_breakdown
+  cut_executive_pay -->|"「今の発言も、記録に残します」..."| recording_evidence_timing
+  cut_executive_pay -->|"「これ、ネットに流しますよ」と..."| evidence_backfire
+  cut_executive_pay -->|"「やれるもんならやってみろ」と..."| union_bargaining_breakdown
+  recording_evidence_timing -->|"なかったことにはせず、未払い分..."| negotiation_final_stage
+  recording_evidence_timing -->|"今のうちに、慰謝料も部長のクビ..."| union_bargaining_breakdown
+  negotiation_final_stage -->|"「その条件は、受けられません」"| win_overtime_pay
+  negotiation_final_stage -->|"三人のために、条件を受け入れる"| small_union_success
+  win_overtime_pay -->|"一人ずつ会って、話を聞く"| union_expansion_planning
+  win_overtime_pay -->|"勢いに乗って、全社員にメールを..."| premature_expansion
+  win_overtime_pay -->|"「俺たちは、もう終わったので」..."| small_union_success
+  union_expansion_planning -->|"このまま、一人ずつ増やしていく"| management_resistance
+  union_expansion_planning -->|"もう十分だ。明日、全員で仕事を..."| premature_expansion
+  management_resistance -->|"労働委員会に、組合への嫌がらせ..."| company_reform_negotiation
+  management_resistance -->|"「ここで抜けるのは裏切りだ」と..."| union_internal_conflict
+  management_resistance -->|"新しい人には抜けてもらい、三人..."| small_union_success
+  company_reform_negotiation -->|"残業、土曜出勤、飲み会。順番と..."| company_wide_union
+  company_reform_negotiation -->|"「来月までに全部変えろ。でなけ..."| union_bargaining_breakdown
 
   %% スタイルクラスの適用
   class start start
   class parting_and_cry_then_jobhunt,receive_settlement_money,company_wide_union goodEnding
-  class work_alone_suffer,thirty_minutes_condition,mental_breakdown,health_breakdown,punch_boss,job_search_burnout,another_black_company,promised_raise,resignation_dragged,left_junior_behind,told_junior_to_endure,lawyer_negotiation_breakdown,incompetent_lawyer,lawyer_refuses_case,lawyer_initial_consultation_bad,client_lawyer_conflict,intimidation_success,quick_low_settlement,unfair_contract_terms,moderate_improvement_ending,transfer_regret,evidence_discovered,union_solo_failure,union_info_leak,union_legal_mistake,union_crushed_early,informal_group_failure,violent_confrontation,union_dissolution,union_split,union_internal_conflict,weak_union_settlement,evidence_backfire,premature_expansion,small_union_success badEnding
+  class work_alone_suffer,thirty_minutes_condition,mental_breakdown,health_breakdown,punch_boss,job_search_burnout,another_black_company,promised_raise,resignation_dragged,left_junior_behind,told_junior_to_endure,lawyer_negotiation_breakdown,incompetent_lawyer,lawyer_refuses_case,lawyer_initial_consultation_bad,client_lawyer_conflict,intimidation_success,quick_low_settlement,unfair_contract_terms,moderate_improvement_ending,transfer_regret,evidence_discovered,union_solo_failure,union_info_leak,union_legal_mistake,union_crushed_early,informal_group_failure,violent_confrontation,union_dissolution,union_split,union_internal_conflict,weak_union_settlement,evidence_backfire,premature_expansion,small_union_success,union_bargaining_breakdown badEnding
 ```
 
 ## 凡例
