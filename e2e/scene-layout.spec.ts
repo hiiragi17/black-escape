@@ -57,17 +57,7 @@ test.describe('本文の表示（スマホ幅）', () => {
     await playTo(page, 'punch_boss');
     await expect(page.getByRole('button', { name: /シェア/ })).toBeInViewport({ ratio: 1, timeout: 15000 });
 
-    // 本文の最後の文字（エンド名の行）が画面内にある
-    const lastLine = await page.locator('main p').first().evaluate((p) => {
-      const range = document.createRange();
-      const text = p.firstChild as Text;
-      range.setStart(text, text.length - 1);
-      range.setEnd(text, text.length);
-      const box = p.closest('[data-testid="scene-scroller"]')!.getBoundingClientRect();
-      const rect = range.getBoundingClientRect();
-      return { char: text.data.at(-1), visible: rect.top >= box.top && rect.bottom <= box.bottom };
-    });
-    expect(lastLine).toEqual({ char: '】', visible: true });
+    await expect(page.getByRole('heading', { name: '衝動的暴行で人生破綻' })).toBeInViewport({ ratio: 1 });
 
     const overflow = await page.evaluate(
       () => document.documentElement.scrollHeight - window.innerHeight

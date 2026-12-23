@@ -5,7 +5,9 @@ import { Background } from "@/components/Background";
 import Scene from "@/components/Scene";
 import { Bgm } from '@/components/Bgm';
 import { storyData } from "@/data/story";
+import { endings } from '@/data/endings';
 import { goBack, goToScene, NEW_GAME_URL, resetProgress, useProgress } from '@/lib/progress';
+import { markEndingSeen } from '@/lib/seenEndings';
 
 export default function NovelPage() {
   const path = useProgress();
@@ -18,6 +20,11 @@ export default function NovelPage() {
     // 再読み込みでまた最初に戻らないよう、目印を外す
     window.history.replaceState(null, '', '/novel');
   }, []);
+
+  const reached = path?.[path.length - 1];
+  useEffect(() => {
+    if (reached && Object.hasOwn(endings, reached)) markEndingSeen(reached);
+  }, [reached]);
 
   // 保存を読み終える前に最初のシーンを一瞬出さない
   if (!path) return <main className="h-dvh bg-slate-950" />;
@@ -34,6 +41,7 @@ export default function NovelPage() {
       <Scene
         scene={scene}
         setScene={goToScene}
+        onRestart={resetProgress}
         onBack={path.length > 1 ? handleBack : undefined}
         skipTyping={returnedTo === scene}
       />

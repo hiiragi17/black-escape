@@ -149,9 +149,10 @@ async function playRoute(page: Page, ending: string, steps: RouteStep[]) {
 
   const markerText = endingMarker(ending);
   if (markerText) {
-    await expect(page.getByText(markerText)).toBeVisible({ timeout: 15000 });
+    const name = markerText.replace(/^【.*?：|】$/g, '');
+    await expect(page.getByRole('heading', { name })).toBeVisible({ timeout: 15000 });
   }
-  await expect(page.getByRole('button', { name: /タイトルに戻る/ })).toBeVisible({
+  await expect(page.getByRole('link', { name: 'タイトルに戻る' })).toBeVisible({
     timeout: 15000,
   });
 }
