@@ -120,6 +120,20 @@ scene_id:
       next: next_scene_2
 ```
 
+前に通った場面によって選択肢を変えるときは、選択肢に条件を付けます。同じ文の選択肢を2つ書いて、行き先だけを変えることもできます。
+
+```yaml
+  choices:
+    - text: 選択肢1
+      next: next_scene_1
+      if_passed: earlier_scene # この場面を通ってきたときだけ出る
+    - text: 選択肢1
+      next: next_scene_2
+      unless_passed: earlier_scene # この場面を通ってきたときは出ない
+```
+
+`npm run story:build` が、どの道でも選択肢が残ることと、前の選択だけでグッドエンドに行けなくならないことを確かめます。
+
 エンディングは、`choices` の代わりに `ending` を書きます。本文の末尾の「【バッドエンド：…】」は自動で付きます。
 
 ```yaml

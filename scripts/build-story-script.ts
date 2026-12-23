@@ -10,7 +10,7 @@ import { parse } from 'yaml';
 interface Scene {
   title?: string;
   text: string;
-  choices?: Array<{ text: string; next: string }>;
+  choices?: Array<{ text: string; next: string; if_passed?: string; unless_passed?: string }>;
   ending?: { type: 'good' | 'bad'; name: string };
 }
 
@@ -57,18 +57,25 @@ const scene = (id: string): Scene => {
 };
 const nextOf = (id: string) => (scene(id).choices ?? []).map((c) => c.next);
 
-/** start から goal まで、同じルートの中だけを通る一番短い道 */
+/** 選択肢の条件に使われている場面 */
+const remembered = new Set([...scenes.values()].flatMap((s) => (s.choices ?? []).flatMap((c) => [c.if_passed, c.unless_passed])));
+
+/** start から goal まで、同じルートの中だけを通る一番短い道。前に通った場面で出ない選択肢は選ばない */
 function mainPath(route: Route): string[] {
-  const from = new Map<string, string | null>([[route.start, null]]);
-  for (const id of from.keys()) {
-    for (const next of nextOf(id)) {
-      if (routeOf.get(next) === route && !from.has(next)) from.set(next, id);
+  const seen = new Set<string>();
+  const queue = [[route.start]];
+  for (const path of queue) {
+    const id = path[path.length - 1];
+    if (id === route.goal) return path;
+    const state = [id, ...path.filter((p) => remembered.has(p)).sort()].join(' ');
+    if (seen.has(state)) continue;
+    seen.add(state);
+    for (const c of scene(id).choices ?? []) {
+      const shown = (!c.if_passed || path.includes(c.if_passed)) && (!c.unless_passed || !path.includes(c.unless_passed));
+      if (shown && routeOf.get(c.next) === route) queue.push([...path, c.next]);
     }
   }
-  if (!from.has(route.goal)) throw new Error(`${route.name}: ${route.start} から ${route.goal} に行けません`);
-  const result: string[] = [];
-  for (let id: string | null = route.goal; id; id = from.get(id) ?? null) result.unshift(id);
-  return result;
+  throw new Error(`${route.name}: ${route.start} から ${route.goal} に行けません`);
 }
 
 /** 主な流れの順に、分かれ道の先をその場ではさんで並べる */
@@ -114,6 +121,16 @@ const titleOf = (id: string) => scene(id).ending?.name ?? scene(id).title ?? id;
 const kindOf = (id: string) => scene(id).ending?.type ?? 'scene';
 const KIND_LABEL: Record<string, string> = { good: 'グッドエンド', bad: 'バッドエンド' };
 
+/** 前に通った場面によって出る選択肢の、出る条件 */
+function condition(choice: NonNullable<Scene['choices']>[number]): string {
+  const link = (id: string) => `<a href="#${id}">${numbers.get(id)} ${esc(titleOf(id))}</a>`;
+  const notes = [
+    choice.if_passed ? `${link(choice.if_passed)} を通ったときだけ` : '',
+    choice.unless_passed ? `${link(choice.unless_passed)} を通っていないときだけ` : '',
+  ].filter(Boolean);
+  return notes.length ? `<small class="when">${notes.join('・')}</small>` : '';
+}
+
 /** 行き先の表示。別のルートへ移るときは、そのルートの名前も出す */
 function target(id: string, here: Route): string {
   const kind = kindOf(id);
@@ -149,7 +166,7 @@ function renderScene(id: string, route: Route, main: string[]): string {
 <header><h3><b>${numbers.get(id)}</b> ${esc(titleOf(id))}</h3><span>${label}</span></header>
 ${from.length ? `<p class="from">ここへ来る前: ${from.map((f) => `<a href="#${f}">${numbers.get(f)} ${esc(titleOf(f))}</a>`).join('、')}</p>` : ''}
 <div class="text">${paragraphs}</div>
-${choices.length ? `<ul class="choices">${choices.map((c) => `<li><span>${esc(c.text)}</span>${target(c.next, route)}</li>`).join('')}</ul>` : ''}
+${choices.length ? `<ul class="choices">${choices.map((c) => `<li><span>${esc(c.text)}</span>${condition(c)}${target(c.next, route)}</li>`).join('')}</ul>` : ''}
 </article>`;
 }
 
@@ -211,6 +228,7 @@ article.good:target h3{text-decoration-color:currentColor}
 .from{font-size:14px;margin:4px 0;color:var(--soft)}article.good .from{color:inherit}.from a{display:inline-block}
 .text p{margin:12px 0;max-width:38em}
 .choices{gap:14px;margin-top:20px}.choices span{display:block;font-weight:700}.choices .to{margin:4px 0 0 14px}
+.when{display:block;margin-left:14px;color:var(--soft)}
 </style></head><body>
 <div class="top"><h1>ブラック企業からの脱出 台本</h1>
 <p>場面には「転3」のような番号が付いています。ルートは転職・組合・弁護士の3つで、グッドエンドも1つずつです。直したい所は、番号で教えてください。</p></div>

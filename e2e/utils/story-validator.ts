@@ -1,5 +1,6 @@
 import { storyData } from '@/data/story';
 import { endings } from '@/data/endings';
+import { choicesFor, stateOf } from '@/lib/storyChoices';
 
 /**
  * テストで使う、エンディングとルートを調べるユーティリティ
@@ -27,164 +28,108 @@ export interface RouteStep {
   next: string;
 }
 
+interface State {
+  scene: string;
+  /** 実際に選べる選択肢と、選んだあとの状態 */
+  moves: Array<{ step: RouteStep; to: string }>;
+}
+
+/**
+ * 実際に遊べる道をすべてたどった地図。
+ * 前に通った場面によって選択肢が変わるため、「場面＋覚えている選択」ごとに分ける
+ */
+const START = stateOf(['start']);
+const states = (() => {
+  const found = new Map<string, State>();
+  const queue: string[][] = [['start']];
+  for (const path of queue) {
+    const key = stateOf(path);
+    if (found.has(key)) continue;
+    const scene = path[path.length - 1];
+    const moves = choicesFor(scene, path).map((choice) => {
+      const next = [...path, choice.next];
+      queue.push(next);
+      return { step: { scene, choiceText: choice.text, next: choice.next }, to: stateOf(next) };
+    });
+    found.set(key, { scene, moves });
+  }
+  return found;
+})();
+
 /**
  * start から target までの最短ルートを、クリックすべき選択肢の列として返す。
- * 幅優先探索を使い、各ステップで「どのシーンでどの選択肢を押すか」を返す。
  * 到達不可能な場合は null。
  */
-export function getShortestRoute(
-  target: string,
-  start: string = 'start'
-): RouteStep[] | null {
-  if (target === start) return [];
-
-  // BFS で各シーンへの最短到達時の「直前の選択」を記録
-  const prev = new Map<string, RouteStep>();
-  const visited = new Set<string>([start]);
-  const queue: string[] = [start];
-
-  while (queue.length > 0) {
-    const current = queue.shift()!;
-    const scene = storyData[current as keyof typeof storyData];
-    if (!scene || !scene.choices) continue;
-
-    for (const choice of scene.choices) {
-      if (!choice.next || visited.has(choice.next)) continue;
-      visited.add(choice.next);
-      prev.set(choice.next, {
-        scene: current,
-        choiceText: choice.text,
-        next: choice.next,
-      });
-      if (choice.next === target) {
-        // 経路を復元
-        const route: RouteStep[] = [];
-        let node = target;
-        while (node !== start) {
-          const step = prev.get(node)!;
-          route.unshift(step);
-          node = step.scene;
-        }
-        return route;
-      }
-      queue.push(choice.next);
+export function getShortestRoute(target: string): RouteStep[] | null {
+  const seen = new Set([START]);
+  const queue: Array<{ key: string; route: RouteStep[] }> = [{ key: START, route: [] }];
+  for (const { key, route } of queue) {
+    const { scene, moves } = states.get(key)!;
+    if (scene === target) return route;
+    for (const { step, to } of moves) {
+      if (seen.has(to)) continue;
+      seen.add(to);
+      queue.push({ key: to, route: [...route, step] });
     }
   }
-
   return null;
 }
 
-/**
- * target に到達できるシーンの集合（逆方向の到達可能性）を返す。
- */
-function getScenesThatReach(target: string): Set<string> {
-  // 逆向き隣接リストを構築
-  const rev = new Map<string, string[]>();
-  for (const [key, scene] of Object.entries(storyData)) {
-    for (const choice of scene.choices ?? []) {
-      if (!choice.next) continue;
-      if (!rev.has(choice.next)) rev.set(choice.next, []);
-      rev.get(choice.next)!.push(key);
-    }
-  }
-  const canReach = new Set<string>([target]);
-  const stack = [target];
-  while (stack.length > 0) {
-    const cur = stack.pop()!;
-    for (const p of rev.get(cur) ?? []) {
-      if (!canReach.has(p)) {
-        canReach.add(p);
-        stack.push(p);
-      }
-    }
-  }
-  return canReach;
+/** 各状態から target までの最長の手数（たどり着けないなら -Infinity）。ループがないことが前提 */
+function distancesTo(target: string): Map<string, number> {
+  const memo = new Map<string, number>();
+  const longest = (key: string): number => {
+    const known = memo.get(key);
+    if (known !== undefined) return known;
+    memo.set(key, -Infinity);
+    const { scene, moves } = states.get(key)!;
+    const best = scene === target ? 0 : Math.max(-Infinity, ...moves.map(({ to }) => longest(to) + 1));
+    memo.set(key, best);
+    return best;
+  };
+  longest(START);
+  return memo;
 }
 
-/**
- * start から target までの「最長ルート」を返す。
- * ループ除去済み（DAG）のため、各ノードから target までの最長距離を
- * メモ化再帰で求めて経路を復元する。到達不可能なら null。
- */
-export function getLongestRoute(
+/** target にたどり着ける選択肢の中から pick で1つずつ選び、ルートを作る */
+function buildRoute(
   target: string,
-  start: string = 'start'
+  pick: (moves: State['moves'], distances: Map<string, number>) => State['moves'][number]
 ): RouteStep[] | null {
-  const memo = new Map<string, number>(); // node -> target までの最長エッジ数（-Infで不達）
-  function longest(node: string): number {
-    if (node === target) return 0;
-    if (memo.has(node)) return memo.get(node)!;
-    memo.set(node, -Infinity); // DAG前提（再入はしない想定）
-    const scene = storyData[node as keyof typeof storyData];
-    let best = -Infinity;
-    for (const choice of scene?.choices ?? []) {
-      if (!choice.next) continue;
-      const sub = longest(choice.next);
-      if (sub + 1 > best) best = sub + 1;
-    }
-    memo.set(node, best);
-    return best;
-  }
-  if (longest(start) === -Infinity) return null;
-
-  // 最長になる子を辿って経路を復元
+  const distances = distancesTo(target);
+  if (distances.get(START) === -Infinity) return null;
   const route: RouteStep[] = [];
-  let node = start;
-  while (node !== target) {
-    const scene = storyData[node as keyof typeof storyData];
-    let pick: { text: string; next: string } | null = null;
-    let pickLen = -Infinity;
-    for (const choice of scene?.choices ?? []) {
-      if (!choice.next) continue;
-      const l = longest(choice.next);
-      if (l + 1 > pickLen) {
-        pickLen = l + 1;
-        pick = { text: choice.text, next: choice.next };
-      }
-    }
-    if (!pick) return null;
-    route.push({ scene: node, choiceText: pick.text, next: pick.next });
-    node = pick.next;
+  let key = START;
+  while (states.get(key)!.scene !== target) {
+    const open = states.get(key)!.moves.filter(({ to }) => distances.get(to)! >= 0);
+    const { step, to } = pick(open, distances);
+    route.push(step);
+    key = to;
   }
   return route;
 }
 
 /**
- * start から target へ到達する「ランダムな」ルートを1本返す（seedで決定的）。
- * 各シーンで target に到達できる選択肢の中からseed依存で1つ選ぶため、
- * 必ず target にたどり着く。最短とは限らない（回り道を含みうる）。
+ * start から target までの「最長ルート」を返す。到達不可能なら null。
  */
-export function getRandomRoute(
-  target: string,
-  seed: number,
-  start: string = 'start'
-): RouteStep[] | null {
-  const canReach = getScenesThatReach(target);
-  if (!canReach.has(start)) return null;
+export function getLongestRoute(target: string): RouteStep[] | null {
+  return buildRoute(target, (moves, distances) =>
+    moves.reduce((best, move) => (distances.get(move.to)! > distances.get(best.to)! ? move : best))
+  );
+}
 
+/**
+ * start から target へ到達する「ランダムな」ルートを1本返す（seedで決定的）。
+ * 最短とは限らない（回り道を含みうる）。
+ */
+export function getRandomRoute(target: string, seed: number): RouteStep[] | null {
   // 決定的な擬似乱数（線形合同法）
   let state = (seed * 2654435761) >>> 0;
   const rand = () => {
     state = (state * 1664525 + 1013904223) >>> 0;
     return state / 0xffffffff;
   };
-
-  const route: RouteStep[] = [];
-  const visited = new Set<string>([start]);
-  let node = start;
-  while (node !== target) {
-    const scene = storyData[node as keyof typeof storyData];
-    // target に到達でき、かつ未訪問の選択肢に限定（DAGなので未訪問制約で十分）
-    const options = (scene?.choices ?? []).filter(
-      (c) => c.next && canReach.has(c.next) && !visited.has(c.next)
-    );
-    if (options.length === 0) return null;
-    const choice = options[Math.floor(rand() * options.length) % options.length];
-    route.push({ scene: node, choiceText: choice.text, next: choice.next });
-    visited.add(choice.next);
-    node = choice.next;
-  }
-  return route;
+  return buildRoute(target, (moves) => moves[Math.floor(rand() * moves.length) % moves.length]);
 }
 
 /**

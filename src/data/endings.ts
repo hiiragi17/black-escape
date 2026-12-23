@@ -517,6 +517,21 @@ export const endings: Record<string, Ending> = {
     }
   },
 
+  "union_junior_alone": {
+    "type": "bad",
+    "name": "言えなかった誘い",
+    "title": "言えなかった誘い - ブラック企業からの脱出",
+    "description": "「……何でもないっす」 次の交渉の日、後輩の席は空いていた。",
+    "shareText": "「……何でもないっす」\n次の交渉の日、後輩の席は空いていた。\n\n#空いた席 #ノベルゲーム",
+    "emoji": "💺",
+    "shareMessage": {
+      "icon": "💺",
+      "title": "誰かの後輩が、席に来なくなりました",
+      "subtitle": "何かを言えずにいたそうです",
+      "color": "text-blue-300"
+    }
+  },
+
   "union_internal_conflict": {
     "type": "bad",
     "name": "内部対立で組合崩壊",
