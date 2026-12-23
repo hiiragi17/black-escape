@@ -33,3 +33,10 @@ test('音量を変えると、開いている間は反映される', async ({ pa
   await page.getByRole('slider', { name: 'BGMの音量' }).fill('0.2');
   await expect(page.getByText('20%')).toBeVisible();
 });
+
+test('途中経過を保存できないことが、メニューで分かる', async ({ page }) => {
+  await page.goto('/novel');
+  await page.getByRole('button', { name: 'メニュー' }).click();
+  await expect(page.getByText('途中経過を保存できません')).toBeVisible();
+  await expect(page.getByText('自動で保存されます')).toBeHidden();
+});

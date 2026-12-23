@@ -61,6 +61,24 @@ export function useProgress(): Path | undefined {
   return useSyncExternalStore(subscribe, read, () => undefined);
 }
 
+let saveable: boolean | undefined;
+
+function canSave(): boolean {
+  if (saveable !== undefined) return saveable;
+  try {
+    localStorage.setItem('saveTest', '1');
+    localStorage.removeItem('saveTest');
+    return (saveable = true);
+  } catch {
+    return (saveable = false);
+  }
+}
+
+/** このブラウザで途中経過を保存できるか */
+export function useCanSave(): boolean {
+  return useSyncExternalStore(subscribe, canSave, () => true);
+}
+
 /** 続きから遊べる途中経過があるか（エンディングまで終えたものは除く） */
 export function useCanContinue(): boolean {
   const progress = useProgress();
