@@ -687,7 +687,7 @@ export const storyData: StoryDataType = {
   },
 
   "offer_withdrawn": {
-    "text": "「そこまで細かい方だと、うちには合わないかもしれませんね」\n\n内定は、その日のうちになくなった。\n\nまた最初からだ。あと何回、同じ書類を書けばいいのだろう。\n\n危ない会社に入らずに済んだのだ。そう思おうとした。\n\n受信箱には、もう一社、面接の案内が残っている。",
+    "text": "「そこまで細かい方だと、うちには合わないかもしれませんね」\n\n内定は、その日のうちになくなった。\n\nまた最初からだ。あと何回、同じ書類を書けばいいのだろう。\n\n危ない会社に入らずに済んだのだ。そう思おうとした。\n\n受信箱には、最初に登録したサイトから、別の会社の面接の案内が届いていた。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
@@ -719,11 +719,11 @@ export const storyData: StoryDataType = {
       "lines": [
         {
           "ifPassed": "interview_no_questions",
-          "text": "もう、練習した答えは出てこなかった。"
+          "text": "そう聞かれて、もう黙っていられなかった。"
         },
         {
           "ifPassed": "offer_withdrawn",
-          "text": "別の会社の、面接の部屋だった。今度は、練習した答えを言わなかった。"
+          "text": "別の会社の、面接の部屋だった。今度は、本当のことを話すと決めていた。"
         },
         {
           "ifPassed": "interview_late",

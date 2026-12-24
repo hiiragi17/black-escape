@@ -351,7 +351,7 @@ offer_withdrawn:
 
     危ない会社に入らずに済んだのだ。そう思おうとした。
 
-    受信箱には、もう一社、面接の案内が残っている。
+    受信箱には、最初に登録したサイトから、別の会社の面接の案内が届いていた。
   choices:
     - text: 次の面接では、本当のことを話す
       next: interview_honest
@@ -396,9 +396,9 @@ interview_honest:
     3日後、内定の通知と、働く条件の書かれた書面が届いた。給料は、今とほとんど変わらない。
   arrival:
     - if_passed: interview_no_questions
-      text: もう、練習した答えは出てこなかった。
+      text: そう聞かれて、もう黙っていられなかった。
     - if_passed: offer_withdrawn
-      text: 別の会社の、面接の部屋だった。今度は、練習した答えを言わなかった。
+      text: 別の会社の、面接の部屋だった。今度は、本当のことを話すと決めていた。
     - if_passed: interview_late
       text: 10分の遅れを、責める人はいなかった。
     - if_passed: leave_full_day
