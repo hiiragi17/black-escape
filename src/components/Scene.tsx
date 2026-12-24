@@ -4,6 +4,7 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 import { storyData, type Choice } from '@/data/story';
 import { EndingResult } from '@/components/EndingResult';
 import { GameMenu } from '@/components/GameMenu';
+import { isTextRead, markTextRead } from '@/lib/readTexts';
 import { TEXT_SPEEDS, useTextSpeed } from '@/lib/textSpeed';
 
 interface SceneProps {
@@ -17,11 +18,9 @@ interface SceneProps {
   onRestart: () => void;
   /** 1つ前の選択に戻る。戻れないときは渡さない */
   onBack?: () => void;
-  /** 文字送りをせず、全文と選択肢をすぐに出す */
-  skipTyping?: boolean;
 }
 
-export default function Scene({ scene, text: fullText, choices, setScene, onRestart, onBack, skipTyping = false }: SceneProps) {
+export default function Scene({ scene, text: fullText, choices, setScene, onRestart, onBack }: SceneProps) {
   // 選択肢を出してよいシーン。シーンが変わった瞬間に次の選択肢が先に見える（連打で飛ばせる）のを防ぐ
   const [choicesReadyFor, setChoicesReadyFor] = useState<string | null>(null);
   const showChoices = choicesReadyFor === scene;
@@ -115,10 +114,12 @@ export default function Scene({ scene, text: fullText, choices, setScene, onRest
       finishTypingRef.current = null;
       setTextDisplayed(text);
       setIsTyping(false);
+      markTextRead(text);
       choicesTimer = setTimeout(() => setChoicesReadyFor(scene), delay);
     };
 
-    if (skipTyping) {
+    // 前に読んだのと同じ文なら、待たせずに全文と選択肢を出す
+    if (isTextRead(text)) {
       finish(choicesDelayAfterSkip);
     } else if (typingRef.current.interval === 0) {
       unreadTopRef.current = 0;
@@ -151,7 +152,7 @@ export default function Scene({ scene, text: fullText, choices, setScene, onRest
       clearTimeout(choicesTimer);
       finishTypingRef.current = null;
     };
-  }, [scene, text, skipTyping]);
+  }, [scene, text]);
 
   const updateScrollHints = useCallback(() => {
     const el = scrollerRef.current;

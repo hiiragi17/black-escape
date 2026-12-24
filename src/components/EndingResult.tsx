@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ReplayFromChoice } from '@/components/ReplayFromChoice';
 import { XShareButton } from '@/components/XShareButton';
 import { endings } from '@/data/endings';
 import { useSeenEndings } from '@/lib/seenEndings';
@@ -45,6 +46,7 @@ export function EndingResult({ endingId, onRestart, onBack }: EndingResultProps)
             ↩ 1つ前の選択に戻る
           </button>
         )}
+        {onBack && <ReplayFromChoice className={SECONDARY} />}
         <div className="grid grid-cols-2 gap-3 whitespace-nowrap max-[359px]:text-[13px]">
           <XShareButton endingId={endingId} className={`${SECONDARY} flex items-center justify-center gap-2`} />
           <Link href="/" className={SECONDARY}>

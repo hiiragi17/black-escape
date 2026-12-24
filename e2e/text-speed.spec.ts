@@ -43,6 +43,8 @@ test('選択肢が出る位置を連打しても選択肢は押されない', as
   const choice = page.getByRole('button', { name: start.choices[1].text });
   await choice.scrollIntoViewIfNeeded();
   const box = (await choice.boundingBox())!;
+  // 読んだことのある文は文字送りをしないので、まだ読んでいないことにする
+  await page.evaluate(() => localStorage.removeItem('readTexts'));
   await page.reload();
   await expect(body(page)).toContainText('ここは');
   await page.mouse.dblclick(box.x + box.width / 2, box.y + box.height / 2, { delay: 50 });
