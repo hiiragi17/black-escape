@@ -1007,7 +1007,7 @@ export const storyData: StoryDataType = {
   },
 
   "walk_home_last_day": {
-    "text": "最後の日。後輩と一緒に、歩いて帰った。\n\n部長は、煙草休憩に出たまま戻ってこなかった。\n\n「先輩がいなくなると、さびしいっす」\n\n「お前なら大丈夫だよ」\n\n本当は、置いていくようで苦しかった。でも、後輩の前では先輩らしくいないと。\n\n分かれ道まで来て、後輩が足を止めた。鞄の紐を、両手で握っている。",
+    "text": "最後の日。後輩と一緒に、歩いて帰った。\n\n「先輩がいなくなると、さびしいっす」\n\n「お前なら大丈夫だよ」\n\n本当は、置いていくようで苦しかった。でも、後輩の前では先輩らしくいないと。\n\n分かれ道まで来て、後輩が足を止めた。鞄の紐を、両手で握っている。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
@@ -1015,7 +1015,32 @@ export const storyData: StoryDataType = {
       { "text": "「元気でな」と手を振って、先に歩き出す", "next": "junior_still_standing" },
       { "text": "「あの朝、眠れたか」と聞く", "next": "junior_next_day", "ifPassed": "junior_sent_home" },
       { "text": "「あの朝、置いていって悪かった」", "next": "platform_apology", "ifPassed": "junior_left_on_platform" }
-    ]
+    ],
+    "arrival": {
+      "at": 21,
+      "lines": [
+        {
+          "ifPassed": "resign_one_more_month",
+          "text": "引き継ぎのノートは、後輩の引き出しに入れてきた。"
+        },
+        {
+          "ifPassed": "resign_call_first",
+          "text": "部長は、電話の話を二度としなかった。"
+        },
+        {
+          "ifPassed": "resign_phone_notebook",
+          "text": "部長は、朝から一度も怒鳴らなかった。机の上に、手帳を出しておいたからだ。"
+        },
+        {
+          "ifPassed": "colleague_recording",
+          "text": "帰りぎわ、同期が自分の携帯を振ってみせた。「まだ、消してないからな」"
+        },
+        {
+          "ifPassed": "boss_called_company",
+          "text": "部長は、一日、こちらを見なかった。"
+        }
+      ]
+    }
   },
 
   "platform_apology": {
@@ -1045,7 +1070,28 @@ export const storyData: StoryDataType = {
     "choices": [
       { "text": "「お互い頑張ろうな」", "next": "parting_and_cry_then_jobhunt" },
       { "text": "「わかった。先に行ってる」と、歩き出す", "next": "junior_still_standing" }
-    ]
+    ],
+    "arrival": {
+      "at": 21,
+      "lines": [
+        {
+          "ifPassed": "resign_one_more_month",
+          "text": "引き継ぎのノートは、後輩の引き出しに入れてきた。"
+        },
+        {
+          "ifPassed": "resign_call_first",
+          "text": "部長は、電話の話を二度としなかった。"
+        },
+        {
+          "ifPassed": "resign_phone_notebook",
+          "text": "部長は、朝から一度も怒鳴らなかった。机の上に、手帳を出しておいたからだ。"
+        },
+        {
+          "ifPassed": "boss_called_company",
+          "text": "部長は、一日、こちらを見なかった。"
+        }
+      ]
+    }
   },
 
   "junior_still_standing": {

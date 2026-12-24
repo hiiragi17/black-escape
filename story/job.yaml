@@ -951,7 +951,7 @@ walk_home_last_day:
   text: |
     最後の日。後輩と一緒に、歩いて帰った。
 
-    部長は、煙草休憩に出たまま戻ってこなかった。
+    {来た道}
 
     「先輩がいなくなると、さびしいっす」
 
@@ -960,6 +960,17 @@ walk_home_last_day:
     本当は、置いていくようで苦しかった。でも、後輩の前では先輩らしくいないと。
 
     分かれ道まで来て、後輩が足を止めた。鞄の紐を、両手で握っている。
+  arrival:
+    - if_passed: resign_one_more_month
+      text: 引き継ぎのノートは、後輩の引き出しに入れてきた。
+    - if_passed: resign_call_first
+      text: 部長は、電話の話を二度としなかった。
+    - if_passed: resign_phone_notebook
+      text: 部長は、朝から一度も怒鳴らなかった。机の上に、手帳を出しておいたからだ。
+    - if_passed: colleague_recording
+      text: 帰りぎわ、同期が自分の携帯を振ってみせた。「まだ、消してないからな」
+    - if_passed: boss_called_company
+      text: 部長は、一日、こちらを見なかった。
   choices:
     - text: 「お互い頑張ろうな」と言って、後輩が行くのを見送る
       next: parting_and_cry_then_jobhunt
@@ -1008,6 +1019,8 @@ walk_home_together:
   text: |
     最後の日。後輩と一緒に、歩いて帰った。
 
+    {来た道}
+
     「この前の面接、だめでした」
 
     後輩は、前を見たまま言った。
@@ -1019,6 +1032,15 @@ walk_home_together:
     「先輩、先に行っててください」
 
     そう言って、後輩は笑った。鞄の紐を、両手で握ったままだった。
+  arrival:
+    - if_passed: resign_one_more_month
+      text: 引き継ぎのノートは、後輩の引き出しに入れてきた。
+    - if_passed: resign_call_first
+      text: 部長は、電話の話を二度としなかった。
+    - if_passed: resign_phone_notebook
+      text: 部長は、朝から一度も怒鳴らなかった。机の上に、手帳を出しておいたからだ。
+    - if_passed: boss_called_company
+      text: 部長は、一日、こちらを見なかった。
   choices:
     - text: 「お互い頑張ろうな」
       next: parting_and_cry_then_jobhunt
