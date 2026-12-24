@@ -5,8 +5,8 @@
 
 ## ストーリー統計
 
-- **総シーン数**: 197
-- **到達可能シーン数**: 197
+- **総シーン数**: 196
+- **到達可能シーン数**: 196
 - **到達不可能シーン数**: 0
 - **総エンディング数**: 45
   - グッドエンド: 3 (到達可能: 3)
@@ -248,8 +248,7 @@ graph TD
   win_overtime_pay{"条件は受けられない、と伝えた。  長い沈"}
   union_expansion_planning{"昼休みに一人ずつ会った。話を聞くだけの日"}
   union_six_hands{"「やりましょう」と手を挙げたのは、六人だ"}
-  union_hallway_voice{"廊下で、部長の声がした。違う部署の部長を"}
-  union_step_in{"廊下が、静かになった。  「……お前には"}
+  union_step_in{"廊下で、部長の声がした。違う部署の部長を"}
   management_resistance{"次の週から、違う部署の組合員も、仕事を外"}
   union_right_argument{"残業代のこと。法律のこと。会社は辞めさせ"}
   company_reform_negotiation{"労働委員会に申し立てた。組合への嫌がらせ"}
@@ -632,11 +631,9 @@ graph TD
   win_overtime_pay -->|"一人ずつ会って、話を聞く"| union_expansion_planning
   win_overtime_pay -->|"熱が冷めないうちに、全社員へメ..."| premature_expansion
   union_expansion_planning -->|"20人いれば、会社も無視できな..."| union_six_hands
-  union_expansion_planning -->|"まだ待つ。このまま一人ずつ増や..."| union_hallway_voice
-  union_six_hands -->|"全員が残れるほうを選び、今回は..."| union_hallway_voice
+  union_expansion_planning -->|"まだ待つ。このまま一人ずつ増や..."| union_step_in
+  union_six_hands -->|"全員が残れるほうを選び、今回は..."| union_step_in
   union_six_hands -->|"やると言ってくれた六人で、仕事..."| union_six_strike
-  union_hallway_voice -->|"今は騒ぎを大きくしない。あとで..."| management_resistance
-  union_hallway_voice -->|"「組合のことなら、委員長の俺に..."| union_step_in
   union_step_in -->|"労働委員会に、組合への嫌がらせ..."| company_reform_negotiation
   union_step_in -->|"俺だけで済むなら、黙って座って..."| management_resistance
   management_resistance -->|"「抜けても大丈夫です」と伝え、..."| company_reform_negotiation
