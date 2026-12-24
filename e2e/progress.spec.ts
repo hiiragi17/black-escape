@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import { storyData } from '@/data/story';
+import { shown } from './utils/shown';
 
 /**
  * 途中経過の自動保存と「1つ前に戻る」のテスト
@@ -21,7 +22,7 @@ const endingRoute = (() => {
 
 const choose = (page: Page, text: string) => page.getByRole('button', { name: text }).click({ timeout: 15000 });
 const expectScene = (page: Page, text: string) =>
-  expect.poll(async () => (await page.locator('main p').first().innerText()).trim(), { timeout: 10000 }).toBe(text);
+  expect.poll(async () => (await page.locator('main p').first().innerText()).trim(), { timeout: 10000 }).toBe(shown(text));
 
 test('再読み込みしても、続きのシーンから始まる', async ({ page }) => {
   await page.goto('/novel');
@@ -104,20 +105,17 @@ test('1つ前のシーンに戻ると、本文と選択肢がすぐに出る', a
   await expect(back).toBeHidden();
 });
 
-test('エンディングから1つ前の選択に戻れる', async ({ page }) => {
+test('エンディングからは、前の選択に戻れない', async ({ page }) => {
   await page.goto('/novel');
   for (const text of endingRoute.texts) await choose(page, text);
-  const back = page.getByRole('button', { name: '1つ前の選択に戻る' });
-  await expect(back).toBeVisible({ timeout: 15000 });
+  await expect(page.getByRole('button', { name: 'もう一度最初から' })).toBeVisible({ timeout: 15000 });
+  await expect(page.getByRole('button', { name: /戻る|選び直す/ })).toBeHidden();
 
   // 終えたゲームは「つづきから」に出さない
   await page.goto('/');
   await expect(page.getByRole('link', { name: 'ゲームスタート' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'つづきから' })).toBeHidden();
 
-  await page.goto('/novel');
-  await back.click({ timeout: 15000 });
-  await expect(page.getByRole('button', { name: endingRoute.texts.at(-1)! })).toBeVisible();
 });
 
 for (const saved of ['["start","no_such_scene"]', '["start","toString"]', '[]', '{broken']) {

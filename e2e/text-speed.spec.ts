@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import { storyData } from '@/data/story';
+import { shown } from './utils/shown';
 
 /**
  * 文字送りのスキップと文字速度のテスト
@@ -27,9 +28,9 @@ for (const [name, act] of actions) {
   test(`${name}で全文が表示される`, async ({ page }) => {
     await openWithSpeed(page, 'slow');
     await expect(body(page)).toContainText('ここは片田舎');
-    expect((await bodyText(page)).length).toBeLessThan(start.text.length / 2);
+    expect((await bodyText(page)).length).toBeLessThan(shown(start.text).length / 2);
     await act(page);
-    await expect.poll(() => bodyText(page), { timeout: 1000 }).toBe(start.text);
+    await expect.poll(() => bodyText(page), { timeout: 1000 }).toBe(shown(start.text));
     await expect(skipButton(page)).toBeHidden();
     await expect(page.getByRole('button', { name: start.choices[0].text })).toBeVisible({ timeout: 2000 });
   });
@@ -49,11 +50,12 @@ test('選択肢が出る位置を連打しても選択肢は押されない', as
   await expect(body(page)).toContainText('ここは');
   await page.mouse.dblclick(box.x + box.width / 2, box.y + box.height / 2, { delay: 50 });
   await expect(page.getByRole('button', { name: start.choices[0].text })).toBeVisible({ timeout: 2000 });
-  expect(await bodyText(page)).toBe(start.text);
+  expect(await bodyText(page)).toBe(shown(start.text));
 });
 
 test('スマホ幅で飛ばしても、読んでいた行が画面に残る', async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 667 });
+  // 冒頭の文が画面に収まらない高さにする
+  await page.setViewportSize({ width: 375, height: 500 });
   await openWithSpeed(page, 'slow');
   await expect(body(page)).toContainText('ここは');
   await page.keyboard.press('Enter');
@@ -74,6 +76,6 @@ test('設定した文字速度が保存され、ゲームに反映される', as
   await page.reload();
   await expect(page.getByRole('radio', { name: '一括表示' })).toBeChecked();
   await page.goto('/novel');
-  await expect.poll(() => bodyText(page), { timeout: 1500 }).toBe(start.text);
+  await expect.poll(() => bodyText(page), { timeout: 1500 }).toBe(shown(start.text));
   await expect(skipButton(page)).toBeHidden();
 });

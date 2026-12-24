@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { ReplayFromChoice } from '@/components/ReplayFromChoice';
 import { XShareButton } from '@/components/XShareButton';
 import { endings } from '@/data/endings';
 import { useSeenEndings } from '@/lib/seenEndings';
@@ -10,11 +9,10 @@ const SECONDARY =
 interface EndingResultProps {
   endingId: string;
   onRestart: () => void;
-  onBack?: () => void;
 }
 
 /** エンディングの名前と達成数、次の行動 */
-export function EndingResult({ endingId, onRestart, onBack }: EndingResultProps) {
+export function EndingResult({ endingId, onRestart }: EndingResultProps) {
   const { type, name } = endings[endingId];
   const isGood = type === 'good';
   const seenCount = useSeenEndings().length;
@@ -41,12 +39,6 @@ export function EndingResult({ endingId, onRestart, onBack }: EndingResultProps)
         >
           もう一度最初から
         </button>
-        {onBack && (
-          <button type="button" onClick={onBack} className={SECONDARY}>
-            ↩ 1つ前の選択に戻る
-          </button>
-        )}
-        {onBack && <ReplayFromChoice className={SECONDARY} />}
         <div className="grid grid-cols-2 gap-3 whitespace-nowrap max-[359px]:text-[13px]">
           <XShareButton endingId={endingId} className={`${SECONDARY} flex items-center justify-center gap-2`} />
           <Link href="/" className={SECONDARY}>

@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import { storyData } from '@/data/story';
+import { shown } from './utils/shown';
 
 /**
  * ゲーム中のメニュー（音量・タイトルへ戻る）のテスト
@@ -51,13 +52,13 @@ test('文字速度が、流れている本文に続きから反映される', as
   // 最初から流し直さない
   expect((await body.innerText()).trim().length).toBeGreaterThanOrEqual(before);
   await menu(page).getByRole('radio', { name: '一括表示' }).check();
-  await expect.poll(async () => (await body.innerText()).trim(), { timeout: 1000 }).toBe(start.text);
+  await expect.poll(async () => (await body.innerText()).trim(), { timeout: 1000 }).toBe(shown(start.text));
 
   // 選択肢が出た後に変えても、選択肢は消えない
   const choice = page.getByRole('button', { name: firstChoice.text, includeHidden: true });
   await expect(choice).toBeVisible();
   await menu(page).getByRole('radio', { name: 'ゆっくり' }).check();
-  expect((await body.innerText()).trim()).toBe(start.text);
+  expect((await body.innerText()).trim()).toBe(shown(start.text));
   await expect(choice).toBeVisible();
 });
 

@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import { storyData } from '@/data/story';
+import { shown } from './utils/shown';
 
 /**
  * 前に通った場面によって、選択肢と結末の文が変わることのテスト
@@ -41,7 +42,7 @@ for (const [label, before, next] of [
   test(`同じ選択肢でも、${label} ${next} に進む`, async ({ page }) => {
     await continueFrom(page, [...before, 'first_negotiation_tactics']);
     await choice(page, '「赤字だと分かる資料を見せてください」').click({ timeout: 15000 });
-    await expect(page.locator('main p').first()).toHaveText(storyData[next].text, { timeout: 15000 });
+    await expect(page.locator('main p').first()).toHaveText(shown(storyData[next].text), { timeout: 15000 });
   });
 }
 
@@ -52,7 +53,7 @@ test('通ってきた場面の文が、上から順に3つまで結末に出る'
 
   await continueFrom(page, ['start', ...passed.reverse(), 'company_wide_union']);
   await expect(body).toContainText('「海でも行くか。三人で」', { timeout: 15000 });
-  await expect(body).toContainText(lines.slice(0, 3).map((line) => line.text).join('\n\n'));
+  await expect(body).toContainText(shown(lines.slice(0, 3).map((line) => line.text).join('\n\n')));
   await expect(body).not.toContainText(lines[3].text);
   await expect(body).not.toContainText('通ってきた道');
 });
