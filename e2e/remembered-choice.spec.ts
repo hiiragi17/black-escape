@@ -69,16 +69,17 @@ test('通っていない場面の文は、結末に出ない', async ({ page }) 
 });
 
 for (const [label, before, shown] of [
-  ['引き返したとき', ['platform_apology', 'junior_still_standing'], 0],
-  ['どれにも当てはまらないとき', [], 3],
+  ['引き返したとき', ['job_hunt_together', 'platform_apology', 'junior_still_standing'], 'junior_still_standing'],
+  ['後輩と一緒に転職活動をしたとき', ['job_hunt_together'], 'job_hunt_together'],
+  ['どれにも当てはまらないとき', [], undefined],
 ] as const) {
   test(`来た道に合わせた文が1つだけ出る（${label}）`, async ({ page }) => {
     const { lines } = storyData['parting_and_cry_then_jobhunt'].arrival!;
     await continueFrom(page, ['start', ...before, 'resignation_day', 'parting_and_cry_then_jobhunt']);
     const body = page.locator('main p').first();
     await expect(body).toContainText('新しい人生の始まりだ', { timeout: 15000 });
-    for (const [i, line] of lines.entries()) {
-      if (i === shown) await expect(body).toContainText(line.text);
+    for (const line of lines) {
+      if (line.ifPassed === shown) await expect(body).toContainText(line.text);
       else await expect(body).not.toContainText(line.text);
     }
     await expect(body).not.toContainText('来た道');
