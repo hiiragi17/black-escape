@@ -148,7 +148,7 @@ union_preparation_meeting:
 
     三人とも、法律のことはほとんど知らない。何から始めればいいのだろう。
   choices:
-    - text: 明細はもうある。明日、三人で会社に言いに行く
+    - text: 三人の給与明細を集めて、明日、会社に言いに行く
       next: union_ask_total
     - text: 専務に、先に話しておく
       next: union_senmu_listens

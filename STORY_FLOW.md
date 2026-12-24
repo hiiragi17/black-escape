@@ -538,7 +538,7 @@ graph TD
   union_ask_alone -->|"「また来ます」と、答えずに部屋..."| union_preparation_meeting
   union_nice_replies -->|"返事は待たず、三人で日曜に集ま..."| union_preparation_meeting
   union_nice_replies -->|"五人の返事を、もう少し待つ"| union_info_leak
-  union_preparation_meeting -->|"明細はもうある。明日、三人で会..."| union_ask_total
+  union_preparation_meeting -->|"三人の給与明細を集めて、明日、..."| union_ask_total
   union_preparation_meeting -->|"専務に、先に話しておく"| union_senmu_listens
   union_preparation_meeting -->|"ひと月かけて、組合の作り方を勉..."| union_registration_process
   union_ask_total -->|"「持ち帰って読みます」と、紙を..."| union_small_print

@@ -846,7 +846,7 @@ export const storyData: StoryDataType = {
 
   "offer_hesitation": {
     "title": "主任への引き止め",
-    "text": "返事の期限は、1週間。\n\n3日目の夕方、部長に会議室へ呼ばれた。面接のことは、もう耳に入っていた。\n\n「来月から、お前を主任にしてやるよ」\n\n「……はっ？」\n\n「25で主任だぞ。早いほうだろ。お前が上に立てば、新人の仕事も減らしてやれるんじゃないか」\n\nそう思ったのに、すぐには断れなかった。俺が残れば、二人を守れるのかもしれない。",
+    "text": "返事の期限は、1週間。\n\n3日目の夕方、部長に会議室へ呼ばれた。机の上に、俺の職務経歴書があった。会社の複合機に、一枚残っていたらしい。\n\n「来月から、お前を主任にしてやるよ」\n\n「……はっ？」\n\n「25で主任だぞ。早いほうだろ。お前が上に立てば、新人の仕事も減らしてやれるんじゃないか」\n\nそう思ったのに、すぐには断れなかった。俺が残れば、二人を守れるのかもしれない。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": [
@@ -855,7 +855,7 @@ export const storyData: StoryDataType = {
       { "text": "「いえ、辞めます」と、退職届を書く", "next": "resignation_day" }
     ],
     "arrival": {
-      "at": 127,
+      "at": 146,
       "lines": [
         {
           "ifPassed": "refuse_boss_task",
@@ -1023,7 +1023,7 @@ export const storyData: StoryDataType = {
 
   "boss_called_company": {
     "title": "10分の電話",
-    "text": "夕方、次の会社から着信があった。廊下に出て、折り返した。\n\n「入社の日の、持ち物のご連絡です。それと」\n\n電話の向こうの人は、少し言いにくそうにした。\n\n「今の会社の方から、お電話がありました。あなたのことを、10分ほど」\n\n足元が冷たくなった。どうやって調べたのだろう。\n\n「明細を見せてくださった理由が、よく分かりました。入社の日、お待ちしています」",
+    "text": "夕方、次の会社から着信があった。廊下に出て、折り返した。\n\n「入社の日の、持ち物のご連絡です。それと」\n\n電話の向こうの人は、少し言いにくそうにした。\n\n「今の会社の方から、お電話がありました。あなたのことを、10分ほど」\n\n足元が冷たくなった。人事に出した書類に、次の会社の名前を書いた。あれを見たのだ。\n\n「明細を見せてくださった理由が、よく分かりました。入社の日、お待ちしています」",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": [
@@ -1723,7 +1723,7 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "明細はもうある。明日、三人で会社に言いに行く", "next": "union_ask_total" },
+      { "text": "三人の給与明細を集めて、明日、会社に言いに行く", "next": "union_ask_total" },
       { "text": "専務に、先に話しておく", "next": "union_senmu_listens" },
       { "text": "ひと月かけて、組合の作り方を勉強する", "next": "union_registration_process" }
     ]
