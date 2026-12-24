@@ -129,7 +129,7 @@ graph TD
   quick_offer_window{"「ああ、あの日はたまたまですよ」  担当"}
   offer_withdrawn{"「そこまで細かい方だと、うちには合わない"}
   interview_no_questions{"次の面接では、何も聞かなかった。  「ご"}
-  interview_honest{"「これが、今の会社の残業代です」  明細"}
+  interview_honest{"見せてくれたのは、去年の残業時間の一覧だ"}
   offer_hesitation{"返事の期限は、1週間。  3日目の夕方、"}
   raise_own_terms{"休みの日は、休めること。残業した分は、払"}
   raise_promise{"「いいよ、いいよ。約束する」  部長は、"}
