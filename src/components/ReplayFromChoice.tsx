@@ -23,8 +23,8 @@ export function ReplayFromChoice({ className }: { className: string }) {
       >
         <div className="flex max-h-[calc(100dvh-4rem)] flex-col gap-4 p-5">
           <div className="flex items-center justify-between gap-3">
-            <h2 id="replay-title" className="text-xl font-bold">
-              どこから選び直しますか？
+            <h2 id="replay-title" className="text-xl font-bold text-balance">
+              どこから選び直す？
             </h2>
             <button
               type="button"

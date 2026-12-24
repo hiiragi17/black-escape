@@ -12,7 +12,7 @@ const body = (page: Page) => page.locator('main p').first();
 const bodyText = async (page: Page) => (await body(page).innerText()).trim();
 const typing = (page: Page) => page.getByRole('button', { name: '全文を表示' });
 const choice = (page: Page, text: string) => page.getByRole('button', { name: text, exact: false });
-const list = (page: Page) => page.getByRole('dialog', { name: 'どこから選び直しますか？' });
+const list = (page: Page) => page.getByRole('dialog', { name: 'どこから選び直す？' });
 
 async function open(page: Page, path: string[], speed = 'normal') {
   await page.goto('/settings');
