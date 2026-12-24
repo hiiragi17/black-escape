@@ -654,8 +654,17 @@ resignation_day:
 
     それだけ言って、部長は煙草休憩に出ていった。
 
-    後輩が、机の上の退職届を見ていた。来月から、部長の無茶を一人で受けるのだ。
+    後輩が、机の上の退職届を見ていた。来月から、俺の分の束も、あの机に載る。
   arrival:
+    - if_passed: leave_half_day
+      text: 「また午後だけ、とか言うなよ。受け取らないからな」
+    - if_passed: boss_finds_out
+      text: 「どこも取らないって言ったよな。……どこだよ、取ったの」
+    # 束を半分戻した人には、「全部こいつがやる」と言わせない
+    - if_passed: interview_late
+      text: 「受け取らないからな。みんなに迷惑がかかるだろ」
+    - if_passed: leave_full_day
+      text: 「お前の分は、全部こいつがやるんだぞ。有休のときみたいにな」
     - if_passed: talk_to_boss_comment_break
       text: 「受け取らないからな。あと、夏の忘年会の準備、終わってないぞ」
     - text: 「受け取らないからな。みんなに迷惑がかかるだろ」
