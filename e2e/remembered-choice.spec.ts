@@ -90,3 +90,17 @@ test('来た道に合わせた文は、途中の場面にも出る', async ({ pa
   await expect(page.locator('main p').first()).toContainText('昨日の朝から眠っていない。', { timeout: 15000 });
   await expect(choice(page, storyData['first_interview'].choices[0].text)).toBeVisible({ timeout: 15000 });
 });
+
+for (const [label, after, count] of [
+  ['待った会社の面接に行ったとき', [], 1],
+  ['待ちきれず、別の会社へ行ったとき', ['quick_offer', 'quick_offer_window', 'offer_withdrawn'], 0],
+] as const) {
+  test(`待った会社の文は、その会社に入った結末にだけ出る（${label}）`, async ({ page }) => {
+    const id = 'parting_and_cry_then_jobhunt';
+    const { text } = storyData[id].traces!.lines.find((line) => line.ifPassed === 'agent_waiting')!;
+    await continueFrom(page, ['start', 'job_hunt_together', 'agent_waiting', ...after, 'interview_honest', id]);
+    const body = page.locator('main p').first();
+    await expect(body).toContainText('新しい人生の始まりだ', { timeout: 15000 });
+    expect((await body.innerText()).split(text).length - 1).toBe(count);
+  });
+}

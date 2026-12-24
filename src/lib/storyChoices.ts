@@ -3,20 +3,20 @@ import { MAX_TRACES } from '@/lib/maxTraces';
 
 type Path = readonly string[];
 
+const matches = (path: Path) => ({ ifPassed, unlessPassed }: { ifPassed?: string; unlessPassed?: string }) =>
+  (!ifPassed || path.includes(ifPassed)) && (!unlessPassed || !path.includes(unlessPassed));
+
 /** その場面で出す選択肢。通ってきた場面によって出るもの・出ないものがある */
 export function choicesFor(scene: string, path: Path): Choice[] {
-  return storyData[scene].choices.filter(
-    ({ ifPassed, unlessPassed }) =>
-      (!ifPassed || path.includes(ifPassed)) && (!unlessPassed || !path.includes(unlessPassed))
-  );
+  return storyData[scene].choices.filter(matches(path));
 }
 
 /** その場面の本文。場面によっては、来た道や通ってきた場面に合わせた文が加わる */
 export function textFor(scene: string, path: Path): string {
   const { text, arrival, traces } = storyData[scene];
   const inserts = [
-    { at: arrival?.at ?? 0, lines: arrival?.lines.filter((l) => !l.ifPassed || path.includes(l.ifPassed)).slice(0, 1) },
-    { at: traces?.at ?? 0, lines: traces?.lines.filter((l) => path.includes(l.ifPassed)).slice(0, MAX_TRACES) },
+    { at: arrival?.at ?? 0, lines: arrival?.lines.filter(matches(path)).slice(0, 1) },
+    { at: traces?.at ?? 0, lines: traces?.lines.filter(matches(path)).slice(0, MAX_TRACES) },
   ];
   // 位置は差し込む前の本文で数えているので、後ろから入れる
   return inserts

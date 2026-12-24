@@ -31,7 +31,7 @@ interface Ending {
 /** エンディングに足す、通ってきた場面の文。at は本文に差し込む位置（文字数） */
 interface Traces {
   at: number;
-  lines: Array<{ ifPassed: string; text: string }>;
+  lines: Array<{ ifPassed: string; unlessPassed?: string; text: string }>;
 }
 
 /** 来た道ごとに変わる文。上から見て、最初に当てはまる1つだけを出す。ifPassed がなければ、いつでも当てはまる */
@@ -190,8 +190,12 @@ function loadTraces(where: string, value: unknown, text: string): Traces | undef
       errors.push(`${where}: ${i + 1}番目の traces に if_passed と text が必要です`);
       continue;
     }
-    checkKeys(`${where}: ${i + 1}番目の traces`, line, ['if_passed', 'text']);
-    lines.push({ ifPassed: line.if_passed, text: line.text.trimEnd() });
+    checkKeys(`${where}: ${i + 1}番目の traces`, line, ['if_passed', 'unless_passed', 'text']);
+    const { unless_passed: unlessPassed } = line;
+    if (unlessPassed !== undefined && !isText(unlessPassed)) {
+      errors.push(`${where}: ${i + 1}番目の traces の unless_passed には、シーン ID を1つ書いてください`);
+    }
+    lines.push({ ifPassed: line.if_passed, ...(isText(unlessPassed) && { unlessPassed }), text: line.text.trimEnd() });
   }
   return { at, lines };
 }
@@ -224,7 +228,7 @@ function checkPaths(scenes: Map<string, Scene>, places: Map<string, string>) {
   const watched = new Set(
     [...scenes.values()].flatMap((s) => [
       ...s.choices.flatMap((c) => [c.ifPassed, c.unlessPassed]),
-      ...(s.traces?.lines.map((line) => line.ifPassed) ?? []),
+      ...(s.traces?.lines.flatMap((line) => [line.ifPassed, line.unlessPassed]) ?? []),
       ...(s.arrival?.lines.map((line) => line.ifPassed) ?? []),
     ])
   );
@@ -252,7 +256,9 @@ function checkPaths(scenes: Map<string, Scene>, places: Map<string, string>) {
   for (const state of states.values()) {
     const scene = scenes.get(state.id)!;
     if (scene.traces) {
-      const lines = scene.traces.lines.filter((line) => state.passed.includes(line.ifPassed)).slice(0, MAX_TRACES);
+      const lines = scene.traces.lines
+        .filter((l) => state.passed.includes(l.ifPassed) && (!l.unlessPassed || !state.passed.includes(l.unlessPassed)))
+        .slice(0, MAX_TRACES);
       if (lines.length === 0) report(state, 'traces が1つも出ません');
       lines.forEach((line) => shownTraces.add(line.text));
     }
@@ -397,8 +403,12 @@ function loadScenes(): Map<string, Scene> {
         }
       }
     }
-    for (const { ifPassed } of scene.traces?.lines ?? []) {
-      if (!scenes.has(ifPassed)) errors.push(`${places.get(id)}: traces の条件のシーン「${ifPassed}」がありません`);
+    for (const { ifPassed, unlessPassed } of scene.traces?.lines ?? []) {
+      for (const passed of [ifPassed, unlessPassed]) {
+        if (passed && !scenes.has(passed)) {
+          errors.push(`${places.get(id)}: traces の条件のシーン「${passed}」がありません`);
+        }
+      }
     }
     for (const { ifPassed } of scene.arrival?.lines ?? []) {
       if (ifPassed && !scenes.has(ifPassed)) {
@@ -458,7 +468,7 @@ interface StoryNode {
   /** 来た道ごとに変わる文。最初に当てはまる1つだけを出す。at は本文に差し込む位置（文字数） */
   arrival?: { at: number; lines: Array<{ ifPassed?: string; text: string }> };
   /** エンディングに足す、通ってきた場面の文。at は本文に差し込む位置（文字数） */
-  traces?: { at: number; lines: Array<{ ifPassed: string; text: string }> };
+  traces?: { at: number; lines: Array<{ ifPassed: string; unlessPassed?: string; text: string }> };
 }
 
 interface StoryDataType {

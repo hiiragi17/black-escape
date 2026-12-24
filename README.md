@@ -166,6 +166,7 @@ ending_id:
     続きのテキスト。
   traces:
     - if_passed: earlier_scene # この場面を通ってきたときだけ出る
+      unless_passed: another_scene # 省ける。この場面も通ってきたときは出ない
       text: 通ってきた人にだけ見せる文。
 ```
 

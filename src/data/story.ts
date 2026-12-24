@@ -17,7 +17,7 @@ interface StoryNode {
   /** 来た道ごとに変わる文。最初に当てはまる1つだけを出す。at は本文に差し込む位置（文字数） */
   arrival?: { at: number; lines: Array<{ ifPassed?: string; text: string }> };
   /** エンディングに足す、通ってきた場面の文。at は本文に差し込む位置（文字数） */
-  traces?: { at: number; lines: Array<{ ifPassed: string; text: string }> };
+  traces?: { at: number; lines: Array<{ ifPassed: string; unlessPassed?: string; text: string }> };
 }
 
 interface StoryDataType {
@@ -238,6 +238,7 @@ export const storyData: StoryDataType = {
         },
         {
           "ifPassed": "agent_waiting",
+          "unlessPassed": "quick_offer",
           "text": "求人票の「残業あります」は、本当だった。ただ、20時には、もう誰もいない。"
         },
         {
