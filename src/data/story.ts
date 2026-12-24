@@ -17,7 +17,7 @@ interface StoryNode {
   /** 来た道ごとに変わる文。最初に当てはまる1つだけを出す。at は本文に差し込む位置（文字数） */
   arrival?: { at: number; lines: Array<{ ifPassed?: string; text: string }> };
   /** エンディングに足す、通ってきた場面の文。at は本文に差し込む位置（文字数） */
-  traces?: { at: number; lines: Array<{ ifPassed: string; text: string }> };
+  traces?: { at: number; lines: Array<{ ifPassed: string; unlessPassed?: string; text: string }> };
 }
 
 interface StoryDataType {
@@ -235,6 +235,11 @@ export const storyData: StoryDataType = {
         {
           "ifPassed": "resign_one_more_month",
           "text": "「教わったこと、次の会社でも使えそうです」とも書いてあった。"
+        },
+        {
+          "ifPassed": "agent_waiting",
+          "unlessPassed": "quick_offer",
+          "text": "求人票の「残業あります」は、本当だった。ただ、20時には、もう誰もいない。"
         },
         {
           "ifPassed": "colleague_recording",
@@ -483,14 +488,14 @@ export const storyData: StoryDataType = {
   },
 
   "paid_leave_request": {
-    "text": "「有休？ 理由は」\n\n「私用です」\n\n「私用ってなんだよ。デートか？w」\n\n部長は申請書を、煙草の箱の下に敷いた。\n\n「みんな休んでないんだぞ。新人だって一日も休んでない。お前が休んだ分は、誰がやるんだろうな」\n\n離れた席で、後輩の肩が小さく動いた。\n\nあんたの煙草休憩の分は、誰がやってるんだろうな。",
+    "text": "「有休？ 理由は」\n\n「私用です」\n\n「私用ってなんだよ。デートか？w」\n\n部長は申請書を、煙草の箱の下に敷いた。\n\n「別にいいけどさ。お前の分は、新人にやらせるから」\n\n離れた席で、後輩の肩が小さく動いた。\n\nあんたの煙草休憩の分は、誰がやってるんだろうな。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": [
-      { "text": "「それでも、休みます」", "next": "leave_full_day" },
+      { "text": "後輩に任せて、休みを取る", "next": "leave_full_day" },
       { "text": "「午後だけ、休ませてください」", "next": "leave_half_day" },
       { "text": "「面接に行くんです」と、正直に話す", "next": "boss_finds_out" },
-      { "text": "「……やっぱり、いいです」", "next": "job_hunt_in_secret" }
+      { "text": "「じゃあ、いいです。俺がやります」", "next": "job_hunt_in_secret" }
     ]
   },
 
@@ -556,12 +561,23 @@ export const storyData: StoryDataType = {
   },
 
   "agent_meeting": {
-    "text": "エージェントの担当者は、よく笑う人だった。\n\n「お客様なら、来週にも決まりますよ」\n\n画面に出た求人は、今より月給が6万円高い。小さな字で、固定残業代80時間分を含む、とある。\n\n「皆さん、ここは気にされないです」\n\n来週。その言葉が、頭の中で何度も鳴った。来週には、あの部屋に行かなくてよくなる。\n\n「早い者勝ちなので、今日お返事をいただけると」",
+    "text": "エージェントの担当者は、よく笑う人だった。\n\n「お客様なら、来週にも決まりますよ」\n\n画面に出た求人は、今より月給が6万円高い。小さな字で、固定残業代80時間分を含む、とある。\n\n「皆さん、ここは気にされないです」\n\n来週。その言葉が、頭の中で何度も鳴った。来週には、あの部屋に行かなくてよくなる。\n\n「早い者勝ちなので、今日お返事をいただけると」\n\n「もう一社、あるにはあります」\n\n担当者は、二枚目を後ろから出した。給料は、今と同じ。残業は「あります」とだけ書いてある。返事が来るのは、ひと月先だ。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "その会社に応募してもらう", "next": "quick_offer" },
-      { "text": "返事は待ってもらい、譲れない条件を紙に書く", "next": "job_own_terms" }
+      { "text": "来週決まるほうに、話を聞きに行く", "next": "quick_offer" },
+      { "text": "ひと月待つほうに、応募する", "next": "agent_waiting" },
+      { "text": "どちらにも返事をせず、譲れない条件を紙に書く", "next": "job_own_terms" }
+    ]
+  },
+
+  "agent_waiting": {
+    "text": "半月たっても、返事は来なかった。その間に、後輩は二回、会社に泊まった。俺は、二回とも先に帰った。",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/n43.mp3",
+    "choices": [
+      { "text": "もう半月、待つ", "next": "first_interview" },
+      { "text": "もう待てない。来週決まるほうに、電話する", "next": "quick_offer" }
     ]
   },
 
@@ -619,6 +635,10 @@ export const storyData: StoryDataType = {
           "text": "駅まで走ったので、まだ息が切れている。昼は、食べていない。"
         },
         {
+          "ifPassed": "agent_waiting",
+          "text": "案内は、ひと月待ってやっと届いた。求人票の角が、丸くなっていた。"
+        },
+        {
           "ifPassed": "job_own_terms",
           "text": "電車の中で、求人票の裏の三つを読み返してきた。"
         }
@@ -667,7 +687,7 @@ export const storyData: StoryDataType = {
   },
 
   "offer_withdrawn": {
-    "text": "「そこまで細かい方だと、うちには合わないかもしれませんね」\n\n内定は、その日のうちになくなった。\n\nまた最初からだ。あと何回、同じ書類を書けばいいのだろう。\n\n危ない会社に入らずに済んだのだ。そう思おうとした。\n\n受信箱には、もう一社、面接の案内が残っている。",
+    "text": "「そこまで細かい方だと、うちには合わないかもしれませんね」\n\n内定は、その日のうちになくなった。\n\nまた最初からだ。あと何回、同じ書類を書けばいいのだろう。\n\n危ない会社に入らずに済んだのだ。そう思おうとした。\n\n受信箱には、最初に登録したサイトから、別の会社の面接の案内が届いていた。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
@@ -693,7 +713,35 @@ export const storyData: StoryDataType = {
     "choices": [
       { "text": "受けると返事をして、退職届を書く", "next": "resignation_day" },
       { "text": "同期と後輩の顔が浮かび、返事を待ってもらう", "next": "offer_hesitation" }
-    ]
+    ],
+    "arrival": {
+      "at": 0,
+      "lines": [
+        {
+          "ifPassed": "interview_no_questions",
+          "text": "そう聞かれて、もう黙っていられなかった。"
+        },
+        {
+          "ifPassed": "offer_withdrawn",
+          "text": "別の会社の、面接の部屋だった。今度は、本当のことを話すと決めていた。"
+        },
+        {
+          "ifPassed": "interview_late",
+          "text": "10分の遅れを、責める人はいなかった。"
+        },
+        {
+          "ifPassed": "leave_full_day",
+          "text": "「今日のお仕事は、どなたが」\n\n「……後輩が」\n\n隠さずに、鞄を開けた。"
+        },
+        {
+          "ifPassed": "covered_for_junior",
+          "text": "「眠れていますか」と、先に聞かれた。"
+        },
+        {
+          "text": "もう、練習した答えは出てこなかった。"
+        }
+      ]
+    }
   },
 
   "offer_hesitation": {
@@ -1859,17 +1907,7 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n99.mp3",
     "choices": [
       { "text": "一人ずつ会って、話を聞く", "next": "union_expansion_planning" },
-      { "text": "熱が冷めないうちに、全社員へメールを書く", "next": "union_before_send" }
-    ]
-  },
-
-  "union_before_send": {
-    "text": "書き終えたころ、廊下で声をかけてきた人が、机の横に来た。\n\n「あの。俺が聞いたこと、誰にも言ってないですよね」\n\n声が、少し震えていた。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "「名前は出さないので、大丈夫です」と言って送る", "next": "premature_expansion" },
-      { "text": "送らずに、その人の話を聞く", "next": "union_expansion_planning" }
+      { "text": "熱が冷めないうちに、全社員へメールを書く", "next": "premature_expansion" }
     ]
   },
 
@@ -1918,30 +1956,9 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": [
-      { "text": "「抜けても大丈夫です」と伝える", "next": "union_empty_desks" },
-      { "text": "労働委員会に、組合への嫌がらせだと申し立てる", "next": "company_reform_negotiation" },
-      { "text": "「家族のためにも、残ったほうがいい」と説得する", "next": "union_right_argument" }
-    ]
-  },
-
-  "union_empty_desks": {
-    "text": "三人が抜けた。次の週、もう五人が抜けた。\n\n抜けた人にも、仕事は戻ってこなかった。何もない机の前に、朝から座っている。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/d6.mp3",
-    "choices": [
-      { "text": "これ以上は巻き込めない。三人の組合に戻る", "next": "small_union_success" },
-      { "text": "抜けた人のことも、労働委員会に話しに行く", "next": "company_reform_negotiation" },
-      { "text": "されたことを、日付と名前を付けて書いてもらう", "next": "union_blank_paper" }
-    ]
-  },
-
-  "union_blank_paper": {
-    "text": "抜けた人に、紙を渡した。されたことを、日付と名前を付けて書いてほしい、と頼んだ。\n\n夕方、紙は白いまま戻ってきた。\n\n「名前を書いたら、今度こそ席がなくなります」\n\n俺たちには、記録が味方だった。この人には、書き残すことが怖いのだ。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/d6.mp3",
-    "choices": [
-      { "text": "「みんなのためなんです」と、もう一度頼む", "next": "union_internal_conflict" },
-      { "text": "「俺が見たことを、俺の名前で書きます」", "next": "company_reform_negotiation" }
+      { "text": "「抜けても大丈夫です」と伝え、俺の名前だけで労働委員会に申し立てる", "next": "company_reform_negotiation" },
+      { "text": "「家族のためにも、残ったほうがいい」と説得する", "next": "union_right_argument" },
+      { "text": "これ以上は巻き込めない。三人の組合に戻る", "next": "small_union_success" }
     ]
   },
 
@@ -1960,18 +1977,8 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n99.mp3",
     "choices": [
-      { "text": "「全部です。来月までに」", "next": "union_notice_paper" },
+      { "text": "「全部です。来月までに」", "next": "union_poster_reform" },
       { "text": "残業、土曜出勤、飲み会。一つずつ、期限を決める", "next": "company_wide_union" }
-    ]
-  },
-
-  "union_notice_paper": {
-    "text": "翌月、廊下に貼り紙が出た。「残業禁止。土曜出勤禁止。飲み会禁止」\n\n17時に全員が打刻をして、席に戻った。仕事の量は、何も変わっていない。\n\n「全部、変えました」と専務が言った。本気で、そう思っている顔だった。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "「一つずつ、やり直しましょう」", "next": "company_wide_union" },
-      { "text": "「約束と違います。もう話すことはありません」", "next": "union_poster_reform" }
     ]
   },
 
@@ -1994,14 +2001,6 @@ export const storyData: StoryDataType = {
         {
           "ifPassed": "union_same_numbers",
           "text": "月の終わりに、勤怠表が全員に配られるようになった。もう、夜に書き写さなくていい。"
-        },
-        {
-          "ifPassed": "union_blank_paper",
-          "text": "白い紙を返した人が、組合の名簿に、自分の字で名前を書いた。"
-        },
-        {
-          "ifPassed": "union_empty_desks",
-          "text": "抜けた八人のうち、五人が戻ってきた。戻らなかった三人とも、廊下で会えば「お疲れさまです」と言い合う。"
         },
         {
           "ifPassed": "union_step_in",
@@ -2052,7 +2051,7 @@ export const storyData: StoryDataType = {
   },
 
   "informal_group_failure": {
-    "text": "人事部長は、手帳を開いた。\n\n「みんな、とは。どなたですか」\n\n後ろにいる二人の名前を、言えなかった。まだ規約も名簿もない。ここで名前を出せば、二人だけが目を付けられる。\n\n「……俺が、そう思っているだけです」\n\n「そうですか。では、個人のご相談として承ります」\n\n手帳が閉じられた。\n\n次の月、俺の評価だけが下がった。二人は何も言わなかった。俺も、何も言えなかった。日曜のファミレスには、もう誰も行っていない。\n\n【バッドエンド：名前を言えなかった組合】",
+    "text": "人事部長は、手帳を開いた。\n\n「みんな、とは。どなたですか」\n\n後ろの二人を、組合員だとは言えなかった。まだ規約も名簿もない。言えば、二人だけが目を付けられる。\n\n「……俺が、そう思っているだけです」\n\n「そうですか。では、個人のご相談として承ります」\n\n手帳が閉じられた。\n\n次の月、俺の評価だけが下がった。二人は何も言わなかった。俺も、何も言えなかった。日曜のファミレスには、もう誰も行っていない。\n\n【バッドエンド：名前を言えなかった組合】",
     "background": "/images/bg/bad_end_office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": []
@@ -2150,7 +2149,7 @@ export const storyData: StoryDataType = {
   },
 
   "union_poster_reform": {
-    "text": "専務は、うなずいて帰っていった。次の週も、その次の週も、来なかった。\n\n話し合いを申し込むと、人事部長が出てきた。\n\n「残業も、土曜出勤も、飲み会も、もう禁止しました。ほかに、何か」\n\n17時に打刻をして、席に戻る。明細から、残業代の行が消えた。\n\n「前は、110円ついてたよな」と、同期が言った。\n\n後輩が、貼り紙の前で足を止めた。\n\n「これ、俺たちが頼んだんすよね」\n\n【バッドエンド：貼り紙だけの改革】",
+    "text": "専務は、うなずいて帰っていった。\n\n翌月、廊下に貼り紙が出た。「残業禁止。土曜出勤禁止。飲み会禁止」\n\n17時に全員が打刻をして、席に戻った。仕事の量は、何も変わっていない。\n\n「全部、変えました」と専務が言った。本気で、そう思っている顔だった。\n\nもう一度話し合いを申し込むと、人事部長が出てきた。\n\n「残業も、土曜出勤も、飲み会も、もう禁止しました。ほかに、何か」\n\n明細から、残業代の行が消えた。\n\n「前は、110円ついてたよな」と、同期が言った。\n\n後輩が、貼り紙の前で足を止めた。\n\n「これ、俺たちが頼んだんすよね」\n\n【バッドエンド：貼り紙だけの改革】",
     "background": "/images/bg/bad_end_office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": []

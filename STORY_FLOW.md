@@ -5,8 +5,8 @@
 
 ## ストーリー統計
 
-- **総シーン数**: 200
-- **到達可能シーン数**: 200
+- **総シーン数**: 197
+- **到達可能シーン数**: 197
 - **到達不可能シーン数**: 0
 - **総エンディング数**: 45
   - グッドエンド: 3 (到達可能: 3)
@@ -120,6 +120,7 @@ graph TD
   junior_left_on_platform{"扉が閉まった。窓の外で、後輩はまだ座って"}
   job_hunt_sleepless{"4時に送って、6時半に起きる。一週間で、"}
   agent_meeting{"エージェントの担当者は、よく笑う人だった"}
+  agent_waiting{"半月たっても、返事は来なかった。その間に"}
   job_own_terms{"もらった求人票の裏に、書いてみた。  休"}
   first_interview{"平日の昼間に、会社の外にいる。それだけで"}
   interview_rehearsed{"「……新しいことに、挑戦したいと思いまし"}
@@ -245,17 +246,13 @@ graph TD
   union_safe_answer{"「全額です。受けたほうが、安全です」  "}
   union_way_home{"「俺たち、よくやったよな」と同期が言った"}
   win_overtime_pay{"条件は受けられない、と伝えた。  長い沈"}
-  union_before_send{"書き終えたころ、廊下で声をかけてきた人が"}
   union_expansion_planning{"昼休みに一人ずつ会った。話を聞くだけの日"}
   union_six_hands{"「やりましょう」と手を挙げたのは、六人だ"}
   union_hallway_voice{"廊下で、部長の声がした。違う部署の部長を"}
   union_step_in{"廊下が、静かになった。  「……お前には"}
   management_resistance{"次の週から、違う部署の組合員も、仕事を外"}
-  union_empty_desks{"三人が抜けた。次の週、もう五人が抜けた。"}
-  union_blank_paper{"抜けた人に、紙を渡した。されたことを、日"}
   union_right_argument{"残業代のこと。法律のこと。会社は辞めさせ"}
   company_reform_negotiation{"労働委員会に申し立てた。組合への嫌がらせ"}
-  union_notice_paper{"翌月、廊下に貼り紙が出た。「残業禁止。土"}
   company_wide_union["労働組合で会社改革成功"]
   union_solo_failure["一人で抱え込み組合が成立せず空回り"]
   union_info_leak["情報漏洩で組合が潰される"]
@@ -360,10 +357,10 @@ graph TD
   job_hunt_start -->|"有給休暇を申請する"| paid_leave_request
   job_hunt_start -->|"誰にも言わず、深夜に書類を書く"| job_hunt_in_secret
   job_hunt_start -->|"転職エージェントに頼る"| agent_meeting
-  paid_leave_request -->|"「それでも、休みます」"| leave_full_day
+  paid_leave_request -->|"後輩に任せて、休みを取る"| leave_full_day
   paid_leave_request -->|"「午後だけ、休ませてください」"| leave_half_day
   paid_leave_request -->|"「面接に行くんです」と、正直に..."| boss_finds_out
-  paid_leave_request -->|"「……やっぱり、いいです」"| job_hunt_in_secret
+  paid_leave_request -->|"「じゃあ、いいです。俺がやりま..."| job_hunt_in_secret
   leave_full_day -->|"「悪い。頼む」と言って、休みを..."| first_interview
   leave_full_day -->|"「半分は、今夜やっておく」と、..."| interview_late
   leave_half_day -->|"「頼む」と言って、駅まで走る"| first_interview
@@ -377,8 +374,11 @@ graph TD
   junior_left_on_platform -->|"黙って、自分の画面に目を戻す"| first_interview
   job_hunt_sleepless -->|"今夜は寝て、この一社だけ、明日..."| first_interview
   job_hunt_sleepless -->|"悪いのは宛名だけだ。今夜のうち..."| job_search_burnout
-  agent_meeting -->|"その会社に応募してもらう"| quick_offer
-  agent_meeting -->|"返事は待ってもらい、譲れない条..."| job_own_terms
+  agent_meeting -->|"来週決まるほうに、話を聞きに行..."| quick_offer
+  agent_meeting -->|"ひと月待つほうに、応募する"| agent_waiting
+  agent_meeting -->|"どちらにも返事をせず、譲れない..."| job_own_terms
+  agent_waiting -->|"もう半月、待つ"| first_interview
+  agent_waiting -->|"もう待てない。来週決まるほうに..."| quick_offer
   job_own_terms -->|"この三つを持って、別の会社の面..."| first_interview
   job_own_terms -->|"高望みかもしれない。来週決まる..."| quick_offer
   first_interview -->|"練習したとおりに答える"| interview_rehearsed
@@ -630,9 +630,7 @@ graph TD
   union_way_home -->|"「三人で始めたことだ。三人で終..."| small_union_success
   union_way_home -->|"「俺たちも、少し前までは何も言..."| win_overtime_pay
   win_overtime_pay -->|"一人ずつ会って、話を聞く"| union_expansion_planning
-  win_overtime_pay -->|"熱が冷めないうちに、全社員へメ..."| union_before_send
-  union_before_send -->|"「名前は出さないので、大丈夫で..."| premature_expansion
-  union_before_send -->|"送らずに、その人の話を聞く"| union_expansion_planning
+  win_overtime_pay -->|"熱が冷めないうちに、全社員へメ..."| premature_expansion
   union_expansion_planning -->|"20人いれば、会社も無視できな..."| union_six_hands
   union_expansion_planning -->|"まだ待つ。このまま一人ずつ増や..."| union_hallway_voice
   union_six_hands -->|"全員が残れるほうを選び、今回は..."| union_hallway_voice
@@ -641,20 +639,13 @@ graph TD
   union_hallway_voice -->|"「組合のことなら、委員長の俺に..."| union_step_in
   union_step_in -->|"労働委員会に、組合への嫌がらせ..."| company_reform_negotiation
   union_step_in -->|"俺だけで済むなら、黙って座って..."| management_resistance
-  management_resistance -->|"「抜けても大丈夫です」と伝える"| union_empty_desks
-  management_resistance -->|"労働委員会に、組合への嫌がらせ..."| company_reform_negotiation
+  management_resistance -->|"「抜けても大丈夫です」と伝え、..."| company_reform_negotiation
   management_resistance -->|"「家族のためにも、残ったほうが..."| union_right_argument
-  union_empty_desks -->|"これ以上は巻き込めない。三人の..."| small_union_success
-  union_empty_desks -->|"抜けた人のことも、労働委員会に..."| company_reform_negotiation
-  union_empty_desks -->|"されたことを、日付と名前を付け..."| union_blank_paper
-  union_blank_paper -->|"「みんなのためなんです」と、も..."| union_internal_conflict
-  union_blank_paper -->|"「俺が見たことを、俺の名前で書..."| company_reform_negotiation
+  management_resistance -->|"これ以上は巻き込めない。三人の..."| small_union_success
   union_right_argument -->|"「分かっているなら、どうして抜..."| union_internal_conflict
   union_right_argument -->|"「すみません。先に、困っている..."| company_reform_negotiation
-  company_reform_negotiation -->|"「全部です。来月までに」"| union_notice_paper
+  company_reform_negotiation -->|"「全部です。来月までに」"| union_poster_reform
   company_reform_negotiation -->|"残業、土曜出勤、飲み会。一つず..."| company_wide_union
-  union_notice_paper -->|"「一つずつ、やり直しましょう」"| company_wide_union
-  union_notice_paper -->|"「約束と違います。もう話すこと..."| union_poster_reform
 
   %% スタイルクラスの適用
   class start start

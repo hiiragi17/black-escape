@@ -33,19 +33,19 @@ paid_leave_request:
 
     部長は申請書を、煙草の箱の下に敷いた。
 
-    「みんな休んでないんだぞ。新人だって一日も休んでない。お前が休んだ分は、誰がやるんだろうな」
+    「別にいいけどさ。お前の分は、新人にやらせるから」
 
     離れた席で、後輩の肩が小さく動いた。
 
     あんたの煙草休憩の分は、誰がやってるんだろうな。
   choices:
-    - text: 「それでも、休みます」
+    - text: 後輩に任せて、休みを取る
       next: leave_full_day
     - text: 「午後だけ、休ませてください」
       next: leave_half_day
     - text: 「面接に行くんです」と、正直に話す
       next: boss_finds_out
-    - text: 「……やっぱり、いいです」
+    - text: 「じゃあ、いいです。俺がやります」
       next: job_hunt_in_secret
 
 leave_full_day:
@@ -177,11 +177,28 @@ agent_meeting:
     来週。その言葉が、頭の中で何度も鳴った。来週には、あの部屋に行かなくてよくなる。
 
     「早い者勝ちなので、今日お返事をいただけると」
+
+    「もう一社、あるにはあります」
+
+    担当者は、二枚目を後ろから出した。給料は、今と同じ。残業は「あります」とだけ書いてある。返事が来るのは、ひと月先だ。
   choices:
-    - text: その会社に応募してもらう
+    - text: 来週決まるほうに、話を聞きに行く
       next: quick_offer
-    - text: 返事は待ってもらい、譲れない条件を紙に書く
+    - text: ひと月待つほうに、応募する
+      next: agent_waiting
+    - text: どちらにも返事をせず、譲れない条件を紙に書く
       next: job_own_terms
+
+agent_waiting:
+  title: 返事を待つひと月
+  scene: office
+  text: |
+    半月たっても、返事は来なかった。その間に、後輩は二回、会社に泊まった。俺は、二回とも先に帰った。
+  choices:
+    - text: もう半月、待つ
+      next: first_interview
+    - text: もう待てない。来週決まるほうに、電話する
+      next: quick_offer
 
 job_own_terms:
   title: 譲れないもの
@@ -234,6 +251,8 @@ first_interview:
       text: 後輩の「勿論っすよ」が、駅に着くまで離れなかった。
     - if_passed: leave_half_day
       text: 駅まで走ったので、まだ息が切れている。昼は、食べていない。
+    - if_passed: agent_waiting
+      text: 案内は、ひと月待ってやっと届いた。求人票の角が、丸くなっていた。
     - if_passed: job_own_terms
       text: 電車の中で、求人票の裏の三つを読み返してきた。
   choices:
@@ -332,7 +351,7 @@ offer_withdrawn:
 
     危ない会社に入らずに済んだのだ。そう思おうとした。
 
-    受信箱には、もう一社、面接の案内が残っている。
+    受信箱には、最初に登録したサイトから、別の会社の面接の案内が届いていた。
   choices:
     - text: 次の面接では、本当のことを話す
       next: interview_honest
@@ -362,6 +381,8 @@ interview_honest:
   title: 110円の明細を見せる
   scene: office
   text: |
+    {来た道}
+
     「これが、今の会社の残業代です」
 
     明細を机に置いた。声が震えて、最後のほうは言葉にならなかった。
@@ -373,6 +394,23 @@ interview_honest:
     見せてくれたのは、去年の残業時間の一覧だった。いい数字ばかりではなかった。隠していないことだけが分かった。
 
     3日後、内定の通知と、働く条件の書かれた書面が届いた。給料は、今とほとんど変わらない。
+  arrival:
+    - if_passed: interview_no_questions
+      text: そう聞かれて、もう黙っていられなかった。
+    - if_passed: offer_withdrawn
+      text: 別の会社の、面接の部屋だった。今度は、本当のことを話すと決めていた。
+    - if_passed: interview_late
+      text: 10分の遅れを、責める人はいなかった。
+    - if_passed: leave_full_day
+      text: |
+        「今日のお仕事は、どなたが」
+
+        「……後輩が」
+
+        隠さずに、鞄を開けた。
+    - if_passed: covered_for_junior
+      text: 「眠れていますか」と、先に聞かれた。
+    - text: もう、練習した答えは出てこなかった。
   choices:
     - text: 受けると返事をして、退職届を書く
       next: resignation_day
