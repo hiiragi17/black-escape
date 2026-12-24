@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import { storyData } from '@/data/story';
+import { shown } from './utils/shown';
 import { getShortestRoute } from './utils/story-validator';
 
 /**
@@ -96,7 +97,7 @@ test('本文の改行が画面でも改行として表示される', async ({ pa
   await page.goto('/novel');
   await expect(page.getByText('選択してください')).toBeVisible({ timeout: 15000 });
   const text = await page.locator('main p').first().innerText();
-  expect(text.trim()).toBe(storyData['start'].text);
+  expect(text.trim()).toBe(shown(storyData['start'].text));
 });
 
 test('文字送り中もカードの幅が変わらない', async ({ page }) => {
@@ -115,5 +116,5 @@ test('選択肢を続けて2回押しても次のシーンは飛ばされない'
   await page.getByRole('button', { name: storyData['start'].choices[0].text }).dblclick({ timeout: 15000 });
   const firstChoice = page.getByRole('button', { name: storyData[next].choices[0].text });
   await expect(firstChoice).toBeVisible({ timeout: 15000 });
-  expect((await page.locator('main p').first().innerText()).trim()).toBe(storyData[next].text);
+  expect((await page.locator('main p').first().innerText()).trim()).toBe(shown(storyData[next].text));
 });

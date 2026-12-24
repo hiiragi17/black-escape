@@ -47,7 +47,7 @@ function update(next: Path) {
 
 export const goToScene = (id: string) => update([...read(), id]);
 /** 通ってきた順で index 番目（最初は 0）の場面に戻る */
-export const goBackTo = (index: number) => update(index > 0 ? read().slice(0, index + 1) : NEW_GAME);
+const goBackTo = (index: number) => update(index > 0 ? read().slice(0, index + 1) : NEW_GAME);
 export const goBack = () => goBackTo(read().length - 2);
 export const resetProgress = () => update(NEW_GAME);
 

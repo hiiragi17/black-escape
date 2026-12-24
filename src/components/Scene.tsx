@@ -344,7 +344,7 @@ export default function Scene({ scene, text: fullText, choices, setScene, onRest
                               ))}
                             </div>
                           ) : (
-                            <EndingResult endingId={scene} onRestart={onRestart} onBack={onBack} />
+                            <EndingResult endingId={scene} onRestart={onRestart} />
                           )}
                         </>
                       )}

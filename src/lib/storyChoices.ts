@@ -20,9 +20,11 @@ export function textFor(scene: string, path: Path): string {
     { at: traces?.at ?? 0, lines: traces?.lines.filter(matches(path)).slice(0, MAX_TRACES) },
     { at: arrival?.at ?? 0, lines: arrival?.lines.filter(matches(path)).slice(0, 1) },
   ];
-  return inserts
+  const full = inserts
     .sort((a, b) => b.at - a.at)
     .reduce((t, { at, lines = [] }) => t.slice(0, at) + lines.map((l) => `${l.text}\n\n`).join('') + t.slice(at), text);
+  // 段落の間の空き行は画面に出さず、改行だけにする
+  return full.replace(/\n{2,}/g, '\n');
 }
 
 /** 通ったかどうかで、後の選択肢が変わる場面 */
