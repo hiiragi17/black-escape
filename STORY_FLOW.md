@@ -120,7 +120,7 @@ graph TD
   junior_left_on_platform{"扉が閉まった。窓の外で、後輩はまだ座って"}
   job_hunt_sleepless{"4時に送って、6時半に起きる。一週間で、"}
   agent_meeting{"エージェントの担当者は、よく笑う人だった"}
-  agent_waiting{"返事を待つひと月の間に、後輩は二回、会社"}
+  agent_waiting{"半月たっても、返事は来なかった。その間に"}
   job_own_terms{"もらった求人票の裏に、書いてみた。  休"}
   first_interview{"平日の昼間に、会社の外にいる。それだけで"}
   interview_rehearsed{"「……新しいことに、挑戦したいと思いまし"}
@@ -361,10 +361,10 @@ graph TD
   job_hunt_start -->|"有給休暇を申請する"| paid_leave_request
   job_hunt_start -->|"誰にも言わず、深夜に書類を書く"| job_hunt_in_secret
   job_hunt_start -->|"転職エージェントに頼る"| agent_meeting
-  paid_leave_request -->|"「それでも、休みます」"| leave_full_day
+  paid_leave_request -->|"後輩に任せて、休みを取る"| leave_full_day
   paid_leave_request -->|"「午後だけ、休ませてください」"| leave_half_day
   paid_leave_request -->|"「面接に行くんです」と、正直に..."| boss_finds_out
-  paid_leave_request -->|"「……やっぱり、いいです」"| job_hunt_in_secret
+  paid_leave_request -->|"「じゃあ、いいです。俺がやりま..."| job_hunt_in_secret
   leave_full_day -->|"「悪い。頼む」と言って、休みを..."| first_interview
   leave_full_day -->|"「半分は、今夜やっておく」と、..."| interview_late
   leave_half_day -->|"「頼む」と言って、駅まで走る"| first_interview
@@ -381,7 +381,7 @@ graph TD
   agent_meeting -->|"来週決まるほうに、話を聞きに行..."| quick_offer
   agent_meeting -->|"ひと月待つほうに、応募する"| agent_waiting
   agent_meeting -->|"どちらにも返事をせず、譲れない..."| job_own_terms
-  agent_waiting -->|"案内をくれた会社の、面接に行く"| first_interview
+  agent_waiting -->|"もう半月、待つ"| first_interview
   agent_waiting -->|"もう待てない。来週決まるほうに..."| quick_offer
   job_own_terms -->|"この三つを持って、別の会社の面..."| first_interview
   job_own_terms -->|"高望みかもしれない。来週決まる..."| quick_offer

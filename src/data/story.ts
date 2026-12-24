@@ -488,14 +488,14 @@ export const storyData: StoryDataType = {
   },
 
   "paid_leave_request": {
-    "text": "「有休？ 理由は」\n\n「私用です」\n\n「私用ってなんだよ。デートか？w」\n\n部長は申請書を、煙草の箱の下に敷いた。\n\n「みんな休んでないんだぞ。新人だって一日も休んでない。お前が休んだ分は、誰がやるんだろうな」\n\n離れた席で、後輩の肩が小さく動いた。\n\nあんたの煙草休憩の分は、誰がやってるんだろうな。",
+    "text": "「有休？ 理由は」\n\n「私用です」\n\n「私用ってなんだよ。デートか？w」\n\n部長は申請書を、煙草の箱の下に敷いた。\n\n「別にいいけどさ。お前の分は、新人にやらせるから」\n\n離れた席で、後輩の肩が小さく動いた。\n\nあんたの煙草休憩の分は、誰がやってるんだろうな。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": [
-      { "text": "「それでも、休みます」", "next": "leave_full_day" },
+      { "text": "後輩に任せて、休みを取る", "next": "leave_full_day" },
       { "text": "「午後だけ、休ませてください」", "next": "leave_half_day" },
       { "text": "「面接に行くんです」と、正直に話す", "next": "boss_finds_out" },
-      { "text": "「……やっぱり、いいです」", "next": "job_hunt_in_secret" }
+      { "text": "「じゃあ、いいです。俺がやります」", "next": "job_hunt_in_secret" }
     ]
   },
 
@@ -572,11 +572,11 @@ export const storyData: StoryDataType = {
   },
 
   "agent_waiting": {
-    "text": "返事を待つひと月の間に、後輩は二回、会社に泊まった。俺は、二回とも先に帰った。\n\n面接の案内が、やっと届いた。",
+    "text": "半月たっても、返事は来なかった。その間に、後輩は二回、会社に泊まった。俺は、二回とも先に帰った。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "案内をくれた会社の、面接に行く", "next": "first_interview" },
+      { "text": "もう半月、待つ", "next": "first_interview" },
       { "text": "もう待てない。来週決まるほうに、電話する", "next": "quick_offer" }
     ]
   },
@@ -636,7 +636,7 @@ export const storyData: StoryDataType = {
         },
         {
           "ifPassed": "agent_waiting",
-          "text": "返事を待ったひと月で、求人票の角が丸くなっていた。"
+          "text": "案内は、ひと月待ってやっと届いた。求人票の角が、丸くなっていた。"
         },
         {
           "ifPassed": "job_own_terms",
@@ -713,7 +713,35 @@ export const storyData: StoryDataType = {
     "choices": [
       { "text": "受けると返事をして、退職届を書く", "next": "resignation_day" },
       { "text": "同期と後輩の顔が浮かび、返事を待ってもらう", "next": "offer_hesitation" }
-    ]
+    ],
+    "arrival": {
+      "at": 0,
+      "lines": [
+        {
+          "ifPassed": "interview_no_questions",
+          "text": "もう、練習した答えは出てこなかった。"
+        },
+        {
+          "ifPassed": "offer_withdrawn",
+          "text": "別の会社の、面接の部屋だった。今度は、練習した答えを言わなかった。"
+        },
+        {
+          "ifPassed": "interview_late",
+          "text": "10分の遅れを、責める人はいなかった。"
+        },
+        {
+          "ifPassed": "leave_full_day",
+          "text": "「今日のお仕事は、どなたが」\n\n「……後輩が」\n\n隠さずに、鞄を開けた。"
+        },
+        {
+          "ifPassed": "covered_for_junior",
+          "text": "「眠れていますか」と、先に聞かれた。"
+        },
+        {
+          "text": "もう、練習した答えは出てこなかった。"
+        }
+      ]
+    }
   },
 
   "offer_hesitation": {
