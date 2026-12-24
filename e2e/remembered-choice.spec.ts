@@ -86,6 +86,28 @@ for (const [label, before, shown] of [
   });
 }
 
+for (const [label, before, shown] of [
+  ['内定が一度消えたとき', ['leave_half_day', 'offer_withdrawn'], 'offer_withdrawn'],
+  ['午後だけ休んだとき', ['leave_half_day'], 'leave_half_day'],
+  ['どれにも当てはまらないとき', [], undefined],
+] as const) {
+  test(`結末の締めが、来た道に合わせて1つだけ出る（${label}）`, async ({ page }) => {
+    const id = 'parting_and_cry_then_jobhunt';
+    const { lines } = storyData[id].closing!;
+    await continueFrom(page, ['start', ...before, 'interview_honest', 'boss_called_company', id]);
+    const body = page.locator('main p').first();
+    await expect(body).toContainText('新しい人生の始まりだ', { timeout: 15000 });
+    const text = await body.innerText();
+    for (const line of lines) expect(text.includes(line.text), line.text).toBe(line.ifPassed === shown);
+    // 締めは、通ってきた場面の文より後に出る
+    const trace = storyData[id].traces!.lines.find((line) => line.ifPassed === 'boss_called_company')!.text;
+    const closing = lines.find((line) => line.ifPassed === shown)!.text;
+    expect(text.indexOf(trace)).toBeGreaterThan(-1);
+    expect(text.indexOf(closing)).toBeGreaterThan(text.indexOf(trace));
+    expect(text).not.toContain('締め');
+  });
+}
+
 test('来た道に合わせた文は、途中の場面にも出る', async ({ page }) => {
   await continueFrom(page, ['start', 'job_hunt_together', 'covered_for_junior', 'first_interview']);
   await expect(page.locator('main p').first()).toContainText('昨日の朝から眠っていない。', { timeout: 15000 });

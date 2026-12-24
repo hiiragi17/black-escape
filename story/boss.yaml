@@ -354,7 +354,9 @@ parting_and_cry_then_jobhunt:
 
     {通ってきた道}
 
-    朝日が眩しい。深く息を吸った。新しい人生の始まりだ。
+    {締め}
+
+    新しい人生の始まりだ。
   arrival:
     - if_passed: junior_still_standing
       text: |
@@ -419,6 +421,16 @@ parting_and_cry_then_jobhunt:
       text: もう、朝まで付き合わされることもない。
     - if_passed: resignation_day
       text: 110円の明細は、捨てずに取ってある。もう、見ても怖くない。
+  closing:
+    - if_passed: offer_withdrawn
+      text: 席に着くと、壁に残業時間の一覧が貼ってあった。先月の数字も、隠していなかった。
+    - if_passed: leave_half_day
+      text: 12時になると、隣の人が立ち上がった。「お昼、行きましょう」。誰も、パソコンの前に残らなかった。
+    - if_passed: leave_full_day
+      text: 机の端に、ノートがあった。誰の仕事を、誰が代わったか。全部、名前で書いてあった。
+    - if_passed: job_own_terms
+      text: 自己紹介で、二回噛んだ。誰も、笑わなかった。
+    - text: 朝日が眩しい。深く息を吸った。
   ending:
     type: good
     name: 転職成功で新たな人生へ
