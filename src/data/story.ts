@@ -1256,8 +1256,19 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "今の自分に払える、いちばん安い事務所にする", "next": "incompetent_lawyer" },
-      { "text": "知り合いが薦めてくれた弁護士に、すぐ会う", "next": "lawyer_initial_consultation_bad" },
+      { "text": "知り合いが薦めてくれた弁護士に、すぐ会う", "next": "lawyer_friend_call" },
       { "text": "時間をかけて、労働問題に詳しい弁護士を探す", "next": "research_lawyers" }
+    ]
+  },
+
+  "lawyer_friend_call": {
+    "title": "電話一本",
+    "text": "「残業代ねえ。私は相続が専門なんですが、まあ、話せば分かりますよ」\n\n紹介された弁護士は、にこにこしていた。\n\n次の日の夕方、電話が来た。\n\n「会社に電話しておきました。部長さん、いい方じゃないですか。直すと言ってましたよ」\n\nその日、部長は束を持ってこなかった。何週間ぶりかで、20時に会社を出た。自分では、一言も言わずに済んだ。\n\n帰り際、煙草の箱を持った部長が、俺の背中を長いこと見ていた。",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/n43.mp3",
+    "choices": [
+      { "text": "このまま、この弁護士に任せる", "next": "lawyer_initial_consultation_bad" },
+      { "text": "断って、労働問題に詳しい弁護士を探し直す", "next": "research_lawyers" }
     ]
   },
 
@@ -1278,8 +1289,31 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "「大したことじゃないんですが」と前置きして話す", "next": "lawyer_refuses_case" },
+      { "text": "「大したことじゃないんですが」と前置きして話す", "next": "lawyer_downplay" },
       { "text": "時間がかかっても、最初から全部話す", "next": "evidence_collection_phase" }
+    ]
+  },
+
+  "lawyer_downplay": {
+    "title": "かばう言葉",
+    "text": "「残業は、まあ、みんなやってるので。部長も、機嫌が悪い日があるだけで」\n\n話しながら、自分でもおかしいと思った。どうして俺は、部長をかばっているのだろう。\n\n弁護士は、最後まで待ってくれた。\n\n「今日は、ここまでにしますか。それとも、数字のことだけ進めましょうか」",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/n43.mp3",
+    "choices": [
+      { "text": "「今日は、ここまでにします」", "next": "lawyer_refuses_case" },
+      { "text": "「やっぱり、もう30分いいですか」と、座り直して話す", "next": "evidence_collection_phase" },
+      { "text": "「請求の計算だけ、お願いします」", "next": "lawyer_numbers_only" }
+    ]
+  },
+
+  "lawyer_numbers_only": {
+    "title": "15分の相談",
+    "text": "部長の話は、一つもしないで済んだ。相談は15分で終わった。\n\n帰りの電車で、久しぶりに座って眠った。\n\n別れ際の言葉だけが、少し残っている。\n\n「会社は、なぜ残っていたのかを、必ず聞いてきます。話したくなったら、いつでも」",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/n43.mp3",
+    "choices": [
+      { "text": "今は考えないことにして、記録を集め始める", "next": "evidence_collection_phase" },
+      { "text": "数字だけなら、どこでも同じだ。安い事務所に変える", "next": "incompetent_lawyer" }
     ]
   },
 
@@ -1292,7 +1326,19 @@ export const storyData: StoryDataType = {
       { "text": "早く始めたい。今あるものだけ持っていく", "next": "lawyer_strategy_meeting_rushed" },
       { "text": "ひと月続けて、毎日書く", "next": "lawyer_strategy_meeting" },
       { "text": "念のため、会社の勤怠の記録も写しておく", "next": "evidence_discovered" }
-    ]
+    ],
+    "arrival": {
+      "at": 122,
+      "lines": [
+        {
+          "ifPassed": "lawyer_friend_call",
+          "text": "携帯のメールを遡った。あの電話の日から、部長は夜の指示をメールで送らなくなった。口で言って、帰っていく。"
+        },
+        {
+          "text": "携帯のメールを遡った。部長の指示が、夜の時刻で並んでいた。"
+        }
+      ]
+    }
   },
 
   "lawyer_strategy_meeting_rushed": {
@@ -1348,7 +1394,18 @@ export const storyData: StoryDataType = {
     "choices": [
       { "text": "話だけなら、と会議室へ行く", "next": "lawyer_listen_first" },
       { "text": "「弁護士を通してください」と答える", "next": "company_initial_response" },
-      { "text": "「ふざけるな」と、部長に言い返す", "next": "lawyer_negotiation_breakdown" }
+      { "text": "「ふざけるな」と、部長に言い返す", "next": "lawyer_talked_back" }
+    ]
+  },
+
+  "lawyer_talked_back": {
+    "title": "言い返した日",
+    "text": "「ふざけるな」\n\n声は、大きくなかった。それでも、部屋中に聞こえた。\n\n部長が、一歩下がった。\n\nその週は、机に束が来なかった。いつも定時で帰る人が、すれ違いざまに小さくうなずいた。胸が、少し軽い。\n\nただ、人事部長は、あの日から手帳を手放さない。",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/d6.mp3",
+    "choices": [
+      { "text": "弁護士に、言い返したことを自分から話す", "next": "company_initial_response" },
+      { "text": "謝るまで引かないと決めて、部長の席へ行く", "next": "lawyer_negotiation_breakdown" }
     ]
   },
 
@@ -1365,13 +1422,25 @@ export const storyData: StoryDataType = {
 
   "company_initial_response": {
     "title": "会社の言い分",
-    "text": "会社の弁護士から、書面が届いた。\n\n「残業は、本人が自分の判断で行ったものである。部長が残るよう命じた事実はない。ただし、早期の解決のため、30万円を支払う用意がある」\n\n読み終えて、笑いそうになった。命じた事実はない。\n\n「怒っていいところですよ」と弁護士が言った。\n\n机の上には、22時に届いた部長のメールがある。\n\n「今日中な。朝イチで見る」\n\n「話し合いで認めないなら、裁判所で話しましょう。労働審判という手続きがあります」",
+    "text": "会社の弁護士から、書面が届いた。\n\n「残業は、本人が自分の判断で行ったものである。部長が残るよう命じた事実はない。ただし、早期の解決のため、30万円を支払う用意がある」\n\n「怒っていいところですよ」と弁護士が言った。\n\n机の上には、22時に届いた部長のメールがある。\n\n「今日中な。朝イチで見る」\n\n「話し合いで認めないなら、裁判所で話しましょう。労働審判という手続きがあります」",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "労働審判を申し立てる", "next": "negotiation_pressure_tactics" },
       { "text": "裁判所は怖い。30万円で終わりにする", "next": "quick_low_settlement" }
-    ]
+    ],
+    "arrival": {
+      "at": 86,
+      "lines": [
+        {
+          "ifPassed": "lawyer_talked_back",
+          "text": "最後に、一行足されていた。「なお、請求者本人の言動にも、問題があった」\n\n言い返したのは、一言だけだ。それなのに。\n\n読み終えて、笑いそうになった。命じた事実はない。"
+        },
+        {
+          "text": "読み終えて、笑いそうになった。命じた事実はない。"
+        }
+      ]
+    }
   },
 
   "negotiation_pressure_tactics": {
@@ -1399,14 +1468,30 @@ export const storyData: StoryDataType = {
 
   "labor_tribunal": {
     "title": "労働審判の日",
-    "text": "裁判所の部屋は、思っていたより狭かった。\n\n審判官が一人、審判員が二人。向かいに、人事部長と部長が座っている。\n\n「残れなんて、一度も言ってませんよ」と部長は言った。「こいつが、好きで残ってたんです」\n\n手帳のページをめくる音がした。審判官が、俺を見た。\n\n「では、なぜ残っていたのですか」\n\n簡単な質問だった。なのに、すぐには声が出なかった。",
+    "text": "裁判所の部屋は、思っていたより狭かった。\n\n審判官が一人、審判員が二人。向かいに、人事部長と部長が座っている。\n\n「残れなんて、一度も言ってませんよ」と部長は言った。「こいつが、好きで残ってたんです」\n\n審判官が、俺を見た。\n\n「では、なぜ残っていたのですか」\n\n簡単な質問だった。なのに、すぐには声が出なかった。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": [
       { "text": "感情は出さず、時刻と金額だけを答える", "next": "lawyer_low_settlement" },
-      { "text": "「断れませんでした」と、覚えていることを話す", "next": "settlement_amount_negotiation" },
+      { "text": "「断れませんでした」と、覚えていることを話す", "next": "settlement_amount_negotiation", "unlessPassed": "lawyer_numbers_only" },
       { "text": "「嘘をつくな」と、部長に詰め寄る", "next": "lawyer_negotiation_breakdown" }
-    ]
+    ],
+    "arrival": {
+      "at": 102,
+      "lines": [
+        {
+          "ifPassed": "lawyer_numbers_only",
+          "text": "隣の弁護士が、こちらを見た。この人には、部長の話を一度もしていない。"
+        },
+        {
+          "ifPassed": "lawyer_talked_back",
+          "text": "会社側の机には、「本人の言動にも問題があった」と書かれた紙が置かれている。"
+        },
+        {
+          "text": "手帳のページをめくる音がした。"
+        }
+      ]
+    }
   },
 
   "lawyer_low_settlement": {
@@ -1491,14 +1576,14 @@ export const storyData: StoryDataType = {
   },
 
   "lawyer_initial_consultation_bad": {
-    "text": "「残業代ねえ。私は相続が専門なんですが、まあ、話せば分かりますよ」\n\n紹介された弁護士は、にこにこしていた。悪い人ではなさそうだった。\n\n次の日の夕方、電話が来た。\n\n「会社に電話しておきました。部長さん、いい方じゃないですか。誤解があるようだから、直接話してくださいって」\n\n血の気が引いた。まだ、何も集めていない。\n\n振り返ると、部長が煙草の箱を持って立っていた。\n\n「聞いたぞ。俺に、何か誤解があるんだって？」\n\n【バッドエンド：話せば分かる、と言われて】",
+    "text": "任せることにした。まだ、何も集めていなかった。\n\n3日後、部長が俺の机に来た。振り返ると、煙草の箱を持って立っていた。\n\n「聞いたぞ。俺に、何か誤解があるんだって？」\n\nいつもの倍の束が、机に置かれた。\n\n弁護士に電話すると、「直接話すのが一番ですよ」と言われた。\n\n【バッドエンド：話せば分かる、と言われて】",
     "background": "/images/bg/bad_end_office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": []
   },
 
   "lawyer_refuses_case": {
-    "text": "「残業は、まあ、みんなやってるので。部長も、機嫌が悪い日があるだけで」\n\n話しながら、自分でもおかしいと思った。どうして俺は、部長をかばっているのだろう。\n\n弁護士は、最後まで待ってくれた。\n\n「ほかに、話しておきたいことはありますか」\n\n「……いえ。すみません、お時間を取らせて」\n\n「今のお話だけでは、お手伝いできることが見つかりません。もし、話したくなったら、また来てください」\n\n帰り道、23時まで残った日のことを思い出した。部長の束が、机に積まれていく音も。\n\n全部、言えたはずだった。もう一度予約する勇気は、とうとう出なかった。\n\n【バッドエンド：大したことじゃないんですが】",
+    "text": "「分かりました。もし、話したくなったら、また来てください」\n\n帰り道、23時まで残った日のことを思い出した。部長の束が、机に積まれていく音も。\n\n全部、言えたはずだった。もう一度予約する勇気は、とうとう出なかった。\n\n【バッドエンド：大したことじゃないんですが】",
     "background": "/images/bg/bad_end_office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": []

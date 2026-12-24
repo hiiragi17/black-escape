@@ -17,8 +17,29 @@ consult_lawyer_first:
     - text: 今の自分に払える、いちばん安い事務所にする
       next: incompetent_lawyer
     - text: 知り合いが薦めてくれた弁護士に、すぐ会う
-      next: lawyer_initial_consultation_bad
+      next: lawyer_friend_call
     - text: 時間をかけて、労働問題に詳しい弁護士を探す
+      next: research_lawyers
+
+lawyer_friend_call:
+  title: 電話一本
+  scene: office
+  text: |
+    「残業代ねえ。私は相続が専門なんですが、まあ、話せば分かりますよ」
+
+    紹介された弁護士は、にこにこしていた。
+
+    次の日の夕方、電話が来た。
+
+    「会社に電話しておきました。部長さん、いい方じゃないですか。直すと言ってましたよ」
+
+    その日、部長は束を持ってこなかった。何週間ぶりかで、20時に会社を出た。自分では、一言も言わずに済んだ。
+
+    帰り際、煙草の箱を持った部長が、俺の背中を長いこと見ていた。
+  choices:
+    - text: このまま、この弁護士に任せる
+      next: lawyer_initial_consultation_bad
+    - text: 断って、労働問題に詳しい弁護士を探し直す
       next: research_lawyers
 
 research_lawyers:
@@ -67,9 +88,45 @@ lawyer_initial_consultation:
     「いちばんつらかったのは、どんなことでしたか」
   choices:
     - text: 「大したことじゃないんですが」と前置きして話す
-      next: lawyer_refuses_case
+      next: lawyer_downplay
     - text: 時間がかかっても、最初から全部話す
       next: evidence_collection_phase
+
+lawyer_downplay:
+  title: かばう言葉
+  scene: office
+  text: |
+    「残業は、まあ、みんなやってるので。部長も、機嫌が悪い日があるだけで」
+
+    話しながら、自分でもおかしいと思った。どうして俺は、部長をかばっているのだろう。
+
+    弁護士は、最後まで待ってくれた。
+
+    「今日は、ここまでにしますか。それとも、数字のことだけ進めましょうか」
+  choices:
+    - text: 「今日は、ここまでにします」
+      next: lawyer_refuses_case
+    - text: 「やっぱり、もう30分いいですか」と、座り直して話す
+      next: evidence_collection_phase
+    - text: 「請求の計算だけ、お願いします」
+      next: lawyer_numbers_only
+
+lawyer_numbers_only:
+  title: 15分の相談
+  scene: office
+  text: |
+    部長の話は、一つもしないで済んだ。相談は15分で終わった。
+
+    帰りの電車で、久しぶりに座って眠った。
+
+    別れ際の言葉だけが、少し残っている。
+
+    「会社は、なぜ残っていたのかを、必ず聞いてきます。話したくなったら、いつでも」
+  choices:
+    - text: 今は考えないことにして、記録を集め始める
+      next: evidence_collection_phase
+    - text: 数字だけなら、どこでも同じだ。安い事務所に変える
+      next: incompetent_lawyer
 
 # --- 準備 ---
 
@@ -83,6 +140,8 @@ evidence_collection_phase:
 
     「会社の資料を、勝手に持ち出すことはしないでください。そこを責められます」
 
+    {来た道}
+
     その夜、23時10分。会社を出て、手帳に時刻を書いた。
 
     たった一行なのに、手が震えた。自分がここにいたことを、初めて自分で残した。
@@ -93,6 +152,10 @@ evidence_collection_phase:
       next: lawyer_strategy_meeting
     - text: 念のため、会社の勤怠の記録も写しておく
       next: evidence_discovered
+  arrival:
+    - if_passed: lawyer_friend_call
+      text: 携帯のメールを遡った。あの電話の日から、部長は夜の指示をメールで送らなくなった。口で言って、帰っていく。
+    - text: 携帯のメールを遡った。部長の指示が、夜の時刻で並んでいた。
 
 lawyer_strategy_meeting_rushed:
   title: 足りない日付
@@ -205,6 +268,25 @@ lawyer_individual_negotiation:
     - text: 「弁護士を通してください」と答える
       next: company_initial_response
     - text: 「ふざけるな」と、部長に言い返す
+      next: lawyer_talked_back
+
+lawyer_talked_back:
+  title: 言い返した日
+  scene: office_tense
+  text: |
+    「ふざけるな」
+
+    声は、大きくなかった。それでも、部屋中に聞こえた。
+
+    部長が、一歩下がった。
+
+    その週は、机に束が来なかった。いつも定時で帰る人が、すれ違いざまに小さくうなずいた。胸が、少し軽い。
+
+    ただ、人事部長は、あの日から手帳を手放さない。
+  choices:
+    - text: 弁護士に、言い返したことを自分から話す
+      next: company_initial_response
+    - text: 謝るまで引かないと決めて、部長の席へ行く
       next: lawyer_negotiation_breakdown
 
 lawyer_listen_first:
@@ -238,7 +320,7 @@ company_initial_response:
 
     「残業は、本人が自分の判断で行ったものである。部長が残るよう命じた事実はない。ただし、早期の解決のため、30万円を支払う用意がある」
 
-    読み終えて、笑いそうになった。命じた事実はない。
+    {来た道}
 
     「怒っていいところですよ」と弁護士が言った。
 
@@ -252,6 +334,15 @@ company_initial_response:
       next: negotiation_pressure_tactics
     - text: 裁判所は怖い。30万円で終わりにする
       next: quick_low_settlement
+  arrival:
+    - if_passed: lawyer_talked_back
+      text: |
+        最後に、一行足されていた。「なお、請求者本人の言動にも、問題があった」
+
+        言い返したのは、一言だけだ。それなのに。
+
+        読み終えて、笑いそうになった。命じた事実はない。
+    - text: 読み終えて、笑いそうになった。命じた事実はない。
 
 negotiation_pressure_tactics:
   title: 仕事のない席
@@ -309,7 +400,9 @@ labor_tribunal:
 
     「残れなんて、一度も言ってませんよ」と部長は言った。「こいつが、好きで残ってたんです」
 
-    手帳のページをめくる音がした。審判官が、俺を見た。
+    {来た道}
+
+    審判官が、俺を見た。
 
     「では、なぜ残っていたのですか」
 
@@ -319,8 +412,15 @@ labor_tribunal:
       next: lawyer_low_settlement
     - text: 「断れませんでした」と、覚えていることを話す
       next: settlement_amount_negotiation
+      unless_passed: lawyer_numbers_only
     - text: 「嘘をつくな」と、部長に詰め寄る
       next: lawyer_negotiation_breakdown
+  arrival:
+    - if_passed: lawyer_numbers_only
+      text: 隣の弁護士が、こちらを見た。この人には、部長の話を一度もしていない。
+    - if_passed: lawyer_talked_back
+      text: 会社側の机には、「本人の言動にも問題があった」と書かれた紙が置かれている。
+    - text: 手帳のページをめくる音がした。
 
 lawyer_low_settlement:
   title: 言えなかったこと
@@ -529,19 +629,15 @@ incompetent_lawyer:
 lawyer_initial_consultation_bad:
   scene: bad_end
   text: |
-    「残業代ねえ。私は相続が専門なんですが、まあ、話せば分かりますよ」
+    任せることにした。まだ、何も集めていなかった。
 
-    紹介された弁護士は、にこにこしていた。悪い人ではなさそうだった。
-
-    次の日の夕方、電話が来た。
-
-    「会社に電話しておきました。部長さん、いい方じゃないですか。誤解があるようだから、直接話してくださいって」
-
-    血の気が引いた。まだ、何も集めていない。
-
-    振り返ると、部長が煙草の箱を持って立っていた。
+    3日後、部長が俺の机に来た。振り返ると、煙草の箱を持って立っていた。
 
     「聞いたぞ。俺に、何か誤解があるんだって？」
+
+    いつもの倍の束が、机に置かれた。
+
+    弁護士に電話すると、「直接話すのが一番ですよ」と言われた。
   ending:
     type: bad
     name: 話せば分かる、と言われて
@@ -558,17 +654,7 @@ lawyer_initial_consultation_bad:
 lawyer_refuses_case:
   scene: bad_end
   text: |
-    「残業は、まあ、みんなやってるので。部長も、機嫌が悪い日があるだけで」
-
-    話しながら、自分でもおかしいと思った。どうして俺は、部長をかばっているのだろう。
-
-    弁護士は、最後まで待ってくれた。
-
-    「ほかに、話しておきたいことはありますか」
-
-    「……いえ。すみません、お時間を取らせて」
-
-    「今のお話だけでは、お手伝いできることが見つかりません。もし、話したくなったら、また来てください」
+    「分かりました。もし、話したくなったら、また来てください」
 
     帰り道、23時まで残った日のことを思い出した。部長の束が、机に積まれていく音も。
 
