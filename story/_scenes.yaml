@@ -8,7 +8,8 @@ office:
 # 職場（不穏な場面）
 office_tense:
   background: /images/bg/office.jpg
-  bgm: /bgm/d6.mp3
+  # d6.mp3 はバッドエンドだけで流す。選択肢のある場面で流れると、終わったように聞こえる
+  bgm: /bgm/n43.mp3
 
 # 職場（状況が良くなった場面）
 office_hope:
