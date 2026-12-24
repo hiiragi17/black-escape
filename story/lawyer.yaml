@@ -179,9 +179,9 @@ lawyer_demanding_negotiation:
 
     「先輩、大丈夫っす。俺が書くって言ったんで」
   choices:
-    - text: 弁護士を通して、後輩への扱いをやめるよう求める
+    - text: 後輩には耐えてもらう。弁護士を通して、扱いをやめるよう求める
       next: company_initial_response
-    - text: 「もうやめます」と、弁護士に電話する
+    - text: これ以上は巻き込めない。請求を取り下げる
       next: intimidation_success
 
 lawyer_individual_negotiation:
