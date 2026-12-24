@@ -80,7 +80,7 @@ graph TD
   talk_to_boss_ignore{"「すみません、冗談です」  頭を下げた。"}
   receive_document_task{"「……えっ」  渡されたのは大量の資料。"}
   ask_boss_why{"「なぜ今日中なんですか？」  「俺が今日"}
-  refuse_boss_task{"部長の顔から、笑いが消えた。  「……ふ"}
+  refuse_boss_task{"部長の顔つきが、変わった。  「……ふー"}
   accept_task_reluctantly{"自分に拒否権などあるわけがない。仕事を引"}
   laugh_off_and_work{"「ははは……そうですね」  適当に笑って"}
   ignore_age_remark{"聞こえなかったことにして、書類を自分の机"}
@@ -389,10 +389,10 @@ graph TD
   interview_rejected -->|"しばらく応募は休んで、仕事に集..."| job_search_burnout
   quick_offer -->|"夜の窓のことを、担当者に聞く"| quick_offer_window
   quick_offer -->|"働く条件を、書面で出してほしい..."| offer_withdrawn
-  quick_offer_window -->|"どこも、似たようなものだ。承諾..."| another_black_company
-  quick_offer_window -->|"働く条件を、書面で出してほしい..."| offer_withdrawn
-  offer_withdrawn -->|"次の面接では、本当のことを話す"| interview_honest
-  offer_withdrawn -->|"次は、条件のことは聞かないでお..."| interview_no_questions
+  quick_offer_window -->|"月4万円上がる。半年だけと決め..."| another_black_company
+  quick_offer_window -->|"返事を延ばして、条件を書面でも..."| offer_withdrawn
+  offer_withdrawn -->|"残業のことだけは、最初に聞く"| interview_honest
+  offer_withdrawn -->|"条件の話は、内定が出てからにす..."| interview_no_questions
   interview_no_questions -->|"鞄から、明細を取り出す"| interview_honest
   interview_no_questions -->|"「何もありません」と答える"| job_search_burnout
   interview_honest -->|"受けると返事をして、退職届を書..."| resignation_day
