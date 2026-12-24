@@ -14,6 +14,8 @@ interface StoryNode {
   background: string;
   bgm: string;
   choices: Choice[];
+  /** 来た道ごとに変わる文。最初に当てはまる1つだけを出す。at は本文に差し込む位置（文字数） */
+  arrival?: { at: number; lines: Array<{ ifPassed?: string; text: string }> };
   /** エンディングに足す、通ってきた場面の文。at は本文に差し込む位置（文字数） */
   traces?: { at: number; lines: Array<{ ifPassed: string; text: string }> };
 }
@@ -65,7 +67,7 @@ export const storyData: StoryDataType = {
   },
 
   "refuse_boss_task": {
-    "text": "部長の顔から、笑いが消えた。\n\n「……ふーん。お前、そういうスタンスなんだ」\n\n短く返されただけだったが、空気が凍るのが分かった。\n\n翌週から、部長の態度はあからさまに変わった。\n\n大事な会議には呼ばれない。評価面談では「協調性に欠ける」と書かれる。誰でもできる雑用ばかり押し付けられ、本来の仕事からは外された。同期も、部長を恐れて目を合わせなくなった。\n\n一度、逆らっただけで、これだ。\n\n家に帰ってから、日付と、されたことを手帳に書いた。書いてみると、思っていたより多かった。\n\n最後の行に、明細にあった残業代も書き足す。110円。\n\nおかしいのは、俺じゃない。文字にすると、それが分かった。",
+    "text": "部長の顔から、笑いが消えた。\n\n「……ふーん。お前、そういうスタンスなんだ」\n\n短く返されただけだったが、空気が凍るのが分かった。\n\n翌週から、部長の態度はあからさまに変わった。\n\n大事な会議には呼ばれない。評価面談では「協調性に欠ける」と書かれる。誰でもできる雑用ばかり押し付けられ、本来の仕事からは外された。同期も、部長の前では目を合わせなくなった。\n\n一度、逆らっただけで、これだ。\n\n家に帰ってから、日付と、されたことを手帳に書いた。書いてみると、思っていたより多かった。\n\n最後の行に、明細にあった残業代も書き足す。110円。\n\nおかしいのは、俺じゃない。文字にすると、それが分かった。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": [
@@ -183,12 +185,32 @@ export const storyData: StoryDataType = {
   },
 
   "parting_and_cry_then_jobhunt": {
-    "text": "「お互い頑張ろうな」\n\n「はい。先輩も」\n\n後輩は小さく頭を下げて、歩いていった。\n\n後輩が角を曲がって見えなくなった。\n\nその瞬間、俺は泣き崩れた。\n\nずっと、限界だったのだ。頑張ろうなんて、いちばん自分に言ってはいけない言葉だった。\n\nこの会社に居続けたら、きっと壊れていた。\n\n季節が変わる頃、俺は新しい会社にいた。退職届を出したときの部長の顔は、自分の記憶から消してしまった。\n\n初出勤の朝、携帯に後輩からメッセージが届いた。\n\n「俺も、次が決まりました」\n\n朝日が眩しい。深く息を吸った。新しい人生の始まりだ。\n\n【グッドエンド：転職成功で新たな人生へ】",
+    "text": "後輩は小さく頭を下げて、歩いていった。\n\n後輩が角を曲がって見えなくなった。\n\nその瞬間、俺は泣き崩れた。\n\nずっと、限界だったのだ。頑張っている間は、気づかないふりをしていた。\n\nこの会社に居続けたら、きっと壊れていた。\n\n季節が変わる頃、俺は新しい会社にいた。退職届を出したときの部長の顔は、自分の記憶から消してしまった。\n\n初出勤の朝、携帯に後輩からメッセージが届いた。\n\n「俺も、次が決まりました」\n\n朝日が眩しい。深く息を吸った。新しい人生の始まりだ。\n\n【グッドエンド：転職成功で新たな人生へ】",
     "background": "/images/bg/beach.jpg",
     "bgm": "/bgm/n99.mp3",
     "choices": [],
+    "arrival": {
+      "at": 0,
+      "lines": [
+        {
+          "ifPassed": "junior_still_standing",
+          "text": "引き返すと、後輩は驚いた顔をした。\n\n「どうした」と、今度は俺から聞いた。\n\n「……本当は、全然大丈夫じゃないです」\n\n「知ってる。言ってくれて、よかった」"
+        },
+        {
+          "ifPassed": "platform_apology",
+          "text": "「はい。……六本目までに、かけます」"
+        },
+        {
+          "ifPassed": "junior_next_day",
+          "text": "「辞めて、いいんすか」\n\n「いい。俺も、今日辞めた」"
+        },
+        {
+          "text": "「お互い頑張ろうな」\n\n「はい。先輩も」"
+        }
+      ]
+    },
     "traces": {
-      "at": 234,
+      "at": 205,
       "lines": [
         {
           "ifPassed": "platform_apology",
@@ -395,7 +417,7 @@ export const storyData: StoryDataType = {
   },
 
   "joint_job_hunting": {
-    "text": "同期と一緒に、転職活動を始めることにした。\n\n「お互い情報共有しような」\n\n「おう」\n\n求人は見つかる。でも、面接は平日の昼間だ。土曜は出勤で、日曜は二人とも寝て終わった。\n\n「これ、いつ受けに行くんだよ」\n\n同期が笑った。その週のうちに、同期は求人を送ってこなくなった。",
+    "text": "同期と一緒に、転職活動を始めることにした。\n\n「お互い情報共有しような」\n\n「おう」\n\n求人は見つかる。でも、受けに行く日がない。土曜は出勤で、日曜は二人とも寝て終わった。\n\n「これ、いつ受けに行くんだよ」\n\n同期が笑った。その週のうちに、同期は求人を送ってこなくなった。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
@@ -521,7 +543,44 @@ export const storyData: StoryDataType = {
     "choices": [
       { "text": "練習したとおりに答える", "next": "interview_rehearsed" },
       { "text": "鞄から、明細を取り出す", "next": "interview_honest" }
-    ]
+    ],
+    "arrival": {
+      "at": 37,
+      "lines": [
+        {
+          "ifPassed": "covered_for_junior",
+          "text": "昨日の朝から眠っていない。駅の階段を、手すりにつかまって上がってきた。"
+        },
+        {
+          "ifPassed": "stand_up_together",
+          "text": "駅で後輩と別れた。「行ってきます」の声が、まだ耳に残っている。"
+        },
+        {
+          "ifPassed": "junior_sent_home",
+          "text": "今朝、後輩は電車に乗れただろうか。"
+        },
+        {
+          "ifPassed": "junior_left_on_platform",
+          "text": "今朝は、ホームのベンチを見ないようにして来た。"
+        },
+        {
+          "ifPassed": "job_hunt_sleepless",
+          "text": "昨日は、久しぶりに寝た。宛名は、三度確かめた。"
+        },
+        {
+          "ifPassed": "boss_finds_out",
+          "text": "「どこも取らないってw」。部長の笑い声が、駅に着くまで離れなかった。"
+        },
+        {
+          "ifPassed": "paid_leave_request",
+          "text": "俺の申請書は、今も部長の煙草の箱の下だろう。"
+        },
+        {
+          "ifPassed": "job_own_terms",
+          "text": "電車の中で、求人票の裏の三つを読み返してきた。"
+        }
+      ]
+    }
   },
 
   "interview_rehearsed": {
@@ -595,14 +654,26 @@ export const storyData: StoryDataType = {
   },
 
   "offer_hesitation": {
-    "text": "返事の期限は、1週間。\n\n3日目の夕方、部長に会議室へ呼ばれた。面接のことは、もう耳に入っていた。\n\n「来月から、お前を主任にしてやるよ」\n\n「……はっ？」\n\n「25で主任だぞ。早いほうだろ。お前が上に立てば、新人の仕事も減らしてやれるんじゃないか」\n\nいつも後輩に雑用を押し付けているのは、誰だよ。\n\nそう思ったのに、すぐには断れなかった。俺が残れば、二人を守れるのかもしれない。",
+    "text": "返事の期限は、1週間。\n\n3日目の夕方、部長に会議室へ呼ばれた。面接のことは、もう耳に入っていた。\n\n「来月から、お前を主任にしてやるよ」\n\n「……はっ？」\n\n「25で主任だぞ。早いほうだろ。お前が上に立てば、新人の仕事も減らしてやれるんじゃないか」\n\nそう思ったのに、すぐには断れなかった。俺が残れば、二人を守れるのかもしれない。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": [
       { "text": "「二人の残業を減らしてくれるなら」と条件を付ける", "next": "raise_promise" },
       { "text": "求人票の裏の三つを、思い出す", "next": "raise_own_terms", "ifPassed": "job_own_terms" },
       { "text": "「いえ、辞めます」と、退職届を書く", "next": "resignation_day" }
-    ]
+    ],
+    "arrival": {
+      "at": 127,
+      "lines": [
+        {
+          "ifPassed": "refuse_boss_task",
+          "text": "「協調性に欠ける」と、俺の評価に書いたのは、誰だよ。"
+        },
+        {
+          "text": "いつも後輩に雑用を押し付けているのは、誰だよ。"
+        }
+      ]
+    }
   },
 
   "raise_own_terms": {
@@ -698,13 +769,25 @@ export const storyData: StoryDataType = {
   },
 
   "resignation_day": {
-    "text": "「なんだこれは」\n\n部長は、退職届に触ろうともしなかった。\n\n「お前が抜けたら、誰が困ると思ってんだ。同期か？ 新人か？」\n\nずるい言い方だと思った。ずるいのに、足が動かない。\n\n雇用の期間が決まっていなければ、申し入れから2週間で辞められる。民法にそう書いてある。何度も読んで、覚えた。\n\n「受け取らないからな。あと、夏の忘年会の準備、終わってないぞ」\n\nそれだけ言って、部長は煙草休憩に出ていった。\n\n後輩が、机の上の退職届を見ていた。来月から、部長の「今日中」を一人で受けるのだ。",
+    "text": "「なんだこれは」\n\n部長は、退職届に触ろうともしなかった。\n\n「お前が抜けたら、誰が困ると思ってんだ。同期か？ 新人か？」\n\nずるい言い方だと思った。ずるいのに、足が動かない。\n\n雇用の期間が決まっていなければ、申し入れから2週間で辞められる。民法にそう書いてある。何度も読んで、覚えた。\n\nそれだけ言って、部長は煙草休憩に出ていった。\n\n後輩が、机の上の退職届を見ていた。来月から、部長の無茶を一人で受けるのだ。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": [
       { "text": "退職届を机に置き、最後の日まで働く", "next": "resign_phone_threat" },
       { "text": "ひと月あれば、後輩に全部教えられる。辞める日を延ばす", "next": "resign_one_more_month" }
-    ]
+    ],
+    "arrival": {
+      "at": 146,
+      "lines": [
+        {
+          "ifPassed": "talk_to_boss_comment_break",
+          "text": "「受け取らないからな。あと、夏の忘年会の準備、終わってないぞ」"
+        },
+        {
+          "text": "「受け取らないからな。みんなに迷惑がかかるだろ」"
+        }
+      ]
+    }
   },
 
   "resign_phone_threat": {
@@ -821,7 +904,7 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "「お互い頑張ろうな」", "next": "parting_and_cry_then_jobhunt" },
+      { "text": "「お互い頑張ろうな」と言って、後輩が行くのを見送る", "next": "parting_and_cry_then_jobhunt" },
       { "text": "「元気でな」と手を振って、先に歩き出す", "next": "junior_still_standing" },
       { "text": "「あの朝、眠れたか」と聞く", "next": "junior_next_day", "ifPassed": "junior_sent_home" },
       { "text": "「あの朝、置いていって悪かった」", "next": "platform_apology", "ifPassed": "junior_left_on_platform" }

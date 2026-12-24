@@ -12,6 +12,8 @@ interface Scene {
   title?: string;
   text: string;
   choices?: Array<{ text: string; next: string; if_passed?: string; unless_passed?: string }>;
+  /** 来た道によって、本文の {来た道} に入る文。最初に当てはまる1つだけ */
+  arrival?: Array<{ if_passed?: string; text: string }>;
   /** 通ってきた場面によって、本文の {通ってきた道} に入る文 */
   traces?: Array<{ if_passed: string; text: string }>;
   ending?: { type: 'good' | 'bad'; name: string };
@@ -157,15 +159,20 @@ ${side.length ? `<ul>${side.map((c) => `<li>${target(c.next, route)}</li>`).join
 }
 
 function renderScene(id: string, route: Route, main: string[]): string {
-  const { text, choices = [], traces = [], ending } = scene(id);
+  const { text, choices = [], arrival = [], traces = [], ending } = scene(id);
   const from = incoming.get(id) ?? [];
-  const added = traces
-    .map((t) => `<li>${esc(t.text)}<small class="when">${linkTo(t.if_passed)} を通ったとき</small></li>`)
-    .join('');
+  const variants = (lines: NonNullable<Scene['arrival']>) =>
+    `<ul>${lines
+      .map((t) => `<li>${esc(t.text).replace(/\n+/g, '<br>')}<small class="when">${t.if_passed ? `${linkTo(t.if_passed)} を通ったとき` : 'それ以外のとき'}</small></li>`)
+      .join('')}</ul>`;
+  const marks: Record<string, string> = {
+    '{来た道}': `<p>（ここに、来た道に合わせた文が1つ入る。上から見て、最初に当てはまるもの）</p>${variants(arrival)}`,
+    '{通ってきた道}': `<p>（ここに、通ってきた場面の文が、上から順に${MAX_TRACES}つまで入る）</p>${variants(traces)}`,
+  };
   const paragraphs = text
     .trim()
     .split(/\n{2,}/)
-    .map((p) => p === '{通ってきた道}' ? `<p>（ここに、通ってきた場面の文が、上から順に${MAX_TRACES}つまで入る）</p><ul>${added}</ul>` : `<p>${esc(p).replace(/\n/g, '<br>')}</p>`)
+    .map((p) => marks[p] ?? `<p>${esc(p).replace(/\n/g, '<br>')}</p>`)
     .join('');
   const label = ending ? KIND_LABEL[ending.type] : main.includes(id) ? '主な流れ' : '分かれ道';
   return `<article id="${id}" class="${kindOf(id)}">

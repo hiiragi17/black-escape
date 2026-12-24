@@ -155,6 +155,8 @@ first_interview:
   text: |
     平日の昼間に、会社の外にいる。それだけで、悪いことをしている気がした。
 
+    {来た道}
+
     面接の部屋は静かだった。向かいに座った二人は、書類を丁寧に読んでから顔を上げた。
 
     「今の会社を辞めたい理由を、教えてください」
@@ -162,6 +164,23 @@ first_interview:
     用意してきた答えがある。成長できる環境で、新しいことに挑戦したい。何度も練習した。
 
     けれど鞄の中には、給与明細が入っている。毎日3時間は残業して、残業代は110円。これは、出していいものなのだろうか。
+  arrival:
+    - if_passed: covered_for_junior
+      text: 昨日の朝から眠っていない。駅の階段を、手すりにつかまって上がってきた。
+    - if_passed: stand_up_together
+      text: 駅で後輩と別れた。「行ってきます」の声が、まだ耳に残っている。
+    - if_passed: junior_sent_home
+      text: 今朝、後輩は電車に乗れただろうか。
+    - if_passed: junior_left_on_platform
+      text: 今朝は、ホームのベンチを見ないようにして来た。
+    - if_passed: job_hunt_sleepless
+      text: 昨日は、久しぶりに寝た。宛名は、三度確かめた。
+    - if_passed: boss_finds_out
+      text: 「どこも取らないってw」。部長の笑い声が、駅に着くまで離れなかった。
+    - if_passed: paid_leave_request
+      text: 俺の申請書は、今も部長の煙草の箱の下だろう。
+    - if_passed: job_own_terms
+      text: 電車の中で、求人票の裏の三つを読み返してきた。
   choices:
     - text: 練習したとおりに答える
       next: interview_rehearsed
@@ -319,9 +338,13 @@ offer_hesitation:
 
     「25で主任だぞ。早いほうだろ。お前が上に立てば、新人の仕事も減らしてやれるんじゃないか」
 
-    いつも後輩に雑用を押し付けているのは、誰だよ。
+    {来た道}
 
     そう思ったのに、すぐには断れなかった。俺が残れば、二人を守れるのかもしれない。
+  arrival:
+    - if_passed: refuse_boss_task
+      text: 「協調性に欠ける」と、俺の評価に書いたのは、誰だよ。
+    - text: いつも後輩に雑用を押し付けているのは、誰だよ。
   choices:
     - text: 「二人の残業を減らしてくれるなら」と条件を付ける
       next: raise_promise
@@ -534,11 +557,15 @@ resignation_day:
 
     雇用の期間が決まっていなければ、申し入れから2週間で辞められる。民法にそう書いてある。何度も読んで、覚えた。
 
-    「受け取らないからな。あと、夏の忘年会の準備、終わってないぞ」
+    {来た道}
 
     それだけ言って、部長は煙草休憩に出ていった。
 
-    後輩が、机の上の退職届を見ていた。来月から、部長の「今日中」を一人で受けるのだ。
+    後輩が、机の上の退職届を見ていた。来月から、部長の無茶を一人で受けるのだ。
+  arrival:
+    - if_passed: talk_to_boss_comment_break
+      text: 「受け取らないからな。あと、夏の忘年会の準備、終わってないぞ」
+    - text: 「受け取らないからな。みんなに迷惑がかかるだろ」
   choices:
     - text: 退職届を机に置き、最後の日まで働く
       next: resign_phone_threat
@@ -832,7 +859,7 @@ walk_home_last_day:
 
     分かれ道まで来て、後輩が足を止めた。鞄の紐を、両手で握っている。
   choices:
-    - text: 「お互い頑張ろうな」
+    - text: 「お互い頑張ろうな」と言って、後輩が行くのを見送る
       next: parting_and_cry_then_jobhunt
     - text: 「元気でな」と手を振って、先に歩き出す
       next: junior_still_standing
