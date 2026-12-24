@@ -16,6 +16,8 @@ interface Scene {
   arrival?: Array<{ if_passed?: string; text: string }>;
   /** 通ってきた場面によって、本文の {通ってきた道} に入る文 */
   traces?: Array<{ if_passed: string; unless_passed?: string; text: string }>;
+  /** 来た道によって、本文の {締め} に入る文。最初に当てはまる1つだけ */
+  closing?: Array<{ if_passed?: string; text: string }>;
   ending?: { type: 'good' | 'bad'; name: string };
 }
 
@@ -159,7 +161,7 @@ ${side.length ? `<ul>${side.map((c) => `<li>${target(c.next, route)}</li>`).join
 }
 
 function renderScene(id: string, route: Route, main: string[]): string {
-  const { text, choices = [], arrival = [], traces = [], ending } = scene(id);
+  const { text, choices = [], arrival = [], traces = [], closing = [], ending } = scene(id);
   const from = incoming.get(id) ?? [];
   const variants = (lines: Array<{ if_passed?: string; unless_passed?: string; text: string }>) =>
     `<ul>${lines
@@ -168,6 +170,7 @@ function renderScene(id: string, route: Route, main: string[]): string {
   const marks: Record<string, string> = {
     '{来た道}': `<p>（ここに、来た道に合わせた文が1つ入る。上から見て、最初に当てはまるもの）</p>${variants(arrival)}`,
     '{通ってきた道}': `<p>（ここに、通ってきた場面の文が、上から順に${MAX_TRACES}つまで入る）</p>${variants(traces)}`,
+    '{締め}': `<p>（ここに、来た道に合わせた締めの文が1つ入る。上から見て、最初に当てはまるもの）</p>${variants(closing)}`,
   };
   const paragraphs = text
     .trim()

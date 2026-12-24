@@ -20,6 +20,8 @@ interface StoryNode {
   arrival?: { at: number; lines: Array<{ ifPassed?: string; text: string }> };
   /** エンディングに足す、通ってきた場面の文。at は本文に差し込む位置（文字数） */
   traces?: { at: number; lines: Array<{ ifPassed: string; unlessPassed?: string; text: string }> };
+  /** エンディングの締め。最初に当てはまる1つだけを出す。at は本文に差し込む位置（文字数） */
+  closing?: { at: number; lines: Array<{ ifPassed?: string; text: string }> };
 }
 
 interface StoryDataType {
@@ -202,7 +204,7 @@ export const storyData: StoryDataType = {
   },
 
   "parting_and_cry_then_jobhunt": {
-    "text": "後輩は小さく頭を下げて、歩いていった。\n\n後輩が角を曲がって見えなくなった。\n\nその瞬間、俺は泣き崩れた。\n\nずっと、限界だったのだ。頑張っている間は、気づかないふりをしていた。\n\nこの会社に居続けたら、きっと壊れていた。\n\n季節が変わる頃、俺は新しい会社にいた。退職届を出したときの部長の顔は、自分の記憶から消してしまった。\n\n初出勤の朝、携帯に後輩からメッセージが届いた。\n\n「俺も、次が決まりました」\n\n朝日が眩しい。深く息を吸った。新しい人生の始まりだ。\n\n【グッドエンド：転職成功で新たな人生へ】",
+    "text": "後輩は小さく頭を下げて、歩いていった。\n\n後輩が角を曲がって見えなくなった。\n\nその瞬間、俺は泣き崩れた。\n\nずっと、限界だったのだ。頑張っている間は、気づかないふりをしていた。\n\nこの会社に居続けたら、きっと壊れていた。\n\n季節が変わる頃、俺は新しい会社にいた。退職届を出したときの部長の顔は、自分の記憶から消してしまった。\n\n初出勤の朝、携帯に後輩からメッセージが届いた。\n\n「俺も、次が決まりました」\n\n新しい人生の始まりだ。\n\n【グッドエンド：転職成功で新たな人生へ】",
     "background": "/images/bg/beach.jpg",
     "bgm": "/bgm/n99.mp3",
     "choices": [],
@@ -305,6 +307,30 @@ export const storyData: StoryDataType = {
         {
           "ifPassed": "resignation_day",
           "text": "110円の明細は、捨てずに取ってある。もう、見ても怖くない。"
+        }
+      ]
+    },
+    "closing": {
+      "at": 205,
+      "lines": [
+        {
+          "ifPassed": "offer_withdrawn",
+          "text": "席に着くと、壁に残業時間の一覧が貼ってあった。先月の数字も、隠していなかった。"
+        },
+        {
+          "ifPassed": "leave_half_day",
+          "text": "12時になると、隣の人が立ち上がった。「お昼、行きましょう」。誰も、パソコンの前に残らなかった。"
+        },
+        {
+          "ifPassed": "leave_full_day",
+          "text": "机の端に、ノートがあった。誰の仕事を、誰が代わったか。全部、名前で書いてあった。"
+        },
+        {
+          "ifPassed": "job_own_terms",
+          "text": "自己紹介で、二回噛んだ。誰も、笑わなかった。"
+        },
+        {
+          "text": "朝日が眩しい。深く息を吸った。"
         }
       ]
     }

@@ -13,12 +13,13 @@ export function choicesFor(scene: string, path: Path): Choice[] {
 
 /** その場面の本文。場面によっては、来た道や通ってきた場面に合わせた文が加わる */
 export function textFor(scene: string, path: Path): string {
-  const { text, arrival, traces } = storyData[scene];
+  const { text, arrival, traces, closing } = storyData[scene];
+  // 位置は差し込む前の本文で数えているので、後ろから入れる。位置が同じときに順番が崩れないよう、ここでも後ろから並べる
   const inserts = [
-    { at: arrival?.at ?? 0, lines: arrival?.lines.filter(matches(path)).slice(0, 1) },
+    { at: closing?.at ?? 0, lines: closing?.lines.filter(matches(path)).slice(0, 1) },
     { at: traces?.at ?? 0, lines: traces?.lines.filter(matches(path)).slice(0, MAX_TRACES) },
+    { at: arrival?.at ?? 0, lines: arrival?.lines.filter(matches(path)).slice(0, 1) },
   ];
-  // 位置は差し込む前の本文で数えているので、後ろから入れる
   return inserts
     .sort((a, b) => b.at - a.at)
     .reduce((t, { at, lines = [] }) => t.slice(0, at) + lines.map((l) => `${l.text}\n\n`).join('') + t.slice(at), text);
