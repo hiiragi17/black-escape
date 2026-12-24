@@ -80,7 +80,7 @@ graph TD
   talk_to_boss_ignore{"「すみません、冗談です」  頭を下げた。"}
   receive_document_task{"「……えっ」  渡されたのは大量の資料。"}
   ask_boss_why{"「なぜ今日中なんですか？」  「俺が今日"}
-  refuse_boss_task{"部長の顔から、笑いが消えた。  「……ふ"}
+  refuse_boss_task{"部長の顔つきが、変わった。  「……ふー"}
   accept_task_reluctantly{"自分に拒否権などあるわけがない。仕事を引"}
   laugh_off_and_work{"「ははは……そうですね」  適当に笑って"}
   ignore_age_remark{"聞こえなかったことにして、書類を自分の机"}
