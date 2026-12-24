@@ -943,7 +943,7 @@ union_expansion_planning:
     - text: 20人いれば、会社も無視できない。一日、全員で仕事を止めよう
       next: union_six_hands
     - text: まだ待つ。このまま一人ずつ増やしていく
-      next: union_hallway_voice
+      next: union_step_in
 
 union_six_hands:
   title: 手を挙げた六人
@@ -956,12 +956,12 @@ union_six_hands:
     「六人でも、やれば変わるんじゃないですか」と後輩が言った。
   choices:
     - text: 全員が残れるほうを選び、今回はやめる
-      next: union_hallway_voice
+      next: union_step_in
     - text: やると言ってくれた六人で、仕事を止める
       next: union_six_strike
 
-union_hallway_voice:
-  title: 廊下の声
+union_step_in:
+  title: 委員長の俺に
   scene: office_tense
   text: |
     廊下で、部長の声がした。違う部署の部長を、壁ぎわで問い詰めている。
@@ -971,16 +971,9 @@ union_hallway_voice:
     通りかかった人が足を止めて、すぐに目をそらしていく。
 
     その部署の組合員が、動けずに立っていた。俺と、目が合った。
-  choices:
-    - text: 今は騒ぎを大きくしない。あとで、その人に声をかける
-      next: management_resistance
-    - text: 「組合のことなら、委員長の俺に聞いてください」と割って入る
-      next: union_step_in
 
-union_step_in:
-  title: 委員長の俺に
-  scene: office_tense
-  text: |
+    「組合のことなら、委員長の俺に聞いてください」
+
     廊下が、静かになった。
 
     「……お前には、関係ないだろ」

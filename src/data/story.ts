@@ -2177,7 +2177,7 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n99.mp3",
     "choices": [
       { "text": "20人いれば、会社も無視できない。一日、全員で仕事を止めよう", "next": "union_six_hands" },
-      { "text": "まだ待つ。このまま一人ずつ増やしていく", "next": "union_hallway_voice" }
+      { "text": "まだ待つ。このまま一人ずつ増やしていく", "next": "union_step_in" }
     ]
   },
 
@@ -2187,25 +2187,14 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "全員が残れるほうを選び、今回はやめる", "next": "union_hallway_voice" },
+      { "text": "全員が残れるほうを選び、今回はやめる", "next": "union_step_in" },
       { "text": "やると言ってくれた六人で、仕事を止める", "next": "union_six_strike" }
-    ]
-  },
-
-  "union_hallway_voice": {
-    "title": "廊下の声",
-    "text": "廊下で、部長の声がした。違う部署の部長を、壁ぎわで問い詰めている。\n\n「お前んとこの若いのも、組合に入ったらしいな。誰だよ。名前、言えよ」\n\n通りかかった人が足を止めて、すぐに目をそらしていく。\n\nその部署の組合員が、動けずに立っていた。俺と、目が合った。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/d6.mp3",
-    "choices": [
-      { "text": "今は騒ぎを大きくしない。あとで、その人に声をかける", "next": "management_resistance" },
-      { "text": "「組合のことなら、委員長の俺に聞いてください」と割って入る", "next": "union_step_in" }
     ]
   },
 
   "union_step_in": {
     "title": "委員長の俺に",
-    "text": "廊下が、静かになった。\n\n「……お前には、関係ないだろ」\n\n「組合のことなら、関係あります」\n\n通りかかった人たちが、もう目をそらしていなかった。部長は舌打ちをして、煙草を持って出ていった。\n\n次の日、仕事を外されたのは、俺だけだった。",
+    "text": "廊下で、部長の声がした。違う部署の部長を、壁ぎわで問い詰めている。\n\n「お前んとこの若いのも、組合に入ったらしいな。誰だよ。名前、言えよ」\n\n通りかかった人が足を止めて、すぐに目をそらしていく。\n\nその部署の組合員が、動けずに立っていた。俺と、目が合った。\n\n「組合のことなら、委員長の俺に聞いてください」\n\n廊下が、静かになった。\n\n「……お前には、関係ないだろ」\n\n「組合のことなら、関係あります」\n\n通りかかった人たちが、もう目をそらしていなかった。部長は舌打ちをして、煙草を持って出ていった。\n\n次の日、仕事を外されたのは、俺だけだった。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": [
