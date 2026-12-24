@@ -5,8 +5,8 @@
 
 ## ストーリー統計
 
-- **総シーン数**: 197
-- **到達可能シーン数**: 197
+- **総シーン数**: 200
+- **到達可能シーン数**: 200
 - **到達不可能シーン数**: 0
 - **総エンディング数**: 45
   - グッドエンド: 3 (到達可能: 3)
@@ -113,6 +113,9 @@ graph TD
   punch_boss["衝動的暴行で人生破綻"]
   job_hunt_start{"職務経歴書の画面を開いて、手が止まった。"}
   paid_leave_request{"「有休？ 理由は」  「私用です」  「"}
+  leave_full_day{"部長は、俺の机の束を、後輩の机に移した。"}
+  leave_half_day{"「午後だけ？ じゃあ、午前中に全部終わる"}
+  interview_late{"自分の分は、終わらせてきた。駅から走った"}
   job_hunt_in_secret{"23時に会社を出て、帰ってから書類を書く"}
   junior_left_on_platform{"扉が閉まった。窓の外で、後輩はまだ座って"}
   job_hunt_sleepless{"4時に送って、6時半に起きる。一週間で、"}
@@ -357,9 +360,16 @@ graph TD
   job_hunt_start -->|"有給休暇を申請する"| paid_leave_request
   job_hunt_start -->|"誰にも言わず、深夜に書類を書く"| job_hunt_in_secret
   job_hunt_start -->|"転職エージェントに頼る"| agent_meeting
-  paid_leave_request -->|"「それでも、休みます」"| first_interview
-  paid_leave_request -->|"「……やっぱり、いいです」"| job_hunt_in_secret
+  paid_leave_request -->|"「それでも、休みます」"| leave_full_day
+  paid_leave_request -->|"「午後だけ、休ませてください」"| leave_half_day
   paid_leave_request -->|"「面接に行くんです」と、正直に..."| boss_finds_out
+  paid_leave_request -->|"「……やっぱり、いいです」"| job_hunt_in_secret
+  leave_full_day -->|"「悪い。頼む」と言って、休みを..."| first_interview
+  leave_full_day -->|"「半分は、今夜やっておく」と、..."| interview_late
+  leave_half_day -->|"「頼む」と言って、駅まで走る"| first_interview
+  leave_half_day -->|"「いや、俺の分だ」と、終わらせ..."| interview_late
+  interview_late -->|"「いつものことなんです」と打ち..."| interview_honest
+  interview_late -->|"「仕事を、途中で置いてこられな..."| interview_rejected
   job_hunt_in_secret -->|"隣に座って、後輩の話を聞く"| junior_confession
   job_hunt_in_secret -->|"「遅れるなよ」とだけ言って、本..."| junior_left_on_platform
   job_hunt_in_secret -->|"眠る時間を削って、応募の数を増..."| job_hunt_sleepless
