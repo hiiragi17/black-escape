@@ -1907,17 +1907,7 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n99.mp3",
     "choices": [
       { "text": "一人ずつ会って、話を聞く", "next": "union_expansion_planning" },
-      { "text": "熱が冷めないうちに、全社員へメールを書く", "next": "union_before_send" }
-    ]
-  },
-
-  "union_before_send": {
-    "text": "書き終えたころ、廊下で声をかけてきた人が、机の横に来た。\n\n「あの。俺が聞いたこと、誰にも言ってないですよね」\n\n声が、少し震えていた。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "「名前は出さないので、大丈夫です」と言って送る", "next": "premature_expansion" },
-      { "text": "送らずに、その人の話を聞く", "next": "union_expansion_planning" }
+      { "text": "熱が冷めないうちに、全社員へメールを書く", "next": "premature_expansion" }
     ]
   },
 
@@ -1966,30 +1956,9 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": [
-      { "text": "「抜けても大丈夫です」と伝える", "next": "union_empty_desks" },
-      { "text": "労働委員会に、組合への嫌がらせだと申し立てる", "next": "company_reform_negotiation" },
-      { "text": "「家族のためにも、残ったほうがいい」と説得する", "next": "union_right_argument" }
-    ]
-  },
-
-  "union_empty_desks": {
-    "text": "三人が抜けた。次の週、もう五人が抜けた。\n\n抜けた人にも、仕事は戻ってこなかった。何もない机の前に、朝から座っている。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/d6.mp3",
-    "choices": [
-      { "text": "これ以上は巻き込めない。三人の組合に戻る", "next": "small_union_success" },
-      { "text": "抜けた人のことも、労働委員会に話しに行く", "next": "company_reform_negotiation" },
-      { "text": "されたことを、日付と名前を付けて書いてもらう", "next": "union_blank_paper" }
-    ]
-  },
-
-  "union_blank_paper": {
-    "text": "抜けた人に、紙を渡した。されたことを、日付と名前を付けて書いてほしい、と頼んだ。\n\n夕方、紙は白いまま戻ってきた。\n\n「名前を書いたら、今度こそ席がなくなります」\n\n俺たちには、記録が味方だった。この人には、書き残すことが怖いのだ。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/d6.mp3",
-    "choices": [
-      { "text": "「みんなのためなんです」と、もう一度頼む", "next": "union_internal_conflict" },
-      { "text": "「俺が見たことを、俺の名前で書きます」", "next": "company_reform_negotiation" }
+      { "text": "「抜けても大丈夫です」と伝え、俺の名前だけで労働委員会に申し立てる", "next": "company_reform_negotiation" },
+      { "text": "「家族のためにも、残ったほうがいい」と説得する", "next": "union_right_argument" },
+      { "text": "これ以上は巻き込めない。三人の組合に戻る", "next": "small_union_success" }
     ]
   },
 
@@ -2008,18 +1977,8 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n99.mp3",
     "choices": [
-      { "text": "「全部です。来月までに」", "next": "union_notice_paper" },
+      { "text": "「全部です。来月までに」", "next": "union_poster_reform" },
       { "text": "残業、土曜出勤、飲み会。一つずつ、期限を決める", "next": "company_wide_union" }
-    ]
-  },
-
-  "union_notice_paper": {
-    "text": "翌月、廊下に貼り紙が出た。「残業禁止。土曜出勤禁止。飲み会禁止」\n\n17時に全員が打刻をして、席に戻った。仕事の量は、何も変わっていない。\n\n「全部、変えました」と専務が言った。本気で、そう思っている顔だった。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "「一つずつ、やり直しましょう」", "next": "company_wide_union" },
-      { "text": "「約束と違います。もう話すことはありません」", "next": "union_poster_reform" }
     ]
   },
 
@@ -2042,14 +2001,6 @@ export const storyData: StoryDataType = {
         {
           "ifPassed": "union_same_numbers",
           "text": "月の終わりに、勤怠表が全員に配られるようになった。もう、夜に書き写さなくていい。"
-        },
-        {
-          "ifPassed": "union_blank_paper",
-          "text": "白い紙を返した人が、組合の名簿に、自分の字で名前を書いた。"
-        },
-        {
-          "ifPassed": "union_empty_desks",
-          "text": "抜けた八人のうち、五人が戻ってきた。戻らなかった三人とも、廊下で会えば「お疲れさまです」と言い合う。"
         },
         {
           "ifPassed": "union_step_in",
@@ -2100,7 +2051,7 @@ export const storyData: StoryDataType = {
   },
 
   "informal_group_failure": {
-    "text": "人事部長は、手帳を開いた。\n\n「みんな、とは。どなたですか」\n\n後ろにいる二人の名前を、言えなかった。まだ規約も名簿もない。ここで名前を出せば、二人だけが目を付けられる。\n\n「……俺が、そう思っているだけです」\n\n「そうですか。では、個人のご相談として承ります」\n\n手帳が閉じられた。\n\n次の月、俺の評価だけが下がった。二人は何も言わなかった。俺も、何も言えなかった。日曜のファミレスには、もう誰も行っていない。\n\n【バッドエンド：名前を言えなかった組合】",
+    "text": "人事部長は、手帳を開いた。\n\n「みんな、とは。どなたですか」\n\n後ろの二人を、組合員だとは言えなかった。まだ規約も名簿もない。言えば、二人だけが目を付けられる。\n\n「……俺が、そう思っているだけです」\n\n「そうですか。では、個人のご相談として承ります」\n\n手帳が閉じられた。\n\n次の月、俺の評価だけが下がった。二人は何も言わなかった。俺も、何も言えなかった。日曜のファミレスには、もう誰も行っていない。\n\n【バッドエンド：名前を言えなかった組合】",
     "background": "/images/bg/bad_end_office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": []
@@ -2198,7 +2149,7 @@ export const storyData: StoryDataType = {
   },
 
   "union_poster_reform": {
-    "text": "専務は、うなずいて帰っていった。次の週も、その次の週も、来なかった。\n\n話し合いを申し込むと、人事部長が出てきた。\n\n「残業も、土曜出勤も、飲み会も、もう禁止しました。ほかに、何か」\n\n17時に打刻をして、席に戻る。明細から、残業代の行が消えた。\n\n「前は、110円ついてたよな」と、同期が言った。\n\n後輩が、貼り紙の前で足を止めた。\n\n「これ、俺たちが頼んだんすよね」\n\n【バッドエンド：貼り紙だけの改革】",
+    "text": "専務は、うなずいて帰っていった。\n\n翌月、廊下に貼り紙が出た。「残業禁止。土曜出勤禁止。飲み会禁止」\n\n17時に全員が打刻をして、席に戻った。仕事の量は、何も変わっていない。\n\n「全部、変えました」と専務が言った。本気で、そう思っている顔だった。\n\nもう一度話し合いを申し込むと、人事部長が出てきた。\n\n「残業も、土曜出勤も、飲み会も、もう禁止しました。ほかに、何か」\n\n明細から、残業代の行が消えた。\n\n「前は、110円ついてたよな」と、同期が言った。\n\n後輩が、貼り紙の前で足を止めた。\n\n「これ、俺たちが頼んだんすよね」\n\n【バッドエンド：貼り紙だけの改革】",
     "background": "/images/bg/bad_end_office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": []

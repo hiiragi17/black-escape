@@ -5,8 +5,8 @@
 
 ## ストーリー統計
 
-- **総シーン数**: 201
-- **到達可能シーン数**: 201
+- **総シーン数**: 197
+- **到達可能シーン数**: 197
 - **到達不可能シーン数**: 0
 - **総エンディング数**: 45
   - グッドエンド: 3 (到達可能: 3)
@@ -246,17 +246,13 @@ graph TD
   union_safe_answer{"「全額です。受けたほうが、安全です」  "}
   union_way_home{"「俺たち、よくやったよな」と同期が言った"}
   win_overtime_pay{"条件は受けられない、と伝えた。  長い沈"}
-  union_before_send{"書き終えたころ、廊下で声をかけてきた人が"}
   union_expansion_planning{"昼休みに一人ずつ会った。話を聞くだけの日"}
   union_six_hands{"「やりましょう」と手を挙げたのは、六人だ"}
   union_hallway_voice{"廊下で、部長の声がした。違う部署の部長を"}
   union_step_in{"廊下が、静かになった。  「……お前には"}
   management_resistance{"次の週から、違う部署の組合員も、仕事を外"}
-  union_empty_desks{"三人が抜けた。次の週、もう五人が抜けた。"}
-  union_blank_paper{"抜けた人に、紙を渡した。されたことを、日"}
   union_right_argument{"残業代のこと。法律のこと。会社は辞めさせ"}
   company_reform_negotiation{"労働委員会に申し立てた。組合への嫌がらせ"}
-  union_notice_paper{"翌月、廊下に貼り紙が出た。「残業禁止。土"}
   company_wide_union["労働組合で会社改革成功"]
   union_solo_failure["一人で抱え込み組合が成立せず空回り"]
   union_info_leak["情報漏洩で組合が潰される"]
@@ -634,9 +630,7 @@ graph TD
   union_way_home -->|"「三人で始めたことだ。三人で終..."| small_union_success
   union_way_home -->|"「俺たちも、少し前までは何も言..."| win_overtime_pay
   win_overtime_pay -->|"一人ずつ会って、話を聞く"| union_expansion_planning
-  win_overtime_pay -->|"熱が冷めないうちに、全社員へメ..."| union_before_send
-  union_before_send -->|"「名前は出さないので、大丈夫で..."| premature_expansion
-  union_before_send -->|"送らずに、その人の話を聞く"| union_expansion_planning
+  win_overtime_pay -->|"熱が冷めないうちに、全社員へメ..."| premature_expansion
   union_expansion_planning -->|"20人いれば、会社も無視できな..."| union_six_hands
   union_expansion_planning -->|"まだ待つ。このまま一人ずつ増や..."| union_hallway_voice
   union_six_hands -->|"全員が残れるほうを選び、今回は..."| union_hallway_voice
@@ -645,20 +639,13 @@ graph TD
   union_hallway_voice -->|"「組合のことなら、委員長の俺に..."| union_step_in
   union_step_in -->|"労働委員会に、組合への嫌がらせ..."| company_reform_negotiation
   union_step_in -->|"俺だけで済むなら、黙って座って..."| management_resistance
-  management_resistance -->|"「抜けても大丈夫です」と伝える"| union_empty_desks
-  management_resistance -->|"労働委員会に、組合への嫌がらせ..."| company_reform_negotiation
+  management_resistance -->|"「抜けても大丈夫です」と伝え、..."| company_reform_negotiation
   management_resistance -->|"「家族のためにも、残ったほうが..."| union_right_argument
-  union_empty_desks -->|"これ以上は巻き込めない。三人の..."| small_union_success
-  union_empty_desks -->|"抜けた人のことも、労働委員会に..."| company_reform_negotiation
-  union_empty_desks -->|"されたことを、日付と名前を付け..."| union_blank_paper
-  union_blank_paper -->|"「みんなのためなんです」と、も..."| union_internal_conflict
-  union_blank_paper -->|"「俺が見たことを、俺の名前で書..."| company_reform_negotiation
+  management_resistance -->|"これ以上は巻き込めない。三人の..."| small_union_success
   union_right_argument -->|"「分かっているなら、どうして抜..."| union_internal_conflict
   union_right_argument -->|"「すみません。先に、困っている..."| company_reform_negotiation
-  company_reform_negotiation -->|"「全部です。来月までに」"| union_notice_paper
+  company_reform_negotiation -->|"「全部です。来月までに」"| union_poster_reform
   company_reform_negotiation -->|"残業、土曜出勤、飲み会。一つず..."| company_wide_union
-  union_notice_paper -->|"「一つずつ、やり直しましょう」"| company_wide_union
-  union_notice_paper -->|"「約束と違います。もう話すこと..."| union_poster_reform
 
   %% スタイルクラスの適用
   class start start
