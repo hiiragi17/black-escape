@@ -5,8 +5,8 @@
 
 ## ストーリー統計
 
-- **総シーン数**: 196
-- **到達可能シーン数**: 196
+- **総シーン数**: 200
+- **到達可能シーン数**: 200
 - **到達不可能シーン数**: 0
 - **総エンディング数**: 45
   - グッドエンド: 3 (到達可能: 3)
@@ -161,14 +161,18 @@ graph TD
   left_junior_behind["逃げ切った、ひとりで"]
   told_junior_to_endure["「そのうち慣れるよ」"]
   consult_lawyer_first{"弁護士に頼む。言葉にすると、急に大ごとに"}
+  lawyer_friend_call{"「残業代ねえ。私は相続が専門なんですが、"}
   research_lawyers{"昼休みのたびに、携帯で調べた。残業代の相"}
   lawyer_initial_consultation{"弁護士は、給与明細を長いこと見ていた。 "}
+  lawyer_downplay{"「残業は、まあ、みんなやってるので。部長"}
+  lawyer_numbers_only{"部長の話は、一つもしないで済んだ。相談は"}
   evidence_collection_phase{"「働いた時間が分かるものを集めてください"}
   lawyer_strategy_meeting_rushed{"机に並べると、思ったより少なかった。領収"}
   lawyer_strategy_meeting{"弁護士が、計算した紙を差し出した。  一"}
   lawyer_group_negotiation{"帰り道、二人に話した。  同期は、しばら"}
   lawyer_demanding_negotiation{"後輩が書いた紙を添えて、会社に請求書を送"}
   lawyer_individual_negotiation{"弁護士の名前が入った封筒が、会社に届いた"}
+  lawyer_talked_back{"「ふざけるな」  声は、大きくなかった。"}
   lawyer_listen_first{"「30万円、今日お支払いできます」  人"}
   company_initial_response{"会社の弁護士から、書面が届いた。  「残"}
   negotiation_pressure_tactics{"申し立てた次の週、俺の席は、部屋の一番奥"}
@@ -458,12 +462,19 @@ graph TD
   junior_still_standing -->|"手を振って、そのまま帰る"| left_junior_behind
   junior_still_standing -->|"引き返して、もう一度だけ隣に立..."| parting_and_cry_then_jobhunt
   consult_lawyer_first -->|"今の自分に払える、いちばん安い..."| incompetent_lawyer
-  consult_lawyer_first -->|"知り合いが薦めてくれた弁護士に..."| lawyer_initial_consultation_bad
+  consult_lawyer_first -->|"知り合いが薦めてくれた弁護士に..."| lawyer_friend_call
   consult_lawyer_first -->|"時間をかけて、労働問題に詳しい..."| research_lawyers
+  lawyer_friend_call -->|"このまま、この弁護士に任せる"| lawyer_initial_consultation_bad
+  lawyer_friend_call -->|"断って、労働問題に詳しい弁護士..."| research_lawyers
   research_lawyers -->|"その事務所に、相談を申し込む"| lawyer_initial_consultation
   research_lawyers -->|"やはり費用が怖い。安い事務所に..."| incompetent_lawyer
-  lawyer_initial_consultation -->|"「大したことじゃないんですが」..."| lawyer_refuses_case
+  lawyer_initial_consultation -->|"「大したことじゃないんですが」..."| lawyer_downplay
   lawyer_initial_consultation -->|"時間がかかっても、最初から全部..."| evidence_collection_phase
+  lawyer_downplay -->|"「今日は、ここまでにします」"| lawyer_refuses_case
+  lawyer_downplay -->|"「やっぱり、もう30分いいです..."| evidence_collection_phase
+  lawyer_downplay -->|"「請求の計算だけ、お願いします..."| lawyer_numbers_only
+  lawyer_numbers_only -->|"今は考えないことにして、記録を..."| evidence_collection_phase
+  lawyer_numbers_only -->|"数字だけなら、どこでも同じだ。..."| incompetent_lawyer
   evidence_collection_phase -->|"早く始めたい。今あるものだけ持..."| lawyer_strategy_meeting_rushed
   evidence_collection_phase -->|"ひと月続けて、毎日書く"| lawyer_strategy_meeting
   evidence_collection_phase -->|"念のため、会社の勤怠の記録も写..."| evidence_discovered
@@ -478,7 +489,9 @@ graph TD
   lawyer_demanding_negotiation -->|"これ以上は巻き込めない。請求を..."| intimidation_success
   lawyer_individual_negotiation -->|"話だけなら、と会議室へ行く"| lawyer_listen_first
   lawyer_individual_negotiation -->|"「弁護士を通してください」と答..."| company_initial_response
-  lawyer_individual_negotiation -->|"「ふざけるな」と、部長に言い返..."| lawyer_negotiation_breakdown
+  lawyer_individual_negotiation -->|"「ふざけるな」と、部長に言い返..."| lawyer_talked_back
+  lawyer_talked_back -->|"弁護士に、言い返したことを自分..."| company_initial_response
+  lawyer_talked_back -->|"謝るまで引かないと決めて、部長..."| lawyer_negotiation_breakdown
   lawyer_listen_first -->|"30万円で、名前を書く"| quick_low_settlement
   lawyer_listen_first -->|"書類を持ち帰って、弁護士に見せ..."| company_initial_response
   company_initial_response -->|"労働審判を申し立てる"| negotiation_pressure_tactics
@@ -489,7 +502,7 @@ graph TD
   leave_while_fighting -->|"節約しながら、審判の日を待つ"| labor_tribunal
   leave_while_fighting -->|"貯金が尽きる前に、30万円で終..."| quick_low_settlement
   labor_tribunal -->|"感情は出さず、時刻と金額だけを..."| lawyer_low_settlement
-  labor_tribunal -->|"「断れませんでした」と、覚えて..."| settlement_amount_negotiation
+  labor_tribunal -.->|"「断れませんでした」と、覚えて..."| settlement_amount_negotiation
   labor_tribunal -->|"「嘘をつくな」と、部長に詰め寄..."| lawyer_negotiation_breakdown
   lawyer_low_settlement -->|"部屋に戻り、もう一度話をさせて..."| settlement_amount_negotiation
   lawyer_low_settlement -->|"これ以上は話せない。30万円を..."| quick_low_settlement
