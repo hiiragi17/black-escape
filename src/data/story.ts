@@ -57,8 +57,8 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "「わかりました……」", "next": "accept_task_reluctantly" },
       { "text": "「なぜ今日中なんですか？」", "next": "ask_boss_why" },
+      { "text": "「わかりました……」", "next": "accept_task_reluctantly" },
       { "text": "「無理です」", "next": "refuse_boss_task" }
     ]
   },
@@ -117,8 +117,8 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": [
-      { "text": "後輩の手を借りよう", "next": "ask_junior_for_help" },
-      { "text": "誰も巻き込めない。一人でやろう", "next": "work_alone_suffer" }
+      { "text": "誰も巻き込めない。一人でやろう", "next": "work_alone_suffer" },
+      { "text": "後輩の手を借りよう", "next": "ask_junior_for_help" }
     ]
   },
 
@@ -140,8 +140,8 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "三人で仕上げる", "next": "work_with_junior" },
-      { "text": "やっぱり二人には帰ってもらう", "next": "work_alone_suffer" }
+      { "text": "やっぱり二人には帰ってもらう", "next": "work_alone_suffer" },
+      { "text": "三人で仕上げる", "next": "work_with_junior" }
     ]
   },
 
@@ -175,9 +175,9 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "「お互い頑張ろうな」", "next": "parting_and_cry_then_jobhunt" },
       { "text": "「こんな会社もう嫌だ」", "next": "tell_junior_the_truth" },
-      { "text": "「いや、こんな会社辞めた方がいいよ」", "next": "tell_junior_to_quit" }
+      { "text": "「いや、こんな会社辞めた方がいいよ」", "next": "tell_junior_to_quit" },
+      { "text": "「お互い頑張ろうな」", "next": "parting_and_cry_then_jobhunt" }
     ]
   },
 
@@ -198,8 +198,8 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "「……俺も、辞めるよ」", "next": "job_hunt_together" },
-      { "text": "「俺はいいんだよ」と笑う", "next": "health_breakdown" }
+      { "text": "「俺はいいんだよ」と笑う", "next": "health_breakdown" },
+      { "text": "「……俺も、辞めるよ」", "next": "job_hunt_together" }
     ]
   },
 
@@ -624,8 +624,8 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": [
-      { "text": "今夜は寝て、この一社だけ、明日書き直す", "next": "first_interview" },
-      { "text": "悪いのは宛名だけだ。今夜のうちに、全部送り直す", "next": "job_search_burnout" }
+      { "text": "悪いのは宛名だけだ。今夜のうちに、全部送り直す", "next": "job_search_burnout" },
+      { "text": "今夜は寝て、この一社だけ、明日書き直す", "next": "first_interview" }
     ]
   },
 
@@ -725,8 +725,8 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "「残業代が、110円なんです」と打ち明ける", "next": "interview_honest" },
-      { "text": "「それだけです」と言い張る", "next": "interview_rejected" }
+      { "text": "「それだけです」と言い張る", "next": "interview_rejected" },
+      { "text": "「残業代が、110円なんです」と打ち明ける", "next": "interview_honest" }
     ]
   },
 
@@ -780,8 +780,8 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "鞄から、明細を取り出す", "next": "interview_honest" },
-      { "text": "「何もありません」と答える", "next": "job_search_burnout" }
+      { "text": "「何もありません」と答える", "next": "job_search_burnout" },
+      { "text": "鞄から、明細を取り出す", "next": "interview_honest" }
     ]
   },
 
@@ -964,8 +964,8 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": [
-      { "text": "束をそのままにして、面接へ向かう", "next": "first_interview" },
-      { "text": "これだけ終わらせてから、と椅子に座り直す", "next": "health_breakdown" }
+      { "text": "これだけ終わらせてから、と椅子に座り直す", "next": "health_breakdown" },
+      { "text": "束をそのままにして、面接へ向かう", "next": "first_interview" }
     ]
   },
 
@@ -1223,8 +1223,8 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "引き返して、もう一度だけ隣に立つ", "next": "parting_and_cry_then_jobhunt" },
-      { "text": "手を振って、そのまま帰る", "next": "left_junior_behind" }
+      { "text": "手を振って、そのまま帰る", "next": "left_junior_behind" },
+      { "text": "引き返して、もう一度だけ隣に立つ", "next": "parting_and_cry_then_jobhunt" }
     ]
   },
 
@@ -1255,9 +1255,9 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "時間をかけて、労働問題に詳しい弁護士を探す", "next": "research_lawyers" },
       { "text": "今の自分に払える、いちばん安い事務所にする", "next": "incompetent_lawyer" },
-      { "text": "知り合いが薦めてくれた弁護士に、すぐ会う", "next": "lawyer_initial_consultation_bad" }
+      { "text": "知り合いが薦めてくれた弁護士に、すぐ会う", "next": "lawyer_initial_consultation_bad" },
+      { "text": "時間をかけて、労働問題に詳しい弁護士を探す", "next": "research_lawyers" }
     ]
   },
 
@@ -1278,8 +1278,8 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "時間がかかっても、最初から全部話す", "next": "evidence_collection_phase" },
-      { "text": "「大したことじゃないんですが」と前置きして話す", "next": "lawyer_refuses_case" }
+      { "text": "「大したことじゃないんですが」と前置きして話す", "next": "lawyer_refuses_case" },
+      { "text": "時間がかかっても、最初から全部話す", "next": "evidence_collection_phase" }
     ]
   },
 
@@ -1289,8 +1289,8 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "ひと月続けて、毎日書く", "next": "lawyer_strategy_meeting" },
       { "text": "早く始めたい。今あるものだけ持っていく", "next": "lawyer_strategy_meeting_rushed" },
+      { "text": "ひと月続けて、毎日書く", "next": "lawyer_strategy_meeting" },
       { "text": "念のため、会社の勤怠の記録も写しておく", "next": "evidence_discovered" }
     ]
   },
@@ -1312,9 +1312,9 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "自分一人の名前で、会社に請求する", "next": "lawyer_individual_negotiation" },
       { "text": "請求する前に、同期と後輩に打ち明ける", "next": "lawyer_group_negotiation" },
-      { "text": "「お金より、部長を辞めさせてください」", "next": "client_lawyer_conflict" }
+      { "text": "「お金より、部長を辞めさせてください」", "next": "client_lawyer_conflict" },
+      { "text": "自分一人の名前で、会社に請求する", "next": "lawyer_individual_negotiation" }
     ]
   },
 
@@ -1346,8 +1346,8 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": [
-      { "text": "「弁護士を通してください」と答える", "next": "company_initial_response" },
       { "text": "話だけなら、と会議室へ行く", "next": "lawyer_listen_first" },
+      { "text": "「弁護士を通してください」と答える", "next": "company_initial_response" },
       { "text": "「ふざけるな」と、部長に言い返す", "next": "lawyer_negotiation_breakdown" }
     ]
   },
@@ -1403,8 +1403,8 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": [
-      { "text": "「断れませんでした」と、覚えていることを話す", "next": "settlement_amount_negotiation" },
       { "text": "感情は出さず、時刻と金額だけを答える", "next": "lawyer_low_settlement" },
+      { "text": "「断れませんでした」と、覚えていることを話す", "next": "settlement_amount_negotiation" },
       { "text": "「嘘をつくな」と、部長に詰め寄る", "next": "lawyer_negotiation_breakdown" }
     ]
   },
@@ -1460,8 +1460,8 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "電話を切って、弁護士と一行ずつ読む", "next": "settlement_agreement_review" },
-      { "text": "早く終わらせたい。その場で「お願いします」と言う", "next": "unfair_contract_terms" }
+      { "text": "早く終わらせたい。その場で「お願いします」と言う", "next": "unfair_contract_terms" },
+      { "text": "電話を切って、弁護士と一行ずつ読む", "next": "settlement_agreement_review" }
     ]
   },
 

@@ -157,10 +157,10 @@ job_hunt_sleepless:
 
     「よろしければ、直したものをお送りください」
   choices:
-    - text: 今夜は寝て、この一社だけ、明日書き直す
-      next: first_interview
     - text: 悪いのは宛名だけだ。今夜のうちに、全部送り直す
       next: job_search_burnout
+    - text: 今夜は寝て、この一社だけ、明日書き直す
+      next: first_interview
 
 agent_meeting:
   title: よく笑う担当者
@@ -277,10 +277,10 @@ interview_rehearsed:
 
     責める口調ではなかった。
   choices:
-    - text: 「残業代が、110円なんです」と打ち明ける
-      next: interview_honest
     - text: 「それだけです」と言い張る
       next: interview_rejected
+    - text: 「残業代が、110円なんです」と打ち明ける
+      next: interview_honest
 
 interview_rejected:
   title: 不採用のメール
@@ -374,10 +374,10 @@ interview_no_questions:
 
     「前の会社で、何かありましたか。聞いてはいけないと、思っているように見えたので」
   choices:
-    - text: 鞄から、明細を取り出す
-      next: interview_honest
     - text: 「何もありません」と答える
       next: job_search_burnout
+    - text: 鞄から、明細を取り出す
+      next: interview_honest
 
 interview_honest:
   title: 110円の明細を見せる
@@ -747,10 +747,10 @@ covered_for_junior:
 
     「お前、やればできるじゃん。今日もできるよな」
   choices:
-    - text: 束をそのままにして、面接へ向かう
-      next: first_interview
     - text: これだけ終わらせてから、と椅子に座り直す
       next: health_breakdown
+    - text: 束をそのままにして、面接へ向かう
+      next: first_interview
 
 resignation_day:
   title: 退職届を出す
@@ -1175,10 +1175,10 @@ junior_still_standing:
 
     大丈夫な顔には、見えなかった。
   choices:
-    - text: 引き返して、もう一度だけ隣に立つ
-      next: parting_and_cry_then_jobhunt
     - text: 手を振って、そのまま帰る
       next: left_junior_behind
+    - text: 引き返して、もう一度だけ隣に立つ
+      next: parting_and_cry_then_jobhunt
 
 resignation_dragged:
   scene: bad_end

@@ -50,10 +50,10 @@ receive_document_task:
 
     そもそも他に暇そうな奴がいるのに、なんで既に仕事をしている人に依頼するんだ。おかしいだろ。
   choices:
-    - text: 「わかりました……」
-      next: accept_task_reluctantly
     - text: 「なぜ今日中なんですか？」
       next: ask_boss_why
+    - text: 「わかりました……」
+      next: accept_task_reluctantly
     - text: 「無理です」
       next: refuse_boss_task
 
@@ -165,10 +165,10 @@ ignore_age_remark:
 
     後輩だけが、心配そうにこちらを見ている。
   choices:
-    - text: 後輩の手を借りよう
-      next: ask_junior_for_help
     - text: 誰も巻き込めない。一人でやろう
       next: work_alone_suffer
+    - text: 後輩の手を借りよう
+      next: ask_junior_for_help
 
 ask_junior_for_help:
   title: 後輩に頼む
@@ -209,10 +209,10 @@ ask_colleague_for_help:
 
     「終電が早いから、23時までな」と、同期が言った。
   choices:
-    - text: 三人で仕上げる
-      next: work_with_junior
     - text: やっぱり二人には帰ってもらう
       next: work_alone_suffer
+    - text: 三人で仕上げる
+      next: work_with_junior
 
 work_with_junior:
   title: 0時前の提出
@@ -282,12 +282,12 @@ listen_silently_to_lecture:
 
     分かれ道まで来て、後輩が足を止めた。
   choices:
-    - text: 「お互い頑張ろうな」
-      next: parting_and_cry_then_jobhunt
     - text: 「こんな会社もう嫌だ」
       next: tell_junior_the_truth
     - text: 「いや、こんな会社辞めた方がいいよ」
       next: tell_junior_to_quit
+    - text: 「お互い頑張ろうな」
+      next: parting_and_cry_then_jobhunt
 
 tell_junior_the_truth:
   title: 後輩に本音を話す
@@ -326,10 +326,10 @@ tell_junior_to_quit:
 
     人には言えるのに、自分のことになると、何ひとつ決めていなかった。
   choices:
-    - text: 「……俺も、辞めるよ」
-      next: job_hunt_together
     - text: 「俺はいいんだよ」と笑う
       next: health_breakdown
+    - text: 「……俺も、辞めるよ」
+      next: job_hunt_together
 
 parting_and_cry_then_jobhunt:
   scene: beach

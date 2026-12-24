@@ -279,8 +279,8 @@ graph TD
   talk_to_boss_comment_break -->|"「自分の仕事が、まだ終わってい..."| refuse_boss_task
   talk_to_boss_ignore -->|"「これ」を見る"| receive_document_task
   talk_to_boss_ignore -->|"「暇ではないです」"| refuse_boss_task
-  receive_document_task -->|"「わかりました……」"| accept_task_reluctantly
   receive_document_task -->|"「なぜ今日中なんですか？」"| ask_boss_why
+  receive_document_task -->|"「わかりました……」"| accept_task_reluctantly
   receive_document_task -->|"「無理です」"| refuse_boss_task
   ask_boss_why -->|"「……わかりました」"| accept_task_reluctantly
   ask_boss_why -->|"「やっぱり無理です」"| refuse_boss_task
@@ -294,26 +294,26 @@ graph TD
   laugh_off_and_work -->|"後輩の手も借りよう"| ask_junior_for_help
   laugh_off_and_work -->|"同期の手も借りよう"| ask_colleague_for_help
   laugh_off_and_work -->|"けど、一人でやるしかない"| work_alone_suffer
-  ignore_age_remark -->|"後輩の手を借りよう"| ask_junior_for_help
   ignore_age_remark -->|"誰も巻き込めない。一人でやろう"| work_alone_suffer
+  ignore_age_remark -->|"後輩の手を借りよう"| ask_junior_for_help
   ask_junior_for_help -->|"後輩と二人で仕上げる"| work_with_junior
   ask_junior_for_help -->|"同期にも声をかける"| ask_colleague_for_help
   ask_junior_for_help -->|"やっぱり悪い。一人でやることに..."| work_alone_suffer
-  ask_colleague_for_help -->|"三人で仕上げる"| work_with_junior
   ask_colleague_for_help -->|"やっぱり二人には帰ってもらう"| work_alone_suffer
+  ask_colleague_for_help -->|"三人で仕上げる"| work_with_junior
   work_with_junior -->|"断固として断る"| refuse_boss_task
   work_with_junior -->|"仕方なく付き合う"| attend_drinking_with_boss
   work_with_junior -->|"「30分だけなら」と条件をつけ..."| thirty_minutes_condition
   attend_drinking_with_boss -->|"反論する"| refuse_boss_task
   attend_drinking_with_boss -->|"黙って聞く"| listen_silently_to_lecture
   attend_drinking_with_boss -->|"席を立つ"| mental_breakdown
-  listen_silently_to_lecture -->|"「お互い頑張ろうな」"| parting_and_cry_then_jobhunt
   listen_silently_to_lecture -->|"「こんな会社もう嫌だ」"| tell_junior_the_truth
   listen_silently_to_lecture -->|"「いや、こんな会社辞めた方がい..."| tell_junior_to_quit
+  listen_silently_to_lecture -->|"「お互い頑張ろうな」"| parting_and_cry_then_jobhunt
   tell_junior_the_truth -->|"「一緒に転職活動しようか」"| job_hunt_together
   tell_junior_the_truth -->|"「二人で、労基に相談してみるか..."| labor_inspection
-  tell_junior_to_quit -->|"「……俺も、辞めるよ」"| job_hunt_together
   tell_junior_to_quit -->|"「俺はいいんだよ」と笑う"| health_breakdown
+  tell_junior_to_quit -->|"「……俺も、辞めるよ」"| job_hunt_together
   start -->|"そろそろ転職かなあ"| consider_job_change
   start -->|"転職活動面倒だしなあ"| procrastinate
   start -->|"専務に相談かなあ"| consult_senmu
@@ -372,8 +372,8 @@ graph TD
   job_hunt_in_secret -->|"眠る時間を削って、応募の数を増..."| job_hunt_sleepless
   junior_left_on_platform -->|"昼休みに、後輩へ求人票を見せる"| job_hunt_together
   junior_left_on_platform -->|"黙って、自分の画面に目を戻す"| first_interview
-  job_hunt_sleepless -->|"今夜は寝て、この一社だけ、明日..."| first_interview
   job_hunt_sleepless -->|"悪いのは宛名だけだ。今夜のうち..."| job_search_burnout
+  job_hunt_sleepless -->|"今夜は寝て、この一社だけ、明日..."| first_interview
   agent_meeting -->|"来週決まるほうに、話を聞きに行..."| quick_offer
   agent_meeting -->|"ひと月待つほうに、応募する"| agent_waiting
   agent_meeting -->|"どちらにも返事をせず、譲れない..."| job_own_terms
@@ -383,8 +383,8 @@ graph TD
   job_own_terms -->|"高望みかもしれない。来週決まる..."| quick_offer
   first_interview -->|"練習したとおりに答える"| interview_rehearsed
   first_interview -->|"鞄から、明細を取り出す"| interview_honest
-  interview_rehearsed -->|"「残業代が、110円なんです」..."| interview_honest
   interview_rehearsed -->|"「それだけです」と言い張る"| interview_rejected
+  interview_rehearsed -->|"「残業代が、110円なんです」..."| interview_honest
   interview_rejected -->|"話を聞いてみる"| quick_offer
   interview_rejected -->|"しばらく応募は休んで、仕事に集..."| job_search_burnout
   quick_offer -->|"夜の窓のことを、担当者に聞く"| quick_offer_window
@@ -393,8 +393,8 @@ graph TD
   quick_offer_window -->|"返事を延ばして、条件を書面でも..."| offer_withdrawn
   offer_withdrawn -->|"残業のことだけは、最初に聞く"| interview_honest
   offer_withdrawn -->|"条件の話は、内定が出てからにす..."| interview_no_questions
-  interview_no_questions -->|"鞄から、明細を取り出す"| interview_honest
   interview_no_questions -->|"「何もありません」と答える"| job_search_burnout
+  interview_no_questions -->|"鞄から、明細を取り出す"| interview_honest
   interview_honest -->|"受けると返事をして、退職届を書..."| resignation_day
   interview_honest -->|"同期と後輩の顔が浮かび、返事を..."| offer_hesitation
   offer_hesitation -->|"「二人の残業を減らしてくれるな..."| raise_promise
@@ -418,8 +418,8 @@ graph TD
   job_hunt_together -->|"「二人とも、面接があります」と..."| stand_up_together
   stand_up_together -->|"自分も鞄を持ち、面接に向かう"| first_interview
   stand_up_together -->|"後輩だけを行かせて、自分は残る"| covered_for_junior
-  covered_for_junior -->|"束をそのままにして、面接へ向か..."| first_interview
   covered_for_junior -->|"これだけ終わらせてから、と椅子..."| health_breakdown
+  covered_for_junior -->|"束をそのままにして、面接へ向か..."| first_interview
   resignation_day -->|"退職届を机に置き、最後の日まで..."| resign_phone_threat
   resignation_day -->|"ひと月あれば、後輩に全部教えら..."| resign_one_more_month
   resign_phone_threat -->|"「言いません」とだけ答えて、仕..."| boss_called_company
@@ -456,29 +456,29 @@ graph TD
   junior_next_day -->|"「体だけは、気をつけろよ」"| junior_still_standing
   walk_home_together -->|"「お互い頑張ろうな」"| parting_and_cry_then_jobhunt
   walk_home_together -->|"「わかった。先に行ってる」と、..."| junior_still_standing
-  junior_still_standing -->|"引き返して、もう一度だけ隣に立..."| parting_and_cry_then_jobhunt
   junior_still_standing -->|"手を振って、そのまま帰る"| left_junior_behind
-  consult_lawyer_first -->|"時間をかけて、労働問題に詳しい..."| research_lawyers
+  junior_still_standing -->|"引き返して、もう一度だけ隣に立..."| parting_and_cry_then_jobhunt
   consult_lawyer_first -->|"今の自分に払える、いちばん安い..."| incompetent_lawyer
   consult_lawyer_first -->|"知り合いが薦めてくれた弁護士に..."| lawyer_initial_consultation_bad
+  consult_lawyer_first -->|"時間をかけて、労働問題に詳しい..."| research_lawyers
   research_lawyers -->|"その事務所に、相談を申し込む"| lawyer_initial_consultation
   research_lawyers -->|"やはり費用が怖い。安い事務所に..."| incompetent_lawyer
-  lawyer_initial_consultation -->|"時間がかかっても、最初から全部..."| evidence_collection_phase
   lawyer_initial_consultation -->|"「大したことじゃないんですが」..."| lawyer_refuses_case
-  evidence_collection_phase -->|"ひと月続けて、毎日書く"| lawyer_strategy_meeting
+  lawyer_initial_consultation -->|"時間がかかっても、最初から全部..."| evidence_collection_phase
   evidence_collection_phase -->|"早く始めたい。今あるものだけ持..."| lawyer_strategy_meeting_rushed
+  evidence_collection_phase -->|"ひと月続けて、毎日書く"| lawyer_strategy_meeting
   evidence_collection_phase -->|"念のため、会社の勤怠の記録も写..."| evidence_discovered
   lawyer_strategy_meeting_rushed -->|"ひと月かけて、メモと領収書を集..."| lawyer_strategy_meeting
   lawyer_strategy_meeting_rushed -->|"これ以上は待てない。このまま請..."| lawyer_individual_negotiation
-  lawyer_strategy_meeting -->|"自分一人の名前で、会社に請求す..."| lawyer_individual_negotiation
   lawyer_strategy_meeting -->|"請求する前に、同期と後輩に打ち..."| lawyer_group_negotiation
   lawyer_strategy_meeting -->|"「お金より、部長を辞めさせてく..."| client_lawyer_conflict
+  lawyer_strategy_meeting -->|"自分一人の名前で、会社に請求す..."| lawyer_individual_negotiation
   lawyer_group_negotiation -->|"後輩に、見たことを書いてもらう"| lawyer_demanding_negotiation
   lawyer_group_negotiation -->|"気持ちだけ受け取って、一人で請..."| lawyer_individual_negotiation
   lawyer_demanding_negotiation -->|"弁護士を通して、後輩への扱いを..."| company_initial_response
   lawyer_demanding_negotiation -->|"「もうやめます」と、弁護士に電..."| intimidation_success
-  lawyer_individual_negotiation -->|"「弁護士を通してください」と答..."| company_initial_response
   lawyer_individual_negotiation -->|"話だけなら、と会議室へ行く"| lawyer_listen_first
+  lawyer_individual_negotiation -->|"「弁護士を通してください」と答..."| company_initial_response
   lawyer_individual_negotiation -->|"「ふざけるな」と、部長に言い返..."| lawyer_negotiation_breakdown
   lawyer_listen_first -->|"30万円で、名前を書く"| quick_low_settlement
   lawyer_listen_first -->|"書類を持ち帰って、弁護士に見せ..."| company_initial_response
@@ -489,8 +489,8 @@ graph TD
   negotiation_pressure_tactics -->|"「取り下げます」と答える"| intimidation_success
   leave_while_fighting -->|"節約しながら、審判の日を待つ"| labor_tribunal
   leave_while_fighting -->|"貯金が尽きる前に、30万円で終..."| quick_low_settlement
-  labor_tribunal -->|"「断れませんでした」と、覚えて..."| settlement_amount_negotiation
   labor_tribunal -->|"感情は出さず、時刻と金額だけを..."| lawyer_low_settlement
+  labor_tribunal -->|"「断れませんでした」と、覚えて..."| settlement_amount_negotiation
   labor_tribunal -->|"「嘘をつくな」と、部長に詰め寄..."| lawyer_negotiation_breakdown
   lawyer_low_settlement -->|"部屋に戻り、もう一度話をさせて..."| settlement_amount_negotiation
   lawyer_low_settlement -->|"これ以上は話せない。30万円を..."| quick_low_settlement
@@ -501,8 +501,8 @@ graph TD
   ask_for_apology -->|"謝られても足りない。裁判で白黒..."| lawyer_demand_full_amount
   lawyer_demand_full_amount -->|"和解に応じる"| company_counteroffer
   lawyer_demand_full_amount -->|"判決が出るまで続ける"| judgment_too_late
-  company_counteroffer -->|"電話を切って、弁護士と一行ずつ..."| settlement_agreement_review
   company_counteroffer -->|"早く終わらせたい。その場で「お..."| unfair_contract_terms
+  company_counteroffer -->|"電話を切って、弁護士と一行ずつ..."| settlement_agreement_review
   settlement_agreement_review -->|"額が下がっても、一文を外しても..."| receive_settlement_money
   settlement_agreement_review -->|"お金のほうが大事だ。このまま署..."| unfair_contract_terms
   labor_inspection -->|"一人では心細い。同期と後輩に、..."| union_member_recruitment

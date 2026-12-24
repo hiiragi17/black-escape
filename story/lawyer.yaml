@@ -14,12 +14,12 @@ consult_lawyer_first:
 
     迷っている間にも、毎日は続く。早く誰かに預けて、楽になりたかった。
   choices:
-    - text: 時間をかけて、労働問題に詳しい弁護士を探す
-      next: research_lawyers
     - text: 今の自分に払える、いちばん安い事務所にする
       next: incompetent_lawyer
     - text: 知り合いが薦めてくれた弁護士に、すぐ会う
       next: lawyer_initial_consultation_bad
+    - text: 時間をかけて、労働問題に詳しい弁護士を探す
+      next: research_lawyers
 
 research_lawyers:
   title: 昼休みの検索
@@ -66,10 +66,10 @@ lawyer_initial_consultation:
 
     「いちばんつらかったのは、どんなことでしたか」
   choices:
-    - text: 時間がかかっても、最初から全部話す
-      next: evidence_collection_phase
     - text: 「大したことじゃないんですが」と前置きして話す
       next: lawyer_refuses_case
+    - text: 時間がかかっても、最初から全部話す
+      next: evidence_collection_phase
 
 # --- 準備 ---
 
@@ -87,10 +87,10 @@ evidence_collection_phase:
 
     たった一行なのに、手が震えた。自分がここにいたことを、初めて自分で残した。
   choices:
-    - text: ひと月続けて、毎日書く
-      next: lawyer_strategy_meeting
     - text: 早く始めたい。今あるものだけ持っていく
       next: lawyer_strategy_meeting_rushed
+    - text: ひと月続けて、毎日書く
+      next: lawyer_strategy_meeting
     - text: 念のため、会社の勤怠の記録も写しておく
       next: evidence_discovered
 
@@ -125,12 +125,12 @@ lawyer_strategy_meeting:
 
     「決着まで、半年はかかると思ってください。その間も、会社に通うことになります。一人で耐えようとしないでくださいね」
   choices:
-    - text: 自分一人の名前で、会社に請求する
-      next: lawyer_individual_negotiation
     - text: 請求する前に、同期と後輩に打ち明ける
       next: lawyer_group_negotiation
     - text: 「お金より、部長を辞めさせてください」
       next: client_lawyer_conflict
+    - text: 自分一人の名前で、会社に請求する
+      next: lawyer_individual_negotiation
 
 lawyer_group_negotiation:
   title: 二人に打ち明ける
@@ -200,10 +200,10 @@ lawyer_individual_negotiation:
 
     「まあまあ。会議室で話しましょう。弁護士さん抜きで、お互い、ざっくばらんに」
   choices:
-    - text: 「弁護士を通してください」と答える
-      next: company_initial_response
     - text: 話だけなら、と会議室へ行く
       next: lawyer_listen_first
+    - text: 「弁護士を通してください」と答える
+      next: company_initial_response
     - text: 「ふざけるな」と、部長に言い返す
       next: lawyer_negotiation_breakdown
 
@@ -315,10 +315,10 @@ labor_tribunal:
 
     簡単な質問だった。なのに、すぐには声が出なかった。
   choices:
-    - text: 「断れませんでした」と、覚えていることを話す
-      next: settlement_amount_negotiation
     - text: 感情は出さず、時刻と金額だけを答える
       next: lawyer_low_settlement
+    - text: 「断れませんでした」と、覚えていることを話す
+      next: settlement_amount_negotiation
     - text: 「嘘をつくな」と、部長に詰め寄る
       next: lawyer_negotiation_breakdown
 
@@ -428,10 +428,10 @@ company_counteroffer:
 
     会社の名前が出るたびに、胃が痛くなる生活が終わる。最後まで読まなくても、もういいのではないか。
   choices:
-    - text: 電話を切って、弁護士と一行ずつ読む
-      next: settlement_agreement_review
     - text: 早く終わらせたい。その場で「お願いします」と言う
       next: unfair_contract_terms
+    - text: 電話を切って、弁護士と一行ずつ読む
+      next: settlement_agreement_review
 
 settlement_agreement_review:
   title: 11ページ目の一文
