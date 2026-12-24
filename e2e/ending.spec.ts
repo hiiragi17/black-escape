@@ -15,7 +15,6 @@ async function openEnding(page: Page, id: string, saved: Record<string, string> 
   );
   await page.goto('/novel');
 }
-const heading = (page: Page) => page.locator('main h2').last();
 
 for (const [id, label] of [
   ['punch_boss', 'バッドエンド'],
@@ -23,8 +22,9 @@ for (const [id, label] of [
 ] as const) {
   test(`${label}の名前が見出しに出て、本文と重ならない`, async ({ page }) => {
     await openEnding(page, id);
-    await expect(page.getByRole('heading', { name: endings[id].name })).toBeVisible({ timeout: 15000 });
-    await expect(heading(page)).toContainText(label);
+    const heading = page.getByRole('heading', { name: endings[id].name });
+    await expect(heading).toBeVisible({ timeout: 15000 });
+    await expect(heading).toContainText(label);
     await expect(page.locator('main p').first()).not.toContainText('【');
   });
 }

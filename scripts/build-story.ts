@@ -41,6 +41,8 @@ interface Arrival {
 }
 
 interface Scene {
+  /** 場面の見出し。エンディングにはない */
+  title?: string;
   background: string;
   bgm: string;
   text: string;
@@ -341,7 +343,7 @@ function loadScenes(): Map<string, Scene> {
       if (hasChoices === hasEnding) {
         errors.push(`${where}: choices（選択肢）か ending（エンディング）のどちらか1つが必要です`);
       }
-      // 見出しは台本（npm run story:script）で使う。エンディングはエンド名が見出しになる
+      // 見出しは「途中から選び直す」の一覧と、台本（npm run story:script）で使う。エンディングはエンド名が見出しになる
       if (hasChoices && !isText(value.title)) errors.push(`${where}: title（場面の見出し）が必要です`);
       if (hasEnding && value.title !== undefined) errors.push(`${where}: エンディングに title は要りません`);
       const ending = hasEnding ? loadEnding(where, value.ending) : undefined;
@@ -374,6 +376,7 @@ function loadScenes(): Map<string, Scene> {
       if (choices.length === 1) warnings.push(`${where}: 選択肢が1つだけです`);
 
       scenes.set(id, {
+        title: hasChoices ? String(value.title) : undefined,
         // エンド名は ending から本文の末尾に付ける
         text:
           source.replace(TRACES_MARK, '').replace(ARRIVAL_MARK, '') +
@@ -441,6 +444,7 @@ function renderStory(scenes: Map<string, Scene>): string {
     const end = extras.length > 0 ? ',' : '';
     return [
       `  ${s(id)}: {`,
+      ...(scene.title ? [`    "title": ${s(scene.title)},`] : []),
       `    "text": ${s(scene.text)},`,
       `    "background": ${s(scene.background)},`,
       `    "bgm": ${s(scene.bgm)},`,
@@ -461,6 +465,8 @@ export interface Choice {
 }
 
 interface StoryNode {
+  /** 場面の見出し。エンディングにはない */
+  title?: string;
   text: string;
   background: string;
   bgm: string;
