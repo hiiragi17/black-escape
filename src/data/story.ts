@@ -237,6 +237,10 @@ export const storyData: StoryDataType = {
           "text": "「教わったこと、次の会社でも使えそうです」とも書いてあった。"
         },
         {
+          "ifPassed": "agent_waiting",
+          "text": "求人票の「残業あります」は、本当だった。ただ、20時には、もう誰もいない。"
+        },
+        {
           "ifPassed": "colleague_recording",
           "text": "同期からも、音声が届いていた。「お前、やればできるじゃん」。部長の口まねをした、同期の声だった。"
         },
@@ -556,12 +560,23 @@ export const storyData: StoryDataType = {
   },
 
   "agent_meeting": {
-    "text": "エージェントの担当者は、よく笑う人だった。\n\n「お客様なら、来週にも決まりますよ」\n\n画面に出た求人は、今より月給が6万円高い。小さな字で、固定残業代80時間分を含む、とある。\n\n「皆さん、ここは気にされないです」\n\n来週。その言葉が、頭の中で何度も鳴った。来週には、あの部屋に行かなくてよくなる。\n\n「早い者勝ちなので、今日お返事をいただけると」",
+    "text": "エージェントの担当者は、よく笑う人だった。\n\n「お客様なら、来週にも決まりますよ」\n\n画面に出た求人は、今より月給が6万円高い。小さな字で、固定残業代80時間分を含む、とある。\n\n「皆さん、ここは気にされないです」\n\n来週。その言葉が、頭の中で何度も鳴った。来週には、あの部屋に行かなくてよくなる。\n\n「早い者勝ちなので、今日お返事をいただけると」\n\n「もう一社、あるにはあります」\n\n担当者は、二枚目を後ろから出した。給料は、今と同じ。残業は「あります」とだけ書いてある。返事が来るのは、ひと月先だ。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "その会社に応募してもらう", "next": "quick_offer" },
-      { "text": "返事は待ってもらい、譲れない条件を紙に書く", "next": "job_own_terms" }
+      { "text": "来週決まるほうに、話を聞きに行く", "next": "quick_offer" },
+      { "text": "ひと月待つほうに、応募する", "next": "agent_waiting" },
+      { "text": "どちらにも返事をせず、譲れない条件を紙に書く", "next": "job_own_terms" }
+    ]
+  },
+
+  "agent_waiting": {
+    "text": "返事を待つひと月の間に、後輩は二回、会社に泊まった。俺は、二回とも先に帰った。\n\n面接の案内が、やっと届いた。",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/n43.mp3",
+    "choices": [
+      { "text": "案内をくれた会社の、面接に行く", "next": "first_interview" },
+      { "text": "もう待てない。来週決まるほうに、電話する", "next": "quick_offer" }
     ]
   },
 
@@ -617,6 +632,10 @@ export const storyData: StoryDataType = {
         {
           "ifPassed": "leave_half_day",
           "text": "駅まで走ったので、まだ息が切れている。昼は、食べていない。"
+        },
+        {
+          "ifPassed": "agent_waiting",
+          "text": "返事を待ったひと月で、求人票の角が丸くなっていた。"
         },
         {
           "ifPassed": "job_own_terms",

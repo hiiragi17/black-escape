@@ -177,11 +177,30 @@ agent_meeting:
     来週。その言葉が、頭の中で何度も鳴った。来週には、あの部屋に行かなくてよくなる。
 
     「早い者勝ちなので、今日お返事をいただけると」
+
+    「もう一社、あるにはあります」
+
+    担当者は、二枚目を後ろから出した。給料は、今と同じ。残業は「あります」とだけ書いてある。返事が来るのは、ひと月先だ。
   choices:
-    - text: その会社に応募してもらう
+    - text: 来週決まるほうに、話を聞きに行く
       next: quick_offer
-    - text: 返事は待ってもらい、譲れない条件を紙に書く
+    - text: ひと月待つほうに、応募する
+      next: agent_waiting
+    - text: どちらにも返事をせず、譲れない条件を紙に書く
       next: job_own_terms
+
+agent_waiting:
+  title: 返事を待つひと月
+  scene: office
+  text: |
+    返事を待つひと月の間に、後輩は二回、会社に泊まった。俺は、二回とも先に帰った。
+
+    面接の案内が、やっと届いた。
+  choices:
+    - text: 案内をくれた会社の、面接に行く
+      next: first_interview
+    - text: もう待てない。来週決まるほうに、電話する
+      next: quick_offer
 
 job_own_terms:
   title: 譲れないもの
@@ -234,6 +253,8 @@ first_interview:
       text: 後輩の「勿論っすよ」が、駅に着くまで離れなかった。
     - if_passed: leave_half_day
       text: 駅まで走ったので、まだ息が切れている。昼は、食べていない。
+    - if_passed: agent_waiting
+      text: 返事を待ったひと月で、求人票の角が丸くなっていた。
     - if_passed: job_own_terms
       text: 電車の中で、求人票の裏の三つを読み返してきた。
   choices:

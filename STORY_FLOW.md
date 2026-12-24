@@ -5,8 +5,8 @@
 
 ## ストーリー統計
 
-- **総シーン数**: 200
-- **到達可能シーン数**: 200
+- **総シーン数**: 201
+- **到達可能シーン数**: 201
 - **到達不可能シーン数**: 0
 - **総エンディング数**: 45
   - グッドエンド: 3 (到達可能: 3)
@@ -120,6 +120,7 @@ graph TD
   junior_left_on_platform{"扉が閉まった。窓の外で、後輩はまだ座って"}
   job_hunt_sleepless{"4時に送って、6時半に起きる。一週間で、"}
   agent_meeting{"エージェントの担当者は、よく笑う人だった"}
+  agent_waiting{"返事を待つひと月の間に、後輩は二回、会社"}
   job_own_terms{"もらった求人票の裏に、書いてみた。  休"}
   first_interview{"平日の昼間に、会社の外にいる。それだけで"}
   interview_rehearsed{"「……新しいことに、挑戦したいと思いまし"}
@@ -377,8 +378,11 @@ graph TD
   junior_left_on_platform -->|"黙って、自分の画面に目を戻す"| first_interview
   job_hunt_sleepless -->|"今夜は寝て、この一社だけ、明日..."| first_interview
   job_hunt_sleepless -->|"悪いのは宛名だけだ。今夜のうち..."| job_search_burnout
-  agent_meeting -->|"その会社に応募してもらう"| quick_offer
-  agent_meeting -->|"返事は待ってもらい、譲れない条..."| job_own_terms
+  agent_meeting -->|"来週決まるほうに、話を聞きに行..."| quick_offer
+  agent_meeting -->|"ひと月待つほうに、応募する"| agent_waiting
+  agent_meeting -->|"どちらにも返事をせず、譲れない..."| job_own_terms
+  agent_waiting -->|"案内をくれた会社の、面接に行く"| first_interview
+  agent_waiting -->|"もう待てない。来週決まるほうに..."| quick_offer
   job_own_terms -->|"この三つを持って、別の会社の面..."| first_interview
   job_own_terms -->|"高望みかもしれない。来週決まる..."| quick_offer
   first_interview -->|"練習したとおりに答える"| interview_rehearsed

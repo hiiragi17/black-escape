@@ -389,6 +389,8 @@ parting_and_cry_then_jobhunt:
       text: 「次の会社は、有休の理由を聞かれません」と続いていた。
     - if_passed: resign_one_more_month
       text: 「教わったこと、次の会社でも使えそうです」とも書いてあった。
+    - if_passed: agent_waiting
+      text: 求人票の「残業あります」は、本当だった。ただ、20時には、もう誰もいない。
     - if_passed: colleague_recording
       text: 同期からも、音声が届いていた。「お前、やればできるじゃん」。部長の口まねをした、同期の声だった。
     - if_passed: colleague_stays
