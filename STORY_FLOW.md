@@ -475,8 +475,8 @@ graph TD
   lawyer_strategy_meeting -->|"自分一人の名前で、会社に請求す..."| lawyer_individual_negotiation
   lawyer_group_negotiation -->|"後輩に、見たことを書いてもらう"| lawyer_demanding_negotiation
   lawyer_group_negotiation -->|"気持ちだけ受け取って、一人で請..."| lawyer_individual_negotiation
-  lawyer_demanding_negotiation -->|"弁護士を通して、後輩への扱いを..."| company_initial_response
-  lawyer_demanding_negotiation -->|"「もうやめます」と、弁護士に電..."| intimidation_success
+  lawyer_demanding_negotiation -->|"後輩には耐えてもらう。弁護士を..."| company_initial_response
+  lawyer_demanding_negotiation -->|"これ以上は巻き込めない。請求を..."| intimidation_success
   lawyer_individual_negotiation -->|"話だけなら、と会議室へ行く"| lawyer_listen_first
   lawyer_individual_negotiation -->|"「弁護士を通してください」と答..."| company_initial_response
   lawyer_individual_negotiation -->|"「ふざけるな」と、部長に言い返..."| lawyer_negotiation_breakdown

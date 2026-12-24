@@ -1335,8 +1335,8 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": [
-      { "text": "弁護士を通して、後輩への扱いをやめるよう求める", "next": "company_initial_response" },
-      { "text": "「もうやめます」と、弁護士に電話する", "next": "intimidation_success" }
+      { "text": "後輩には耐えてもらう。弁護士を通して、扱いをやめるよう求める", "next": "company_initial_response" },
+      { "text": "これ以上は巻き込めない。請求を取り下げる", "next": "intimidation_success" }
     ]
   },
 
