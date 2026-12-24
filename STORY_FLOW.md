@@ -214,7 +214,7 @@ graph TD
   union_ask_total{"「未払いの残業代を、払ってください」  "}
   union_small_print{"帰りの電車で、持ち帰った紙を三人で読んだ"}
   union_senmu_listens{"「君たちの気持ちは、よく分かるよ」  専"}
-  union_registration_process{"日曜のたびに集まって、ひと月かけて勉強し"}
+  union_registration_process{"「登録って、どこかに出しに行くんすか」 "}
   union_rules_unfinished{"「組合として、残業代の話をしに来ました」"}
   form_union_three{"俺と、同期と、後輩。三人で労働組合を作っ"}
   union_quiet_weeks{"二週間、何も起きなかった。誰も何も言わな"}

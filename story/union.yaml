@@ -213,8 +213,18 @@ union_senmu_listens:
 union_registration_process:
   title: ひと月の勉強
   scene: office
+  arrival:
+    - if_passed: union_senmu_listens
+      text: |
+        「みんな、か」
+        専務は少し黙って、紙に何か書きつけた。
+        「分かった。部長にも、それとなく聞いておくよ」
+        何を聞くのかは、言わなかった。
+
+        日曜のたびに集まって、ひと月かけて勉強した。
+    - text: 日曜のたびに集まって、ひと月かけて勉強した。
   text: |
-    日曜のたびに集まって、ひと月かけて勉強した。
+    {来た道}
 
     「登録って、どこかに出しに行くんすか」
 
