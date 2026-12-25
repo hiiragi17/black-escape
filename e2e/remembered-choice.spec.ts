@@ -71,8 +71,14 @@ test('ヒントの出る失敗をすると、次からは当たりの選択肢�
   await expect(button(decoy.text)).toHaveCount(0);
 });
 
-test('ヒントの場面ではない失敗には、場面からのやり直しを出さない', async ({ page }) => {
-  await continueFrom(page, ['start', 'lawyer_individual_negotiation', 'quick_low_settlement']);
-  await expect(page.getByRole('button', { name: 'もう一度最初から' })).toBeVisible({ timeout: 15000 });
-  await expect(page.getByRole('button', { name: 'さっきの場面からやり直す' })).toHaveCount(0);
-});
+for (const [label, path, count] of [
+  ['弁護士ルートの失敗には出す', ['lawyer_initial_consultation', 'quick_low_settlement'], 1],
+  ['弁護士ルートのグッドエンドには出さない', ['settlement_agreement_review', 'receive_settlement_money'], 0],
+  ['ほかのルートの失敗には出さない', ['mental_breakdown'], 0],
+] as const) {
+  test(`場面からのやり直しは、${label}`, async ({ page }) => {
+    await continueFrom(page, ['start', ...path]);
+    await expect(page.getByRole('button', { name: 'もう一度最初から' })).toBeVisible({ timeout: 15000 });
+    await expect(page.getByRole('button', { name: 'さっきの場面からやり直す' })).toHaveCount(count);
+  });
+}

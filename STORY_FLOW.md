@@ -204,11 +204,11 @@ graph TD
   lawyer_strategy_meeting -->|"「部長を辞めさせたいんです」と..."| client_lawyer_conflict
   lawyer_strategy_meeting -->|"後輩に、証言を書いてもらう"| intimidation_success
   lawyer_individual_negotiation -->|"部長の目の前で、封筒を社訓の節..."| lawyer_negotiation_breakdown
-  lawyer_individual_negotiation -->|"封筒を取り返して、朗読して拍手..."| company_initial_response
+  lawyer_individual_negotiation -->|"部長の手から封筒を抜き、朗読し..."| company_initial_response
   lawyer_individual_negotiation -->|"部長の口まねで、金額を吊り上げ..."| quick_low_settlement
   company_initial_response -->|"徹夜で、20枚の反論を書いて送..."| lawyer_negotiation_breakdown
   company_initial_response -->|"もう疲れた。30万円で区切る"| quick_low_settlement
-  company_initial_response -->|"書面を、社訓の節で読み上げる"| lawyer_negotiation_breakdown
+  company_initial_response -->|"会社に乗り込んで、書面を大声で..."| lawyer_negotiation_breakdown
   company_initial_response -.->|"赤ペンで誤字を直して、送り返す"| negotiation_pressure_tactics
   negotiation_pressure_tactics -->|"弁当を広げ、17時に「お先です..."| labor_tribunal
   negotiation_pressure_tactics -->|"席で、17時まで社訓を小声で唱..."| empty_desk

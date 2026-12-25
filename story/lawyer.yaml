@@ -1,9 +1,11 @@
 # 弁護士ルート
 # 当たりは、まともな手を外したふざけた一手。手がかりは本文の中に置く
+# retry: true の場面で失敗すると、結末からその場面に戻ってやり直せる
 
 consult_lawyer_first:
   title: 弁護士を探す
   scene: office
+  retry: true
   text: |
     弁護士に頼む。言葉にすると、急に大ごとに思えた。
 
@@ -27,6 +29,7 @@ consult_lawyer_first:
 lawyer_initial_consultation:
   title: 初めての相談
   scene: office
+  retry: true
   text: |
     下手な字の看板の奥に、弁護士は一人で座っていた。
 
@@ -46,6 +49,7 @@ lawyer_initial_consultation:
 evidence_collection_phase:
   title: 働いた時間を集める
   scene: office
+  retry: true
   text: |
     2番まで歌ったところで、弁護士は目頭を押さえた。
 
@@ -61,6 +65,7 @@ evidence_collection_phase:
 lawyer_strategy_meeting:
   title: 仲間
   scene: office
+  retry: true
   text: |
     ピースの写真が、ふた月分たまった。どの写真も、23時を過ぎている。目だけが、だんだん死んでいく。
 
@@ -68,7 +73,7 @@ lawyer_strategy_meeting:
 
     「会社の中にも、味方がいると心強いんですが」
 
-    隣の席の同期の手帳は、正の字でびっしり埋まっている。部長の煙草休憩の回数と、分数らしい。正の字は、朝8時の欄がいちばん多い。部長の煙草は、社訓の時間に始まる。
+    隣の席の同期の手帳は、正の字でびっしり埋まっている。部長の煙草休憩の回数と、分数らしい。正の字は、朝8時の欄がいちばん多い。部長は出社が遅いのではない。社訓の時間は、会社の裏で煙草を吸っているのだ。
   choices:
     - text: 正の字の同期を、昼に誘う
       next: lawyer_individual_negotiation
@@ -80,6 +85,7 @@ lawyer_strategy_meeting:
 lawyer_individual_negotiation:
   title: 請求書が届いた日
   scene: office_tense
+  retry: true
   text: |
     同期は「やっと数字の使い道ができた」と言って、手帳を貸してくれた。
 
@@ -93,7 +99,7 @@ lawyer_individual_negotiation:
   choices:
     - text: 部長の目の前で、封筒を社訓の節で歌う
       next: lawyer_negotiation_breakdown
-    - text: 封筒を取り返して、朗読して拍手する
+    - text: 部長の手から封筒を抜き、朗読して拍手する
       next: company_initial_response
     - text: 部長の口まねで、金額を吊り上げに会議室へ行く
       next: quick_low_settlement
@@ -101,6 +107,7 @@ lawyer_individual_negotiation:
 company_initial_response:
   title: 会社の言い分
   scene: office
+  retry: true
   text: |
     請求額を読み上げて、手を叩いた。部屋がざわつき、何人かがつられて拍手した。
 
@@ -114,7 +121,7 @@ company_initial_response:
       next: lawyer_negotiation_breakdown
     - text: もう疲れた。30万円で区切る
       next: quick_low_settlement
-    - text: 書面を、社訓の節で読み上げる
+    - text: 会社に乗り込んで、書面を大声で読み上げる
       next: lawyer_negotiation_breakdown
       before_hint: true
     - text: 赤ペンで誤字を直して、送り返す
@@ -124,6 +131,7 @@ company_initial_response:
 negotiation_pressure_tactics:
   title: 仕事のない席
   scene: office_tense
+  retry: true
   text: |
     赤ペンの返事の次の週、俺の席は、部屋の一番奥に移された。
 
@@ -141,6 +149,7 @@ negotiation_pressure_tactics:
 labor_tribunal:
   title: 労働審判の日
   scene: office_tense
+  retry: true
   text: |
     「お先です」と叫んで帰る俺を、部長は毎日、口を開けて見ていた。ひと月後、審判の日が来た。
 
@@ -164,6 +173,7 @@ labor_tribunal:
 settlement_amount_negotiation:
   title: 解決の案
   scene: office
+  retry: true
   text: |
     「おう、今日中な。俺がそう言ったら、残るんだよ」
 
@@ -181,12 +191,13 @@ settlement_amount_negotiation:
 company_counteroffer:
   title: 家に届いた12ページ
   scene: office
+  retry: true
   text: |
     部長は長いこと黙って、「……全額で」と言った。
 
-    数日後、合意の書類が、弁護士ではなく俺の家に届いた。12枚ある。話し合ったことは、2枚で足りるはずだ。
+    その日の帰りに、退職届を出した。数日後、合意の書類が会社から届いた。弁護士を通す約束なのに、俺の家に直接だ。12枚ある。話し合ったことは、2枚で足りるはずだ。
 
-    人事部長から電話が来た。「今日中にお返事をいただければ、来週には振り込めます」
+    人事部長から電話が来た。「先生はお忙しいでしょうから。今日中にお返事をいただければ、来週には振り込めます」
 
     12枚の紙を前にすると、手が勝手に端をそろえる。昔からの癖だ。
   choices:
@@ -200,6 +211,7 @@ company_counteroffer:
 settlement_agreement_review:
   title: 11ページ目の一文
   scene: office
+  retry: true
   text: |
     11羽目を折ろうとして、手が止まった。この1枚だけ、字が小さい。
 
@@ -417,7 +429,9 @@ client_lawyer_conflict:
   arrival:
     - if_passed: labor_tribunal
       text: |
-        謝れと言うと、部長は鼻で笑った。弁護士が止めた。俺は、その弁護士に向き直った。
+        謝れと言うと、部長は鼻で笑った。「何をだ？」。解決の案の、どこにも部長の名前はない。払うのは会社で、部長は明日も同じ席に座る。
+
+        弁護士が、俺の袖を引いた。俺は、その弁護士に言った。「謝らないなら、辞めさせてください」
     - text: |
         部長を辞めさせたい。それだけを、繰り返した。
   text: |
@@ -550,7 +564,7 @@ quick_low_settlement:
       text: |
         口まねは、そっくりだった。けれど会議室には、もう30万円の書類が用意してあった。
     - text: |
-        3分の説明は、よくまとまっていた。「では、争わず早めに」と弁護士は言った。
+        3分の説明は、よくまとまっていた。「では、争わず早めに」と弁護士は言った。ひと月後、会社が出してきた金額は30万円だった。
   text: |
     {来た道}
 

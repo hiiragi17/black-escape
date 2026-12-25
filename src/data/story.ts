@@ -16,6 +16,8 @@ export interface Choice {
 interface StoryNode {
   /** 場面の見出し。エンディングにはない */
   title?: string;
+  /** この場面で失敗した結末から、この場面に戻ってやり直せる */
+  retry?: boolean;
   text: string;
   background: string;
   bgm: string;
@@ -269,6 +271,7 @@ export const storyData: StoryDataType = {
 
   "consult_lawyer_first": {
     "title": "弁護士を探す",
+    "retry": true,
     "text": "弁護士に頼む。言葉にすると、急に大ごとに思えた。\n\n検索したのは、帰りがけの会社の廊下だ。電波時計は、日付と23時を光らせていた。\n\n検索すると、事務所の名前がいくつも並んだ。「即日解決」の大きな広告。駅前の、ガラス張りの立派な事務所。\n\nその下に、一軒だけ、手書きの看板の写真があった。字がひどく下手だ。\n\n「残業代の相談ばかり来ます。看板を直すお金は、まだありません」\n\n写真の下に、小さく「夜も開けています」。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
@@ -281,6 +284,7 @@ export const storyData: StoryDataType = {
 
   "lawyer_initial_consultation": {
     "title": "初めての相談",
+    "retry": true,
     "text": "下手な字の看板の奥に、弁護士は一人で座っていた。\n\n「さかのぼって請求できるのは、今の法律では3年分です。まだ全部間に合いますよ」\n\n弁護士は、明細を机に置いた。\n\n「数字は分かりました。分からないのは、会社の空気です。聞かせてください。できれば、詳しく」",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
@@ -293,6 +297,7 @@ export const storyData: StoryDataType = {
 
   "evidence_collection_phase": {
     "title": "働いた時間を集める",
+    "retry": true,
     "text": "2番まで歌ったところで、弁護士は目頭を押さえた。\n\n「やりましょう。次は、働いた時間です。日付と時刻が、勝手に残るものがいい」",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
@@ -305,7 +310,8 @@ export const storyData: StoryDataType = {
 
   "lawyer_strategy_meeting": {
     "title": "仲間",
-    "text": "ピースの写真が、ふた月分たまった。どの写真も、23時を過ぎている。目だけが、だんだん死んでいく。\n\n弁護士が計算した金額は、俺の年収より多かった。\n\n「会社の中にも、味方がいると心強いんですが」\n\n隣の席の同期の手帳は、正の字でびっしり埋まっている。部長の煙草休憩の回数と、分数らしい。正の字は、朝8時の欄がいちばん多い。部長の煙草は、社訓の時間に始まる。",
+    "retry": true,
+    "text": "ピースの写真が、ふた月分たまった。どの写真も、23時を過ぎている。目だけが、だんだん死んでいく。\n\n弁護士が計算した金額は、俺の年収より多かった。\n\n「会社の中にも、味方がいると心強いんですが」\n\n隣の席の同期の手帳は、正の字でびっしり埋まっている。部長の煙草休憩の回数と、分数らしい。正の字は、朝8時の欄がいちばん多い。部長は出社が遅いのではない。社訓の時間は、会社の裏で煙草を吸っているのだ。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
@@ -317,31 +323,34 @@ export const storyData: StoryDataType = {
 
   "lawyer_individual_negotiation": {
     "title": "請求書が届いた日",
+    "retry": true,
     "text": "同期は「やっと数字の使い道ができた」と言って、手帳を貸してくれた。\n\n弁護士の名前が入った封筒が、会社に届いた。部長が、それを持って俺の席まで来た。\n\n部長は、自分に都合の悪い紙を、読まずに机の奥にしまう。全員が知っている。封筒は開いていないのに、差出人の名前だけで中身は分かったらしい。\n\n同期が部長の声で「会議室な」と言うと、本物の部長が「おう」と返した。二人とも気づいていない。\n\n「お前、会社を訴えるのか。30万で手を打とうや。会議室で、弁護士抜きで」",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "部長の目の前で、封筒を社訓の節で歌う", "next": "lawyer_negotiation_breakdown" },
-      { "text": "封筒を取り返して、朗読して拍手する", "next": "company_initial_response" },
+      { "text": "部長の手から封筒を抜き、朗読して拍手する", "next": "company_initial_response" },
       { "text": "部長の口まねで、金額を吊り上げに会議室へ行く", "next": "quick_low_settlement" }
     ]
   },
 
   "company_initial_response": {
     "title": "会社の言い分",
+    "retry": true,
     "text": "請求額を読み上げて、手を叩いた。部屋がざわつき、何人かがつられて拍手した。\n\nひと月後、会社の弁護士から書面が届いた。\n\n「残業は、本人が自分の判断で行ったものである」\n\n急いで作ったらしい。俺の名前の漢字が違う。「定時」が「停止」になっている。日付は去年だ。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "徹夜で、20枚の反論を書いて送りつける", "next": "lawyer_negotiation_breakdown" },
       { "text": "もう疲れた。30万円で区切る", "next": "quick_low_settlement" },
-      { "text": "書面を、社訓の節で読み上げる", "next": "lawyer_negotiation_breakdown", "beforeHint": true },
+      { "text": "会社に乗り込んで、書面を大声で読み上げる", "next": "lawyer_negotiation_breakdown", "beforeHint": true },
       { "text": "赤ペンで誤字を直して、送り返す", "next": "negotiation_pressure_tactics", "afterHint": true }
     ]
   },
 
   "negotiation_pressure_tactics": {
     "title": "仕事のない席",
+    "retry": true,
     "text": "赤ペンの返事の次の週、俺の席は、部屋の一番奥に移された。\n\n「お前の仕事はないから。座ってるだけでいいぞ」\n\n労働審判を申し立てた、と弁護士から連絡が来た。それまでは、この席だ。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
@@ -354,6 +363,7 @@ export const storyData: StoryDataType = {
 
   "labor_tribunal": {
     "title": "労働審判の日",
+    "retry": true,
     "text": "「お先です」と叫んで帰る俺を、部長は毎日、口を開けて見ていた。ひと月後、審判の日が来た。\n\n裁判所の部屋は、思っていたより狭かった。審判官が一人、審判員が二人。向かいに、人事部長と部長が座っている。\n\n「残れなんて、一度も言ってませんよ」と部長は言った。\n\n審判官が、俺を見た。「では、なぜ残っていたのですか」",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
@@ -367,6 +377,7 @@ export const storyData: StoryDataType = {
 
   "settlement_amount_negotiation": {
     "title": "解決の案",
+    "retry": true,
     "text": "「おう、今日中な。俺がそう言ったら、残るんだよ」\n\n部長は、反射で言った。それから、固まった。審判官のペンが走った。\n\n審判官が解決の案を示した。会社は、8割なら払うと言う。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
@@ -379,7 +390,8 @@ export const storyData: StoryDataType = {
 
   "company_counteroffer": {
     "title": "家に届いた12ページ",
-    "text": "部長は長いこと黙って、「……全額で」と言った。\n\n数日後、合意の書類が、弁護士ではなく俺の家に届いた。12枚ある。話し合ったことは、2枚で足りるはずだ。\n\n人事部長から電話が来た。「今日中にお返事をいただければ、来週には振り込めます」\n\n12枚の紙を前にすると、手が勝手に端をそろえる。昔からの癖だ。",
+    "retry": true,
+    "text": "部長は長いこと黙って、「……全額で」と言った。\n\nその日の帰りに、退職届を出した。数日後、合意の書類が会社から届いた。弁護士を通す約束なのに、俺の家に直接だ。12枚ある。話し合ったことは、2枚で足りるはずだ。\n\n人事部長から電話が来た。「先生はお忙しいでしょうから。今日中にお返事をいただければ、来週には振り込めます」\n\n12枚の紙を前にすると、手が勝手に端をそろえる。昔からの癖だ。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
@@ -391,6 +403,7 @@ export const storyData: StoryDataType = {
 
   "settlement_agreement_review": {
     "title": "11ページ目の一文",
+    "retry": true,
     "text": "11羽目を折ろうとして、手が止まった。この1枚だけ、字が小さい。\n\n弁護士に電話した。「読み上げてください」\n\n「退職後2年間、同じ業界の会社に勤めないこと」\n\n人事部長は言う。「どの会社にもある、普通の一文ですよ。お互い様です」\n\nお互い様。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
@@ -461,7 +474,7 @@ export const storyData: StoryDataType = {
       "lines": [
         {
           "ifPassed": "labor_tribunal",
-          "text": "謝れと言うと、部長は鼻で笑った。弁護士が止めた。俺は、その弁護士に向き直った。"
+          "text": "謝れと言うと、部長は鼻で笑った。「何をだ？」。解決の案の、どこにも部長の名前はない。払うのは会社で、部長は明日も同じ席に座る。\n\n弁護士が、俺の袖を引いた。俺は、その弁護士に言った。「謝らないなら、辞めさせてください」"
         },
         {
           "text": "部長を辞めさせたい。それだけを、繰り返した。"
@@ -546,7 +559,7 @@ export const storyData: StoryDataType = {
           "text": "口まねは、そっくりだった。けれど会議室には、もう30万円の書類が用意してあった。"
         },
         {
-          "text": "3分の説明は、よくまとまっていた。「では、争わず早めに」と弁護士は言った。"
+          "text": "3分の説明は、よくまとまっていた。「では、争わず早めに」と弁護士は言った。ひと月後、会社が出してきた金額は30万円だった。"
         }
       ]
     },

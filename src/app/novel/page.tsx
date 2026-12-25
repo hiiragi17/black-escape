@@ -8,7 +8,7 @@ import { GameLoading } from '@/components/GameLoading';
 import { storyData } from "@/data/story";
 import { endings } from '@/data/endings';
 import { goBack, goToScene, NEW_GAME_URL, resetProgress, useProgress } from '@/lib/progress';
-import { choicesFor, hintScenes, textFor } from '@/lib/storyChoices';
+import { choicesFor, textFor } from '@/lib/storyChoices';
 import { markEndingSeen } from '@/lib/seenEndings';
 import { markHintSeen, useSeenHints } from '@/lib/seenHints';
 
@@ -37,8 +37,8 @@ export default function NovelPage() {
 
   const scene = path[path.length - 1];
   const current = storyData[scene];
-  // ヒントの場面で失敗したら、その場面からやり直せる
-  const canRetry = current.choices.length === 0 && hintScenes.includes(path[path.length - 2]);
+  // retry の場面で失敗したら、その場面からやり直せる
+  const canRetry = endings[scene]?.type === 'bad' && storyData[path[path.length - 2]]?.retry;
 
   return (
     <main className="relative h-dvh overflow-hidden flex flex-col items-center justify-center">

@@ -45,6 +45,7 @@ interface Arrival {
 }
 
 interface Scene {
+  retry?: boolean;
   /** 場面の見出し。エンディングにはない */
   title?: string;
   background: string;
@@ -359,7 +360,7 @@ function loadScenes(): Map<string, Scene> {
         errors.push(`${where}: scene と text、それに choices か ending が必要です`);
         continue;
       }
-      checkKeys(where, value, ['title', 'scene', 'text', 'choices', 'arrival', 'traces', 'closing', 'ending']);
+      checkKeys(where, value, ['title', 'scene', 'retry', 'text', 'choices', 'arrival', 'traces', 'closing', 'ending']);
 
       const preset = presets.get(String(value.scene));
       if (!preset) {
@@ -415,8 +416,13 @@ function loadScenes(): Map<string, Scene> {
       }
       if (choices.length === 1) warnings.push(`${where}: 選択肢が1つだけです`);
 
+      if (value.retry !== undefined && (value.retry !== true || !hasChoices)) {
+        errors.push(`${where}: retry は、選択肢のある場面に true だけを書けます`);
+      }
+
       scenes.set(id, {
         title: hasChoices ? String(value.title) : undefined,
+        retry: value.retry === true,
         // エンド名は ending から本文の末尾に付ける
         text:
           withoutMarks(source) +
@@ -490,6 +496,7 @@ function renderStory(scenes: Map<string, Scene>): string {
     return [
       `  ${s(id)}: {`,
       ...(scene.title ? [`    "title": ${s(scene.title)},`] : []),
+      ...(scene.retry ? ['    "retry": true,'] : []),
       `    "text": ${s(scene.text)},`,
       `    "background": ${s(scene.background)},`,
       `    "bgm": ${s(scene.bgm)},`,
@@ -516,6 +523,8 @@ export interface Choice {
 interface StoryNode {
   /** 場面の見出し。エンディングにはない */
   title?: string;
+  /** この場面で失敗した結末から、この場面に戻ってやり直せる */
+  retry?: boolean;
   text: string;
   background: string;
   bgm: string;
