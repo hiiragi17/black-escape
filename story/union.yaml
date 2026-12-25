@@ -502,7 +502,15 @@ union_dissolution:
 
 violent_confrontation:
   scene: bad_end
+  arrival:
+    - if_passed: union_read_payslip
+      text: |
+        三人の朗読を、人事部長は鼻で笑った。「後輩くん、声が小さいね。やり直し」。後輩の声が震えた。気づくと、俺は人事部長の胸ぐらをつかんでいた。
+    - text: |
+        面談室の戸を開けるなり、胸ぐらをつかんだ。
   text: |
+    {来た道}
+
     人事部長の顔から、余裕が消えた。
 
     「わ、分かりました。謝ります。謝りますから」
