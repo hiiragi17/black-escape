@@ -1399,8 +1399,15 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "ひと月かけて、メモと領収書を集め直す", "next": "lawyer_strategy_meeting" },
-      { "text": "今ある分だけで、先に請求する", "next": "lawyer_individual_negotiation" }
+      { "text": "今ある分だけで、先に請求する", "next": "lawyer_white_days" }
     ]
+  },
+
+  "lawyer_white_days": {
+    "text": "「この日は、定時で帰っていますね」\n\n会社の弁護士は、カレンダーの白い日を一つずつ指で数えた。\n\nいた。その日も、いた。なのに、言えるものがない。\n\n認められた分は、思っていた額の、ずっと手前だった。\n\n【バッドエンド：白い日】",
+    "background": "/images/bg/bad_end_office.jpg",
+    "bgm": "/bgm/d6.mp3",
+    "choices": []
   },
 
   "lawyer_strategy_meeting": {

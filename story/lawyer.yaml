@@ -176,7 +176,31 @@ lawyer_strategy_meeting_rushed:
     - text: ひと月かけて、メモと領収書を集め直す
       next: lawyer_strategy_meeting
     - text: 今ある分だけで、先に請求する
-      next: lawyer_individual_negotiation
+      next: lawyer_white_days
+
+lawyer_white_days:
+  scene: bad_end
+  text: |
+    「この日は、定時で帰っていますね」
+
+    会社の弁護士は、カレンダーの白い日を一つずつ指で数えた。
+
+    いた。その日も、いた。なのに、言えるものがない。
+
+    認められた分は、思っていた額の、ずっと手前だった。
+  choices: []
+  ending:
+    type: bad
+    name: 白い日
+    emoji: 📅
+    page_title: 白い日
+    share_text: |
+      「この日は、定時で帰っていますね」
+      いた。その日も、いた。なのに、言えるものがない。
+    hashtags: [白い日, ノベルゲーム]
+    visitor_title: 誰かが、記録がそろう前に請求しました
+    visitor_subtitle: カレンダーには、白い日がいくつもあったそうです
+    visitor_color: yellow
 
 lawyer_strategy_meeting:
   title: 請求する金額

@@ -5,12 +5,12 @@
 
 ## ストーリー統計
 
-- **総シーン数**: 205
-- **到達可能シーン数**: 205
+- **総シーン数**: 206
+- **到達可能シーン数**: 206
 - **到達不可能シーン数**: 0
-- **総エンディング数**: 48
+- **総エンディング数**: 49
   - グッドエンド: 3 (到達可能: 3)
-  - バッドエンド: 45 (到達可能: 45)
+  - バッドエンド: 46 (到達可能: 46)
 
 ## エンディング一覧
 
@@ -37,6 +37,7 @@
 - ✅ **話せば分かる、と言われて** (`lawyer_initial_consultation_bad`)
 - ✅ **怒鳴ったのは、一度だけ** (`lawyer_negotiation_breakdown`)
 - ✅ **大したことじゃないんですが** (`lawyer_refuses_case`)
+- ✅ **白い日** (`lawyer_white_days`)
 - ✅ **逃げ切った、ひとりで** (`left_junior_behind`)
 - ✅ **報復で精神を病んで退職** (`mental_breakdown`)
 - ✅ **記録の上では、もう誰もいない** (`moderate_improvement_ending`)
@@ -172,6 +173,7 @@ graph TD
   lawyer_numbers_only{"部長の話は、一つもしないで済んだ。相談は"}
   evidence_collection_phase{"「働いた時間が分かるものを集めてください"}
   lawyer_strategy_meeting_rushed{"机に並べると、思ったより少なかった。領収"}
+  lawyer_white_days["白い日"]
   lawyer_strategy_meeting{"弁護士が、計算した紙を差し出した。  一"}
   lawyer_group_negotiation{"帰り道、二人に話した。  同期は、しばら"}
   lawyer_demanding_negotiation{"後輩が書いた紙を添えて、会社に請求書を送"}
@@ -489,7 +491,7 @@ graph TD
   evidence_collection_phase -->|"会社に通いながら、もうひと月書..."| deleted_mail
   evidence_collection_phase -->|"自分の名前の欄だけ、会社の勤怠..."| evidence_discovered
   lawyer_strategy_meeting_rushed -->|"ひと月かけて、メモと領収書を集..."| lawyer_strategy_meeting
-  lawyer_strategy_meeting_rushed -->|"今ある分だけで、先に請求する"| lawyer_individual_negotiation
+  lawyer_strategy_meeting_rushed -->|"今ある分だけで、先に請求する"| lawyer_white_days
   lawyer_strategy_meeting -->|"請求する前に、同期と後輩に打ち..."| lawyer_group_negotiation
   lawyer_strategy_meeting -->|"「部長を辞めさせたいんです。で..."| client_lawyer_conflict
   lawyer_strategy_meeting -->|"自分一人の名前で、会社に請求す..."| lawyer_individual_negotiation
@@ -676,7 +678,7 @@ graph TD
   %% スタイルクラスの適用
   class start start
   class parting_and_cry_then_jobhunt,receive_settlement_money,company_wide_union goodEnding
-  class work_alone_suffer,thirty_minutes_condition,mental_breakdown,health_breakdown,punch_boss,job_search_burnout,another_black_company,promised_raise,resignation_dragged,left_junior_behind,told_junior_to_endure,incompetent_lawyer,lawyer_initial_consultation_bad,lawyer_refuses_case,client_lawyer_conflict,lawyer_negotiation_breakdown,intimidation_success,quick_low_settlement,deleted_mail,empty_desk,rushed_signature,unfair_contract_terms,judgment_too_late,moderate_improvement_ending,transfer_regret,evidence_discovered,union_solo_failure,union_info_leak,union_legal_mistake,union_crushed_early,informal_group_failure,violent_confrontation,union_dissolution,union_split,union_junior_alone,union_internal_conflict,weak_union_settlement,union_just_a_little,union_verbal_promise,evidence_backfire,premature_expansion,union_six_strike,small_union_success,union_bargaining_breakdown,union_poster_reform badEnding
+  class work_alone_suffer,thirty_minutes_condition,mental_breakdown,health_breakdown,punch_boss,job_search_burnout,another_black_company,promised_raise,resignation_dragged,left_junior_behind,told_junior_to_endure,lawyer_white_days,incompetent_lawyer,lawyer_initial_consultation_bad,lawyer_refuses_case,client_lawyer_conflict,lawyer_negotiation_breakdown,intimidation_success,quick_low_settlement,deleted_mail,empty_desk,rushed_signature,unfair_contract_terms,judgment_too_late,moderate_improvement_ending,transfer_regret,evidence_discovered,union_solo_failure,union_info_leak,union_legal_mistake,union_crushed_early,informal_group_failure,violent_confrontation,union_dissolution,union_split,union_junior_alone,union_internal_conflict,weak_union_settlement,union_just_a_little,union_verbal_promise,evidence_backfire,premature_expansion,union_six_strike,small_union_success,union_bargaining_breakdown,union_poster_reform badEnding
 ```
 
 ## 凡例

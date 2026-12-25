@@ -187,6 +187,21 @@ export const endings: Record<string, Ending> = {
     }
   },
 
+  "lawyer_white_days": {
+    "type": "bad",
+    "name": "白い日",
+    "title": "白い日 - ブラック企業からの脱出",
+    "description": "「この日は、定時で帰っていますね」 いた。その日も、いた。なのに、言えるものがない。",
+    "shareText": "「この日は、定時で帰っていますね」\nいた。その日も、いた。なのに、言えるものがない。\n\n#白い日 #ノベルゲーム",
+    "emoji": "📅",
+    "shareMessage": {
+      "icon": "📅",
+      "title": "誰かが、記録がそろう前に請求しました",
+      "subtitle": "カレンダーには、白い日がいくつもあったそうです",
+      "color": "text-yellow-300"
+    }
+  },
+
   "receive_settlement_money": {
     "type": "good",
     "name": "弁護士による和解成功",
