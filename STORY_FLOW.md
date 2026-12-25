@@ -104,7 +104,7 @@ graph TD
   run_away_quickly{"「待てよ！」  背中で怒鳴り声を聞きなが"}
   leave_on_time{"17時。いつもの数人が、当たり前のように"}
   leave_confidently{"部長が後ろで何か言っていたが、聞こえない"}
-  eat_overtime_bread{"コンビニで買った残業パンを食べながら、黙"}
+  eat_overtime_bread{"17時、総務の机に段ボールが置かれる。残"}
   taxi_home{"終電がなくなった。タクシーで帰るしかない"}
   complain_to_colleague{"「部長、本当にひどいよな」  「自分は1"}
   joint_job_hunting{"同期と一緒に、転職活動を始めることにした"}
