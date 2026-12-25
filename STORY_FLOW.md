@@ -148,7 +148,7 @@ graph TD
   resignation_day{"「なんだこれは」  部長は、退職届に触ろ"}
   resign_phone_threat{"「次の会社、どこだよ。電話して、よーく話"}
   boss_called_company{"夕方、次の会社から着信があった。廊下に出"}
-  boss_long_call{"部長の手が、煙草の箱の上で止まった。  "}
+  boss_long_call{"部長の手が止まった。  「……なんの話だ"}
   resign_phone_notebook{"「何書いてんだ」  「今、言われたことで"}
   resign_call_first{"「前の会社から、電話があるかもしれません"}
   colleague_recording{"「それ、前にも聞きましたよ」  同期が、"}
