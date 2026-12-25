@@ -402,6 +402,11 @@ export default function StoryVisualizerPage() {
                         <div className="text-gray-400 text-xs">
                           → {choice.next}
                         </div>
+                        {(choice.beforeHint || choice.afterHint) && (
+                          <div className="text-amber-300 text-xs">
+                            {choice.beforeHint ? '最初だけ出る' : 'ヒントの出る失敗をしたあとに出る'}
+                          </div>
+                        )}
                         {(choice.ifPassed || choice.unlessPassed) && (
                           <div className="text-amber-300 text-xs">
                             {choice.ifPassed && `${choice.ifPassed} を通ったときだけ出る`}

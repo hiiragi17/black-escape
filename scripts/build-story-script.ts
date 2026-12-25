@@ -11,7 +11,7 @@ import { MAX_TRACES } from '../src/lib/maxTraces';
 interface Scene {
   title?: string;
   text: string;
-  choices?: Array<{ text: string; next: string; if_passed?: string; unless_passed?: string }>;
+  choices?: Array<{ text: string; next: string; if_passed?: string; unless_passed?: string; before_hint?: boolean; after_hint?: boolean }>;
   /** 来た道によって、本文の {来た道} に入る文。最初に当てはまる1つだけ */
   arrival?: Array<{ if_passed?: string; text: string }>;
   /** 通ってきた場面によって、本文の {通ってきた道} に入る文 */
@@ -34,9 +34,9 @@ interface Route {
 }
 
 const ROUTES: Route[] = [
-  { key: 'opening', mark: '冒', name: '冒頭（共通）', files: ['daily', 'boss', 'report'], start: 'start', goal: 'listen_silently_to_lecture', status: '確認済み', about: 'いつもの会社の一日。ここから3つのルートに分かれる。労基署は、その途中で頼る場所。' },
+  { key: 'opening', mark: '冒', name: '冒頭（共通）', files: ['daily'], start: 'start', goal: 'eat_overtime_bread', status: '確認済み', about: 'いつもの会社の一日。ここから3つのルートに分かれる。' },
   { key: 'job', mark: '転', name: '転職ルート', files: ['job'], start: 'job_hunt_start', goal: 'parting_and_cry_then_jobhunt', status: '確認済み', about: '会社を出る話。面接で本当のことを言えるか。後輩を置いていくのか。' },
-  { key: 'union', mark: '組', name: '組合ルート', files: ['union'], start: 'union_route', goal: 'company_wide_union', status: '確認済み', about: '会社を変える話。同期と後輩の三人で組合を作り、会社と話し合う。' },
+  { key: 'union', mark: '組', name: '組合ルート', files: ['union'], start: 'union_route', goal: 'company_wide_union', status: '確認済み', about: '社訓を本気で守って会社を追い詰め、全員まとめて脱出する話。' },
   { key: 'lawyer', mark: '弁', name: '弁護士ルート', files: ['lawyer'], start: 'consult_lawyer_first', goal: 'receive_settlement_money', status: '確認済み', about: '会社と争う話。払われなかった分を取り戻す。会社に残って争うのか、どこで終わりにするのか。' },
 ];
 
@@ -54,8 +54,6 @@ for (const route of ROUTES) {
     }
   }
 }
-// 冒頭のファイルにあるが、転職ルートの結末でもある
-routeOf.set('parting_and_cry_then_jobhunt', ROUTES[1]);
 
 const scene = (id: string): Scene => {
   const found = scenes.get(id);
@@ -78,7 +76,7 @@ function mainPath(route: Route): string[] {
     if (seen.has(state)) continue;
     seen.add(state);
     for (const c of scene(id).choices ?? []) {
-      const shown = (!c.if_passed || path.includes(c.if_passed)) && (!c.unless_passed || !path.includes(c.unless_passed));
+      const shown = !c.before_hint && (!c.if_passed || path.includes(c.if_passed)) && (!c.unless_passed || !path.includes(c.unless_passed));
       if (shown && routeOf.get(c.next) === route) queue.push([...path, c.next]);
     }
   }
@@ -132,6 +130,8 @@ const KIND_LABEL: Record<string, string> = { good: 'グッドエンド', bad: '�
 /** 前に通った場面によって出る選択肢の、出る条件 */
 function condition(choice: NonNullable<Scene['choices']>[number]): string {
   const notes = [
+    choice.before_hint ? '最初だけ' : '',
+    choice.after_hint ? 'ヒントの出る失敗をしたあと' : '',
     choice.if_passed ? `${linkTo(choice.if_passed)} を通ったときだけ` : '',
     choice.unless_passed ? `${linkTo(choice.unless_passed)} を通っていないときだけ` : '',
   ].filter(Boolean);

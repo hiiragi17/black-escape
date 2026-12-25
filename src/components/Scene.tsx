@@ -18,9 +18,11 @@ interface SceneProps {
   onRestart: () => void;
   /** 1つ前の選択に戻る。戻れないときは渡さない */
   onBack?: () => void;
+  /** エンディングから、さっきの場面に戻ってやり直す。やり直せないときは渡さない */
+  onRetry?: () => void;
 }
 
-export default function Scene({ scene, text: fullText, choices, setScene, onRestart, onBack }: SceneProps) {
+export default function Scene({ scene, text: fullText, choices, setScene, onRestart, onBack, onRetry }: SceneProps) {
   // 選択肢を出してよいシーン。シーンが変わった瞬間に次の選択肢が先に見える（連打で飛ばせる）のを防ぐ
   const [choicesReadyFor, setChoicesReadyFor] = useState<string | null>(null);
   const showChoices = choicesReadyFor === scene;
@@ -344,7 +346,7 @@ export default function Scene({ scene, text: fullText, choices, setScene, onRest
                               ))}
                             </div>
                           ) : (
-                            <EndingResult endingId={scene} onRestart={onRestart} />
+                            <EndingResult endingId={scene} onRestart={onRestart} onRetry={onRetry} />
                           )}
                         </>
                       )}
