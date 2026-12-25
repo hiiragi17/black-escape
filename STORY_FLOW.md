@@ -5,8 +5,8 @@
 
 ## ストーリー統計
 
-- **総シーン数**: 200
-- **到達可能シーン数**: 200
+- **総シーン数**: 201
+- **到達可能シーン数**: 201
 - **到達不可能シーン数**: 0
 - **総エンディング数**: 45
   - グッドエンド: 3 (到達可能: 3)
@@ -92,6 +92,7 @@ graph TD
   tell_junior_the_truth{"「……え？」  「こんな会社、もう嫌だ」"}
   tell_junior_to_quit{"「いや、こんな会社辞めた方がいいよ」  "}
   parting_and_cry_then_jobhunt["転職成功で新たな人生へ"]
+  work_alone_midnight{"17時になった瞬間、いつもの数人が帰って"}
   work_alone_suffer["過労で限界に達する"]
   thirty_minutes_condition["後輩を見捨てる"]
   mental_breakdown["報復で精神を病んで退職"]
@@ -296,7 +297,7 @@ graph TD
   accept_task_reluctantly -->|"無視して仕事に戻る"| ignore_age_remark
   laugh_off_and_work -->|"後輩の手も借りよう"| ask_junior_for_help
   laugh_off_and_work -->|"同期の手も借りよう"| ask_colleague_for_help
-  laugh_off_and_work -->|"けど、一人でやるしかない"| work_alone_suffer
+  laugh_off_and_work -->|"けど、一人でやるしかない"| work_alone_midnight
   ignore_age_remark -->|"誰も巻き込めない。一人でやろう"| work_alone_suffer
   ignore_age_remark -->|"後輩の手を借りよう"| ask_junior_for_help
   ask_junior_for_help -->|"後輩と二人で仕上げる"| work_with_junior
@@ -317,6 +318,8 @@ graph TD
   tell_junior_the_truth -->|"「二人で、労基に相談してみるか..."| labor_inspection
   tell_junior_to_quit -->|"「俺はいいんだよ」と笑う"| health_breakdown
   tell_junior_to_quit -->|"「……俺も、辞めるよ」"| job_hunt_together
+  work_alone_midnight -->|"朝までに仕上げる"| work_alone_suffer
+  work_alone_midnight -->|"束を残して、終電で帰る"| complain_to_colleague
   start -->|"そろそろ転職かなあ"| consider_job_change
   start -->|"転職活動面倒だしなあ"| procrastinate
   start -->|"専務に相談かなあ"| consult_senmu
