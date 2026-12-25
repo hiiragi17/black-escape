@@ -307,6 +307,36 @@ export const endings: Record<string, Ending> = {
     }
   },
 
+  "deleted_mail": {
+    "type": "bad",
+    "name": "消えたメール",
+    "title": "消えたメール - ブラック企業からの脱出",
+    "description": "もうひと月書き足してから、持っていくつもりだった。 その朝、会社のメールは空になっていた。",
+    "shareText": "もうひと月書き足してから、持っていくつもりだった。\nその朝、会社のメールは空になっていた。\n\n#弁護士 #ノベルゲーム",
+    "emoji": "📭",
+    "shareMessage": {
+      "icon": "📭",
+      "title": "誰かの、命じられた証拠が消えました",
+      "subtitle": "もうひと月、待ったそうです",
+      "color": "text-blue-300"
+    }
+  },
+
+  "empty_desk": {
+    "type": "bad",
+    "name": "何もない机",
+    "title": "何もない机 - ブラック企業からの脱出",
+    "description": "何も置かれていない机に、座り続けた。 三週目の朝、手帳に字が書けなかった。",
+    "shareText": "何も置かれていない机に、座り続けた。\n三週目の朝、手帳に字が書けなかった。\n\n#弁護士 #ノベルゲーム",
+    "emoji": "🪑",
+    "shareMessage": {
+      "icon": "🪑",
+      "title": "誰かが、何もない机に座り続けました",
+      "subtitle": "「続けられません」と言うのが、やっとだったそうです",
+      "color": "text-blue-300"
+    }
+  },
+
   "rushed_signature": {
     "type": "bad",
     "name": "急いだ署名",

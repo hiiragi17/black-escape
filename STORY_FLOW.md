@@ -5,12 +5,12 @@
 
 ## ストーリー統計
 
-- **総シーン数**: 202
-- **到達可能シーン数**: 202
+- **総シーン数**: 204
+- **到達可能シーン数**: 204
 - **到達不可能シーン数**: 0
-- **総エンディング数**: 46
+- **総エンディング数**: 48
   - グッドエンド: 3 (到達可能: 3)
-  - バッドエンド: 43 (到達可能: 43)
+  - バッドエンド: 45 (到達可能: 45)
 
 ## エンディング一覧
 
@@ -24,6 +24,8 @@
 
 - ✅ **窓の明かりの、内側** (`another_black_company`)
 - ✅ **怒る相手を間違えた** (`client_lawyer_conflict`)
+- ✅ **消えたメール** (`deleted_mail`)
+- ✅ **何もない机** (`empty_desk`)
 - ✅ **切り札の使い方を間違える** (`evidence_backfire`)
 - ✅ **証拠集めがバレて退職勧告** (`evidence_discovered`)
 - ✅ **過労で体調崩して強制退職** (`health_breakdown`)
@@ -194,6 +196,8 @@ graph TD
   lawyer_negotiation_breakdown["怒鳴ったのは、一度だけ"]
   intimidation_success["期限を過ぎていく夜"]
   quick_low_settlement["一晩、500円"]
+  deleted_mail["消えたメール"]
+  empty_desk["何もない机"]
   rushed_signature["急いだ署名"]
   unfair_contract_terms["11ページ目の一文"]
   judgment_too_late["勝訴、払う相手なし"]
@@ -481,7 +485,7 @@ graph TD
   lawyer_numbers_only -->|"今は考えないことにして、記録を..."| evidence_collection_phase
   lawyer_numbers_only -->|"数字だけなら、どこでも同じだ。..."| incompetent_lawyer
   evidence_collection_phase -->|"記憶が新しいうちに、今ある分を..."| lawyer_strategy_meeting_rushed
-  evidence_collection_phase -->|"会社に通いながら、もうひと月書..."| lawyer_strategy_meeting
+  evidence_collection_phase -->|"会社に通いながら、もうひと月書..."| deleted_mail
   evidence_collection_phase -->|"自分の名前の欄だけ、会社の勤怠..."| evidence_discovered
   lawyer_strategy_meeting_rushed -->|"ひと月かけて、メモと領収書を集..."| lawyer_strategy_meeting
   lawyer_strategy_meeting_rushed -->|"今ある分だけで、先に請求する"| lawyer_individual_negotiation
@@ -501,7 +505,7 @@ graph TD
   lawyer_listen_first -->|"書類を持ち帰って、弁護士に見せ..."| company_initial_response
   company_initial_response -->|"労働審判を申し立てる"| negotiation_pressure_tactics
   company_initial_response -->|"会社に通いながら争うのは避けて..."| quick_low_settlement
-  negotiation_pressure_tactics -->|"されたことを手帳に書きながら、..."| labor_tribunal
+  negotiation_pressure_tactics -->|"されたことを手帳に書きながら、..."| empty_desk
   negotiation_pressure_tactics -->|"会社を辞めて、外から争う"| leave_while_fighting
   negotiation_pressure_tactics -->|"いったん取り下げて、体を休めて..."| intimidation_success
   leave_while_fighting -->|"節約しながら、審判の日を待つ"| labor_tribunal
@@ -666,7 +670,7 @@ graph TD
   %% スタイルクラスの適用
   class start start
   class parting_and_cry_then_jobhunt,receive_settlement_money,company_wide_union goodEnding
-  class work_alone_suffer,thirty_minutes_condition,mental_breakdown,health_breakdown,punch_boss,job_search_burnout,another_black_company,promised_raise,resignation_dragged,left_junior_behind,told_junior_to_endure,incompetent_lawyer,lawyer_initial_consultation_bad,lawyer_refuses_case,client_lawyer_conflict,lawyer_negotiation_breakdown,intimidation_success,quick_low_settlement,rushed_signature,unfair_contract_terms,judgment_too_late,moderate_improvement_ending,transfer_regret,evidence_discovered,union_solo_failure,union_info_leak,union_legal_mistake,union_crushed_early,informal_group_failure,violent_confrontation,union_dissolution,union_split,union_junior_alone,union_internal_conflict,weak_union_settlement,union_just_a_little,union_verbal_promise,evidence_backfire,premature_expansion,union_six_strike,small_union_success,union_bargaining_breakdown,union_poster_reform badEnding
+  class work_alone_suffer,thirty_minutes_condition,mental_breakdown,health_breakdown,punch_boss,job_search_burnout,another_black_company,promised_raise,resignation_dragged,left_junior_behind,told_junior_to_endure,incompetent_lawyer,lawyer_initial_consultation_bad,lawyer_refuses_case,client_lawyer_conflict,lawyer_negotiation_breakdown,intimidation_success,quick_low_settlement,deleted_mail,empty_desk,rushed_signature,unfair_contract_terms,judgment_too_late,moderate_improvement_ending,transfer_regret,evidence_discovered,union_solo_failure,union_info_leak,union_legal_mistake,union_crushed_early,informal_group_failure,violent_confrontation,union_dissolution,union_split,union_junior_alone,union_internal_conflict,weak_union_settlement,union_just_a_little,union_verbal_promise,evidence_backfire,premature_expansion,union_six_strike,small_union_success,union_bargaining_breakdown,union_poster_reform badEnding
 ```
 
 ## 凡例

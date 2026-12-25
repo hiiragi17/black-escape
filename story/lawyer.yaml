@@ -138,7 +138,7 @@ evidence_collection_phase:
 
     弁護士は、そこで少し声を強くした。
 
-    「会社の資料の扱いには、気をつけてください。そこを責められます」
+    「会社の資料の扱いには、気をつけてください。そこを責められます。そろったら、早めに持ってきてください」
 
     {来た道}
 
@@ -149,7 +149,7 @@ evidence_collection_phase:
     - text: 記憶が新しいうちに、今ある分を持っていく
       next: lawyer_strategy_meeting_rushed
     - text: 会社に通いながら、もうひと月書き足す
-      next: lawyer_strategy_meeting
+      next: deleted_mail
     - text: 自分の名前の欄だけ、会社の勤怠表を写しておく
       next: evidence_discovered
   arrival:
@@ -352,7 +352,7 @@ company_initial_response:
 
         「先輩、俺はまだ平気っす」
 
-        弁護士は、やめるまで何度でも書くと言った。
+        弁護士が二度目の手紙を出すと、次の週、後輩の席に仕事が戻った。
     - text: 読み終えて、笑いそうになった。命じた事実はない。
 
 negotiation_pressure_tactics:
@@ -372,7 +372,7 @@ negotiation_pressure_tactics:
     「居づらいでしょう。取り下げれば、すぐ元に戻しますよ」
   choices:
     - text: されたことを手帳に書きながら、席に座り続ける
-      next: labor_tribunal
+      next: empty_desk
     - text: 会社を辞めて、外から争う
       next: leave_while_fighting
     - text: いったん取り下げて、体を休めてから出し直す
@@ -572,12 +572,7 @@ settlement_agreement_review:
 receive_settlement_money:
   scene: beach
   arrival:
-    - if_passed: leave_while_fighting
-      text: 弁護士に礼を言うと、「記録を残したのは、あなたですよ」と返ってきた。
-    - text: |
-        弁護士に礼を言うと、「記録を残したのは、あなたですよ」と返ってきた。
-
-        その週のうちに、退職届を出した。部長は、こちらを見ずに受け取った。
+    - text: 弁護士に礼を言うと、「記録を残したのは、あなたですよ」と返ってきた。
   text: |
     振り込まれた日、銀行の機械の前で、しばらく動けなかった。
 
@@ -740,7 +735,7 @@ lawyer_negotiation_breakdown:
 
     話し合いは長引いて、最後に残ったのは、わずかなお金と、怒鳴る男という評判だった。
 
-    3年間、怒鳴り続けていたのは、あっちだったのに。
+    入社してからずっと、怒鳴り続けていたのは、あっちだったのに。
   ending:
     type: bad
     name: 怒鳴ったのは、一度だけ
@@ -812,6 +807,56 @@ quick_low_settlement:
     visitor_subtitle: 一晩あたり、500円に届かなかったそうです
     visitor_color: yellow
 
+deleted_mail:
+  scene: bad_end
+  text: |
+    ひと月かけて、手帳の白い日を埋めた。
+
+    事務所へ持っていく朝、会社のメールを開くと、受信箱が空だった。
+
+    「システムを入れ替えたんだよ。古いのは消えちゃったなあ」
+
+    部長は、笑っていた。
+
+    手帳には、俺の字しかない。命じられた証拠は、どこにもなくなった。
+  ending:
+    type: bad
+    name: 消えたメール
+    emoji: 📭
+    page_title: 消えたメール
+    share_text: |
+      もうひと月書き足してから、持っていくつもりだった。
+      その朝、会社のメールは空になっていた。
+    hashtags: [弁護士, ノベルゲーム]
+    visitor_title: 誰かの、命じられた証拠が消えました
+    visitor_subtitle: もうひと月、待ったそうです
+    visitor_color: blue
+
+empty_desk:
+  scene: bad_end
+  text: |
+    書くことは、毎日あった。8時、机には何もない。10時、誰も話しかけてこない。
+
+    三週目の朝、手帳を開いても、字が書けなかった。
+
+    「よく座ってられるなあ。感心するよ」
+
+    部長の声が、遠くから聞こえた。
+
+    病院の帰り、弁護士に電話をした。「続けられません」と言うのが、やっとだった。
+  ending:
+    type: bad
+    name: 何もない机
+    emoji: 🪑
+    page_title: 何もない机
+    share_text: |
+      何も置かれていない机に、座り続けた。
+      三週目の朝、手帳に字が書けなかった。
+    hashtags: [弁護士, ノベルゲーム]
+    visitor_title: 誰かが、何もない机に座り続けました
+    visitor_subtitle: 「続けられません」と言うのが、やっとだったそうです
+    visitor_color: blue
+
 rushed_signature:
   scene: bad_end
   text: |
@@ -844,7 +889,7 @@ unfair_contract_terms:
 
     そう思っていた。
 
-    春、いい会社に出会えた。面接で、これまでの仕事の話をした。初めて、自分の3年間を褒めてもらえた。
+    春、いい会社に出会えた。面接で、これまでの仕事の話をした。初めて、これまでの自分を褒めてもらえた。
 
     内定の連絡の次に来たのは、取り消しの連絡だった。
 
