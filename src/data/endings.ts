@@ -577,21 +577,6 @@ export const endings: Record<string, Ending> = {
     }
   },
 
-  "union_junior_alone": {
-    "type": "bad",
-    "name": "言えなかった誘い",
-    "title": "言えなかった誘い - ブラック企業からの脱出",
-    "description": "「……何でもないっす」 次の交渉の日、後輩の席は空いていた。",
-    "shareText": "「……何でもないっす」\n次の交渉の日、後輩の席は空いていた。\n\n#空いた席 #ノベルゲーム",
-    "emoji": "💺",
-    "shareMessage": {
-      "icon": "💺",
-      "title": "誰かの後輩が、席に来なくなりました",
-      "subtitle": "何かを言えずにいたそうです",
-      "color": "text-blue-300"
-    }
-  },
-
   "union_internal_conflict": {
     "type": "bad",
     "name": "内部対立で組合崩壊",
@@ -619,21 +604,6 @@ export const endings: Record<string, Ending> = {
       "title": "誰かが、5万円で終わりにしました",
       "subtitle": "翌月の給料は、また元の額だったそうです",
       "color": "text-gray-300"
-    }
-  },
-
-  "union_just_a_little": {
-    "type": "bad",
-    "name": "あと少しだから",
-    "title": "あと少しだから - ブラック企業からの脱出",
-    "description": "「大丈夫っす。三人でって、決めたんで」 「あと少しだから」と、俺は言った。",
-    "shareText": "「大丈夫っす。三人でって、決めたんで」\n「あと少しだから」と、俺は言った。\n\n#断れない言い方 #ノベルゲーム",
-    "emoji": "🪫",
-    "shareMessage": {
-      "icon": "🪫",
-      "title": "誰かが「あと少しだから」と言いました",
-      "subtitle": "後輩は、断れなかったそうです",
-      "color": "text-red-300"
     }
   },
 

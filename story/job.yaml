@@ -176,8 +176,6 @@ agent_meeting:
 
     来週。その言葉が、頭の中で何度も鳴った。来週には、あの部屋に行かなくてよくなる。
 
-    「早い者勝ちなので、今日お返事をいただけると」
-
     「もう一社、あるにはあります」
 
     担当者は、二枚目を後ろから出した。給料は、今と同じ。残業は「あります」とだけ書いてある。返事が来るのは、ひと月先だ。
@@ -317,28 +315,9 @@ quick_offer:
 
     見なかったことにもできる。ここより悪い会社なんて、あるわけがないのだから。
   choices:
-    - text: 夜の窓のことを、担当者に聞く
-      next: quick_offer_window
-    - text: 働く条件を、書面で出してほしいと頼む
-      next: offer_withdrawn
-
-quick_offer_window:
-  title: たまたま
-  scene: office
-  text: |
-    「ああ、あの日はたまたまですよ」
-
-    担当者は、すぐに答えた。「入る頃には、落ち着いてます」
-
-    ほっとした。ほっとしたかったのだと思う。
-
-    「給料は、今より4万円上げます。ただ、お返事は今日中に。ほかの方にも、声をかけているので」
-
-    求人の画面を、もう一度開いた。「急募」の文字の横に、載せ始めた日が書いてある。去年の日付だった。
-  choices:
-    - text: 月4万円上がる。半年だけと決めて、承諾する
+    - text: ほかに行く所はない。その場で承諾する
       next: another_black_company
-    - text: 返事を延ばして、条件を書面でもらう
+    - text: 働く条件を、書面で出してほしいと頼む
       next: offer_withdrawn
 
 offer_withdrawn:
@@ -393,11 +372,7 @@ interview_honest:
       text: |
         そう聞かれて、もう黙っていられなかった。
 
-        「これが、今の会社の残業代です」
-
-        明細を机に置いた。声が震えて、最後のほうは言葉にならなかった。
-
-        面接官の一人が、長いこと数字を見ていた。
+        明細を机に置いた。面接官の一人が、長いこと数字を見ていた。
 
         「残業のことを聞くと、嫌な顔をする会社もあるでしょう」と、その人は言った。「うちは、聞かれないほうが怖いです」
     - if_passed: offer_withdrawn
@@ -408,44 +383,28 @@ interview_honest:
 
         「……今の会社は、出ないんですか」
 
-        「これが、今の会社の残業代です」
-
-        明細を机に置いた。声が震えて、最後のほうは言葉にならなかった。
-
-        面接官の一人が、長いこと数字を見ていた。
+        明細を机に置いた。面接官の一人が、長いこと数字を見ていた。
 
         「残業のことを聞くと、嫌な顔をする会社もあるでしょう」と、その人は言った。「うちは、聞かれないほうが怖いです」
     - if_passed: interview_late
       text: |
         10分の遅れを、責める人はいなかった。
 
-        「これが、今の会社の残業代です」
-
-        明細を机に置いた。声が震えて、最後のほうは言葉にならなかった。
-
-        面接官の一人が、長いこと数字を見ていた。
+        明細を机に置いた。面接官の一人が、長いこと数字を見ていた。
 
         「うちも、立派な会社ではないんです」と、その人は言った。「5年前に、一人倒れました。それから変えました。全部ではないけれど」
     - if_passed: leave_half_day
       text: |
         もう、練習した答えは出てこなかった。
 
-        「これが、今の会社の残業代です」
-
-        明細を机に置いた。声が震えて、最後のほうは言葉にならなかった。
-
-        面接官の一人が、長いこと数字を見ていた。
+        明細を机に置いた。面接官の一人が、長いこと数字を見ていた。
 
         「お昼は、食べられましたか」と、その人は言った。「うちは、忙しい日でも、昼だけは席を立たせています。前に、一人倒れたので」
     - if_passed: boss_finds_out
       text: |
         もう、練習した答えは出てこなかった。
 
-        「これが、今の会社の残業代です」
-
-        明細を机に置いた。声が震えて、最後のほうは言葉にならなかった。
-
-        面接官の一人が、長いこと数字を見ていた。
+        明細を机に置いた。面接官の一人が、長いこと数字を見ていた。
 
         「ここへ来ることを、会社の方は」
 
@@ -460,33 +419,21 @@ interview_honest:
 
         隠さずに、鞄を開けた。
 
-        「これが、今の会社の残業代です」
-
-        明細を机に置いた。声が震えて、最後のほうは言葉にならなかった。
-
-        面接官の一人が、長いこと数字を見ていた。
+        明細を机に置いた。面接官の一人が、長いこと数字を見ていた。
 
         「うちも、誰かが休めば、誰かの机に載ります」と、その人は言った。「ただ、載せた分は、ここに書くようにしています」
     - if_passed: agent_waiting
       text: |
         もう、練習した答えは出てこなかった。
 
-        「これが、今の会社の残業代です」
-
-        明細を机に置いた。声が震えて、最後のほうは言葉にならなかった。
-
-        面接官の一人が、長いこと数字を見ていた。
+        明細を机に置いた。面接官の一人が、長いこと数字を見ていた。
 
         「『残業あります』とだけ書いたのは、私です」と、その人は言った。「数字を書いたら、誰も来ないと思って」
     - if_passed: job_own_terms
       text: |
         もう、練習した答えは出てこなかった。
 
-        「これが、今の会社の残業代です」
-
-        明細を机に置いた。声が震えて、最後のほうは言葉にならなかった。
-
-        面接官の一人が、長いこと数字を見ていた。
+        明細を机に置いた。面接官の一人が、長いこと数字を見ていた。
 
         求人票の裏を見せた。三つ目の所で、その人の指が止まった。
 
@@ -495,11 +442,7 @@ interview_honest:
       text: |
         「眠れていますか」と、先に聞かれた。
 
-        「これが、今の会社の残業代です」
-
-        明細を机に置いた。声が震えて、最後のほうは言葉にならなかった。
-
-        面接官の一人が、長いこと数字を見ていた。
+        明細を机に置いた。面接官の一人が、長いこと数字を見ていた。
 
         俺の長所の欄にも、忍耐力とは書いていない。
 
@@ -508,11 +451,7 @@ interview_honest:
       text: |
         もう、練習した答えは出てこなかった。
 
-        「これが、今の会社の残業代です」
-
-        明細を机に置いた。声が震えて、最後のほうは言葉にならなかった。
-
-        面接官の一人が、長いこと数字を見ていた。
+        明細を机に置いた。面接官の一人が、長いこと数字を見ていた。
 
         俺の長所の欄にも、忍耐力とは書いていない。
 
@@ -520,11 +459,7 @@ interview_honest:
     - text: |
         もう、練習した答えは出てこなかった。
 
-        「これが、今の会社の残業代です」
-
-        明細を机に置いた。声が震えて、最後のほうは言葉にならなかった。
-
-        面接官の一人が、長いこと数字を見ていた。
+        明細を机に置いた。面接官の一人が、長いこと数字を見ていた。
 
         「うちも、立派な会社ではないんです」と、その人は言った。「5年前に、一人倒れました。それから変えました。全部ではないけれど」
   choices:
@@ -805,11 +740,6 @@ resign_phone_threat:
   choices:
     - text: 「言いません」とだけ答えて、仕事に戻る
       next: boss_called_company
-    - text: 廊下に出て、次の会社に自分から先に電話する
-      next: resign_call_first
-    - text: 手帳を開いて、今の言葉を書く
-      next: resign_phone_notebook
-      if_passed: refuse_boss_task
     - text: 同期が、自分の携帯を机に置く
       next: colleague_recording
       if_passed: boss_finds_out
@@ -858,52 +788,6 @@ boss_long_call:
       next: walk_home_last_day
       unless_passed: job_hunt_together
     - text: 同期に「お前も、一緒に辞めないか」と聞く
-      next: colleague_stays
-
-resign_phone_notebook:
-  title: 今日の日付
-  scene: office_tense
-  text: |
-    「何書いてんだ」
-
-    「今、言われたことです。日付も」
-
-    部長は手帳をのぞき込んだ。ページは、もう半分以上埋まっている。
-
-    「……冗談だろ、冗談」
-
-    携帯は、胸のポケットに戻った。
-  choices:
-    - text: 「冗談も、書いておきます」
-      next: walk_home_together
-      if_passed: job_hunt_together
-    - text: 「冗談も、書いておきます」
-      next: walk_home_last_day
-      unless_passed: job_hunt_together
-    - text: 手帳を閉じて、同期に「お前も、一緒に辞めないか」と聞く
-      next: colleague_stays
-
-resign_call_first:
-  title: 先に、かける
-  scene: office
-  text: |
-    「前の会社から、電話があるかもしれません」
-
-    電話の向こうの人は、少し黙った。
-
-    「明細を見せてくれた方ですよね」
-
-    「はい」
-
-    「前の会社のことは、面接で聞きました。うちは、電話では決めません」
-  choices:
-    - text: 礼を言って、最後の日まで働く
-      next: walk_home_together
-      if_passed: job_hunt_together
-    - text: 礼を言って、最後の日まで働く
-      next: walk_home_last_day
-      unless_passed: job_hunt_together
-    - text: 電話を切って、同期に「お前も、一緒に辞めないか」と聞く
       next: colleague_stays
 
 colleague_recording:
@@ -1082,10 +966,6 @@ walk_home_last_day:
   arrival:
     - if_passed: resign_one_more_month
       text: 引き継ぎのノートは、後輩の引き出しに入れてきた。
-    - if_passed: resign_call_first
-      text: 部長は、電話の話を二度としなかった。
-    - if_passed: resign_phone_notebook
-      text: 部長は、朝から一度も怒鳴らなかった。机の上に、手帳を出しておいたからだ。
     - if_passed: colleague_recording
       text: 帰りぎわ、同期が自分の携帯を振ってみせた。「まだ、消してないからな」
     - if_passed: boss_called_company
@@ -1095,9 +975,6 @@ walk_home_last_day:
       next: parting_and_cry_then_jobhunt
     - text: 「元気でな」と手を振って、先に歩き出す
       next: junior_still_standing
-    - text: 「あの朝、眠れたか」と聞く
-      next: junior_next_day
-      if_passed: junior_sent_home
     - text: 「あの朝、置いていって悪かった」
       next: platform_apology
       if_passed: junior_left_on_platform
@@ -1115,21 +992,6 @@ platform_apology:
     - text: 「次に乗れない朝は、電話しろ」
       next: parting_and_cry_then_jobhunt
     - text: 「そうか。なら、よかった」
-      next: junior_still_standing
-
-junior_next_day:
-  title: 次の日
-  scene: office
-  text: |
-    「はい。昼まで寝ました」
-
-    後輩は、少し笑った。
-
-    「でも、休んでも、次の日は来るんすよね」
-  choices:
-    - text: 「今度は、休むんじゃなくて、辞めていい」
-      next: parting_and_cry_then_jobhunt
-    - text: 「体だけは、気をつけろよ」
       next: junior_still_standing
 
 walk_home_together:
@@ -1154,10 +1016,6 @@ walk_home_together:
   arrival:
     - if_passed: resign_one_more_month
       text: 引き継ぎのノートは、後輩の引き出しに入れてきた。
-    - if_passed: resign_call_first
-      text: 部長は、電話の話を二度としなかった。
-    - if_passed: resign_phone_notebook
-      text: 部長は、朝から一度も怒鳴らなかった。机の上に、手帳を出しておいたからだ。
     - if_passed: boss_called_company
       text: 部長は、一日、こちらを見なかった。
   choices:

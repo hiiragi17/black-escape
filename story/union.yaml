@@ -471,8 +471,6 @@ union_day_before:
     「計算を見ました。割増の分が抜けていますね」
 
     どこが抜けているのか、三人とも分からなかった。
-
-    「一人5万円は、今日までのお話です。明日からは、一円も約束できません」
   choices:
     - text: こちらも弁護士に見せてから、返事をする
       next: union_ready_paper
@@ -480,7 +478,7 @@ union_day_before:
     - text: こちらも弁護士に見せてから、返事をする
       next: demand_overtime_pay
       unless_passed: union_senmu_listens
-    - text: 明日ゼロになるよりはいい。5万円で決める
+    - text: 揉め続けるよりはいい。5万円で決める
       next: weak_union_settlement
 
 union_ready_paper:
@@ -584,11 +582,7 @@ union_read_payslip:
     - text: 「次までに、払える額を出してください」
       next: union_same_amount
     - text: 「赤字だと分かる資料を見せてください」
-      next: union_junior_hides
-      if_passed: union_failed_bluff
-    - text: 「赤字だと分かる資料を見せてください」
       next: company_divide_strategy
-      unless_passed: union_failed_bluff
 
 first_negotiation_tactics:
   title: 一日ずつ読み上げる
@@ -612,11 +606,7 @@ first_negotiation_tactics:
     - text: 「次までに、払える額を出してください」
       next: union_same_amount
     - text: 「赤字だと分かる資料を見せてください」
-      next: union_junior_hides
-      if_passed: union_failed_bluff
-    - text: 「赤字だと分かる資料を見せてください」
       next: company_divide_strategy
-      unless_passed: union_failed_bluff
 
 union_same_numbers:
   title: 同じ数字
@@ -650,11 +640,7 @@ union_smiling_promise:
     「書類は、あとでお送りしますね」
   choices:
     - text: 「書類を見てから、お返事します」
-      next: union_junior_hides
-      if_passed: union_failed_bluff
-    - text: 「書類を見てから、お返事します」
       next: company_divide_strategy
-      unless_passed: union_failed_bluff
     - text: 「ありがとうございます」と頭を下げる
       next: union_verbal_promise
 
@@ -671,53 +657,7 @@ union_same_amount:
     - text: 後輩を休ませたい。ここで決める
       next: weak_union_settlement
     - text: 「三人で決めたことだ。最後まで聞こう」と続ける
-      next: union_junior_tired
-    - text: 後輩を先に帰して、二人で続ける
-      next: union_two_remain
-
-union_junior_tired:
-  title: 「大丈夫っす」
-  scene: office_tense
-  text: |
-    説明は、一時間たっても同じ所を回っていた。
-
-    隣で、椅子が鳴った。後輩が、机に手をついている。
-
-    「大丈夫っす。三人でって、決めたんで」
-  choices:
-    - text: 今日はもう止めて、三人で帰る
-      next: union_junior_hides
-      if_passed: union_failed_bluff
-    - text: 今日はもう止めて、三人で帰る
       next: company_divide_strategy
-      unless_passed: union_failed_bluff
-    - text: 「あと少しだから」と、続ける
-      next: union_just_a_little
-
-union_two_remain:
-  title: 「お一人、減りましたね」
-  scene: office_tense
-  text: |
-    「先に帰って、寝ろ。ここは二人でやる」
-
-    「でも、三人でって」
-
-    「三人で続けるために、今日は帰れ」
-
-    後輩が出ていくと、人事部長がペンを置いた。
-
-    「お一人、減りましたね」
-
-    「寝に行っただけです」と同期が言った。「続き、どうぞ」
-  choices:
-    - text: 「なぜ前と同じ額なのか、説明してください」
-      next: union_junior_hides
-      if_passed: union_failed_bluff
-    - text: 「なぜ前と同じ額なのか、説明してください」
-      next: company_divide_strategy
-      unless_passed: union_failed_bluff
-    - text: これ以上は長引かせられない。二人で、この額に決める
-      next: weak_union_settlement
 
 company_divide_strategy:
   title: 後輩だけへの誘い
@@ -734,79 +674,14 @@ company_divide_strategy:
     手が震えていた。それでも、黙って受け取っては来なかったのだ。
   choices:
     - text: 抗議して、今日の交渉を打ち切る
-      next: union_walkout
-    - text: 三人一緒でなければ受けない、と会社に返す
-      next: cut_executive_pay
-
-union_junior_hides:
-  title: 何でもないっす
-  scene: office_tense
-  text: |
-    次の交渉でも、頼んだ答えは出てこないまま、休憩になった。
-
-    廊下で、人事部長が後輩に何か話している。戻ってきた後輩は、俺のほうを見ないで座った。
-
-    「お前、さっき何か言われたろ」と同期が聞いた。
-
-    「……何でもないっす」
-
-    前に嘘を頼んだとき、後輩は隠しきれなかった。今も、隠しきれていない。
-  choices:
-    - text: 「言いたくなったらでいい」と、交渉に戻る
-      next: union_junior_alone
-    - text: 「俺たちには言うな、って言われたのか」と聞く
-      next: union_junior_tells
-
-union_junior_tells:
-  title: 膝の上の手
-  scene: office_tense
-  text: |
-    後輩は、膝の上で手を握っていた。
-
-    「俺の分だけ、今日払うって。先輩たちには言うなって」
-
-    少し黙ってから、続けた。
-
-    「俺が何かすると、また全部ばれて、負けるって思って」
-
-    休憩は、もう終わる。
-  choices:
-    - text: 後輩が限界だ。今日はここで切り上げる
-      next: union_walkout
-    - text: 三人一緒でなければ受けない、と会社に返す
-      next: cut_executive_pay
-
-union_walkout:
-  title: 次の日程
-  scene: office_tense
-  text: |
-    立ち上がると、弁護士が小声で言った。「次の日を決めずに帰ると、長引きます」
-
-    人事部長は、もう書類をそろえ始めている。
-  choices:
-    - text: 「誘いをやめるなら、続けます」と席に戻る
-      next: cut_executive_pay
-    - text: 「後輩に謝るまで、次の日は決めません」
       next: union_bargaining_breakdown
+    - text: 三人一緒でなければ受けない、と会社に返す
+      next: cut_executive_pay
 
 cut_executive_pay:
   title: 「全員クビにしてやる！」
   scene: office_tense
   arrival:
-    - if_passed: union_walkout
-      text: |
-        人事部長は、少し間を置いた。
-
-        「……個別のお話は、取り下げます。ただ、会社は赤字です。これ以上は出せません」
-
-        「赤字なら、役員の報酬は減らしたんですか」
-    - if_passed: union_junior_tells
-      text: |
-        人事部長は、ペンを置いた。
-
-        「三人分となると、出せません。会社は赤字ですから」
-
-        「赤字なら、役員の報酬は減らしたんですか」
     - if_passed: company_divide_strategy
       text: |
         人事部長は、ペンを置いた。
@@ -879,7 +754,7 @@ union_notebook_line:
   text: |
     「『あの子は、少し要領が悪いでしょう。来年も、ここにいられるといいですね』」
 
-    日付と時刻も読んだ。後輩が、顔を上げた。後輩には、話していない言葉だった。
+    後輩が、顔を上げた。後輩には、話していない言葉だった。
 
     「将来の相談ですよ」と人事部長が言った。
 
@@ -1169,8 +1044,6 @@ company_wide_union:
   traces:
     - if_passed: union_notebook_line
       text: あの手帳は、後輩が使っている。来年の予定が、もう書いてあった。
-    - if_passed: union_junior_tells
-      text: 後輩は、何か言われると、その日のうちに話しに来る。「どうせばれるんで、先に言います」
     - if_passed: union_same_numbers
       text: 月の終わりに、勤怠表が全員に配られるようになった。もう、夜に書き写さなくていい。
     - if_passed: union_step_in
@@ -1434,39 +1307,6 @@ union_split:
     visitor_subtitle: 引き止める言葉を、言えなかったそうです
     visitor_color: blue
 
-union_junior_alone:
-  scene: bad_end
-  text: |
-    「……はい」と後輩は答えて、笑った。
-
-    次の交渉の日、後輩の席は空いていた。
-
-    「お一人は、もう解決しましたので」
-
-    人事部長が、後輩の名前の入った紙を机に置いた。
-
-    「残りのお二人は、どうされますか」
-
-    同期が、空いた椅子を見ている。
-
-    夜、後輩からメッセージが届いた。
-
-    「俺がいると、また足を引っ張ると思って」
-
-    嘘を頼んだのは、俺だ。あの日、「頼んだ俺が悪い」と言った。それで、伝わったつもりでいた。
-  ending:
-    type: bad
-    name: 言えなかった誘い
-    emoji: 💺
-    page_title: 言えなかった誘い
-    share_text: |
-      「……何でもないっす」
-      次の交渉の日、後輩の席は空いていた。
-    hashtags: [空いた席, ノベルゲーム]
-    visitor_title: 誰かの後輩が、席に来なくなりました
-    visitor_subtitle: 何かを言えずにいたそうです
-    visitor_color: blue
-
 union_internal_conflict:
   scene: bad_end
   arrival:
@@ -1532,35 +1372,6 @@ weak_union_settlement:
     visitor_title: 誰かが、5万円で終わりにしました
     visitor_subtitle: 翌月の給料は、また元の額だったそうです
     visitor_color: gray
-
-union_just_a_little:
-  scene: bad_end
-  text: |
-    後輩は、うなずいた。
-
-    20分後、椅子から落ちた。
-
-    救急車を呼んだのは、専務だった。
-
-    病院の廊下で、同期が言った。
-
-    「あいつ、昨日も23時まで残ってたんだぞ。知ってたか」
-
-    知っていた。知っていて、あの椅子に座らせていた。
-
-    「今日中に」と部長は言う。「あと少しだから」と、俺は言った。どちらも、後輩が断れない言い方だった。
-  ending:
-    type: bad
-    name: あと少しだから
-    emoji: 🪫
-    page_title: あと少しだから
-    share_text: |
-      「大丈夫っす。三人でって、決めたんで」
-      「あと少しだから」と、俺は言った。
-    hashtags: [断れない言い方, ノベルゲーム]
-    visitor_title: 誰かが「あと少しだから」と言いました
-    visitor_subtitle: 後輩は、断れなかったそうです
-    visitor_color: red
 
 union_verbal_promise:
   scene: bad_end
