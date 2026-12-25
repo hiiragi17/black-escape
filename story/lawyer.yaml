@@ -543,6 +543,8 @@ company_counteroffer:
       next: unfair_contract_terms
     - text: 返事は明日にすると伝えて、弁護士に回す
       next: settlement_agreement_review
+    - text: 振り込みを早めてくれるなら、今日署名すると返す
+      next: rushed_signature
 
 settlement_agreement_review:
   title: 11ページ目の一文
@@ -809,6 +811,31 @@ quick_low_settlement:
     visitor_title: 誰かが、30万円で終わらせました
     visitor_subtitle: 一晩あたり、500円に届かなかったそうです
     visitor_color: yellow
+
+rushed_signature:
+  scene: bad_end
+  text: |
+    「それなら、今日中に」と人事部長は言った。
+
+    送り返した署名の上には、「今後、一切の請求をしない」という一行があった。
+
+    振り込まれた金額は、弁護士が計算した額の半分にも届かなかった。
+
+    「どうして、相談してくれなかったんですか」
+
+    弁護士の声は、静かだった。
+  ending:
+    type: bad
+    name: 急いだ署名
+    emoji: 🖊️
+    page_title: 急いだ署名
+    share_text: |
+      今日署名すると、返事をした。
+      振り込まれたのは、計算した額の半分にも届かなかった。
+    hashtags: [契約書, ノベルゲーム]
+    visitor_title: 誰かが、署名を急ぎました
+    visitor_subtitle: 弁護士の声は、静かだったそうです
+    visitor_color: blue
 
 unfair_contract_terms:
   scene: bad_end

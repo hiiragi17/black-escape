@@ -5,12 +5,12 @@
 
 ## ストーリー統計
 
-- **総シーン数**: 201
-- **到達可能シーン数**: 201
+- **総シーン数**: 202
+- **到達可能シーン数**: 202
 - **到達不可能シーン数**: 0
-- **総エンディング数**: 45
+- **総エンディング数**: 46
   - グッドエンド: 3 (到達可能: 3)
-  - バッドエンド: 42 (到達可能: 42)
+  - バッドエンド: 43 (到達可能: 43)
 
 ## エンディング一覧
 
@@ -43,6 +43,7 @@
 - ✅ **衝動的暴行で人生破綻** (`punch_boss`)
 - ✅ **一晩、500円** (`quick_low_settlement`)
 - ✅ **日付を書き直した退職届** (`resignation_dragged`)
+- ✅ **急いだ署名** (`rushed_signature`)
 - ✅ **小さな成功に満足して全社改革を放棄** (`small_union_success`)
 - ✅ **後輩を見捨てる** (`thirty_minutes_condition`)
 - ✅ **「そのうち慣れるよ」** (`told_junior_to_endure`)
@@ -193,6 +194,7 @@ graph TD
   lawyer_negotiation_breakdown["怒鳴ったのは、一度だけ"]
   intimidation_success["期限を過ぎていく夜"]
   quick_low_settlement["一晩、500円"]
+  rushed_signature["急いだ署名"]
   unfair_contract_terms["11ページ目の一文"]
   judgment_too_late["勝訴、払う相手なし"]
   labor_inspection{"向かいに座った職員は、給与明細の「残業代"}
@@ -518,6 +520,7 @@ graph TD
   lawyer_demand_full_amount -->|"判決が出るまで続ける"| judgment_too_late
   company_counteroffer -->|"要点だけ確かめて、「お願いしま..."| unfair_contract_terms
   company_counteroffer -->|"返事は明日にすると伝えて、弁護..."| settlement_agreement_review
+  company_counteroffer -->|"振り込みを早めてくれるなら、今..."| rushed_signature
   settlement_agreement_review -->|"額が下がっても、一文を外しても..."| receive_settlement_money
   settlement_agreement_review -->|"この業界はもう嫌だ。このまま署..."| unfair_contract_terms
   labor_inspection -->|"一人では心細い。同期と後輩に、..."| union_member_recruitment
@@ -663,7 +666,7 @@ graph TD
   %% スタイルクラスの適用
   class start start
   class parting_and_cry_then_jobhunt,receive_settlement_money,company_wide_union goodEnding
-  class work_alone_suffer,thirty_minutes_condition,mental_breakdown,health_breakdown,punch_boss,job_search_burnout,another_black_company,promised_raise,resignation_dragged,left_junior_behind,told_junior_to_endure,incompetent_lawyer,lawyer_initial_consultation_bad,lawyer_refuses_case,client_lawyer_conflict,lawyer_negotiation_breakdown,intimidation_success,quick_low_settlement,unfair_contract_terms,judgment_too_late,moderate_improvement_ending,transfer_regret,evidence_discovered,union_solo_failure,union_info_leak,union_legal_mistake,union_crushed_early,informal_group_failure,violent_confrontation,union_dissolution,union_split,union_junior_alone,union_internal_conflict,weak_union_settlement,union_just_a_little,union_verbal_promise,evidence_backfire,premature_expansion,union_six_strike,small_union_success,union_bargaining_breakdown,union_poster_reform badEnding
+  class work_alone_suffer,thirty_minutes_condition,mental_breakdown,health_breakdown,punch_boss,job_search_burnout,another_black_company,promised_raise,resignation_dragged,left_junior_behind,told_junior_to_endure,incompetent_lawyer,lawyer_initial_consultation_bad,lawyer_refuses_case,client_lawyer_conflict,lawyer_negotiation_breakdown,intimidation_success,quick_low_settlement,rushed_signature,unfair_contract_terms,judgment_too_late,moderate_improvement_ending,transfer_regret,evidence_discovered,union_solo_failure,union_info_leak,union_legal_mistake,union_crushed_early,informal_group_failure,violent_confrontation,union_dissolution,union_split,union_junior_alone,union_internal_conflict,weak_union_settlement,union_just_a_little,union_verbal_promise,evidence_backfire,premature_expansion,union_six_strike,small_union_success,union_bargaining_breakdown,union_poster_reform badEnding
 ```
 
 ## 凡例

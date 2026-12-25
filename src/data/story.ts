@@ -1589,7 +1589,8 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "要点だけ確かめて、「お願いします」と言う", "next": "unfair_contract_terms" },
-      { "text": "返事は明日にすると伝えて、弁護士に回す", "next": "settlement_agreement_review" }
+      { "text": "返事は明日にすると伝えて、弁護士に回す", "next": "settlement_agreement_review" },
+      { "text": "振り込みを早めてくれるなら、今日署名すると返す", "next": "rushed_signature" }
     ]
   },
 
@@ -1667,6 +1668,13 @@ export const storyData: StoryDataType = {
 
   "quick_low_settlement": {
     "text": "30万円で、名前を書いた。\n\n終わった。そう思ったら、足の力が抜けた。やっと眠れると思った。\n\n夜、布団の中で、つい計算してしまった。会社に残った夜の数で、30万円を割る。\n\n一晩、500円に届かなかった。\n\n書類には、「今後、会社に何も請求しない」と書いてあった。もう、足りないとは言えない。\n\n会社では今日も、部長が後輩に束を渡しているはずだ。「今日中な」と言って、煙草を吸いに出ていくのだ。\n\n30万円は、会社にとって、ずいぶん安い買い物だったのだと思う。\n\n【バッドエンド：一晩、500円】",
+    "background": "/images/bg/bad_end_office.jpg",
+    "bgm": "/bgm/d6.mp3",
+    "choices": []
+  },
+
+  "rushed_signature": {
+    "text": "「それなら、今日中に」と人事部長は言った。\n\n送り返した署名の上には、「今後、一切の請求をしない」という一行があった。\n\n振り込まれた金額は、弁護士が計算した額の半分にも届かなかった。\n\n「どうして、相談してくれなかったんですか」\n\n弁護士の声は、静かだった。\n\n【バッドエンド：急いだ署名】",
     "background": "/images/bg/bad_end_office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": []

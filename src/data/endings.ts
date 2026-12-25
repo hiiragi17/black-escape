@@ -307,6 +307,21 @@ export const endings: Record<string, Ending> = {
     }
   },
 
+  "rushed_signature": {
+    "type": "bad",
+    "name": "急いだ署名",
+    "title": "急いだ署名 - ブラック企業からの脱出",
+    "description": "今日署名すると、返事をした。 振り込まれたのは、計算した額の半分にも届かなかった。",
+    "shareText": "今日署名すると、返事をした。\n振り込まれたのは、計算した額の半分にも届かなかった。\n\n#契約書 #ノベルゲーム",
+    "emoji": "🖊️",
+    "shareMessage": {
+      "icon": "🖊️",
+      "title": "誰かが、署名を急ぎました",
+      "subtitle": "弁護士の声は、静かだったそうです",
+      "color": "text-blue-300"
+    }
+  },
+
   "unfair_contract_terms": {
     "type": "bad",
     "name": "11ページ目の一文",
