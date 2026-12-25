@@ -262,21 +262,6 @@ export const endings: Record<string, Ending> = {
     }
   },
 
-  "lawyer_white_days": {
-    "type": "bad",
-    "name": "白い日",
-    "title": "白い日 - ブラック企業からの脱出",
-    "description": "「この日は、定時で帰っていますね」 いた。その日も、いた。なのに、言えるものがない。",
-    "shareText": "「この日は、定時で帰っていますね」\nいた。その日も、いた。なのに、言えるものがない。\n\n#白い日 #ノベルゲーム",
-    "emoji": "📅",
-    "shareMessage": {
-      "icon": "📅",
-      "title": "誰かが、記録がそろう前に請求しました",
-      "subtitle": "カレンダーには、白い日がいくつもあったそうです",
-      "color": "text-yellow-300"
-    }
-  },
-
   "receive_settlement_money": {
     "type": "good",
     "name": "弁護士による和解成功",
@@ -294,14 +279,14 @@ export const endings: Record<string, Ending> = {
 
   "incompetent_lawyer": {
     "type": "bad",
-    "name": "払えたのは、それだけだった",
-    "title": "払えたのは、それだけだった - ブラック企業からの脱出",
-    "description": "安いから選んだのではない。 それしか、払えなかった。",
-    "shareText": "安いから選んだのではない。\nそれしか、払えなかった。\n\n#弁護士選び #ノベルゲーム",
+    "name": "即日解決",
+    "title": "即日解決 - ブラック企業からの脱出",
+    "description": "その日のうちに、解決した。 手元に残ったのは、2万円と少しだった。",
+    "shareText": "その日のうちに、解決した。\n手元に残ったのは、2万円と少しだった。\n\n#弁護士選び #ノベルゲーム",
     "emoji": "💸",
     "shareMessage": {
       "icon": "💸",
-      "title": "誰かが、いちばん安い事務所を選びました",
+      "title": "誰かが、即日で解決しました",
       "subtitle": "手元に残ったのは、2万円と少しだったそうです",
       "color": "text-yellow-300"
     }
@@ -311,13 +296,13 @@ export const endings: Record<string, Ending> = {
     "type": "bad",
     "name": "話せば分かる、と言われて",
     "title": "話せば分かる、と言われて - ブラック企業からの脱出",
-    "description": "「会社に電話しておきました。部長さん、いい方じゃないですか」 まだ、何も集めていなかった。",
-    "shareText": "「会社に電話しておきました。部長さん、いい方じゃないですか」\nまだ、何も集めていなかった。\n\n#専門外 #ノベルゲーム",
+    "description": "いちばん立派な事務所を選んだ。 そこは、うちの会社の顧問だった。",
+    "shareText": "いちばん立派な事務所を選んだ。\nそこは、うちの会社の顧問だった。\n\n#専門外 #ノベルゲーム",
     "emoji": "☎️",
     "shareMessage": {
       "icon": "☎️",
       "title": "誰かの相談が、会社に伝わってしまいました",
-      "subtitle": "部長は、すぐ後ろに立っていたそうです",
+      "subtitle": "その事務所は、会社の顧問だったそうです",
       "color": "text-orange-300"
     }
   },
@@ -337,62 +322,17 @@ export const endings: Record<string, Ending> = {
     }
   },
 
-  "client_lawyer_conflict": {
+  "lawyer_white_days": {
     "type": "bad",
-    "name": "怒る相手を間違えた",
-    "title": "怒る相手を間違えた - ブラック企業からの脱出",
-    "description": "部長には、一度も言えなかった。 味方になってくれた人に、全部ぶつけた。",
-    "shareText": "部長には、一度も言えなかった。\n味方になってくれた人に、全部ぶつけた。\n\n#ぶつける相手 #ノベルゲーム",
-    "emoji": "✉️",
+    "name": "白い日",
+    "title": "白い日 - ブラック企業からの脱出",
+    "description": "「この日は、定時で帰っていますね」 いた。その日も、いた。なのに、言えるものがない。",
+    "shareText": "「この日は、定時で帰っていますね」\nいた。その日も、いた。なのに、言えるものがない。\n\n#白い日 #ノベルゲーム",
+    "emoji": "📅",
     "shareMessage": {
-      "icon": "✉️",
-      "title": "誰かが、怒る相手を間違えました",
-      "subtitle": "集めた記録は、封筒で戻ってきたそうです",
-      "color": "text-red-300"
-    }
-  },
-
-  "lawyer_negotiation_breakdown": {
-    "type": "bad",
-    "name": "怒鳴ったのは、一度だけ",
-    "title": "怒鳴ったのは、一度だけ - ブラック企業からの脱出",
-    "description": "言いたかったことが、全部出た。 「ほら、こういう奴なんですよ」と部長は言った。",
-    "shareText": "言いたかったことが、全部出た。\n「ほら、こういう奴なんですよ」と部長は言った。\n\n#一度だけ #ノベルゲーム",
-    "emoji": "💢",
-    "shareMessage": {
-      "icon": "💢",
-      "title": "誰かが、一度だけ怒鳴りました",
-      "subtitle": "会社の書面には、その一度だけが残ったそうです",
-      "color": "text-red-300"
-    }
-  },
-
-  "intimidation_success": {
-    "type": "bad",
-    "name": "期限を過ぎていく夜",
-    "title": "期限を過ぎていく夜 - ブラック企業からの脱出",
-    "description": "「大人になったなあ」と、部長が肩を叩いた。 捨てられない手帳が、引き出しの奥にある。",
-    "shareText": "「大人になったなあ」と、部長が肩を叩いた。\n捨てられない手帳が、引き出しの奥にある。\n\n#取り下げ #ノベルゲーム",
-    "emoji": "📓",
-    "shareMessage": {
-      "icon": "📓",
-      "title": "誰かが、請求を取り下げました",
-      "subtitle": "時刻を書いた手帳は、まだ捨てられないそうです",
-      "color": "text-purple-300"
-    }
-  },
-
-  "quick_low_settlement": {
-    "type": "bad",
-    "name": "一晩、500円",
-    "title": "一晩、500円 - ブラック企業からの脱出",
-    "description": "会社に残った夜の数で、30万円を割ってみた。 一晩、500円に届かなかった。",
-    "shareText": "会社に残った夜の数で、30万円を割ってみた。\n一晩、500円に届かなかった。\n\n#早すぎる和解 #ノベルゲーム",
-    "emoji": "🪙",
-    "shareMessage": {
-      "icon": "🪙",
-      "title": "誰かが、30万円で終わらせました",
-      "subtitle": "一晩あたり、500円に届かなかったそうです",
+      "icon": "📅",
+      "title": "誰かが、記録がそろう前に請求しました",
+      "subtitle": "カレンダーには、白い日がいくつもあったそうです",
       "color": "text-yellow-300"
     }
   },
@@ -424,6 +364,66 @@ export const endings: Record<string, Ending> = {
       "title": "誰かが、何もない机に座り続けました",
       "subtitle": "「続けられません」と言うのが、やっとだったそうです",
       "color": "text-blue-300"
+    }
+  },
+
+  "client_lawyer_conflict": {
+    "type": "bad",
+    "name": "怒る相手を間違えた",
+    "title": "怒る相手を間違えた - ブラック企業からの脱出",
+    "description": "部長には、一度も言えなかった。 味方になってくれた人に、全部ぶつけた。",
+    "shareText": "部長には、一度も言えなかった。\n味方になってくれた人に、全部ぶつけた。\n\n#ぶつける相手 #ノベルゲーム",
+    "emoji": "✉️",
+    "shareMessage": {
+      "icon": "✉️",
+      "title": "誰かが、怒る相手を間違えました",
+      "subtitle": "集めた記録は、封筒で戻ってきたそうです",
+      "color": "text-red-300"
+    }
+  },
+
+  "intimidation_success": {
+    "type": "bad",
+    "name": "期限を過ぎていく夜",
+    "title": "期限を過ぎていく夜 - ブラック企業からの脱出",
+    "description": "「大人になったなあ」と、部長が肩を叩いた。 捨てられない手帳が、引き出しの奥にある。",
+    "shareText": "「大人になったなあ」と、部長が肩を叩いた。\n捨てられない手帳が、引き出しの奥にある。\n\n#取り下げ #ノベルゲーム",
+    "emoji": "📓",
+    "shareMessage": {
+      "icon": "📓",
+      "title": "誰かが、請求を取り下げました",
+      "subtitle": "時刻を書いた手帳は、まだ捨てられないそうです",
+      "color": "text-purple-300"
+    }
+  },
+
+  "lawyer_negotiation_breakdown": {
+    "type": "bad",
+    "name": "怒鳴ったのは、一度だけ",
+    "title": "怒鳴ったのは、一度だけ - ブラック企業からの脱出",
+    "description": "言いたかったことが、全部出た。 「ほら、こういう奴なんですよ」と部長は言った。",
+    "shareText": "言いたかったことが、全部出た。\n「ほら、こういう奴なんですよ」と部長は言った。\n\n#一度だけ #ノベルゲーム",
+    "emoji": "💢",
+    "shareMessage": {
+      "icon": "💢",
+      "title": "誰かが、一度だけ怒鳴りました",
+      "subtitle": "会社の書面には、その一度だけが残ったそうです",
+      "color": "text-red-300"
+    }
+  },
+
+  "quick_low_settlement": {
+    "type": "bad",
+    "name": "一晩、500円",
+    "title": "一晩、500円 - ブラック企業からの脱出",
+    "description": "会社に残った夜の数で、30万円を割ってみた。 一晩、500円に届かなかった。",
+    "shareText": "会社に残った夜の数で、30万円を割ってみた。\n一晩、500円に届かなかった。\n\n#早すぎる和解 #ノベルゲーム",
+    "emoji": "🪙",
+    "shareMessage": {
+      "icon": "🪙",
+      "title": "誰かが、30万円で終わらせました",
+      "subtitle": "一晩あたり、500円に届かなかったそうです",
+      "color": "text-yellow-300"
     }
   },
 

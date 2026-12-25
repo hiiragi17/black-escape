@@ -646,127 +646,174 @@ export const storyData: StoryDataType = {
 
   "consult_lawyer_first": {
     "title": "弁護士を探す",
-    "text": "弁護士に頼む。言葉にすると、急に大ごとに思えた。\n\n検索すると、事務所の名前がいくつも並んだ。初回無料。即日解決。どこも頼もしく見えて、どこも同じに見える。\n\n費用の欄で指が止まる。残業代もろくに出ない会社で働く人間に、払える額なのだろうか。\n\n迷っている間にも、毎日は続く。早く誰かに預けて、楽になりたかった。",
+    "text": "弁護士に頼む。言葉にすると、急に大ごとに思えた。\n\n検索すると、事務所の名前がいくつも並んだ。「即日解決」の大きな広告。駅前の、ガラス張りの立派な事務所。\n\nその下に、一軒だけ、手書きの看板の写真があった。字がひどく下手だ。\n\n「残業代の相談ばかり来ます。看板を直すお金は、まだありません」\n\nまともな選び方をして、ここまでまともな目にあってきただろうか。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "初回無料で、今日会える事務所にお願いする", "next": "incompetent_lawyer" },
-      { "text": "知り合いが薦めてくれた弁護士に、すぐ会う", "next": "lawyer_friend_call" },
-      { "text": "時間をかけて、労働問題に詳しい弁護士を探す", "next": "research_lawyers" }
-    ]
-  },
-
-  "lawyer_friend_call": {
-    "title": "電話一本",
-    "text": "「残業代ねえ。私は相続が専門なんですが、まあ、話せば分かりますよ」\n\n紹介された弁護士は、にこにこしていた。\n\n次の日の夕方、電話が来た。\n\n「会社に電話しておきました。部長さん、いい方じゃないですか。直すと言ってましたよ」\n\nその日、部長は束を持ってこなかった。何週間ぶりかで、20時に会社を出た。自分では、一言も言わずに済んだ。\n\n帰り際、部長が俺の背中を長いこと見ていた。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "このまま、この弁護士に任せる", "next": "lawyer_initial_consultation_bad" },
-      { "text": "断って、労働問題に詳しい弁護士を探し直す", "next": "research_lawyers" }
-    ]
-  },
-
-  "research_lawyers": {
-    "title": "昼休みの検索",
-    "text": "昼休みのたびに、携帯で調べた。残業代の相談を多く受けているか。費用はいつ、いくらかかるのか。\n\n「弁護士？」\n\n同期が、横から画面をのぞいた。\n\n「お前、会社とやり合う気か」\n\n「まだ、調べてるだけ」\n\n「……調べてるだけの顔じゃないぞ」\n\n一つだけ、費用の説明がいちばん長い事務所があった。分かりにくいことを、分かるように書こうとしている文章だった。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "その事務所に、相談を申し込む", "next": "lawyer_initial_consultation" },
-      { "text": "費用を抑えられる事務所にお願いする", "next": "incompetent_lawyer" }
+      { "text": "「即日解決」の事務所に、今日会いに行く", "next": "incompetent_lawyer" },
+      { "text": "看板の字がいちばん下手な事務所の戸をたたく", "next": "lawyer_initial_consultation" },
+      { "text": "駅前の、いちばん立派な事務所にお願いする", "next": "lawyer_initial_consultation_bad" }
     ]
   },
 
   "lawyer_initial_consultation": {
     "title": "初めての相談",
-    "text": "「残業の分のお給料、ずいぶん少ないですね。これは、いつからいつまでの分ですか」\n\n「……まるまる、ひと月分です」\n\nペンが止まった。\n\n「さかのぼって請求できるのは、今の法律では3年分です。入社は、いつですか」\n\n「3年目です」\n\n「では、まだ全部間に合います」\n\n間に合う。そんな言葉を、久しぶりに聞いた気がした。\n\n「いちばんつらかったのは、どんなことでしたか」",
+    "text": "「さかのぼって請求できるのは、今の法律では3年分です。まだ全部間に合いますよ」\n\n弁護士は、明細を机に置いた。\n\n「数字は分かりました。分からないのは、会社の空気です。聞かせてください。できれば、体ごと」",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "「大したことじゃないんですが」と前置きして話す", "next": "lawyer_downplay" },
-      { "text": "時間がかかっても、最初から全部話す", "next": "evidence_collection_phase" }
+      { "text": "「大したことじゃないんですが」と前置きする", "next": "lawyer_refuses_case" },
+      { "text": "要点を、3分できれいにまとめる", "next": "quick_low_settlement" },
+      { "text": "立ち上がって、社訓を歌にして聞かせる", "next": "evidence_collection_phase" }
     ],
     "arrival": {
       "at": 0,
       "lines": [
         {
           "ifPassed": "refuse_boss_task",
-          "text": "手帳を出すと、弁護士は日付を指でたどって、「いい記録です。続けてください」と言った。それから、給与明細を長いこと見ていた。"
+          "text": "手帳を出すと、弁護士は日付を指でたどって、「いい記録です」と言った。"
         },
         {
-          "text": "弁護士は、給与明細を長いこと見ていた。"
+          "text": "下手な字の看板の奥に、弁護士は一人で座っていた。"
         }
       ]
     }
-  },
-
-  "lawyer_downplay": {
-    "title": "かばう言葉",
-    "text": "「残業は、まあ、みんなやってるので。部長も、機嫌が悪い日があるだけで」\n\n話しながら、自分でもおかしいと思った。どうして俺は、部長をかばっているのだろう。\n\n弁護士は、最後まで待ってくれた。\n\n「今日は、ここまでにしますか。それとも、数字のことだけ進めましょうか」",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "「次までに、整理してきます」", "next": "lawyer_refuses_case" },
-      { "text": "「やっぱり、もう30分いいですか」と、座り直して話す", "next": "evidence_collection_phase" },
-      { "text": "「請求の計算だけ、お願いします」", "next": "lawyer_numbers_only" }
-    ]
-  },
-
-  "lawyer_numbers_only": {
-    "title": "15分の相談",
-    "text": "部長の話は、一つもしないで済んだ。相談は15分で終わった。\n\n帰りの電車で、久しぶりに座って眠った。\n\n別れ際の言葉だけが、少し残っている。\n\n「会社は、なぜ残っていたのかを、必ず聞いてきます。話したくなったら、いつでも」",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "今は考えないことにして、記録を集め始める", "next": "evidence_collection_phase" },
-      { "text": "請求の計算だけなら、と費用の安い事務所に移る", "next": "incompetent_lawyer" }
-    ]
   },
 
   "evidence_collection_phase": {
     "title": "働いた時間を集める",
-    "text": "「働いた時間が分かるものを集めてください。退社した時刻のメモ、夜に送ったメール、タクシーの領収書。ご自分のもので構いません」\n\n弁護士は、そこで少し声を強くした。\n\n「会社の資料の扱いには、気をつけてください。そこを責められます。そろったら、早めに持ってきてください」\n\nその夜、23時10分。会社を出て、手帳に時刻を書いた。\n\nたった一行なのに、手が震えた。退社した時刻を自分で残したのは、これが初めてだった。",
+    "text": "2番まで歌ったところで、弁護士は目頭を押さえた。\n\n「やりましょう。次は、働いた時間です。日付と時刻が、勝手に残るものがいい」\n\n会社の廊下には、大きな電波時計がある。日付まで出る。退社するとき、必ずその前を通る。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "記憶が新しいうちに、今ある分を持っていく", "next": "lawyer_strategy_meeting_rushed" },
-      { "text": "会社に通いながら、もうひと月書き足す", "next": "deleted_mail" },
-      { "text": "自分の名前の欄だけ、会社の勤怠表を写しておく", "next": "evidence_discovered" }
-    ],
-    "arrival": {
-      "at": 136,
-      "lines": [
-        {
-          "ifPassed": "lawyer_friend_call",
-          "text": "携帯のメールを遡った。あの電話の日から、部長は夜の指示をメールで送らなくなった。口で言って、帰っていく。"
-        },
-        {
-          "text": "携帯のメールを遡った。部長の指示が、夜の時刻で並んでいた。"
-        }
-      ]
-    },
-    "traces": {
-      "at": 0,
-      "lines": [
-        {
-          "ifPassed": "lawyer_initial_consultation",
-          "unlessPassed": "lawyer_numbers_only",
-          "text": "最初から全部話した。弁護士は、一度も遮らなかった。"
-        }
-      ]
-    }
+      { "text": "会社のメールに、記録をためていく", "next": "deleted_mail" },
+      { "text": "毎晩、時計の前でピースをして自撮りする", "next": "lawyer_strategy_meeting" },
+      { "text": "記憶を頼りに、3年分の表を作る", "next": "lawyer_white_days" }
+    ]
   },
 
-  "lawyer_strategy_meeting_rushed": {
-    "title": "足りない日付",
-    "text": "机に並べると、思ったより少なかった。領収書が9枚。夜のメールが、ふた月分。\n\n「請求はできます」と弁護士は言った。「ただ、会社に『その日は帰っていた』と言われたとき、言い返せる日が限られます」\n\nカレンダーの白い日が、いくつもある。\n\nその日も、会社にいた。いたはずなのに、いたと言えるものがない。",
+  "lawyer_strategy_meeting": {
+    "title": "仲間",
+    "text": "ピースの写真が、ふた月分たまった。どの写真も、23時を過ぎている。目だけが、だんだん死んでいく。\n\n弁護士が計算した金額は、俺の年収より多かった。\n\n「会社の中にも、味方がいると心強いんですが」\n\n隣の席の同期の手帳は、正の字でびっしり埋まっている。部長の煙草休憩の回数と、分数らしい。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "ひと月かけて、メモと領収書を集め直す", "next": "lawyer_strategy_meeting" },
-      { "text": "今ある分だけで、先に請求する", "next": "lawyer_white_days" }
+      { "text": "「部長を辞めさせたいんです」と訴える", "next": "client_lawyer_conflict" },
+      { "text": "後輩に、証言を書いてもらう", "next": "intimidation_success" },
+      { "text": "正の字の同期を、昼に誘う", "next": "lawyer_individual_negotiation" }
     ]
+  },
+
+  "lawyer_individual_negotiation": {
+    "title": "請求書が届いた日",
+    "text": "同期は「やっと数字の使い道ができた」と言って、手帳を貸してくれた。\n\n弁護士の名前が入った封筒が、会社に届いた。部長が、それを持って俺の席まで来た。\n\n部長は、自分に都合の悪い紙を、読まずに机の奥にしまう。全員が知っている。\n\n「お前、会社を訴えるのか。会議室で話そうや。弁護士抜きで」",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/n43.mp3",
+    "choices": [
+      { "text": "「ふざけるな」と、胸ぐらをつかむ", "next": "lawyer_negotiation_breakdown" },
+      { "text": "封筒を取り返して、朗読して拍手する", "next": "company_initial_response" },
+      { "text": "おとなしく、会議室で30万円の話を聞く", "next": "quick_low_settlement" }
+    ]
+  },
+
+  "company_initial_response": {
+    "title": "会社の言い分",
+    "text": "請求額を読み上げると、部屋がざわついた。誰かがつられて拍手した。\n\nひと月後、会社の弁護士から書面が届いた。\n\n「残業は、本人が自分の判断で行ったものである」\n\n急いで作ったらしい。俺の名前の漢字が違う。「定時」が「停止」になっている。日付は去年だ。",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/n43.mp3",
+    "choices": [
+      { "text": "徹夜で、20枚の反論を書いて送りつける", "next": "lawyer_negotiation_breakdown" },
+      { "text": "赤ペンで誤字を直して、送り返す", "next": "negotiation_pressure_tactics" },
+      { "text": "もう疲れた。30万円で区切る", "next": "quick_low_settlement" }
+    ]
+  },
+
+  "negotiation_pressure_tactics": {
+    "title": "仕事のない席",
+    "text": "赤ペンの返事の次の週、俺の席は、部屋の一番奥に移された。\n\n「お前の仕事はないから。座ってるだけでいいぞ」\n\n労働審判を申し立てた、と弁護士から連絡が来た。それまでは、この席だ。\n\n「定時は17時です」と、弁護士は言っていた。",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/n43.mp3",
+    "choices": [
+      { "text": "弁当を広げ、17時に「お先です」と叫んで帰る", "next": "labor_tribunal" },
+      { "text": "言われたとおり、20時までじっと座る", "next": "empty_desk" },
+      { "text": "いったん取り下げて、体を休める", "next": "intimidation_success" }
+    ]
+  },
+
+  "labor_tribunal": {
+    "title": "労働審判の日",
+    "text": "裁判所の部屋は、思っていたより狭かった。審判官が一人、審判員が二人。向かいに、人事部長と部長が座っている。\n\n「残れなんて、一度も言ってませんよ」と部長は言った。\n\n部長は、聞き慣れた言葉を耳にすると、考える前に返事をする。\n\n審判官が、俺を見た。「では、なぜ残っていたのですか」",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/n43.mp3",
+    "choices": [
+      { "text": "涙ながらに、3年間を訴える", "next": "lawyer_negotiation_breakdown" },
+      { "text": "時刻と金額を、正確に読み上げる", "next": "quick_low_settlement" },
+      { "text": "部長の口まねで「今日中な」と言う", "next": "settlement_amount_negotiation" }
+    ]
+  },
+
+  "settlement_amount_negotiation": {
+    "title": "解決の案",
+    "text": "「そうだろ！」\n\n部長は、反射で言った。それから、固まった。審判官のペンが走った。\n\n審判官が解決の案を示した。会社は、8割なら払うと言う。\n\n部長は、朝の社訓の時間だけは、必ず煙草を吸いに行く。一度も唱えたことがない。",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/n43.mp3",
+    "choices": [
+      { "text": "「一言、謝ってください」と部長に迫る", "next": "client_lawyer_conflict" },
+      { "text": "「全額か、部長が社訓を唱えるか選んでください」", "next": "company_counteroffer" },
+      { "text": "案を断って、判決まで争う", "next": "judgment_too_late" }
+    ]
+  },
+
+  "company_counteroffer": {
+    "title": "家に届いた12ページ",
+    "text": "部長は長いこと黙って、「……全額で」と言った。\n\n数日後、合意の書類が、弁護士ではなく俺の家に届いた。12枚ある。話し合ったことは、2枚で足りるはずだ。\n\n人事部長から電話が来た。「今日中にお返事をいただければ、来週には振り込めます」\n\n机には、折り紙の本が開きっぱなしになっている。",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/n43.mp3",
+    "choices": [
+      { "text": "金額だけ確かめて、署名する", "next": "unfair_contract_terms" },
+      { "text": "返事の前に、12枚で鶴を折り始める", "next": "settlement_agreement_review" },
+      { "text": "早く振り込むなら、と今日署名する", "next": "rushed_signature" }
+    ]
+  },
+
+  "settlement_agreement_review": {
+    "title": "11ページ目の一文",
+    "text": "11羽目を折ろうとして、手が止まった。この1枚だけ、字が小さい。\n\n弁護士に電話した。「読み上げてください」\n\n「退職後2年間、同じ業界の会社に勤めないこと」\n\n人事部長は言う。「どの会社にもある、普通の一文ですよ。お互い様です」\n\nお互い様。",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/n43.mp3",
+    "choices": [
+      { "text": "額を下げられないように、このまま署名する", "next": "unfair_contract_terms" },
+      { "text": "「では部長も2年、禁煙で」と書き足して返す", "next": "receive_settlement_money" },
+      { "text": "全部白紙に戻して、裁判でやり直す", "next": "judgment_too_late" }
+    ]
+  },
+
+  "receive_settlement_money": {
+    "text": "翌朝、人事部長から電話が来た。「例の一文は、消しますので。禁煙の話は、なかったことに」\n\n振り込まれた日、銀行の機械の前で、しばらく動けなかった。全額だった。今までの明細とは、比べものにならなかった。\n\nあの夜も、あの夜も、俺は働いていた。それがようやく、本当のことになった。\n\nひと月後、海の見える町で、後輩と会った。俺は次の会社が決まっていた。同じ業界の、17時に電気が消える会社だ。\n\n後輩は、しばらく海を見ていた。それから、携帯の写真を見せた。\n\n会社の時計の前で、ぎこちなくピースをしている。23時10分。\n\n「俺も、始めたんです」\n\n俺は、下手な字の名刺を取り出した。\n\n「一人で行くなよ。最初は、歌の練習からだ」\n\n【グッドエンド：弁護士による和解成功】",
+    "background": "/images/bg/beach.jpg",
+    "bgm": "/bgm/n99.mp3",
+    "choices": []
+  },
+
+  "incompetent_lawyer": {
+    "text": "「即日で解決しますよ」\n\n本当に、その日のうちに終わった。弁護士は明細を見ずに、会社へ電話を一本かけた。\n\n「10万円でまとまりました。費用を引いて、お振り込みします」\n\n通帳に載ったのは、2万円と少しだった。\n\n翌日、部長が明細を配りながら言った。\n\n「お前、弁護士に頼んだんだって？ いい勉強になったな」\n\n給料は、今月も何も変わっていなかった。\n\n【バッドエンド：即日解決】",
+    "background": "/images/bg/bad_end_office.jpg",
+    "bgm": "/bgm/d6.mp3",
+    "choices": []
+  },
+
+  "lawyer_initial_consultation_bad": {
+    "text": "大理石の受付で、温かいお茶が出た。\n\n「円満な解決が得意でして。まずは、話せば分かりますよ」\n\n3日後、部長が俺の机に来た。振り返ると、すぐ後ろに立っていた。\n\n「聞いたぞ。うちの顧問の先生のところに行ったんだって？」\n\nいつもの倍の束が、机に置かれた。\n\n【バッドエンド：話せば分かる、と言われて】",
+    "background": "/images/bg/bad_end_office.jpg",
+    "bgm": "/bgm/d6.mp3",
+    "choices": []
+  },
+
+  "lawyer_refuses_case": {
+    "text": "「分かりました。もし、話したくなったら、また来てください」\n\n帰り道、23時まで残った日のことを思い出した。部長の束が、机に積まれていく音も。\n\n歌ってでも、言えばよかった。もう一度予約する勇気は、とうとう出なかった。\n\n【バッドエンド：大したことじゃないんですが】",
+    "background": "/images/bg/bad_end_office.jpg",
+    "bgm": "/bgm/d6.mp3",
+    "choices": []
   },
 
   "lawyer_white_days": {
@@ -776,286 +823,8 @@ export const storyData: StoryDataType = {
     "choices": []
   },
 
-  "lawyer_strategy_meeting": {
-    "title": "請求する金額",
-    "text": "弁護士が、計算した紙を差し出した。\n\n一番下の数字を見て、桁を数え直した。俺の年収より多い。\n\n「これが、払われていなかった分です」\n\n毎月あの額で、納得したことにしてきた。これだけのものを、俺は黙って渡していたのか。\n\n「決着まで、半年はかかると思ってください。その間も、会社に通うことになります。一人で耐えようとしないでくださいね」",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "請求する前に、同期と後輩に打ち明ける", "next": "lawyer_group_negotiation" },
-      { "text": "「部長を辞めさせたいんです。できないなら、意味がありません」", "next": "client_lawyer_conflict" },
-      { "text": "自分一人の名前で、会社に請求する", "next": "lawyer_individual_negotiation" }
-    ]
-  },
-
-  "lawyer_group_negotiation": {
-    "title": "二人に打ち明ける",
-    "text": "帰り道、二人に話した。\n\n同期は、しばらく黙って歩いた。\n\n「俺は、名前は出せない。悪い」\n\nそれから、鞄を持ち直した。\n\n「でも、部長が夜中に送ってきたメールは全部残してある。それは使ってくれ」\n\n後輩は、立ち止まった。\n\n「俺、書きます。先輩が毎晩残ってたこと、見てましたから」\n\n「会社に、名前が知られるぞ」\n\n「……勿論っすよ」\n\nいつもより、少しだけ返事が遅かった。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "後輩に、見たことを書いてもらう", "next": "lawyer_demanding_negotiation" },
-      { "text": "気持ちだけ受け取って、一人で請求する", "next": "lawyer_individual_negotiation" }
-    ]
-  },
-
-  "lawyer_demanding_negotiation": {
-    "title": "後輩の名前",
-    "text": "後輩が書いた紙を添えて、会社に請求書を送った。\n\n届いた次の日から、後輩の席に仕事が来なくなった。代わりに、倉庫の片付けを命じられた。一人で、終わる日も決められずに。\n\n「いやあ、助かるよ。お前、字を書くの得意なんだって？」\n\n部長が笑う。後輩も「は、はい」と笑おうとした。\n\n夕方、倉庫から戻った後輩の手は、埃で真っ黒だった。\n\n「先輩、大丈夫っす。俺が書くって言ったんで」",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "後輩には耐えてもらう。弁護士を通して、扱いをやめるよう求める", "next": "company_initial_response" },
-      { "text": "これ以上は巻き込めない。請求を取り下げる", "next": "intimidation_success" }
-    ]
-  },
-
-  "lawyer_individual_negotiation": {
-    "title": "請求書が届いた日",
-    "text": "弁護士の名前が入った封筒が、会社に届いた。\n\n部長が、それを持って俺の席まで来た。部屋中が、聞いていないふりをしている。\n\n「お前、会社を訴えるのか。3年も面倒見てやったのに」\n\n面倒を見てもらった覚えはない。喉まで出かかった。\n\nそこへ、人事部長が割って入った。\n\n「まあまあ。会議室で話しましょう。弁護士さん抜きで、お互い、ざっくばらんに」",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "話だけなら、と会議室へ行く", "next": "lawyer_listen_first" },
-      { "text": "「弁護士を通してください」と答える", "next": "company_initial_response" },
-      { "text": "「ふざけるな」と、部長に言い返す", "next": "lawyer_talked_back" }
-    ]
-  },
-
-  "lawyer_talked_back": {
-    "title": "言い返した日",
-    "text": "「ふざけるな」\n\n声は、大きくなかった。それでも、部屋中に聞こえた。\n\n部長が、一歩下がった。\n\nその週は、机に束が来なかった。いつも定時で帰る人が、すれ違いざまに小さくうなずいた。胸が、少し軽い。\n\nただ、人事部長は、あの日から手帳を手放さない。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "弁護士に、言い返したことを自分から話す", "next": "company_initial_response" },
-      { "text": "謝るまで引かないと決めて、部長の席へ行く", "next": "lawyer_negotiation_breakdown" }
-    ]
-  },
-
-  "lawyer_listen_first": {
-    "title": "弁護士抜きの会議室",
-    "text": "「30万円なら、お支払いできます」\n\n人事部長は、もう書類を用意していた。\n\n「弁護士さんに頼むと、費用がかかるでしょう。会社も、君も、早く終わったほうがいい」\n\n30万円。家賃の、何か月分だろう。\n\n「請求書の額は、正直、無理ですよ。うちは赤字ですから。あれを払ったら、皆さんのボーナスどころではなくなる」\n\n皆さん、という言葉が、重く残った。\n\nペンが、こちらに向けて置かれている。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "30万円で、名前を書く", "next": "quick_low_settlement" },
-      { "text": "書類を持ち帰って、弁護士に見せる", "next": "company_initial_response" }
-    ]
-  },
-
-  "company_initial_response": {
-    "title": "会社の言い分",
-    "text": "会社の弁護士から、書面が届いた。\n\n「残業は、本人が自分の判断で行ったものである。部長が残るよう命じた事実はない。ただし、早期の解決のため、30万円を支払う用意がある」\n\n弁護士は、会社の書面を指でたたいた。「これは、怒っていいところですよ」\n\n机の上には、印刷した部長のメールがある。届いた時刻は、22時。\n\n「今日中な。朝イチで見る」\n\n「話し合いで認めないなら、裁判所で話しましょう。労働審判という手続きがあります」",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "労働審判を申し立てる", "next": "negotiation_pressure_tactics" },
-      { "text": "会社に通いながら争うのは避けて、30万円で区切る", "next": "quick_low_settlement" }
-    ],
-    "arrival": {
-      "at": 86,
-      "lines": [
-        {
-          "ifPassed": "lawyer_talked_back",
-          "text": "最後に、一行足されていた。「なお、請求者本人の言動にも、問題があった」\n\n言い返したのは、一言だけだ。それなのに。\n\n読み終えて、笑いそうになった。命じた事実はない。"
-        },
-        {
-          "ifPassed": "lawyer_demanding_negotiation",
-          "text": "読み終えて、笑いそうになった。命じた事実はない。\n\n後輩のことは、一行だけあった。「倉庫の整理は、通常の業務の範囲内です」\n\nその日も、後輩は埃だらけで倉庫から戻ってきた。\n\n「先輩、俺はまだ平気っす」\n\n弁護士が二度目の手紙を出すと、次の週、後輩の席に仕事が戻った。"
-        },
-        {
-          "text": "読み終えて、笑いそうになった。命じた事実はない。"
-        }
-      ]
-    }
-  },
-
-  "negotiation_pressure_tactics": {
-    "title": "仕事のない席",
-    "text": "申し立てた次の週、俺の席は、部屋の一番奥に移された。\n\n「お前の仕事はないから。座ってるだけでいいぞ。楽でいいなあ」\n\n8時から20時まで、何も置かれていない机の前に座る。誰も話しかけてこない。いつも定時で帰る人たちも、目をそらして出ていく。\n\n忙しいほうが、まだ楽だった。\n\n廊下で、人事部長が言った。\n\n「居づらいでしょう。取り下げれば、すぐ元に戻しますよ」",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "されたことを手帳に書きながら、席に座り続ける", "next": "empty_desk" },
-      { "text": "会社を辞めて、外から争う", "next": "leave_while_fighting" },
-      { "text": "いったん取り下げて、体を休めてから出し直す", "next": "intimidation_success" }
-    ]
-  },
-
-  "leave_while_fighting": {
-    "title": "会社を離れて争う",
-    "text": "「辞めても、請求は続けられます」\n\n弁護士にそう聞いて、退職届を出した。引き止める人はいなかった。\n\n朝、目が覚める。行く場所がない。体は楽になったのに、貯金の残りを見るたびに、胸が苦しくなる。\n\n後輩からメッセージが届いた。\n\n「先輩の席、まだ空いてます」\n\n責めているわけではない。分かっている。それでも、自分だけ先に出てきた気がした。\n\n審判の日まで、あとひと月。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "節約しながら、審判の日を待つ", "next": "labor_tribunal" },
-      { "text": "生活を立て直すのを先にして、30万円で区切る", "next": "quick_low_settlement" }
-    ]
-  },
-
-  "labor_tribunal": {
-    "title": "労働審判の日",
-    "text": "裁判所の部屋は、思っていたより狭かった。\n\n審判官が一人、審判員が二人。向かいに、人事部長と部長が座っている。\n\n「残れなんて、一度も言ってませんよ」と部長は言った。「こいつが、好きで残ってたんです」\n\n審判官が、俺を見た。\n\n「では、なぜ残っていたのですか」\n\n簡単な質問だった。なのに、すぐには声が出なかった。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "手帳を開いて、時刻と金額を読み上げる", "next": "lawyer_low_settlement" },
-      { "text": "「断れませんでした」と、覚えていることを話す", "next": "settlement_amount_negotiation", "unlessPassed": "lawyer_numbers_only" },
-      { "text": "「それは違います」と、部長のほうに向き直る", "next": "lawyer_negotiation_breakdown" }
-    ],
-    "arrival": {
-      "at": 102,
-      "lines": [
-        {
-          "ifPassed": "lawyer_numbers_only",
-          "text": "隣の弁護士が、こちらを見た。この人には、部長の話を一度もしていない。"
-        },
-        {
-          "ifPassed": "lawyer_talked_back",
-          "text": "会社側の机には、「本人の言動にも問題があった」と書かれた紙が置かれている。"
-        },
-        {
-          "text": "手帳のページをめくる音がした。"
-        }
-      ]
-    }
-  },
-
-  "lawyer_low_settlement": {
-    "title": "言えなかったこと",
-    "text": "「はい」「23時10分です」「その日も残りました」\n\n間違えずに答えた。けれど、審判員の一人が首をかしげた。\n\n「自分の判断で残った日も、あったのではありませんか」\n\n部長が、深くうなずく。会社は、30万円から動こうとしない。\n\n休憩の廊下で、弁護士が言った。\n\n「正確でした。でも、あなたがどうして帰れなかったのかは、まだ誰も聞いていません」",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "部屋に戻り、もう一度話をさせてほしいと頼む", "next": "settlement_amount_negotiation" },
-      { "text": "これ以上は話せない。30万円を受け入れる", "next": "quick_low_settlement" }
-    ]
-  },
-
-  "settlement_amount_negotiation": {
-    "title": "認めないという一文",
-    "text": "帰ろうとするたびに、机に束が置かれたこと。22時に「今日中な」とメールが来たこと。断れば次の日はもっと増える気がして、受け取るしかなかったこと。\n\n話し終えると、部屋は静かだった。部長だけが、下を向いて携帯を触っている。\n\nしばらくして、審判官が解決の案を示した。請求した額の、8割。\n\n会社は、払うと言った。ただし、一文を入れたいという。\n\n「会社は、責任を認めるものではない」\n\n8割なら、十分すぎる額だ。それなのに、その一文から目が離せなかった。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "お金で区切りをつける。その案で進める", "next": "company_counteroffer" },
-      { "text": "「一言だけ、謝ってもらえませんか」と言う", "next": "ask_for_apology" },
-      { "text": "案を断る。全額と、責任を認めさせたい", "next": "lawyer_demand_full_amount" }
-    ]
-  },
-
-  "ask_for_apology": {
-    "title": "頭を下げた人",
-    "text": "「はっ？ なんで俺が」\n\n部長は、本当に分からないという顔をした。\n\nこの人は、一生分からないのだ。怒りよりも先に、力が抜けた。\n\n次の話し合いの日、部長の席には専務が座っていた。\n\n「申し訳なかった」\n\n専務は立ち上がって、頭を下げた。長い時間だった。\n\n「知っていました。知っていて、何も言わなかった」\n\n許せるかどうかは、分からない。ただ、あの夜は、なかったことにはならなくなった。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "謝罪を受け取り、解決の案で進める", "next": "company_counteroffer" },
-      { "text": "謝られても足りない。裁判で白黒をつける", "next": "lawyer_demand_full_amount" }
-    ]
-  },
-
-  "lawyer_demand_full_amount": {
-    "title": "裁判になる",
-    "text": "話し合いはまとまらず、裁判になった。\n\n季節が、二つ過ぎた。書面を出して、ひと月待つ。返事が来て、また書く。\n\n会社の話は、そのたびに小さく変わる。ボーナスはなくなり、定時で帰っていた人たちも、何人か辞めたらしい。\n\n「裁判所が、もう一度、和解を勧めています」と弁護士が言った。「額は、前とほとんど同じです」\n\nここまで来て、同じ額。\n\n「判決まで進めば、全額が認められる見込みはあります。ただ、あと1年はかかります」",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "和解に応じる", "next": "company_counteroffer" },
-      { "text": "判決が出るまで続ける", "next": "judgment_too_late" }
-    ]
-  },
-
-  "company_counteroffer": {
-    "title": "会社からの電話",
-    "text": "中身は裁判所の外で書面にしたい、と会社は言った。\n\n数日後、合意の書類が、弁護士ではなく俺の家に届いた。12ページあった。これに署名すれば、あの会社との関係は全部終わる。\n\n読み始めてすぐ、携帯が鳴った。人事部長だった。弁護士を通さず、直接かけてきた。\n\n「今日中にお返事をいただければ、来週には振り込めます。中身は、話し合ったとおりですから」\n\n来週。来週には、全部終わる。\n\n会社の名前が出るたびに、胃が痛くなる生活が終わる。最後まで読まなくても、もういいのではないか。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "話し合った額かを確かめて、署名する", "next": "unfair_contract_terms" },
-      { "text": "返事は明日にすると伝えて、弁護士に回す", "next": "settlement_agreement_review" },
-      { "text": "振り込みを早めてくれるなら、今日署名すると返す", "next": "rushed_signature" }
-    ]
-  },
-
-  "settlement_agreement_review": {
-    "title": "11ページ目の一文",
-    "text": "弁護士の指が、11ページ目で止まった。\n\n「退職後2年間、同じ業界の会社に勤めないこと」\n\n話し合いでは、一度も出なかった言葉だった。\n\n「この業界で、続けたいですか」\n\n3年近く、部長の下で覚えた仕事だ。嫌な思い出しかないはずだった。\n\nでも、できるようになったことまで、あの会社に置いていくのか。\n\n「外すよう求めれば、会社は額を下げてくるかもしれません。決めるのは、あなたです」",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "額が下がっても、一文を外してもらう", "next": "receive_settlement_money" },
-      { "text": "額を下げられないように、このまま署名する", "next": "unfair_contract_terms" }
-    ]
-  },
-
-  "receive_settlement_money": {
-    "text": "振り込まれた日、銀行の機械の前で、しばらく動けなかった。\n\n少し額は下がった。それでも、今までの明細とは、比べものにならなかった。\n\nあの夜も、あの夜も、俺は働いていた。それがようやく、本当のことになった。\n\nひと月後、海の見える町で、後輩と会った。俺は次の会社が決まっていた。同じ業界の、17時に電気が消える会社だ。\n\n後輩は、しばらく海を見ていた。それから、鞄から手帳を出した。\n\n23時10分。22時50分。土曜日、出勤。\n\n「俺も、書き始めたんです」\n\n俺は、弁護士の名刺を取り出した。\n\n「一人で行くなよ。最初は、ついていくから」\n\n【グッドエンド：弁護士による和解成功】",
-    "background": "/images/bg/beach.jpg",
-    "bgm": "/bgm/n99.mp3",
-    "choices": [],
-    "arrival": {
-      "at": 105,
-      "lines": [
-        {
-          "text": "弁護士に礼を言うと、「記録を残したのは、あなたですよ」と返ってきた。"
-        }
-      ]
-    }
-  },
-
-  "incompetent_lawyer": {
-    "text": "「まあ、やってみますよ」\n\n安い事務所の弁護士は、明細を見ずにそう言った。\n\nそれから、電話をしてもつながらなくなった。ふた月後、一通のメールが届いた。\n\n「先方と話しました。10万円でまとまりましたので、費用を引いてお振り込みします」\n\n通帳に載ったのは、2万円と少しだった。\n\n安いから選んだのではない。それしか払えなかったのだ。\n\n翌日、部長が明細を配りながら言った。\n\n「お前、弁護士に頼んだんだって？ いい勉強になったな」\n\n給料は、今月も何も変わっていなかった。\n\n【バッドエンド：払えたのは、それだけだった】",
-    "background": "/images/bg/bad_end_office.jpg",
-    "bgm": "/bgm/d6.mp3",
-    "choices": []
-  },
-
-  "lawyer_initial_consultation_bad": {
-    "text": "任せることにした。まだ、何も集めていなかった。\n\n3日後、部長が俺の机に来た。振り返ると、すぐ後ろに立っていた。\n\n「聞いたぞ。俺に、何か誤解があるんだって？」\n\nいつもの倍の束が、机に置かれた。\n\n弁護士に電話すると、「直接話すのが一番ですよ」と言われた。\n\n【バッドエンド：話せば分かる、と言われて】",
-    "background": "/images/bg/bad_end_office.jpg",
-    "bgm": "/bgm/d6.mp3",
-    "choices": []
-  },
-
-  "lawyer_refuses_case": {
-    "text": "「分かりました。もし、話したくなったら、また来てください」\n\n帰り道、23時まで残った日のことを思い出した。部長の束が、机に積まれていく音も。\n\n全部、言えたはずだった。もう一度予約する勇気は、とうとう出なかった。\n\n【バッドエンド：大したことじゃないんですが】",
-    "background": "/images/bg/bad_end_office.jpg",
-    "bgm": "/bgm/d6.mp3",
-    "choices": []
-  },
-
-  "client_lawyer_conflict": {
-    "text": "「会社の人事を、こちらから求めることはできません。請求できるのは、払われていない賃金と……」\n\n「じゃあ、あの人は何も失わないんですか」\n\n声が大きくなった。弁護士は何も悪くない。分かっているのに、止まらなかった。\n\n「部長が辞めないなら、意味がないんです。それができないなら、何のための弁護士なんですか」\n\n長い沈黙があった。\n\n「申し訳ありません。私では、お力になれません」\n\n預けていた記録が、封筒に入って戻ってきた。\n\n怒る相手を、間違えた。部長には一度も言えなかったことを、味方になってくれた人に、全部ぶつけた。\n\n【バッドエンド：怒る相手を間違えた】",
-    "background": "/images/bg/bad_end_office.jpg",
-    "bgm": "/bgm/d6.mp3",
-    "choices": []
-  },
-
-  "lawyer_negotiation_breakdown": {
-    "text": "気づいたら、部長の目の前に立っていた。\n\n言いたかったことが、全部出た。煙草休憩のこと。後輩のこと。給料のこと。自分でも驚くほど、大きな声だった。\n\n部長は、一歩下がって、怯えた顔をしてみせた。\n\n「ほら、こういう奴なんですよ。みんな、怖がってるんです」\n\n人事部長が、静かにメモを取っている。\n\nその日から、会社の書面には同じ言葉が並ぶようになった。「本人の言動にも、問題があった」\n\n話し合いは長引いて、最後に残ったのは、わずかなお金と、怒鳴る男という評判だった。\n\n入社してからずっと、怒鳴り続けていたのは、あっちだったのに。\n\n【バッドエンド：怒鳴ったのは、一度だけ】",
-    "background": "/images/bg/bad_end_office.jpg",
-    "bgm": "/bgm/d6.mp3",
-    "choices": []
-  },
-
-  "intimidation_success": {
-    "text": "「分かりました」と弁護士は言った。「あなたが決めることです。……大丈夫ですか」\n\n大丈夫です、と答えた。\n\n次の日、俺の机には、また書類の束が積まれていた。\n\n「大人になったなあ」と、部長が肩を叩く。\n\n積まれた束を見て、少しほっとした。そのことが、何より怖かった。\n\n後輩は、もう俺に何も聞かなかった。聞いても仕方がないと、思わせてしまったのかもしれない。\n\n引き出しの奥に、時刻を書いた手帳がある。捨てられないまま、請求できる夜が、一日ずつ期限を過ぎていく。\n\n【バッドエンド：期限を過ぎていく夜】",
-    "background": "/images/bg/bad_end_office.jpg",
-    "bgm": "/bgm/d6.mp3",
-    "choices": []
-  },
-
-  "quick_low_settlement": {
-    "text": "30万円で、名前を書いた。\n\n終わった。そう思ったら、足の力が抜けた。やっと眠れると思った。\n\n夜、布団の中で、つい計算してしまった。会社に残った夜の数で、30万円を割る。\n\n一晩、500円に届かなかった。\n\n書類には、「今後、会社に何も請求しない」と書いてあった。もう、足りないとは言えない。\n\n会社では今日も、部長が後輩に束を渡しているはずだ。「今日中な」と言って、煙草を吸いに出ていくのだ。\n\n30万円は、会社にとって、ずいぶん安い買い物だったのだと思う。\n\n【バッドエンド：一晩、500円】",
-    "background": "/images/bg/bad_end_office.jpg",
-    "bgm": "/bgm/d6.mp3",
-    "choices": []
-  },
-
   "deleted_mail": {
-    "text": "ひと月かけて、手帳の白い日を埋めた。\n\n事務所へ持っていく朝、会社のメールを開くと、受信箱が空だった。携帯を開いても、同じだった。見ていたのは、会社の受信箱そのものだった。\n\n「システムを入れ替えたんだよ。古いのは消えちゃったなあ」\n\n部長は、笑っていた。\n\n手帳には、俺の字しかない。命じられた証拠は、どこにもなくなった。\n\n【バッドエンド：消えたメール】",
+    "text": "ひと月かけて、会社のメールに、退社した時刻をためた。\n\n事務所へ持っていく朝、会社のメールを開くと、受信箱が空だった。携帯を開いても、同じだった。見ていたのは、会社の受信箱そのものだった。\n\n「システムを入れ替えたんだよ。古いのは消えちゃったなあ」\n\n部長は、笑っていた。\n\n手元には、何も残っていない。命じられた証拠は、どこにもなくなった。\n\n【バッドエンド：消えたメール】",
     "background": "/images/bg/bad_end_office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": []
@@ -1066,6 +835,94 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/bad_end_office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": []
+  },
+
+  "client_lawyer_conflict": {
+    "text": "「会社の人事を、こちらから求めることはできません。請求できるのは、払われていない賃金と……」\n\n「じゃあ、あの人は何も失わないんですか」\n\n声が大きくなった。弁護士は何も悪くない。分かっているのに、止まらなかった。\n\n「部長が辞めないなら、意味がないんです。それができないなら、何のための弁護士なんですか」\n\n長い沈黙があった。\n\n「申し訳ありません。私では、お力になれません」\n\n預けていた記録が、封筒に入って戻ってきた。\n\n怒る相手を、間違えた。部長には一度も言えなかったことを、味方になってくれた人に、全部ぶつけた。\n\n【バッドエンド：怒る相手を間違えた】",
+    "background": "/images/bg/bad_end_office.jpg",
+    "bgm": "/bgm/d6.mp3",
+    "choices": [],
+    "arrival": {
+      "at": 0,
+      "lines": [
+        {
+          "ifPassed": "labor_tribunal",
+          "text": "謝れと言うと、部長は鼻で笑った。弁護士が止めた。俺は、その弁護士に向き直った。"
+        },
+        {
+          "text": "部長を辞めさせたい。それだけを、繰り返した。"
+        }
+      ]
+    }
+  },
+
+  "intimidation_success": {
+    "text": "「分かりました」と弁護士は言った。「あなたが決めることです。……大丈夫ですか」\n\n大丈夫です、と答えた。\n\n次の日、俺の机には、また書類の束が積まれていた。\n\n「大人になったなあ」と、部長が肩を叩く。\n\n積まれた束を見て、少しほっとした。そのことが、何より怖かった。\n\n後輩は、もう俺に何も聞かなかった。聞いても仕方がないと、思わせてしまったのかもしれない。\n\n引き出しの奥に、時刻を書いた手帳がある。捨てられないまま、請求できる夜が、一日ずつ期限を過ぎていく。\n\n【バッドエンド：期限を過ぎていく夜】",
+    "background": "/images/bg/bad_end_office.jpg",
+    "bgm": "/bgm/d6.mp3",
+    "choices": [],
+    "arrival": {
+      "at": 0,
+      "lines": [
+        {
+          "ifPassed": "negotiation_pressure_tactics",
+          "text": "少し休むだけのつもりで、取り下げた。"
+        },
+        {
+          "text": "後輩が証言を書いた次の日から、後輩は倉庫の片付けを命じられた。埃で真っ黒な手を見て、俺は請求を取り下げた。"
+        }
+      ]
+    }
+  },
+
+  "lawyer_negotiation_breakdown": {
+    "text": "言いたかったことが、全部出た。煙草休憩のこと。後輩のこと。給料のこと。自分でも驚くほどの勢いだった。\n\n部長は、一歩下がって、怯えた顔をしてみせた。\n\n「ほら、こういう奴なんですよ。みんな、怖がってるんです」\n\n人事部長が、静かにメモを取っている。\n\nその日から、会社の書面には同じ言葉が並ぶようになった。「本人の言動にも、問題があった」\n\n最後に残ったのは、わずかなお金と、怒鳴る男という評判だった。\n\n入社してからずっと、怒鳴り続けていたのは、あっちだったのに。\n\n【バッドエンド：怒鳴ったのは、一度だけ】",
+    "background": "/images/bg/bad_end_office.jpg",
+    "bgm": "/bgm/d6.mp3",
+    "choices": [],
+    "arrival": {
+      "at": 0,
+      "lines": [
+        {
+          "ifPassed": "labor_tribunal",
+          "text": "泣きながら話すうちに、声が大きくなった。机を叩いていた。"
+        },
+        {
+          "ifPassed": "company_initial_response",
+          "text": "20枚目は、ほとんど悪口になっていた。朝の4時に、送信した。"
+        },
+        {
+          "text": "手が、部長の胸ぐらをつかんでいた。"
+        }
+      ]
+    }
+  },
+
+  "quick_low_settlement": {
+    "text": "30万円で、名前を書いた。\n\n終わった。そう思ったら、足の力が抜けた。やっと眠れると思った。\n\n夜、布団の中で、つい計算してしまった。会社に残った夜の数で、30万円を割る。\n\n一晩、500円に届かなかった。\n\n書類には、「今後、会社に何も請求しない」と書いてあった。もう、足りないとは言えない。\n\n会社では今日も、部長が後輩に束を渡しているはずだ。「今日中な」と言って、煙草を吸いに出ていくのだ。\n\n30万円は、会社にとって、ずいぶん安い買い物だったのだと思う。\n\n【バッドエンド：一晩、500円】",
+    "background": "/images/bg/bad_end_office.jpg",
+    "bgm": "/bgm/d6.mp3",
+    "choices": [],
+    "arrival": {
+      "at": 0,
+      "lines": [
+        {
+          "ifPassed": "labor_tribunal",
+          "text": "正確に読み上げた。「では、自分の判断で残った日も？」と聞かれ、答えに詰まった。会社の案は、30万円だった。"
+        },
+        {
+          "ifPassed": "company_initial_response",
+          "text": "書面の最後の一行に、30万円とあった。"
+        },
+        {
+          "ifPassed": "lawyer_individual_negotiation",
+          "text": "会議室には、もう書類が用意してあった。"
+        },
+        {
+          "text": "3分の説明は、よくまとまっていた。「では、争わず早めに」と弁護士は言った。"
+        }
+      ]
+    }
   },
 
   "rushed_signature": {
@@ -1085,7 +942,7 @@ export const storyData: StoryDataType = {
       "lines": [
         {
           "ifPassed": "settlement_agreement_review",
-          "text": "十一ページ目の一行。分かっていて、俺が署名した。こんなに早く効くとは、思っていなかった。"
+          "text": "11ページ目の一行。分かっていて、俺が署名した。こんなに早く効くとは、思っていなかった。"
         },
         {
           "text": "書類の11ページ目に、たしかに俺の署名の上に、そう書いてある。"
