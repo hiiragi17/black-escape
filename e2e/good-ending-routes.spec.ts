@@ -101,6 +101,7 @@ const ALLOWED_REGRESSIONS = new Set<string>([
   'tell_junior_the_truth->job_hunt_together',               // 「一緒に転職活動」→二人で転職活動（前進）
   'tell_junior_to_quit->job_hunt_together',                 // 「俺も辞める」→二人で転職活動（前進）
   'tell_junior_the_truth->labor_inspection',                // 「二人で労基に」→労基署へ（前進）
+  'work_alone_midnight->complain_to_colleague',          // 終電で帰る→冒頭の「次の日」で翌日の話になる（前進）
   'admit_report->job_hunt_start',                           // 申告したと名乗った後、次の会社を探す（前進）
   'continue_improved_company->job_hunt_start',              // 良くなったはずの会社が元に戻り、転職を決める（前進）
 ]);
