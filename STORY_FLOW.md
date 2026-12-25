@@ -171,7 +171,7 @@ graph TD
   lawyer_initial_consultation{"「残業の分のお給料、ずいぶん少ないですね"}
   lawyer_downplay{"「残業は、まあ、みんなやってるので。部長"}
   lawyer_numbers_only{"部長の話は、一つもしないで済んだ。相談は"}
-  evidence_collection_phase{"「働いた時間が分かるものを集めてください"}
+  evidence_collection_phase{"最初から全部話した。弁護士は、一度も遮ら"}
   lawyer_strategy_meeting_rushed{"机に並べると、思ったより少なかった。領収"}
   lawyer_white_days["白い日"]
   lawyer_strategy_meeting{"弁護士が、計算した紙を差し出した。  一"}
@@ -258,7 +258,7 @@ graph TD
   negotiation_final_stage{"人事部長が言った。後輩が、俺の袖をつかん"}
   union_safe_answer{"「全額です。受けたほうが、安全です」  "}
   union_way_home{"「俺たち、よくやったよな」と同期が言った"}
-  win_overtime_pay{"条件は受けられない、と伝えた。  長い沈"}
+  win_overtime_pay{"長い沈黙のあと、専務が言った。  「……"}
   union_expansion_planning{"昼休みに一人ずつ会った。話を聞くだけの日"}
   union_six_hands{"「やりましょう」と手を挙げたのは、六人だ"}
   union_step_in{"廊下で、部長の声がした。違う部署の部長を"}
