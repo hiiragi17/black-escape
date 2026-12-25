@@ -49,7 +49,7 @@
 - ✅ **一晩、500円** (`quick_low_settlement`)
 - ✅ **日付を書き直した退職届** (`resignation_dragged`)
 - ✅ **急いだ署名** (`rushed_signature`)
-- ✅ **小さな成功に満足して全社改革を放棄** (`small_union_success`)
+- ✅ **三人だけの明細** (`small_union_success`)
 - ✅ **割れた画面** (`snatched_phone`)
 - ✅ **「そのうち慣れるよ」** (`told_junior_to_endure`)
 - ✅ **この灰皿の下に** (`under_ashtray`)
@@ -158,7 +158,7 @@ graph TD
   evidence_backfire["切り札の使い方を間違える"]
   premature_expansion["拙速な拡大で管理職の反撃"]
   union_six_strike["六人のストライキ"]
-  small_union_success["小さな成功に満足して全社改革を放棄"]
+  small_union_success["三人だけの明細"]
   union_bargaining_breakdown["話し合いの席を失う"]
   union_poster_reform["貼り紙だけの改革"]
   evidence_discovered["証拠集めがバレて退職勧告"]

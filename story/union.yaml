@@ -777,9 +777,9 @@ small_union_success:
     そう言って、忘れ物を持って、帰った。
   ending:
     type: bad
-    name: 小さな成功に満足して全社改革を放棄
+    name: 三人だけの明細
     emoji: 💡
-    page_title: 小さな成功に満足して全社改革を放棄
+    page_title: 三人だけの明細
     share_text: |
       三人の明細にだけ、正しい残業代が載るようになった。
       22時、違う部署の新人が、一人でパンを食べていた。
