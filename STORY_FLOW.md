@@ -5,8 +5,8 @@
 
 ## ストーリー統計
 
-- **総シーン数**: 206
-- **到達可能シーン数**: 206
+- **総シーン数**: 205
+- **到達可能シーン数**: 205
 - **到達不可能シーン数**: 0
 - **総エンディング数**: 49
   - グッドエンド: 3 (到達可能: 3)
@@ -224,7 +224,6 @@ graph TD
   union_small_print{"帰りの電車で、持ち帰った紙を三人で読んだ"}
   union_senmu_listens{"「君たちの気持ちは、よく分かるよ」  専"}
   union_registration_process{"「登録って、どこかに出しに行くんすか」 "}
-  union_rules_unfinished{"「組合として、残業代の話をしに来ました」"}
   form_union_three{"俺と、同期と、後輩。三人で労働組合を作っ"}
   union_quiet_weeks{"二週間、何も起きなかった。誰も何も言わな"}
   company_union_busting{"交渉を申し入れた次の日、後輩が人事部に呼"}
@@ -572,10 +571,8 @@ graph TD
   union_small_print -->|"この紙のことを、専務に話しに行..."| union_senmu_listens
   union_senmu_listens -->|"「同期と、後輩です」と答える"| union_crushed_early
   union_senmu_listens -->|"「みんな困っています」とだけ答..."| union_registration_process
-  union_registration_process -->|"後輩がもたない。規約はあとにし..."| union_rules_unfinished
+  union_registration_process -->|"後輩がもたない。規約はあとにし..."| informal_group_failure
   union_registration_process -->|"規約を作り終えてから、会社に知..."| form_union_three
-  union_rules_unfinished -->|"「できたら、また来ます」"| form_union_three
-  union_rules_unfinished -->|"「みんなの相談です」"| informal_group_failure
   form_union_three -->|"すぐに、残業代の団体交渉を申し..."| company_union_busting
   form_union_three -->|"空気が落ち着くまで、少し待つ"| union_quiet_weeks
   union_quiet_weeks -->|"話を聞いてもらえるなら、いった..."| union_dissolution

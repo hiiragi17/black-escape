@@ -1973,7 +1973,7 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "後輩がもたない。規約はあとにして、要求だけ先に出す", "next": "union_rules_unfinished" },
+      { "text": "後輩がもたない。規約はあとにして、要求だけ先に出す", "next": "informal_group_failure" },
       { "text": "規約を作り終えてから、会社に知らせる", "next": "form_union_three" }
     ],
     "arrival": {
@@ -1988,17 +1988,6 @@ export const storyData: StoryDataType = {
         }
       ]
     }
-  },
-
-  "union_rules_unfinished": {
-    "title": "「規約を見せていただけますか」",
-    "text": "「組合として、残業代の話をしに来ました」\n\n「規約を見せていただけますか」\n\n「……まだ、作っている途中です」\n\n「では、まだ組合ではなく、どなたかのご相談ですね」",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "「できたら、また来ます」", "next": "form_union_three" },
-      { "text": "「みんなの相談です」", "next": "informal_group_failure" }
-    ]
   },
 
   "form_union_three": {
@@ -2597,7 +2586,7 @@ export const storyData: StoryDataType = {
   },
 
   "informal_group_failure": {
-    "text": "人事部長は、手帳を開いた。\n\n「みんな、とは。どなたですか」\n\n後ろの二人を、組合員だとは言えなかった。まだ規約も名簿もない。言えば、二人だけが目を付けられる。\n\n「……俺が、そう思っているだけです」\n\n「そうですか。では、個人のご相談として承ります」\n\n手帳が閉じられた。\n\n次の月、俺の評価だけが下がった。二人は何も言わなかった。俺も、何も言えなかった。日曜のファミレスには、もう誰も行っていない。\n\n【バッドエンド：名前を言えなかった組合】",
+    "text": "「組合として、残業代の話をしに来ました」\n\n「規約を見せていただけますか」\n\n「……まだ、作っている途中です」\n\n「では、まだ組合ではなく、どなたかのご相談ですね。どなたの、ご相談ですか」\n\n人事部長は、手帳を開いた。\n\n後ろの二人を、組合員だとは言えなかった。まだ規約も名簿もない。言えば、二人だけが目を付けられる。\n\n「……俺が、そう思っているだけです」\n\n「そうですか。では、個人のご相談として承ります」\n\n手帳が閉じられた。\n\n次の月、俺の評価だけが下がった。二人は何も言わなかった。俺も、何も言えなかった。日曜のファミレスには、もう誰も行っていない。\n\n【バッドエンド：名前を言えなかった組合】",
     "background": "/images/bg/bad_end_office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": []

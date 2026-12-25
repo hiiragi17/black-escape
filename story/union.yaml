@@ -239,26 +239,9 @@ union_registration_process:
     規約は、まだ半分しかできていない。
   choices:
     - text: 後輩がもたない。規約はあとにして、要求だけ先に出す
-      next: union_rules_unfinished
+      next: informal_group_failure
     - text: 規約を作り終えてから、会社に知らせる
       next: form_union_three
-
-union_rules_unfinished:
-  title: 「規約を見せていただけますか」
-  scene: office
-  text: |
-    「組合として、残業代の話をしに来ました」
-
-    「規約を見せていただけますか」
-
-    「……まだ、作っている途中です」
-
-    「では、まだ組合ではなく、どなたかのご相談ですね」
-  choices:
-    - text: 「できたら、また来ます」
-      next: form_union_three
-    - text: 「みんなの相談です」
-      next: informal_group_failure
 
 form_union_three:
   title: 三人の組合
@@ -1313,9 +1296,15 @@ union_crushed_early:
 informal_group_failure:
   scene: bad_end
   text: |
-    人事部長は、手帳を開いた。
+    「組合として、残業代の話をしに来ました」
 
-    「みんな、とは。どなたですか」
+    「規約を見せていただけますか」
+
+    「……まだ、作っている途中です」
+
+    「では、まだ組合ではなく、どなたかのご相談ですね。どなたの、ご相談ですか」
+
+    人事部長は、手帳を開いた。
 
     後ろの二人を、組合員だとは言えなかった。まだ規約も名簿もない。言えば、二人だけが目を付けられる。
 
