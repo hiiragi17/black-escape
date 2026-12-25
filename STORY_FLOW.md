@@ -188,7 +188,7 @@ graph TD
   settlement_amount_negotiation{"帰ろうとするたびに、机に束が置かれたこと"}
   ask_for_apology{"「はっ？ なんで俺が」  部長は、本当に"}
   lawyer_demand_full_amount{"話し合いはまとまらず、裁判になった。  "}
-  company_counteroffer{"合意の書類は、12ページあった。これに署"}
+  company_counteroffer{"中身は裁判所の外で書面にしたい、と会社は"}
   settlement_agreement_review{"弁護士の指が、11ページ目で止まった。 "}
   receive_settlement_money["弁護士による和解成功"]
   incompetent_lawyer["払えたのは、それだけだった"]
