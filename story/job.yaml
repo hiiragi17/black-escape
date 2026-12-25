@@ -279,7 +279,7 @@ interview_rehearsed:
   choices:
     - text: 「それだけです」と言い張る
       next: interview_rejected
-    - text: 「残業代が、110円なんです」と打ち明ける
+    - text: 「残業代が、これだけなんです」と打ち明ける
       next: interview_honest
 
 interview_rejected:
@@ -380,7 +380,7 @@ interview_no_questions:
       next: interview_honest
 
 interview_honest:
-  title: 110円の明細を見せる
+  title: 給与明細を見せる
   scene: office
   text: |
     {来た道}

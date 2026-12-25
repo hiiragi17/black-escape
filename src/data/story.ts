@@ -765,7 +765,7 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "「それだけです」と言い張る", "next": "interview_rejected" },
-      { "text": "「残業代が、110円なんです」と打ち明ける", "next": "interview_honest" }
+      { "text": "「残業代が、これだけなんです」と打ち明ける", "next": "interview_honest" }
     ]
   },
 
@@ -825,7 +825,7 @@ export const storyData: StoryDataType = {
   },
 
   "interview_honest": {
-    "title": "110円の明細を見せる",
+    "title": "給与明細を見せる",
     "text": "見せてくれたのは、去年の残業時間の一覧だった。いい数字ばかりではなかった。隠していないことだけが分かった。\n\n3日後、内定の通知と、働く条件の書かれた書面が届いた。給料は、今とほとんど変わらない。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",

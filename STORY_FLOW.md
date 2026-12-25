@@ -390,7 +390,7 @@ graph TD
   first_interview -->|"練習したとおりに答える"| interview_rehearsed
   first_interview -->|"鞄から、明細を取り出す"| interview_honest
   interview_rehearsed -->|"「それだけです」と言い張る"| interview_rejected
-  interview_rehearsed -->|"「残業代が、110円なんです」..."| interview_honest
+  interview_rehearsed -->|"「残業代が、これだけなんです」..."| interview_honest
   interview_rejected -->|"話を聞いてみる"| quick_offer
   interview_rejected -->|"しばらく応募は休んで、仕事に集..."| job_search_burnout
   quick_offer -->|"夜の窓のことを、担当者に聞く"| quick_offer_window
