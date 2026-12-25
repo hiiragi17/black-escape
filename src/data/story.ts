@@ -1294,7 +1294,7 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "今の自分に払える、いちばん安い事務所にする", "next": "incompetent_lawyer" },
+      { "text": "着手金がかからず、今日会える事務所にする", "next": "incompetent_lawyer" },
       { "text": "知り合いが薦めてくれた弁護士に、すぐ会う", "next": "lawyer_friend_call" },
       { "text": "時間をかけて、労働問題に詳しい弁護士を探す", "next": "research_lawyers" }
     ]
@@ -1318,7 +1318,7 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "その事務所に、相談を申し込む", "next": "lawyer_initial_consultation" },
-      { "text": "やはり費用が怖い。安い事務所に変える", "next": "incompetent_lawyer" }
+      { "text": "やはり費用が怖い。着手金のない事務所に変える", "next": "incompetent_lawyer" }
     ]
   },
 
@@ -1358,7 +1358,7 @@ export const storyData: StoryDataType = {
 
   "evidence_collection_phase": {
     "title": "働いた時間を集める",
-    "text": "「働いた時間が分かるものを集めてください。退社した時刻のメモ、夜に送ったメール、タクシーの領収書。ご自分のもので構いません」\n\n弁護士は、そこで少し声を強くした。\n\n「会社の資料を、勝手に持ち出すことはしないでください。そこを責められます」\n\nその夜、23時10分。会社を出て、手帳に時刻を書いた。\n\nたった一行なのに、手が震えた。自分がここにいたことを、初めて自分で残した。",
+    "text": "「働いた時間が分かるものを集めてください。退社した時刻のメモ、夜に送ったメール、タクシーの領収書。ご自分のもので構いません」\n\n弁護士は、そこで少し声を強くした。\n\n「会社の資料の扱いには、気をつけてください。そこを責められます」\n\nその夜、23時10分。会社を出て、手帳に時刻を書いた。\n\nたった一行なのに、手が震えた。自分がここにいたことを、初めて自分で残した。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
@@ -1367,7 +1367,7 @@ export const storyData: StoryDataType = {
       { "text": "自分の名前の欄だけ、会社の勤怠表を写しておく", "next": "evidence_discovered" }
     ],
     "arrival": {
-      "at": 122,
+      "at": 117,
       "lines": [
         {
           "ifPassed": "lawyer_friend_call",
@@ -1494,7 +1494,7 @@ export const storyData: StoryDataType = {
     "choices": [
       { "text": "されたことを手帳に書きながら、席に座り続ける", "next": "labor_tribunal" },
       { "text": "会社を辞めて、外から争う", "next": "leave_while_fighting" },
-      { "text": "「取り下げます」と答える", "next": "intimidation_success" }
+      { "text": "いったん取り下げて、体を休めてから出し直す", "next": "intimidation_success" }
     ]
   },
 
@@ -1588,7 +1588,7 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "中身は聞いたとおりだ。「お願いします」と言う", "next": "unfair_contract_terms" },
+      { "text": "要点だけ確かめて、「お願いします」と言う", "next": "unfair_contract_terms" },
       { "text": "返事は明日にすると伝えて、弁護士に回す", "next": "settlement_agreement_review" }
     ]
   },
@@ -1600,7 +1600,7 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "額が下がっても、一文を外してもらう", "next": "receive_settlement_money" },
-      { "text": "お金のほうが大事だ。このまま署名する", "next": "unfair_contract_terms" }
+      { "text": "この業界はもう嫌だ。このまま署名する", "next": "unfair_contract_terms" }
     ]
   },
 

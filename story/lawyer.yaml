@@ -14,7 +14,7 @@ consult_lawyer_first:
 
     迷っている間にも、毎日は続く。早く誰かに預けて、楽になりたかった。
   choices:
-    - text: 今の自分に払える、いちばん安い事務所にする
+    - text: 着手金がかからず、今日会える事務所にする
       next: incompetent_lawyer
     - text: 知り合いが薦めてくれた弁護士に、すぐ会う
       next: lawyer_friend_call
@@ -62,7 +62,7 @@ research_lawyers:
   choices:
     - text: その事務所に、相談を申し込む
       next: lawyer_initial_consultation
-    - text: やはり費用が怖い。安い事務所に変える
+    - text: やはり費用が怖い。着手金のない事務所に変える
       next: incompetent_lawyer
 
 lawyer_initial_consultation:
@@ -138,7 +138,7 @@ evidence_collection_phase:
 
     弁護士は、そこで少し声を強くした。
 
-    「会社の資料を、勝手に持ち出すことはしないでください。そこを責められます」
+    「会社の資料の扱いには、気をつけてください。そこを責められます」
 
     {来た道}
 
@@ -375,7 +375,7 @@ negotiation_pressure_tactics:
       next: labor_tribunal
     - text: 会社を辞めて、外から争う
       next: leave_while_fighting
-    - text: 「取り下げます」と答える
+    - text: いったん取り下げて、体を休めてから出し直す
       next: intimidation_success
 
 leave_while_fighting:
@@ -539,7 +539,7 @@ company_counteroffer:
 
     会社の名前が出るたびに、胃が痛くなる生活が終わる。最後まで読まなくても、もういいのではないか。
   choices:
-    - text: 中身は聞いたとおりだ。「お願いします」と言う
+    - text: 要点だけ確かめて、「お願いします」と言う
       next: unfair_contract_terms
     - text: 返事は明日にすると伝えて、弁護士に回す
       next: settlement_agreement_review
@@ -564,7 +564,7 @@ settlement_agreement_review:
   choices:
     - text: 額が下がっても、一文を外してもらう
       next: receive_settlement_money
-    - text: お金のほうが大事だ。このまま署名する
+    - text: この業界はもう嫌だ。このまま署名する
       next: unfair_contract_terms
 
 receive_settlement_money:

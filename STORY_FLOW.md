@@ -464,13 +464,13 @@ graph TD
   walk_home_together -->|"「わかった。先に行ってる」と、..."| junior_still_standing
   junior_still_standing -->|"手を振って、そのまま帰る"| left_junior_behind
   junior_still_standing -->|"引き返して、もう一度だけ隣に立..."| parting_and_cry_then_jobhunt
-  consult_lawyer_first -->|"今の自分に払える、いちばん安い..."| incompetent_lawyer
+  consult_lawyer_first -->|"着手金がかからず、今日会える事..."| incompetent_lawyer
   consult_lawyer_first -->|"知り合いが薦めてくれた弁護士に..."| lawyer_friend_call
   consult_lawyer_first -->|"時間をかけて、労働問題に詳しい..."| research_lawyers
   lawyer_friend_call -->|"このまま、この弁護士に任せる"| lawyer_initial_consultation_bad
   lawyer_friend_call -->|"断って、労働問題に詳しい弁護士..."| research_lawyers
   research_lawyers -->|"その事務所に、相談を申し込む"| lawyer_initial_consultation
-  research_lawyers -->|"やはり費用が怖い。安い事務所に..."| incompetent_lawyer
+  research_lawyers -->|"やはり費用が怖い。着手金のない..."| incompetent_lawyer
   lawyer_initial_consultation -->|"「大したことじゃないんですが」..."| lawyer_downplay
   lawyer_initial_consultation -->|"時間がかかっても、最初から全部..."| evidence_collection_phase
   lawyer_downplay -->|"「今日は、ここまでにします」"| lawyer_refuses_case
@@ -501,7 +501,7 @@ graph TD
   company_initial_response -->|"会社に通いながら争うのは避けて..."| quick_low_settlement
   negotiation_pressure_tactics -->|"されたことを手帳に書きながら、..."| labor_tribunal
   negotiation_pressure_tactics -->|"会社を辞めて、外から争う"| leave_while_fighting
-  negotiation_pressure_tactics -->|"「取り下げます」と答える"| intimidation_success
+  negotiation_pressure_tactics -->|"いったん取り下げて、体を休めて..."| intimidation_success
   leave_while_fighting -->|"節約しながら、審判の日を待つ"| labor_tribunal
   leave_while_fighting -->|"貯金が尽きる前に、30万円で終..."| quick_low_settlement
   labor_tribunal -->|"手帳を開いて、時刻と金額を読み..."| lawyer_low_settlement
@@ -516,10 +516,10 @@ graph TD
   ask_for_apology -->|"謝られても足りない。裁判で白黒..."| lawyer_demand_full_amount
   lawyer_demand_full_amount -->|"和解に応じる"| company_counteroffer
   lawyer_demand_full_amount -->|"判決が出るまで続ける"| judgment_too_late
-  company_counteroffer -->|"中身は聞いたとおりだ。「お願い..."| unfair_contract_terms
+  company_counteroffer -->|"要点だけ確かめて、「お願いしま..."| unfair_contract_terms
   company_counteroffer -->|"返事は明日にすると伝えて、弁護..."| settlement_agreement_review
   settlement_agreement_review -->|"額が下がっても、一文を外しても..."| receive_settlement_money
-  settlement_agreement_review -->|"お金のほうが大事だ。このまま署..."| unfair_contract_terms
+  settlement_agreement_review -->|"この業界はもう嫌だ。このまま署..."| unfair_contract_terms
   labor_inspection -->|"一人では心細い。同期と後輩に、..."| union_member_recruitment
   labor_inspection -->|"自分の分を取り返すため、弁護士..."| consult_lawyer_first
   labor_inspection -->|"名前を伏せて申告できないか、聞..."| plan_anonymous_report
