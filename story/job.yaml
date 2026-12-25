@@ -233,7 +233,7 @@ first_interview:
 
     用意してきた答えがある。成長できる環境で、新しいことに挑戦したい。何度も練習した。
 
-    けれど鞄の中には、給与明細が入っている。毎日3時間は残業して、残業代は110円。これは、出していいものなのだろうか。
+    けれど鞄の中には、給与明細が入っている。毎日3時間は残業して、それで、あの給料だ。これは、出していいものなのだろうか。
   arrival:
     - if_passed: covered_for_junior
       text: 昨日の朝から眠っていない。駅の階段を、手すりにつかまって上がってきた。
@@ -279,7 +279,7 @@ interview_rehearsed:
   choices:
     - text: 「それだけです」と言い張る
       next: interview_rejected
-    - text: 「残業代が、110円なんです」と打ち明ける
+    - text: 「残業代が、これだけなんです」と打ち明ける
       next: interview_honest
 
 interview_rejected:
@@ -380,7 +380,7 @@ interview_no_questions:
       next: interview_honest
 
 interview_honest:
-  title: 110円の明細を見せる
+  title: 給与明細を見せる
   scene: office
   text: |
     {来た道}
@@ -1034,7 +1034,7 @@ another_black_company:
 promised_raise:
   scene: bad_end
   text: |
-    主任の手当は、月に5千円だった。代わりに、残業代の欄が明細から消えた。110円さえ、なくなった。
+    主任の手当は、月に5千円だった。代わりに、残業代の欄が明細から消えた。給料は、ほとんど変わらなかった。
 
     「主任なんだから当たり前だろ。会社、赤字なんだぞ」
 
