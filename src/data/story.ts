@@ -269,6 +269,10 @@ export const storyData: StoryDataType = {
           "text": "「俺も一社、受けてみるわ」。同期から、求人票の写真が届いた。"
         },
         {
+          "ifPassed": "resign_phone_notebook",
+          "text": "手帳は、引き出しにしまってきた。今日は、まだ何も書いていない。"
+        },
+        {
           "ifPassed": "junior_left_on_platform",
           "text": "駅のベンチの前を通るたび、あの朝の後輩を思い出す。"
         },
@@ -1023,6 +1027,7 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "「言いません」とだけ答えて、仕事に戻る", "next": "boss_called_company" },
+      { "text": "手帳を開いて、今の言葉を書く", "next": "resign_phone_notebook", "ifPassed": "refuse_boss_task" },
       { "text": "同期が、自分の携帯を机に置く", "next": "colleague_recording", "ifPassed": "boss_finds_out" }
     ]
   },
@@ -1048,6 +1053,18 @@ export const storyData: StoryDataType = {
       { "text": "最後の日まで働く", "next": "walk_home_together", "ifPassed": "job_hunt_together" },
       { "text": "最後の日まで働く", "next": "walk_home_last_day", "unlessPassed": "job_hunt_together" },
       { "text": "同期に「お前も、一緒に辞めないか」と聞く", "next": "colleague_stays" }
+    ]
+  },
+
+  "resign_phone_notebook": {
+    "title": "今日の日付",
+    "text": "「何書いてんだ」\n\n「今、言われたことです。日付も」\n\n部長は手帳をのぞき込んだ。ページは、もう半分以上埋まっている。\n\n「……冗談だろ、冗談」\n\n携帯は、胸のポケットに戻った。",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/n43.mp3",
+    "choices": [
+      { "text": "「冗談も、書いておきます」", "next": "walk_home_together", "ifPassed": "job_hunt_together" },
+      { "text": "「冗談も、書いておきます」", "next": "walk_home_last_day", "unlessPassed": "job_hunt_together" },
+      { "text": "手帳を閉じて、同期に「お前も、一緒に辞めないか」と聞く", "next": "colleague_stays" }
     ]
   },
 
@@ -1125,6 +1142,10 @@ export const storyData: StoryDataType = {
           "text": "引き継ぎのノートは、後輩の引き出しに入れてきた。"
         },
         {
+          "ifPassed": "resign_phone_notebook",
+          "text": "部長は、朝から一度も怒鳴らなかった。机の上に、手帳を出しておいたからだ。"
+        },
+        {
           "ifPassed": "colleague_recording",
           "text": "帰りぎわ、同期が自分の携帯を振ってみせた。「まだ、消してないからな」"
         },
@@ -1162,6 +1183,10 @@ export const storyData: StoryDataType = {
         {
           "ifPassed": "resign_one_more_month",
           "text": "引き継ぎのノートは、後輩の引き出しに入れてきた。"
+        },
+        {
+          "ifPassed": "resign_phone_notebook",
+          "text": "部長は、朝から一度も怒鳴らなかった。机の上に、手帳を出しておいたからだ。"
         },
         {
           "ifPassed": "boss_called_company",

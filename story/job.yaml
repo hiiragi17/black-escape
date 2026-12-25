@@ -740,6 +740,9 @@ resign_phone_threat:
   choices:
     - text: 「言いません」とだけ答えて、仕事に戻る
       next: boss_called_company
+    - text: 手帳を開いて、今の言葉を書く
+      next: resign_phone_notebook
+      if_passed: refuse_boss_task
     - text: 同期が、自分の携帯を机に置く
       next: colleague_recording
       if_passed: boss_finds_out
@@ -788,6 +791,29 @@ boss_long_call:
       next: walk_home_last_day
       unless_passed: job_hunt_together
     - text: 同期に「お前も、一緒に辞めないか」と聞く
+      next: colleague_stays
+
+resign_phone_notebook:
+  title: 今日の日付
+  scene: office_tense
+  text: |
+    「何書いてんだ」
+
+    「今、言われたことです。日付も」
+
+    部長は手帳をのぞき込んだ。ページは、もう半分以上埋まっている。
+
+    「……冗談だろ、冗談」
+
+    携帯は、胸のポケットに戻った。
+  choices:
+    - text: 「冗談も、書いておきます」
+      next: walk_home_together
+      if_passed: job_hunt_together
+    - text: 「冗談も、書いておきます」
+      next: walk_home_last_day
+      unless_passed: job_hunt_together
+    - text: 手帳を閉じて、同期に「お前も、一緒に辞めないか」と聞く
       next: colleague_stays
 
 colleague_recording:
@@ -966,6 +992,8 @@ walk_home_last_day:
   arrival:
     - if_passed: resign_one_more_month
       text: 引き継ぎのノートは、後輩の引き出しに入れてきた。
+    - if_passed: resign_phone_notebook
+      text: 部長は、朝から一度も怒鳴らなかった。机の上に、手帳を出しておいたからだ。
     - if_passed: colleague_recording
       text: 帰りぎわ、同期が自分の携帯を振ってみせた。「まだ、消してないからな」
     - if_passed: boss_called_company
@@ -1016,6 +1044,8 @@ walk_home_together:
   arrival:
     - if_passed: resign_one_more_month
       text: 引き継ぎのノートは、後輩の引き出しに入れてきた。
+    - if_passed: resign_phone_notebook
+      text: 部長は、朝から一度も怒鳴らなかった。机の上に、手帳を出しておいたからだ。
     - if_passed: boss_called_company
       text: 部長は、一日、こちらを見なかった。
   choices:

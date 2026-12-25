@@ -5,8 +5,8 @@
 
 ## ストーリー統計
 
-- **総シーン数**: 194
-- **到達可能シーン数**: 194
+- **総シーン数**: 195
+- **到達可能シーン数**: 195
 - **到達不可能シーン数**: 0
 - **総エンディング数**: 47
   - グッドエンド: 3 (到達可能: 3)
@@ -146,6 +146,7 @@ graph TD
   resign_phone_threat{"「次の会社、どこだよ。電話して、よーく話"}
   boss_called_company{"夕方、次の会社から着信があった。廊下に出"}
   boss_long_call{"部長の手が止まった。  「……なんの話だ"}
+  resign_phone_notebook{"「何書いてんだ」  「今、言われたことで"}
   colleague_recording{"「それ、前にも聞きましたよ」  同期が、"}
   colleague_stays{"「二人とも抜けたら、あいつはどうすんだよ"}
   resign_one_more_month{"部長は、初めて退職届を手に取った。「日付"}
@@ -422,6 +423,7 @@ graph TD
   resignation_day -->|"退職届を机に置き、最後の日まで..."| resign_phone_threat
   resignation_day -->|"ひと月あれば、後輩に全部教えら..."| resign_one_more_month
   resign_phone_threat -->|"「言いません」とだけ答えて、仕..."| boss_called_company
+  resign_phone_threat -.->|"手帳を開いて、今の言葉を書く"| resign_phone_notebook
   resign_phone_threat -.->|"同期が、自分の携帯を机に置く"| colleague_recording
   boss_called_company -.->|"席に戻って、最後の日まで働く"| walk_home_together
   boss_called_company -.->|"席に戻って、最後の日まで働く"| walk_home_last_day
@@ -429,6 +431,9 @@ graph TD
   boss_long_call -.->|"最後の日まで働く"| walk_home_together
   boss_long_call -.->|"最後の日まで働く"| walk_home_last_day
   boss_long_call -->|"同期に「お前も、一緒に辞めない..."| colleague_stays
+  resign_phone_notebook -.->|"「冗談も、書いておきます」"| walk_home_together
+  resign_phone_notebook -.->|"「冗談も、書いておきます」"| walk_home_last_day
+  resign_phone_notebook -->|"手帳を閉じて、同期に「お前も、..."| colleague_stays
   colleague_recording -->|"「ありがとう」と言って、最後の..."| walk_home_last_day
   colleague_recording -->|"「お前も、一緒に辞めないか」"| colleague_stays
   colleague_stays -.->|"「あいつのこと、頼む」"| walk_home_together
