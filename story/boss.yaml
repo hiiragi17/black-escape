@@ -149,7 +149,7 @@ laugh_off_and_work:
     - text: 同期の手も借りよう
       next: ask_colleague_for_help
     - text: けど、一人でやるしかない
-      next: work_alone_suffer
+      next: work_alone_midnight
 
 ignore_age_remark:
   title: 年齢いじりを無視する
@@ -502,12 +502,33 @@ parting_and_cry_then_jobhunt:
     visitor_subtitle: 後輩も、次の会社が決まったそうです
     visitor_color: green
 
+work_alone_midnight:
+  title: 0時を回って
+  scene: office
+  text: |
+    17時になった瞬間、いつもの数人が帰っていく。20時を過ぎて、最後の一人も帰った。
+
+    時計は0時を回った。束は、まだ半分残っている。
+
+    今出れば、終電に間に合う。
+  choices:
+    - text: 朝までに仕上げる
+      next: work_alone_suffer
+    - text: 束を残して、終電で帰る
+      next: complain_to_colleague
+
 work_alone_suffer:
   scene: bad_end
-  text: |
-    一人で黙々と作業した。
+  arrival:
+    - if_passed: work_alone_midnight
+      text: |
+        1時を過ぎても、まだある。
+    - text: |
+        一人で黙々と作業した。
 
-    17時になった瞬間、いつもの数人が帰っていく。20時を過ぎて、最後の一人も帰った。0時を過ぎても終わらない。1時を過ぎても、まだある。
+        17時になった瞬間、いつもの数人が帰っていく。20時を過ぎて、最後の一人も帰った。0時を過ぎても終わらない。1時を過ぎても、まだある。
+  text: |
+    {来た道}
 
     こんなことをやっていて、何の意味があるのだろう。
 
