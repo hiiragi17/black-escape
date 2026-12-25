@@ -1370,7 +1370,7 @@ export const storyData: StoryDataType = {
 
   "evidence_collection_phase": {
     "title": "働いた時間を集める",
-    "text": "最初から全部話した。弁護士は、一度も遮らなかった。\n\n「働いた時間が分かるものを集めてください。退社した時刻のメモ、夜に送ったメール、タクシーの領収書。ご自分のもので構いません」\n\n弁護士は、そこで少し声を強くした。\n\n「会社の資料の扱いには、気をつけてください。そこを責められます。そろったら、早めに持ってきてください」\n\nその夜、23時10分。会社を出て、手帳に時刻を書いた。\n\nたった一行なのに、手が震えた。退社した時刻を自分で残したのは、これが初めてだった。",
+    "text": "「働いた時間が分かるものを集めてください。退社した時刻のメモ、夜に送ったメール、タクシーの領収書。ご自分のもので構いません」\n\n弁護士は、そこで少し声を強くした。\n\n「会社の資料の扱いには、気をつけてください。そこを責められます。そろったら、早めに持ってきてください」\n\nその夜、23時10分。会社を出て、手帳に時刻を書いた。\n\nたった一行なのに、手が震えた。退社した時刻を自分で残したのは、これが初めてだった。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
@@ -1379,7 +1379,7 @@ export const storyData: StoryDataType = {
       { "text": "自分の名前の欄だけ、会社の勤怠表を写しておく", "next": "evidence_discovered" }
     ],
     "arrival": {
-      "at": 163,
+      "at": 136,
       "lines": [
         {
           "ifPassed": "lawyer_friend_call",
@@ -1387,6 +1387,16 @@ export const storyData: StoryDataType = {
         },
         {
           "text": "携帯のメールを遡った。部長の指示が、夜の時刻で並んでいた。"
+        }
+      ]
+    },
+    "traces": {
+      "at": 0,
+      "lines": [
+        {
+          "ifPassed": "lawyer_initial_consultation",
+          "unlessPassed": "lawyer_numbers_only",
+          "text": "最初から全部話した。弁護士は、一度も遮らなかった。"
         }
       ]
     }

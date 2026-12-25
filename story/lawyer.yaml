@@ -138,7 +138,7 @@ evidence_collection_phase:
   title: 働いた時間を集める
   scene: office
   text: |
-    最初から全部話した。弁護士は、一度も遮らなかった。
+    {通ってきた道}
 
     「働いた時間が分かるものを集めてください。退社した時刻のメモ、夜に送ったメール、タクシーの領収書。ご自分のもので構いません」
 
@@ -151,6 +151,10 @@ evidence_collection_phase:
     その夜、23時10分。会社を出て、手帳に時刻を書いた。
 
     たった一行なのに、手が震えた。退社した時刻を自分で残したのは、これが初めてだった。
+  traces:
+    - if_passed: lawyer_initial_consultation
+      unless_passed: lawyer_numbers_only
+      text: 最初から全部話した。弁護士は、一度も遮らなかった。
   choices:
     - text: 記憶が新しいうちに、今ある分を持っていく
       next: lawyer_strategy_meeting_rushed

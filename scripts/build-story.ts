@@ -60,7 +60,7 @@ const PRESETS_FILE = '_scenes.yaml';
 const STORY_OUTPUT = path.join(ROOT, 'src', 'data', 'story.ts');
 const ENDINGS_OUTPUT = path.join(ROOT, 'src', 'data', 'endings.ts');
 const START = 'start';
-/** エンディングの本文で、通ってきた場面の文（traces）を差し込む所の目印 */
+/** 本文で、通ってきた場面の文（traces）を差し込む所の目印。エンディングのほか、場面でも使える */
 const TRACES_MARK = '{通ってきた道}\n\n';
 /** 本文で、来た道ごとに変わる文（arrival）を差し込む所の目印 */
 const ARRIVAL_MARK = '{来た道}\n\n';
@@ -276,7 +276,8 @@ function checkPaths(scenes: Map<string, Scene>, places: Map<string, string>) {
       const lines = scene.traces.lines
         .filter((l) => state.passed.includes(l.ifPassed) && (!l.unlessPassed || !state.passed.includes(l.unlessPassed)))
         .slice(0, MAX_TRACES);
-      if (lines.length === 0) report(state, 'traces が1つも出ません');
+      // 場面の途中では、どれにも当てはまらない道があってよい
+      if (lines.length === 0 && scene.ending) report(state, 'traces が1つも出ません');
       lines.forEach((line) => shownTraces.add(line.text));
     }
     for (const key of ['arrival', 'closing'] as const) {
@@ -367,13 +368,10 @@ function loadScenes(): Map<string, Scene> {
       if (hasEnding && value.title !== undefined) errors.push(`${where}: エンディングに title は要りません`);
       const ending = hasEnding ? loadEnding(where, value.ending) : undefined;
 
-      for (const key of ['traces', 'closing']) {
-        if (hasChoices && value[key] !== undefined) errors.push(`${where}: ${key} はエンディングにだけ書けます`);
-      }
+      if (hasChoices && value.closing !== undefined) errors.push(`${where}: closing はエンディングにだけ書けます`);
       const source = String(value.text ?? '').trimEnd();
       // 続けて並ぶ目印は、差し込む位置が同じになる。textFor がこの順に入れるので、本文でも同じ順に書いてもらう
-      const order = MARKS.map((mark) => source.indexOf(mark)).filter((at) => at >= 0);
-      if (order.some((at, i) => i > 0 && at < order[i - 1])) {
+      if (MARKS.some((first, i) => MARKS.slice(i + 1).some((later) => source.includes(later + first)))) {
         errors.push(`${where}: 本文の目印は ${MARKS.map((mark) => mark.trim()).join('、')} の順に書いてください`);
       }
       // 差し込む位置は、ほかの目印を除いた本文で数える

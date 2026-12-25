@@ -171,7 +171,7 @@ graph TD
   lawyer_initial_consultation{"「残業の分のお給料、ずいぶん少ないですね"}
   lawyer_downplay{"「残業は、まあ、みんなやってるので。部長"}
   lawyer_numbers_only{"部長の話は、一つもしないで済んだ。相談は"}
-  evidence_collection_phase{"最初から全部話した。弁護士は、一度も遮ら"}
+  evidence_collection_phase{"「働いた時間が分かるものを集めてください"}
   lawyer_strategy_meeting_rushed{"机に並べると、思ったより少なかった。領収"}
   lawyer_white_days["白い日"]
   lawyer_strategy_meeting{"弁護士が、計算した紙を差し出した。  一"}
