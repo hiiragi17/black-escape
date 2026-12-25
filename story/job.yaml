@@ -182,7 +182,7 @@ agent_meeting:
 
     担当者は、二枚目を後ろから出した。給料は、今と同じ。残業は「あります」とだけ書いてある。返事が来るのは、ひと月先だ。
   choices:
-    - text: 来週決まるほうに、話を聞きに行く
+    - text: 決まるのが早いほうで、まず話を聞く
       next: quick_offer
     - text: ひと月待つほうに、応募する
       next: agent_waiting
@@ -197,7 +197,7 @@ agent_waiting:
   choices:
     - text: もう半月、待つ
       next: first_interview
-    - text: もう待てない。来週決まるほうに、電話する
+    - text: 念のため、来週決まるほうにも電話しておく
       next: quick_offer
 
 job_own_terms:
@@ -216,7 +216,7 @@ job_own_terms:
   choices:
     - text: この三つを持って、別の会社の面接に行く
       next: first_interview
-    - text: 高望みかもしれない。来週決まるほうに応募する
+    - text: 紙は持ったまま、来週決まるほうにも応募する
       next: quick_offer
 
 first_interview:

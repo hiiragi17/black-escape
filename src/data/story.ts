@@ -674,7 +674,7 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "来週決まるほうに、話を聞きに行く", "next": "quick_offer" },
+      { "text": "決まるのが早いほうで、まず話を聞く", "next": "quick_offer" },
       { "text": "ひと月待つほうに、応募する", "next": "agent_waiting" },
       { "text": "どちらにも返事をせず、譲れない条件を紙に書く", "next": "job_own_terms" }
     ]
@@ -687,7 +687,7 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "もう半月、待つ", "next": "first_interview" },
-      { "text": "もう待てない。来週決まるほうに、電話する", "next": "quick_offer" }
+      { "text": "念のため、来週決まるほうにも電話しておく", "next": "quick_offer" }
     ]
   },
 
@@ -698,7 +698,7 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "この三つを持って、別の会社の面接に行く", "next": "first_interview" },
-      { "text": "高望みかもしれない。来週決まるほうに応募する", "next": "quick_offer" }
+      { "text": "紙は持ったまま、来週決まるほうにも応募する", "next": "quick_offer" }
     ]
   },
 
@@ -1362,9 +1362,9 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "早く始めたい。今あるものだけ持っていく", "next": "lawyer_strategy_meeting_rushed" },
-      { "text": "ひと月続けて、毎日書く", "next": "lawyer_strategy_meeting" },
-      { "text": "念のため、会社の勤怠の記録も写しておく", "next": "evidence_discovered" }
+      { "text": "記憶が新しいうちに、今ある分を持っていく", "next": "lawyer_strategy_meeting_rushed" },
+      { "text": "会社に通いながら、もうひと月書き足す", "next": "lawyer_strategy_meeting" },
+      { "text": "自分の名前の欄だけ、会社の勤怠表を写しておく", "next": "evidence_discovered" }
     ],
     "arrival": {
       "at": 122,
@@ -1387,7 +1387,7 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "ひと月かけて、メモと領収書を集め直す", "next": "lawyer_strategy_meeting" },
-      { "text": "これ以上は待てない。このまま請求する", "next": "lawyer_individual_negotiation" }
+      { "text": "今ある分だけで、先に請求する", "next": "lawyer_individual_negotiation" }
     ]
   },
 
@@ -1398,7 +1398,7 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "請求する前に、同期と後輩に打ち明ける", "next": "lawyer_group_negotiation" },
-      { "text": "「お金より、部長を辞めさせてください」", "next": "client_lawyer_conflict" },
+      { "text": "「部長を辞めさせたいんです。できないなら、意味がありません」", "next": "client_lawyer_conflict" },
       { "text": "自分一人の名前で、会社に請求する", "next": "lawyer_individual_negotiation" }
     ]
   },
@@ -1466,7 +1466,7 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "労働審判を申し立てる", "next": "negotiation_pressure_tactics" },
-      { "text": "裁判所は怖い。30万円で終わりにする", "next": "quick_low_settlement" }
+      { "text": "会社に通いながら争うのは避けて、30万円で区切る", "next": "quick_low_settlement" }
     ],
     "arrival": {
       "at": 86,
@@ -1515,9 +1515,9 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "感情は出さず、時刻と金額だけを答える", "next": "lawyer_low_settlement" },
+      { "text": "手帳を開いて、時刻と金額を読み上げる", "next": "lawyer_low_settlement" },
       { "text": "「断れませんでした」と、覚えていることを話す", "next": "settlement_amount_negotiation", "unlessPassed": "lawyer_numbers_only" },
-      { "text": "「嘘をつくな」と、部長に詰め寄る", "next": "lawyer_negotiation_breakdown" }
+      { "text": "「それは違います」と、部長のほうに向き直る", "next": "lawyer_negotiation_breakdown" }
     ],
     "arrival": {
       "at": 102,
@@ -1588,8 +1588,8 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "早く終わらせたい。その場で「お願いします」と言う", "next": "unfair_contract_terms" },
-      { "text": "電話を切って、弁護士と一行ずつ読む", "next": "settlement_agreement_review" }
+      { "text": "中身は聞いたとおりだ。「お願いします」と言う", "next": "unfair_contract_terms" },
+      { "text": "返事は明日にすると伝えて、弁護士に回す", "next": "settlement_agreement_review" }
     ]
   },
 
@@ -1688,14 +1688,26 @@ export const storyData: StoryDataType = {
 
   "labor_inspection": {
     "title": "労基署の窓口",
-    "text": "労働基準監督署の窓口は、思っていたより静かだった。\n\n向かいに座った職員は、給与明細の「残業代 110円」を見て、もう一度見た。\n\n「残業は、月にどのくらいですか」\n\n「平日は20時か23時までで、土曜も出ています。80時間は超えていると思います」\n\n「残業には、2割5分以上の割増賃金が必要です。これは、話を聞かせてもらう必要がありますね」\n\n責められているわけではないのに、泣きそうになった。\n\n「働いた時間が分かるものは、ありますか」\n\n答えられなかった。何時に帰ったかなんて、どこにも残していない。",
+    "text": "向かいに座った職員は、給与明細の「残業代 110円」を見て、もう一度見た。\n\n「残業は、月にどのくらいですか」\n\n「平日は20時か23時までで、土曜も出ています。80時間は超えていると思います」\n\n「残業には、2割5分以上の割増賃金が必要です。これは、話を聞かせてもらう必要がありますね」\n\n責められているわけではないのに、泣きそうになった。\n\n「働いた時間が分かるものは、ありますか」\n\n答えられなかった。何時に帰ったかなんて、どこにも残していない。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "一人では心細い。同期と後輩に、組合の話をする", "next": "union_member_recruitment" },
       { "text": "自分の分を取り返すため、弁護士を探す", "next": "consult_lawyer_first" },
       { "text": "名前を伏せて申告できないか、聞いてみる", "next": "plan_anonymous_report" }
-    ]
+    ],
+    "arrival": {
+      "at": 0,
+      "lines": [
+        {
+          "ifPassed": "tell_junior_the_truth",
+          "text": "二人で来るつもりだった。朝、後輩から「部長に呼ばれて、抜けられません」と届いた。\n\n労働基準監督署の窓口は、思っていたより静かだった。"
+        },
+        {
+          "text": "労働基準監督署の窓口は、思っていたより静かだった。"
+        }
+      ]
+    }
   },
 
   "plan_anonymous_report": {
@@ -1865,7 +1877,7 @@ export const storyData: StoryDataType = {
     "choices": [
       { "text": "三人の給与明細を集めて、明日、会社に言いに行く", "next": "union_ask_total" },
       { "text": "専務に、先に話しておく", "next": "union_senmu_listens" },
-      { "text": "ひと月かけて、組合の作り方を勉強する", "next": "union_registration_process" }
+      { "text": "三人で、組合の作り方を調べる", "next": "union_registration_process" }
     ]
   },
 
@@ -1886,7 +1898,7 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "返事はしない。ひと月かけて、組合の作り方を勉強する", "next": "union_registration_process" },
+      { "text": "返事はしないで、組合の作り方を調べる", "next": "union_registration_process" },
       { "text": "この紙のことを、専務に話しに行く", "next": "union_senmu_listens" }
     ]
   },
@@ -2353,8 +2365,8 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n99.mp3",
     "choices": [
-      { "text": "一人ずつ会って、話を聞く", "next": "union_expansion_planning" },
-      { "text": "熱が冷めないうちに、全社員へメールを書く", "next": "premature_expansion" }
+      { "text": "声をかけてくれた人から、順に会う", "next": "union_expansion_planning" },
+      { "text": "まだ知らない人にも届くように、全社員へメールを書く", "next": "premature_expansion" }
     ]
   },
 
@@ -2420,8 +2432,8 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n99.mp3",
     "choices": [
-      { "text": "「全部です。来月までに」", "next": "union_poster_reform" },
-      { "text": "残業、土曜出勤、飲み会。一つずつ、期限を決める", "next": "company_wide_union" }
+      { "text": "「みんな待っています。残業も土曜も、来月からやめてください」", "next": "union_poster_reform" },
+      { "text": "「最初は残業から。土曜と飲み会は、その次に」", "next": "company_wide_union" }
     ]
   },
 

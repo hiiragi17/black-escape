@@ -195,7 +195,7 @@ graph TD
   quick_low_settlement["一晩、500円"]
   unfair_contract_terms["11ページ目の一文"]
   judgment_too_late["勝訴、払う相手なし"]
-  labor_inspection{"労働基準監督署の窓口は、思っていたより静"}
+  labor_inspection{"向かいに座った職員は、給与明細の「残業代"}
   plan_anonymous_report{"「会社に、誰が言ったか知られますか」  "}
   gather_evidence_with_colleague{"「労基に行ったのか。お前が？」  同期は"}
   submit_evidence_report{"ひと月後、会社に労基署の人が来た。  会"}
@@ -380,13 +380,13 @@ graph TD
   junior_left_on_platform -->|"黙って、自分の画面に目を戻す"| first_interview
   job_hunt_sleepless -->|"悪いのは宛名だけだ。今夜のうち..."| job_search_burnout
   job_hunt_sleepless -->|"今夜は寝て、この一社だけ、明日..."| first_interview
-  agent_meeting -->|"来週決まるほうに、話を聞きに行..."| quick_offer
+  agent_meeting -->|"決まるのが早いほうで、まず話を..."| quick_offer
   agent_meeting -->|"ひと月待つほうに、応募する"| agent_waiting
   agent_meeting -->|"どちらにも返事をせず、譲れない..."| job_own_terms
   agent_waiting -->|"もう半月、待つ"| first_interview
-  agent_waiting -->|"もう待てない。来週決まるほうに..."| quick_offer
+  agent_waiting -->|"念のため、来週決まるほうにも電..."| quick_offer
   job_own_terms -->|"この三つを持って、別の会社の面..."| first_interview
-  job_own_terms -->|"高望みかもしれない。来週決まる..."| quick_offer
+  job_own_terms -->|"紙は持ったまま、来週決まるほう..."| quick_offer
   first_interview -->|"練習したとおりに答える"| interview_rehearsed
   first_interview -->|"鞄から、明細を取り出す"| interview_honest
   interview_rehearsed -->|"「それだけです」と言い張る"| interview_rejected
@@ -478,13 +478,13 @@ graph TD
   lawyer_downplay -->|"「請求の計算だけ、お願いします..."| lawyer_numbers_only
   lawyer_numbers_only -->|"今は考えないことにして、記録を..."| evidence_collection_phase
   lawyer_numbers_only -->|"数字だけなら、どこでも同じだ。..."| incompetent_lawyer
-  evidence_collection_phase -->|"早く始めたい。今あるものだけ持..."| lawyer_strategy_meeting_rushed
-  evidence_collection_phase -->|"ひと月続けて、毎日書く"| lawyer_strategy_meeting
-  evidence_collection_phase -->|"念のため、会社の勤怠の記録も写..."| evidence_discovered
+  evidence_collection_phase -->|"記憶が新しいうちに、今ある分を..."| lawyer_strategy_meeting_rushed
+  evidence_collection_phase -->|"会社に通いながら、もうひと月書..."| lawyer_strategy_meeting
+  evidence_collection_phase -->|"自分の名前の欄だけ、会社の勤怠..."| evidence_discovered
   lawyer_strategy_meeting_rushed -->|"ひと月かけて、メモと領収書を集..."| lawyer_strategy_meeting
-  lawyer_strategy_meeting_rushed -->|"これ以上は待てない。このまま請..."| lawyer_individual_negotiation
+  lawyer_strategy_meeting_rushed -->|"今ある分だけで、先に請求する"| lawyer_individual_negotiation
   lawyer_strategy_meeting -->|"請求する前に、同期と後輩に打ち..."| lawyer_group_negotiation
-  lawyer_strategy_meeting -->|"「お金より、部長を辞めさせてく..."| client_lawyer_conflict
+  lawyer_strategy_meeting -->|"「部長を辞めさせたいんです。で..."| client_lawyer_conflict
   lawyer_strategy_meeting -->|"自分一人の名前で、会社に請求す..."| lawyer_individual_negotiation
   lawyer_group_negotiation -->|"後輩に、見たことを書いてもらう"| lawyer_demanding_negotiation
   lawyer_group_negotiation -->|"気持ちだけ受け取って、一人で請..."| lawyer_individual_negotiation
@@ -498,15 +498,15 @@ graph TD
   lawyer_listen_first -->|"30万円で、名前を書く"| quick_low_settlement
   lawyer_listen_first -->|"書類を持ち帰って、弁護士に見せ..."| company_initial_response
   company_initial_response -->|"労働審判を申し立てる"| negotiation_pressure_tactics
-  company_initial_response -->|"裁判所は怖い。30万円で終わり..."| quick_low_settlement
+  company_initial_response -->|"会社に通いながら争うのは避けて..."| quick_low_settlement
   negotiation_pressure_tactics -->|"されたことを手帳に書きながら、..."| labor_tribunal
   negotiation_pressure_tactics -->|"会社を辞めて、外から争う"| leave_while_fighting
   negotiation_pressure_tactics -->|"「取り下げます」と答える"| intimidation_success
   leave_while_fighting -->|"節約しながら、審判の日を待つ"| labor_tribunal
   leave_while_fighting -->|"貯金が尽きる前に、30万円で終..."| quick_low_settlement
-  labor_tribunal -->|"感情は出さず、時刻と金額だけを..."| lawyer_low_settlement
+  labor_tribunal -->|"手帳を開いて、時刻と金額を読み..."| lawyer_low_settlement
   labor_tribunal -.->|"「断れませんでした」と、覚えて..."| settlement_amount_negotiation
-  labor_tribunal -->|"「嘘をつくな」と、部長に詰め寄..."| lawyer_negotiation_breakdown
+  labor_tribunal -->|"「それは違います」と、部長のほ..."| lawyer_negotiation_breakdown
   lawyer_low_settlement -->|"部屋に戻り、もう一度話をさせて..."| settlement_amount_negotiation
   lawyer_low_settlement -->|"これ以上は話せない。30万円を..."| quick_low_settlement
   settlement_amount_negotiation -->|"お金で区切りをつける。その案で..."| company_counteroffer
@@ -516,8 +516,8 @@ graph TD
   ask_for_apology -->|"謝られても足りない。裁判で白黒..."| lawyer_demand_full_amount
   lawyer_demand_full_amount -->|"和解に応じる"| company_counteroffer
   lawyer_demand_full_amount -->|"判決が出るまで続ける"| judgment_too_late
-  company_counteroffer -->|"早く終わらせたい。その場で「お..."| unfair_contract_terms
-  company_counteroffer -->|"電話を切って、弁護士と一行ずつ..."| settlement_agreement_review
+  company_counteroffer -->|"中身は聞いたとおりだ。「お願い..."| unfair_contract_terms
+  company_counteroffer -->|"返事は明日にすると伝えて、弁護..."| settlement_agreement_review
   settlement_agreement_review -->|"額が下がっても、一文を外しても..."| receive_settlement_money
   settlement_agreement_review -->|"お金のほうが大事だ。このまま署..."| unfair_contract_terms
   labor_inspection -->|"一人では心細い。同期と後輩に、..."| union_member_recruitment
@@ -555,10 +555,10 @@ graph TD
   union_nice_replies -->|"五人の返事を、もう少し待つ"| union_info_leak
   union_preparation_meeting -->|"三人の給与明細を集めて、明日、..."| union_ask_total
   union_preparation_meeting -->|"専務に、先に話しておく"| union_senmu_listens
-  union_preparation_meeting -->|"ひと月かけて、組合の作り方を勉..."| union_registration_process
+  union_preparation_meeting -->|"三人で、組合の作り方を調べる"| union_registration_process
   union_ask_total -->|"「持ち帰って読みます」と、紙を..."| union_small_print
   union_ask_total -->|"名前を書いて、計算してから出直..."| union_legal_mistake
-  union_small_print -->|"返事はしない。ひと月かけて、組..."| union_registration_process
+  union_small_print -->|"返事はしないで、組合の作り方を..."| union_registration_process
   union_small_print -->|"この紙のことを、専務に話しに行..."| union_senmu_listens
   union_senmu_listens -->|"「同期と、後輩です」と答える"| union_crushed_early
   union_senmu_listens -->|"「みんな困っています」とだけ答..."| union_registration_process
@@ -644,8 +644,8 @@ graph TD
   union_safe_answer -->|"「安全なほうで、お願いします」"| small_union_success
   union_way_home -->|"「三人で始めたことだ。三人で終..."| small_union_success
   union_way_home -->|"「俺たちも、少し前までは何も言..."| win_overtime_pay
-  win_overtime_pay -->|"一人ずつ会って、話を聞く"| union_expansion_planning
-  win_overtime_pay -->|"熱が冷めないうちに、全社員へメ..."| premature_expansion
+  win_overtime_pay -->|"声をかけてくれた人から、順に会..."| union_expansion_planning
+  win_overtime_pay -->|"まだ知らない人にも届くように、..."| premature_expansion
   union_expansion_planning -->|"20人いれば、会社も無視できな..."| union_six_hands
   union_expansion_planning -->|"まだ待つ。このまま一人ずつ増や..."| union_step_in
   union_six_hands -->|"全員が残れるほうを選び、今回は..."| union_step_in
@@ -657,8 +657,8 @@ graph TD
   management_resistance -->|"これ以上は巻き込めない。三人の..."| small_union_success
   union_right_argument -->|"「分かっているなら、どうして抜..."| union_internal_conflict
   union_right_argument -->|"「すみません。先に、困っている..."| company_reform_negotiation
-  company_reform_negotiation -->|"「全部です。来月までに」"| union_poster_reform
-  company_reform_negotiation -->|"残業、土曜出勤、飲み会。一つず..."| company_wide_union
+  company_reform_negotiation -->|"「みんな待っています。残業も土..."| union_poster_reform
+  company_reform_negotiation -->|"「最初は残業から。土曜と飲み会..."| company_wide_union
 
   %% スタイルクラスの適用
   class start start
