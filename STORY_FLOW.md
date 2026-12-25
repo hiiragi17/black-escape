@@ -105,15 +105,15 @@ graph TD
   health_breakdown["過労で体調崩して強制退職"]
   consult_lawyer_first{"弁護士に頼む。言葉にすると、急に大ごとに"}
   lawyer_initial_consultation{"下手な字の看板の奥に、弁護士は一人で座っ"}
-  evidence_collection_phase{"2番まで歌ったところで、弁護士は目頭を押"}
+  evidence_collection_phase{"社訓に2番はないので、途中から作った。歌"}
   lawyer_strategy_meeting{"ピースの写真が、ふた月分たまった。どの写"}
   lawyer_individual_negotiation{"同期は「やっと数字の使い道ができた」と言"}
-  company_initial_response{"請求額を読み上げて、手を叩いた。部屋がざ"}
+  company_initial_response{"封を切って請求額を読み上げ、手を叩いた。"}
   negotiation_pressure_tactics{"赤ペンの返事の次の週、俺の席は、部屋の一"}
   labor_tribunal{"「お先です」と叫んで帰る俺を、部長は毎日"}
   settlement_amount_negotiation{"「おう、今日中な。俺がそう言ったら、残る"}
-  company_counteroffer{"部長は長いこと黙って、「……全額で」と言"}
-  settlement_agreement_review{"11羽目を折ろうとして、手が止まった。こ"}
+  company_counteroffer{"部長は長いこと黙った。隣の人事部長が、た"}
+  settlement_agreement_review{"1枚ずつ鶴にしていくと、11枚目で手が止"}
   receive_settlement_money["弁護士による和解成功"]
   incompetent_lawyer["即日解決"]
   lawyer_initial_consultation_bad["話せば分かる、と言われて"]
@@ -191,7 +191,7 @@ graph TD
   walk_home_last_day -->|"先輩らしくするのをやめて、声を..."| parting_and_cry_then_jobhunt
   walk_home_last_day -->|"「お互い頑張ろうな」と、笑って..."| left_junior_behind
   walk_home_last_day -->|"会社に戻って、後輩の分の仕事を..."| health_breakdown
-  consult_lawyer_first -->|"看板の字がいちばん下手な事務所..."| lawyer_initial_consultation
+  consult_lawyer_first -->|"字が下手な看板の事務所の戸をた..."| lawyer_initial_consultation
   consult_lawyer_first -->|"「即日解決」の事務所に、今日会..."| incompetent_lawyer
   consult_lawyer_first -->|"駅前の、いちばん立派な事務所に..."| lawyer_initial_consultation_bad
   lawyer_initial_consultation -->|"「大したことじゃないんですが」..."| lawyer_refuses_case
@@ -207,6 +207,7 @@ graph TD
   lawyer_individual_negotiation -->|"部長の手から封筒を抜き、朗読し..."| company_initial_response
   lawyer_individual_negotiation -->|"部長の口まねで、金額を吊り上げ..."| quick_low_settlement
   company_initial_response -->|"徹夜で、20枚の反論を書いて送..."| lawyer_negotiation_breakdown
+  company_initial_response -.->|"赤ペンで大きく「0点」と書いて..."| lawyer_negotiation_breakdown
   company_initial_response -->|"もう疲れた。30万円で区切る"| quick_low_settlement
   company_initial_response -->|"会社に乗り込んで、書面を大声で..."| lawyer_negotiation_breakdown
   company_initial_response -.->|"赤ペンで誤字を直して、送り返す"| negotiation_pressure_tactics
@@ -217,6 +218,7 @@ graph TD
   labor_tribunal -->|"部長の煙草の本数を読み上げる"| quick_low_settlement
   labor_tribunal -.->|"部長の口まねで「今日中な」と言..."| settlement_amount_negotiation
   labor_tribunal -->|"時刻と金額を、正確に読み上げる"| quick_low_settlement
+  labor_tribunal -.->|"部長の口まねで、先に「おう」と..."| quick_low_settlement
   settlement_amount_negotiation -->|"「全額か、部長が社訓を唱えるか..."| company_counteroffer
   settlement_amount_negotiation -->|"「一言、謝ってください」と部長..."| client_lawyer_conflict
   settlement_amount_negotiation -->|"案を断って、判決まで争う"| judgment_too_late
@@ -224,6 +226,7 @@ graph TD
   company_counteroffer -->|"早く振り込むなら、と今日署名す..."| rushed_signature
   company_counteroffer -->|"返事の前に、12枚で鶴を折り始..."| settlement_agreement_review
   settlement_agreement_review -->|"額を下げられないように、このま..."| unfair_contract_terms
+  settlement_agreement_review -.->|"一文の横に、火のついた煙草の絵..."| unfair_contract_terms
   settlement_agreement_review -->|"一文の横に「お互い様」と書いて..."| unfair_contract_terms
   settlement_agreement_review -.->|"「では部長も2年、禁煙で」と書..."| receive_settlement_money
   settlement_agreement_review -->|"全部白紙に戻して、裁判でやり直..."| judgment_too_late

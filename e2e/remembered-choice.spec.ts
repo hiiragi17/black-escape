@@ -56,7 +56,7 @@ test('ヒントの出る失敗をすると、次からは当たりの選択肢�
   const scene = 'company_initial_response';
   const { choices } = storyData[scene];
   const decoy = choices.find((c) => c.beforeHint)!;
-  const answer = choices.find((c) => c.afterHint)!;
+  const answer = choices.find((c) => c.next === 'negotiation_pressure_tactics')!;
   const button = (text: string) => page.getByRole('button', { name: text });
 
   await continueFrom(page, ['start', scene]);
@@ -64,7 +64,7 @@ test('ヒントの出る失敗をすると、次からは当たりの選択肢�
   await expect(button(answer.text)).toHaveCount(0);
 
   await button(decoy.text).click();
-  await expect(page.locator('main p').first()).toContainText('赤を入れてやればよかった', { timeout: 15000 });
+  await expect(page.locator('main p').first()).toContainText('黙って直して返してやればよかった', { timeout: 15000 });
 
   await button('さっきの場面からやり直す').click();
   await expect(button(answer.text)).toBeVisible({ timeout: 15000 });
