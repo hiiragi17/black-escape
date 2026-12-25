@@ -2159,7 +2159,7 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "「残れと言ったのは、部長です」と言い返す", "next": "union_he_said" },
-      { "text": "部長には答えず、記録を一日ずつ読み上げる", "next": "first_negotiation_tactics" }
+      { "text": "何も言い返さず、明細を渡して「読み上げてください」と言う", "next": "union_read_payslip" }
     ]
   },
 
@@ -2171,6 +2171,20 @@ export const storyData: StoryDataType = {
     "choices": [
       { "text": "「認めるまで、次の話には進みません」", "next": "union_bargaining_breakdown" },
       { "text": "「では、記録を見てください」と、箱を開ける", "next": "first_negotiation_tactics" }
+    ]
+  },
+
+  "union_read_payslip": {
+    "title": "読み上げてください",
+    "text": "何も言わずに、給与明細を部長の前に置いた。\n\n「読み上げてください」\n\n「はあ？」\n\n専務が、明細と部長の顔を見比べた。部長は仕方なく、紙を持ち上げた。\n\n「残業代……ひゃく、じゅうえん」\n\n会議室が、静かになった。読んだ本人が、いちばん驚いた顔をしていた。\n\n続けて、記録を一日ずつ読み上げた。\n\n4月3日、23時12分。4月4日、22時40分。4月5日は、土曜日。\n\n読み上げていくうちに、声の震えが止まった。\n\n同席の弁護士が続ける。「残業には、2割5分以上を上乗せした賃金が必要です。労働基準法に書いてあります」\n\n会社の弁護士は、メモを取る手を止めた。人事部長が咳払いをする。\n\n「お気持ちは分かります。ですが、会社は赤字です。払えば、会社が潰れます。そうなれば、皆さんの仕事もなくなりますよ」",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/n43.mp3",
+    "choices": [
+      { "text": "「先に、会社の勤怠表と見比べてください」と、夜に写した紙を出す", "next": "union_same_numbers", "ifPassed": "union_night_copy" },
+      { "text": "「分割でもいいので、全額払ってください」", "next": "union_smiling_promise" },
+      { "text": "「次までに、払える額を出してください」", "next": "union_same_amount" },
+      { "text": "「赤字だと分かる資料を見せてください」", "next": "union_junior_hides", "ifPassed": "union_failed_bluff" },
+      { "text": "「赤字だと分かる資料を見せてください」", "next": "company_divide_strategy", "unlessPassed": "union_failed_bluff" }
     ]
   },
 
