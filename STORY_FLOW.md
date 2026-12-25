@@ -97,7 +97,7 @@ graph TD
   mental_breakdown["報復で精神を病んで退職"]
   start{"ここは片田舎のとある会社。8時出社で20"}
   consider_job_change{"このところずっと脳内にちらついていた。で"}
-  consult_senmu{"「専務に相談〜？ あいつ何もしてくれない"}
+  consult_senmu{"専務の席は、部長より奥にある。役職は上の"}
   awkward_smile{"聞こえないフリをして、画面を見つめ続ける"}
   sarcastic_reply{"「えらく長い休憩でしたね」  思わず口か"}
   run_away_quickly{"「待てよ！」  背中で怒鳴り声を聞きなが"}
