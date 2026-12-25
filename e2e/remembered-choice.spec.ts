@@ -72,7 +72,7 @@ test('通っていない場面の文は、結末に出ない', async ({ page }) 
 for (const [label, before, shown] of [
   ['引き返したとき', ['job_hunt_together', 'platform_apology', 'junior_still_standing'], 'junior_still_standing'],
   ['後輩と一緒に転職活動をしたとき', ['job_hunt_together'], 'job_hunt_together'],
-  ['どれにも当てはまらないとき', [], undefined],
+  ['辞めたあと、ほかに当てはまらないとき', [], 'resignation_day'],
 ] as const) {
   test(`来た道に合わせた文が1つだけ出る（${label}）`, async ({ page }) => {
     const { lines } = storyData['parting_and_cry_then_jobhunt'].arrival!;
