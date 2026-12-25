@@ -179,7 +179,7 @@ graph TD
   leave_while_fighting{"「辞めても、請求は続けられます」  弁護"}
   labor_tribunal{"裁判所の部屋は、思っていたより狭かった。"}
   lawyer_low_settlement{"「はい」「23時10分です」「その日も残"}
-  settlement_amount_negotiation{"断った同期が、飲み会のたびに標的になった"}
+  settlement_amount_negotiation{"帰ろうとするたびに、机に束が置かれたこと"}
   ask_for_apology{"「はっ？ なんで俺が」  部長は、本当に"}
   lawyer_demand_full_amount{"話し合いはまとまらず、裁判になった。  "}
   company_counteroffer{"合意の書類は、12ページあった。これに署"}
