@@ -219,6 +219,33 @@ taxi_home:
       next: research_union
     - text: 考えるのをやめて、目を閉じる
       next: procrastinate
+    - text: もう明日から行かない。退職代行に電話する
+      next: quit_by_agency
+
+quit_by_agency:
+  scene: beach
+  text: |
+    翌朝、目覚ましを止めた。9時に電話が一本入って、それで終わりだった。
+
+    「こちらでできるのは、辞める意思を伝えることまでです」と、担当の人は言っていた。
+
+    雇用の期間が決まっていなければ、申し入れから2週間で辞められる。残りの出勤日には、使わずにいた有給を当てた。
+
+    携帯は何度も鳴った。出なくていい。
+
+    昼、パン屋で、焼きたてを買った。選べるということを、忘れていた。
+  ending:
+    type: good
+    name: 行かない朝
+    emoji: 🥐
+    page_title: 行かない朝
+    share_text: |
+      目覚ましを止めて、会社に行かなかった。
+      昼に、焼きたてのパンを選んで買った。
+    hashtags: [ブラック企業脱出, ノベルゲーム]
+    visitor_title: 誰かが、会社に行くのをやめました
+    visitor_subtitle: 焼きたてのパンを買ったそうです
+    visitor_color: green
 
 complain_to_colleague:
   title: 同期と愚痴

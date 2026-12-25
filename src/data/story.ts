@@ -498,8 +498,16 @@ export const storyData: StoryDataType = {
     "choices": [
       { "text": "今夜のうちに、転職サイトに登録する", "next": "job_hunt_start" },
       { "text": "会社と話し合う方法を調べる", "next": "research_union" },
-      { "text": "考えるのをやめて、目を閉じる", "next": "procrastinate" }
+      { "text": "考えるのをやめて、目を閉じる", "next": "procrastinate" },
+      { "text": "もう明日から行かない。退職代行に電話する", "next": "quit_by_agency" }
     ]
+  },
+
+  "quit_by_agency": {
+    "text": "翌朝、目覚ましを止めた。9時に電話が一本入って、それで終わりだった。\n\n「こちらでできるのは、辞める意思を伝えることまでです」と、担当の人は言っていた。\n\n雇用の期間が決まっていなければ、申し入れから2週間で辞められる。残りの出勤日には、使わずにいた有給を当てた。\n\n携帯は何度も鳴った。出なくていい。\n\n昼、パン屋で、焼きたてを買った。選べるということを、忘れていた。\n\n【グッドエンド：行かない朝】",
+    "background": "/images/bg/beach.jpg",
+    "bgm": "/bgm/n99.mp3",
+    "choices": []
   },
 
   "complain_to_colleague": {
@@ -709,7 +717,8 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "練習したとおりに答える", "next": "interview_rehearsed" },
-      { "text": "鞄から、明細を取り出す", "next": "interview_honest" }
+      { "text": "鞄から、明細を取り出す", "next": "interview_honest" },
+      { "text": "「楽がしたいんです」", "next": "interview_easy" }
     ],
     "arrival": {
       "at": 37,
@@ -821,6 +830,17 @@ export const storyData: StoryDataType = {
     "choices": [
       { "text": "「何もありません」と答える", "next": "job_search_burnout" },
       { "text": "鞄から、明細を取り出す", "next": "interview_honest" }
+    ]
+  },
+
+  "interview_easy": {
+    "title": "正直でいい",
+    "text": "口から出たのは、練習していない言葉だった。\n\n面接官は、二人で顔を見合わせた。それから、声を出して笑った。\n\n「正直でいいですね。じゃあ、楽に働ける話をしましょう」\n\n残業の時間、休みの日、有給の取り方。聞く前に、紙に書いて見せてくれた。\n\n3日後、内定の通知と、働く条件の書かれた書面が届いた。",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/n99.mp3",
+    "choices": [
+      { "text": "受けると返事をして、退職届を書く", "next": "resignation_day" },
+      { "text": "同期と後輩の顔が浮かび、返事を待ってもらう", "next": "offer_hesitation" }
     ]
   },
 
@@ -1056,7 +1076,8 @@ export const storyData: StoryDataType = {
       { "text": "「言いません」とだけ答えて、仕事に戻る", "next": "boss_called_company" },
       { "text": "廊下に出て、次の会社に自分から先に電話する", "next": "resign_call_first" },
       { "text": "手帳を開いて、今の言葉を書く", "next": "resign_phone_notebook", "ifPassed": "refuse_boss_task" },
-      { "text": "同期が、自分の携帯を机に置く", "next": "colleague_recording", "ifPassed": "boss_finds_out" }
+      { "text": "同期が、自分の携帯を机に置く", "next": "colleague_recording", "ifPassed": "boss_finds_out" },
+      { "text": "「どうぞ。番号、お教えしましょうか」", "next": "offer_number" }
     ]
   },
 
@@ -1069,6 +1090,18 @@ export const storyData: StoryDataType = {
       { "text": "席に戻って、最後の日まで働く", "next": "walk_home_together", "ifPassed": "job_hunt_together" },
       { "text": "席に戻って、最後の日まで働く", "next": "walk_home_last_day", "unlessPassed": "job_hunt_together" },
       { "text": "部長に「えらく長い電話でしたね」と言う", "next": "boss_long_call" }
+    ]
+  },
+
+  "offer_number": {
+    "title": "番号、教えます",
+    "text": "部長の指が、止まった。\n\n「……は？」\n\n「番号です。人事の書類に、書いた欄ですよね」\n\n部長は、携帯と俺を何度か見比べた。それから、煙草の箱を持って出ていった。",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/n43.mp3",
+    "choices": [
+      { "text": "最後の日まで働く", "next": "walk_home_together", "ifPassed": "job_hunt_together" },
+      { "text": "最後の日まで働く", "next": "walk_home_last_day", "unlessPassed": "job_hunt_together" },
+      { "text": "同期に「お前も、一緒に辞めないか」と聞く", "next": "colleague_stays" }
     ]
   },
 
@@ -1187,6 +1220,10 @@ export const storyData: StoryDataType = {
           "text": "部長は、電話の話を二度としなかった。"
         },
         {
+          "ifPassed": "offer_number",
+          "text": "部長は、番号の話を二度としなかった。"
+        },
+        {
           "ifPassed": "resign_phone_notebook",
           "text": "部長は、朝から一度も怒鳴らなかった。机の上に、手帳を出しておいたからだ。"
         },
@@ -1243,6 +1280,10 @@ export const storyData: StoryDataType = {
         {
           "ifPassed": "resign_call_first",
           "text": "部長は、電話の話を二度としなかった。"
+        },
+        {
+          "ifPassed": "offer_number",
+          "text": "部長は、番号の話を二度としなかった。"
         },
         {
           "ifPassed": "resign_phone_notebook",

@@ -5,11 +5,11 @@
 
 ## ストーリー統計
 
-- **総シーン数**: 204
-- **到達可能シーン数**: 204
+- **総シーン数**: 207
+- **到達可能シーン数**: 207
 - **到達不可能シーン数**: 0
-- **総エンディング数**: 48
-  - グッドエンド: 3 (到達可能: 3)
+- **総エンディング数**: 49
+  - グッドエンド: 4 (到達可能: 4)
   - バッドエンド: 45 (到達可能: 45)
 
 ## エンディング一覧
@@ -18,6 +18,7 @@
 
 - ✅ **労働組合で会社改革成功** (`company_wide_union`)
 - ✅ **転職成功で新たな人生へ** (`parting_and_cry_then_jobhunt`)
+- ✅ **行かない朝** (`quit_by_agency`)
 - ✅ **弁護士による和解成功** (`receive_settlement_money`)
 
 ### バッドエンド
@@ -109,6 +110,7 @@ graph TD
   leave_confidently{"部長が後ろで何か言っていたが、聞こえない"}
   eat_overtime_bread{"17時、総務の机に段ボールが置かれる。残"}
   taxi_home{"終電がなくなった。タクシーで帰るしかない"}
+  quit_by_agency["行かない朝"]
   complain_to_colleague{"「部長、本当にひどいよな」  「自分は1"}
   joint_job_hunting{"同期と一緒に、転職活動を始めることにした"}
   procrastinate{"履歴書を書いて、休みを取って、面接に行っ"}
@@ -133,6 +135,7 @@ graph TD
   quick_offer_window{"「ああ、あの日はたまたまですよ」  担当"}
   offer_withdrawn{"「そこまで細かい方だと、うちには合わない"}
   interview_no_questions{"次の面接では、何も聞かなかった。  「ご"}
+  interview_easy{"口から出たのは、練習していない言葉だった"}
   interview_honest{"見せてくれたのは、去年の残業時間の一覧だ"}
   offer_hesitation{"返事の期限は、1週間。  3日目の夕方、"}
   raise_own_terms{"休みの日は、休めること。残業した分は、払"}
@@ -147,6 +150,7 @@ graph TD
   resignation_day{"「なんだこれは」  部長は、退職届に触ろ"}
   resign_phone_threat{"「次の会社、どこだよ。電話して、よーく話"}
   boss_called_company{"夕方、次の会社から着信があった。廊下に出"}
+  offer_number{"部長の指が、止まった。  「……は？」 "}
   boss_long_call{"部長の手が、煙草の箱の上で止まった。  "}
   resign_phone_notebook{"「何書いてんだ」  「今、言われたことで"}
   resign_call_first{"「前の会社から、電話があるかもしれません"}
@@ -354,6 +358,7 @@ graph TD
   taxi_home -->|"今夜のうちに、転職サイトに登録..."| job_hunt_start
   taxi_home -->|"会社と話し合う方法を調べる"| research_union
   taxi_home -->|"考えるのをやめて、目を閉じる"| procrastinate
+  taxi_home -->|"もう明日から行かない。退職代行..."| quit_by_agency
   complain_to_colleague -->|"「一緒に転職活動しないか」"| joint_job_hunting
   complain_to_colleague -->|"「会社のほうを変えられないかな..."| union_route
   complain_to_colleague -->|"何も言わず、一人で転職活動を始..."| job_hunt_start
@@ -395,6 +400,7 @@ graph TD
   job_own_terms -->|"紙は持ったまま、来週決まるほう..."| quick_offer
   first_interview -->|"練習したとおりに答える"| interview_rehearsed
   first_interview -->|"鞄から、明細を取り出す"| interview_honest
+  first_interview -->|"「楽がしたいんです」"| interview_easy
   interview_rehearsed -->|"「それだけです」と言い張る"| interview_rejected
   interview_rehearsed -->|"「残業代が、これだけなんです」..."| interview_honest
   interview_rejected -->|"話を聞いてみる"| quick_offer
@@ -407,6 +413,8 @@ graph TD
   offer_withdrawn -->|"条件の話は、内定が出てからにす..."| interview_no_questions
   interview_no_questions -->|"「何もありません」と答える"| job_search_burnout
   interview_no_questions -->|"鞄から、明細を取り出す"| interview_honest
+  interview_easy -->|"受けると返事をして、退職届を書..."| resignation_day
+  interview_easy -->|"同期と後輩の顔が浮かび、返事を..."| offer_hesitation
   interview_honest -->|"受けると返事をして、退職届を書..."| resignation_day
   interview_honest -->|"同期と後輩の顔が浮かび、返事を..."| offer_hesitation
   offer_hesitation -->|"「二人の残業を減らしてくれるな..."| raise_promise
@@ -438,9 +446,13 @@ graph TD
   resign_phone_threat -->|"廊下に出て、次の会社に自分から..."| resign_call_first
   resign_phone_threat -.->|"手帳を開いて、今の言葉を書く"| resign_phone_notebook
   resign_phone_threat -.->|"同期が、自分の携帯を机に置く"| colleague_recording
+  resign_phone_threat -->|"「どうぞ。番号、お教えしましょ..."| offer_number
   boss_called_company -.->|"席に戻って、最後の日まで働く"| walk_home_together
   boss_called_company -.->|"席に戻って、最後の日まで働く"| walk_home_last_day
   boss_called_company -->|"部長に「えらく長い電話でしたね..."| boss_long_call
+  offer_number -.->|"最後の日まで働く"| walk_home_together
+  offer_number -.->|"最後の日まで働く"| walk_home_last_day
+  offer_number -->|"同期に「お前も、一緒に辞めない..."| colleague_stays
   boss_long_call -.->|"最後の日まで働く"| walk_home_together
   boss_long_call -.->|"最後の日まで働く"| walk_home_last_day
   boss_long_call -->|"同期に「お前も、一緒に辞めない..."| colleague_stays
@@ -669,7 +681,7 @@ graph TD
 
   %% スタイルクラスの適用
   class start start
-  class parting_and_cry_then_jobhunt,receive_settlement_money,company_wide_union goodEnding
+  class parting_and_cry_then_jobhunt,quit_by_agency,receive_settlement_money,company_wide_union goodEnding
   class work_alone_suffer,thirty_minutes_condition,mental_breakdown,health_breakdown,punch_boss,job_search_burnout,another_black_company,promised_raise,resignation_dragged,left_junior_behind,told_junior_to_endure,incompetent_lawyer,lawyer_initial_consultation_bad,lawyer_refuses_case,client_lawyer_conflict,lawyer_negotiation_breakdown,intimidation_success,quick_low_settlement,deleted_mail,empty_desk,rushed_signature,unfair_contract_terms,judgment_too_late,moderate_improvement_ending,transfer_regret,evidence_discovered,union_solo_failure,union_info_leak,union_legal_mistake,union_crushed_early,informal_group_failure,violent_confrontation,union_dissolution,union_split,union_junior_alone,union_internal_conflict,weak_union_settlement,union_just_a_little,union_verbal_promise,evidence_backfire,premature_expansion,union_six_strike,small_union_success,union_bargaining_breakdown,union_poster_reform badEnding
 ```
 
