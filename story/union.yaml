@@ -761,8 +761,32 @@ union_walkout:
 cut_executive_pay:
   title: 「全員クビにしてやる！」
   scene: office_tense
+  arrival:
+    - if_passed: union_walkout
+      text: |
+        人事部長は、少し間を置いた。
+
+        「……個別のお話は、取り下げます。ただ、会社は赤字です。これ以上は出せません」
+
+        「赤字なら、役員の報酬は減らしたんですか」
+    - if_passed: union_junior_tells
+      text: |
+        人事部長は、ペンを置いた。
+
+        「三人分となると、出せません。会社は赤字ですから」
+
+        「赤字なら、役員の報酬は減らしたんですか」
+    - if_passed: company_divide_strategy
+      text: |
+        人事部長は、ペンを置いた。
+
+        「三人分となると、出せません。会社は赤字ですから」
+
+        「赤字なら、役員の報酬は減らしたんですか」
+    - text: |
+        「赤字なら、役員の報酬は減らしたんですか」
   text: |
-    「赤字なら、役員の報酬は減らしたんですか」
+    {来た道}
 
     同期が言った。いつもの軽い調子だった。
 
@@ -857,8 +881,23 @@ union_boss_first:
 negotiation_final_stage:
   title: 口止めの条件
   scene: office
+  arrival:
+    - if_passed: union_notebook_line
+      text: |
+        「全額、お支払いします」
+    - if_passed: union_boss_first
+      text: |
+        「全額、お支払いします」
+    - text: |
+        会社の弁護士が、何か言いかけた。専務が、手で止めた。
+
+        「払いましょう。あの発言は、取り消せません」
+
+        人事部長は、しばらく専務の顔を見ていた。それから、書類をめくった。
+
+        「全額、お支払いします」
   text: |
-    「全額、お支払いします」
+    {来た道}
 
     人事部長が言った。後輩が、俺の袖をつかんだ。
 
