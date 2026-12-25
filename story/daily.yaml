@@ -226,7 +226,7 @@ complain_to_colleague:
   arrival:
     - if_passed: work_alone_midnight
       text: 次の日、残した束を見た部長に、全員の前で怒鳴られた。眠れた分、声がよく聞こえた。
-    - text: 給湯室に、同期がいた。
+    - text: 同期の顔を見たら、言葉が止まらなくなった。
   text: |
     {来た道}
 
