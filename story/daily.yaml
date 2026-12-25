@@ -42,7 +42,7 @@ eat_overtime_bread:
   choices:
     - text: 帰って、転職サイトに登録する
       next: job_hunt_start
-    - text: 帰って、弁護士を探す
+    - text: 帰りがけに、弁護士を探す
       next: consult_lawyer_first
     - text: 隣の同期に、労働組合の話をする
       next: union_route

@@ -54,7 +54,7 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "帰って、転職サイトに登録する", "next": "job_hunt_start" },
-      { "text": "帰って、弁護士を探す", "next": "consult_lawyer_first" },
+      { "text": "帰りがけに、弁護士を探す", "next": "consult_lawyer_first" },
       { "text": "隣の同期に、労働組合の話をする", "next": "union_route" }
     ]
   },
@@ -272,7 +272,7 @@ export const storyData: StoryDataType = {
   "consult_lawyer_first": {
     "title": "弁護士を探す",
     "retry": true,
-    "text": "弁護士に頼む。言葉にすると、急に大ごとに思えた。\n\n帰るまで待てなかった。会社の廊下で検索した。電波時計は、日付と23時を光らせていた。\n\n検索すると、事務所の名前がいくつも並んだ。「即日解決」の大きな広告。駅前の、ガラス張りの立派な事務所。\n\nその下に、一軒だけ、手書きの看板の写真があった。字がひどく下手だ。\n\n「残業代の相談ばかり来ます。看板を直すお金は、まだありません」\n\n写真の下に、小さく「夜も開けています」。",
+    "text": "弁護士に頼む。言葉にすると、急に大ごとに思えた。\n\n検索したのは、帰りがけの会社の廊下だ。電波時計は、日付と23時を光らせていた。\n\n検索すると、事務所の名前がいくつも並んだ。「即日解決」の大きな広告。駅前の、ガラス張りの立派な事務所。\n\nその下に、一軒だけ、手書きの看板の写真があった。字がひどく下手だ。\n\n「残業代の相談ばかり来ます。看板を直すお金は、まだありません」\n\n写真の下に、小さく「夜も開けています」。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
@@ -344,7 +344,7 @@ export const storyData: StoryDataType = {
       { "text": "徹夜で、20枚の反論を書いて送りつける", "next": "lawyer_negotiation_breakdown", "beforeHint": true },
       { "text": "赤ペンで大きく「0点」と書いて、送り返す", "next": "lawyer_negotiation_breakdown", "afterHint": true },
       { "text": "もう疲れた。30万円で区切る", "next": "quick_low_settlement" },
-      { "text": "会社に乗り込んで、書面を大声で読み上げる", "next": "lawyer_negotiation_breakdown", "beforeHint": true },
+      { "text": "書面を持って部長の席へ行き、大声で読み上げる", "next": "lawyer_negotiation_breakdown", "beforeHint": true },
       { "text": "赤ペンで誤字を直して、送り返す", "next": "negotiation_pressure_tactics", "afterHint": true }
     ]
   },
@@ -352,7 +352,7 @@ export const storyData: StoryDataType = {
   "negotiation_pressure_tactics": {
     "title": "仕事のない席",
     "retry": true,
-    "text": "赤ペンの返事の次の週、俺の席は、部屋の一番奥に移された。\n\n「お前の仕事はないから。座ってるだけでいいぞ」\n\n労働審判を申し立てた、と弁護士から連絡が来た。それまでは、この席だ。",
+    "text": "赤ペンの返事の次の週、俺の席は、部屋の一番奥に移された。\n\n「お前の仕事はないから。座ってるだけでいいぞ」\n\n「海でも行くか？ 訴えを下げるなら、有給は全部通してやるぞ」\n\n労働審判を申し立てた、と弁護士から連絡が来た。それまでは、この席だ。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
@@ -406,13 +406,13 @@ export const storyData: StoryDataType = {
   "settlement_agreement_review": {
     "title": "11ページ目の一文",
     "retry": true,
-    "text": "1枚ずつ鶴にしていくと、11枚目で手が止まった。この1枚だけ、紙が薄くて折りにくい。よく見ると、字も小さい。\n\n弁護士に電話した。「読み上げてください」\n\n「退職後2年間、同じ業界の会社に勤めないこと」\n\n人事部長は言う。「どの会社にもある、普通の一文ですよ。お互い様です」\n\nお互い様。",
+    "text": "1枚ずつ鶴にしていくと、11枚目で手が止まった。この1枚だけ、紙が薄くて折りにくい。よく見ると、字も小さい。\n\n弁護士に電話すると、「その1枚を、読み上げてください」と言われた。\n\n「退職後2年間、同じ業界の会社に勤めないこと」\n\n読み上げると、弁護士は黙った。その晩、人事部長からまた電話が来た。「どの会社にもある、普通の一文ですよ。お互い様です」\n\nお互い様。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "額を下げられないように、このまま署名する", "next": "unfair_contract_terms", "beforeHint": true },
-      { "text": "一文の横に、火のついた煙草の絵を描いて返す", "next": "unfair_contract_terms", "afterHint": true },
-      { "text": "一文の横に「お互い様」と書いて返す", "next": "unfair_contract_terms", "beforeHint": true },
+      { "text": "署名の横に、火のついた煙草の絵を描いて返す", "next": "unfair_contract_terms", "afterHint": true },
+      { "text": "署名して、一文の横に「お互い様」と書いて返す", "next": "unfair_contract_terms", "beforeHint": true },
       { "text": "「では部長も2年、禁煙で」と書き足して返す", "next": "receive_settlement_money", "afterHint": true },
       { "text": "全部白紙に戻して、裁判でやり直す", "next": "judgment_too_late" }
     ]
@@ -477,7 +477,7 @@ export const storyData: StoryDataType = {
       "lines": [
         {
           "ifPassed": "labor_tribunal",
-          "text": "謝れと言うと、部長は鼻で笑った。「何をだ？」。解決の案の、どこにも部長の名前はない。払うのは会社で、部長は明日も同じ席に座る。\n\n弁護士が、俺の袖を引いた。「解決の案で、謝罪までは決められないんです」\n\n部長は、まだ笑っている。俺を止めるのは、味方の手だ。気づくと、その弁護士に言っていた。「だったら、あの人を辞めさせてください」"
+          "text": "謝れと言うと、部長は鼻で笑った。「何をだ？」。解決の案の、どこにも部長の名前はない。払うのは会社で、部長は明日も同じ席に座る。\n\n弁護士が、俺の袖を引いた。「解決の案で、謝罪までは決められないんです」\n\n弁護士は、もう一度言った。「お気持ちは分かります。でも、ここで決められるのは、お金のことです」\n\n味方に止められている俺を見て、部長がまた笑った。あの顔が明日も会社にあるなら、8割の金に意味はないと思った。気づくと、弁護士に言っていた。「だったら、あの人を辞めさせてください」"
         },
         {
           "text": "部長を辞めさせたい。それだけを、繰り返した。"
@@ -496,7 +496,7 @@ export const storyData: StoryDataType = {
       "lines": [
         {
           "ifPassed": "negotiation_pressure_tactics",
-          "text": "有給を全部出すと、部長は「訴えを下げるなら通してやる」と言った。海が見たかった。俺は、取り下げた。"
+          "text": "有給の紙を出すと、部長は念を押した。「取り下げるんだな」。海が見たかった。俺は、うなずいた。"
         },
         {
           "text": "後輩が証言を書いた次の日から、後輩は倉庫の片付けを命じられた。埃で真っ黒な手を見て、俺は請求を取り下げた。"
@@ -519,7 +519,7 @@ export const storyData: StoryDataType = {
         },
         {
           "ifPassed": "company_initial_response",
-          "text": "書面の件は、会議室での話し合いになった。部長と人事部長を前にすると、腹が立って止まらなくなった。"
+          "text": "書面への返事のことで、部長と人事部長に会議室へ呼ばれた。「ずいぶん元気な返事だな」。腹が立って、止まらなくなった。"
         },
         {
           "text": "歌は、途中から怒鳴り声になっていた。"
@@ -551,7 +551,7 @@ export const storyData: StoryDataType = {
       "lines": [
         {
           "ifPassed": "labor_tribunal",
-          "text": "審判官に「では、自分の判断で残った日も？」と聞かれ、答えに詰まった。会社の案は、30万円だった。"
+          "text": "審判官は、少し首をかしげた。「それで、帰れとは一度も言われなかったんですね？」。答えに詰まった。会社の案は、30万円だった。"
         },
         {
           "ifPassed": "company_initial_response",
@@ -571,7 +571,7 @@ export const storyData: StoryDataType = {
       "lines": [
         {
           "ifPassed": "labor_tribunal",
-          "text": "布団の中で、もう一つ思い出した。帰りの廊下で、清掃の人が同僚に「それ、今日中ね」と声をかけた。通りかかった部長が、反射で「はい」と返事をしていた。"
+          "text": "眠れないまま、もう一つ思い出した。帰りの廊下で、清掃の人が同僚に「それ、今日中ね」と声をかけた。通りかかった部長が、反射で「はい」と返事をしていた。思い出しても、もう使う場所はなかった。"
         }
       ]
     }
@@ -594,7 +594,7 @@ export const storyData: StoryDataType = {
       "lines": [
         {
           "ifPassed": "settlement_agreement_review",
-          "text": "11ページ目の一行。分かっていて、そのまま返した。こんなに早く効くとは、思っていなかった。"
+          "text": "11ページ目の一行。分かっていて、署名して返した。こんなに早く効くとは、思っていなかった。"
         },
         {
           "text": "書類の11ページ目に、たしかに俺の署名の上に、そう書いてある。"
@@ -606,7 +606,7 @@ export const storyData: StoryDataType = {
       "lines": [
         {
           "ifPassed": "settlement_agreement_review",
-          "text": "取り消しの連絡を受けた帰り、前の会社の前を通った。喫煙所で、部長が誰かにぼやいていた。「家でも禁煙しろって言われてよ。俺から煙草を取ったら、何も残らん」"
+          "text": "取り消しの連絡を受けた帰り、前の会社の前を通った。喫煙所で、部長が誰かにぼやいていた。「家でも禁煙しろって言われてよ。俺から煙草を取ったら、何も残らん」。聞いたところで、俺の署名は消えない。"
         }
       ]
     }

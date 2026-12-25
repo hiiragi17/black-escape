@@ -168,7 +168,7 @@ graph TD
   start -->|"よし殴ろう"| punch_boss
   start -->|"「無理です」と、束を突き返す"| mental_breakdown
   eat_overtime_bread -->|"帰って、転職サイトに登録する"| job_hunt_start
-  eat_overtime_bread -->|"帰って、弁護士を探す"| consult_lawyer_first
+  eat_overtime_bread -->|"帰りがけに、弁護士を探す"| consult_lawyer_first
   eat_overtime_bread -->|"隣の同期に、労働組合の話をする"| union_route
   job_hunt_start -->|"「忍耐力」を、3行かけて書く"| patience_hired
   job_hunt_start -->|"「一度も、定時で帰れていません..."| job_hunt_in_secret
@@ -209,7 +209,7 @@ graph TD
   company_initial_response -->|"徹夜で、20枚の反論を書いて送..."| lawyer_negotiation_breakdown
   company_initial_response -.->|"赤ペンで大きく「0点」と書いて..."| lawyer_negotiation_breakdown
   company_initial_response -->|"もう疲れた。30万円で区切る"| quick_low_settlement
-  company_initial_response -->|"会社に乗り込んで、書面を大声で..."| lawyer_negotiation_breakdown
+  company_initial_response -->|"書面を持って部長の席へ行き、大..."| lawyer_negotiation_breakdown
   company_initial_response -.->|"赤ペンで誤字を直して、送り返す"| negotiation_pressure_tactics
   negotiation_pressure_tactics -->|"弁当を広げ、17時に「お先です..."| labor_tribunal
   negotiation_pressure_tactics -->|"席で、17時まで社訓を小声で唱..."| empty_desk
@@ -226,8 +226,8 @@ graph TD
   company_counteroffer -->|"早く振り込むなら、と今日署名す..."| rushed_signature
   company_counteroffer -->|"返事の前に、12枚で鶴を折り始..."| settlement_agreement_review
   settlement_agreement_review -->|"額を下げられないように、このま..."| unfair_contract_terms
-  settlement_agreement_review -.->|"一文の横に、火のついた煙草の絵..."| unfair_contract_terms
-  settlement_agreement_review -->|"一文の横に「お互い様」と書いて..."| unfair_contract_terms
+  settlement_agreement_review -.->|"署名の横に、火のついた煙草の絵..."| unfair_contract_terms
+  settlement_agreement_review -->|"署名して、一文の横に「お互い様..."| unfair_contract_terms
   settlement_agreement_review -.->|"「では部長も2年、禁煙で」と書..."| receive_settlement_money
   settlement_agreement_review -->|"全部白紙に戻して、裁判でやり直..."| judgment_too_late
   union_route -->|"社内の五人に声をかけて、返事を..."| union_info_leak
