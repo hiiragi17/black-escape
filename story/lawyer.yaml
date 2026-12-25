@@ -14,7 +14,7 @@ consult_lawyer_first:
 
     迷っている間にも、毎日は続く。早く誰かに預けて、楽になりたかった。
   choices:
-    - text: 着手金がかからず、今日会える事務所にする
+    - text: 初回無料で、今日会える事務所にお願いする
       next: incompetent_lawyer
     - text: 知り合いが薦めてくれた弁護士に、すぐ会う
       next: lawyer_friend_call
@@ -62,7 +62,7 @@ research_lawyers:
   choices:
     - text: その事務所に、相談を申し込む
       next: lawyer_initial_consultation
-    - text: やはり費用が怖い。着手金のない事務所に変える
+    - text: 費用を抑えられる事務所にお願いする
       next: incompetent_lawyer
 
 lawyer_initial_consultation:
@@ -108,7 +108,7 @@ lawyer_downplay:
 
     「今日は、ここまでにしますか。それとも、数字のことだけ進めましょうか」
   choices:
-    - text: 「今日は、ここまでにします」
+    - text: 「次までに、整理してきます」
       next: lawyer_refuses_case
     - text: 「やっぱり、もう30分いいですか」と、座り直して話す
       next: evidence_collection_phase
@@ -129,7 +129,7 @@ lawyer_numbers_only:
   choices:
     - text: 今は考えないことにして、記録を集め始める
       next: evidence_collection_phase
-    - text: 数字だけなら、どこでも同じだ。安い事務所に変える
+    - text: 請求の計算だけなら、と費用の安い事務所に移る
       next: incompetent_lawyer
 
 # --- 準備 ---
@@ -402,7 +402,7 @@ leave_while_fighting:
   choices:
     - text: 節約しながら、審判の日を待つ
       next: labor_tribunal
-    - text: 貯金が尽きる前に、30万円で終わらせる
+    - text: 生活を立て直すのを先にして、30万円で区切る
       next: quick_low_settlement
 
 labor_tribunal:
@@ -543,7 +543,7 @@ company_counteroffer:
 
     会社の名前が出るたびに、胃が痛くなる生活が終わる。最後まで読まなくても、もういいのではないか。
   choices:
-    - text: 要点だけ確かめて、「お願いします」と言う
+    - text: 話し合った額かを確かめて、署名する
       next: unfair_contract_terms
     - text: 返事は明日にすると伝えて、弁護士に回す
       next: settlement_agreement_review
@@ -570,7 +570,7 @@ settlement_agreement_review:
   choices:
     - text: 額が下がっても、一文を外してもらう
       next: receive_settlement_money
-    - text: この業界はもう嫌だ。このまま署名する
+    - text: 額を下げられないように、このまま署名する
       next: unfair_contract_terms
 
 receive_settlement_money:

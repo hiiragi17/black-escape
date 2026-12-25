@@ -262,7 +262,7 @@ graph TD
   union_step_in{"廊下で、部長の声がした。違う部署の部長を"}
   management_resistance{"次の週から、違う部署の組合員も、仕事を外"}
   union_right_argument{"残業代のこと。法律のこと。会社は辞めさせ"}
-  company_reform_negotiation{"労働委員会に申し立てた。組合への嫌がらせ"}
+  company_reform_negotiation{"しばらくして、専務が一人で来た。部長は一"}
   company_wide_union["労働組合で会社改革成功"]
   union_solo_failure["一人で抱え込み組合が成立せず空回り"]
   union_info_leak["情報漏洩で組合が潰される"]
@@ -398,7 +398,7 @@ graph TD
   interview_rehearsed -->|"「それだけです」と言い張る"| interview_rejected
   interview_rehearsed -->|"「残業代が、これだけなんです」..."| interview_honest
   interview_rejected -->|"話を聞いてみる"| quick_offer
-  interview_rejected -->|"しばらく応募は休んで、仕事に集..."| job_search_burnout
+  interview_rejected -->|"今の仕事で評価を上げてから、次..."| job_search_burnout
   quick_offer -->|"夜の窓のことを、担当者に聞く"| quick_offer_window
   quick_offer -->|"働く条件を、書面で出してほしい..."| offer_withdrawn
   quick_offer_window -->|"月4万円上がる。半年だけと決め..."| another_black_company
@@ -470,20 +470,20 @@ graph TD
   walk_home_together -->|"「わかった。先に行ってる」と、..."| junior_still_standing
   junior_still_standing -->|"手を振って、そのまま帰る"| left_junior_behind
   junior_still_standing -->|"引き返して、もう一度だけ隣に立..."| parting_and_cry_then_jobhunt
-  consult_lawyer_first -->|"着手金がかからず、今日会える事..."| incompetent_lawyer
+  consult_lawyer_first -->|"初回無料で、今日会える事務所に..."| incompetent_lawyer
   consult_lawyer_first -->|"知り合いが薦めてくれた弁護士に..."| lawyer_friend_call
   consult_lawyer_first -->|"時間をかけて、労働問題に詳しい..."| research_lawyers
   lawyer_friend_call -->|"このまま、この弁護士に任せる"| lawyer_initial_consultation_bad
   lawyer_friend_call -->|"断って、労働問題に詳しい弁護士..."| research_lawyers
   research_lawyers -->|"その事務所に、相談を申し込む"| lawyer_initial_consultation
-  research_lawyers -->|"やはり費用が怖い。着手金のない..."| incompetent_lawyer
+  research_lawyers -->|"費用を抑えられる事務所にお願い..."| incompetent_lawyer
   lawyer_initial_consultation -->|"「大したことじゃないんですが」..."| lawyer_downplay
   lawyer_initial_consultation -->|"時間がかかっても、最初から全部..."| evidence_collection_phase
-  lawyer_downplay -->|"「今日は、ここまでにします」"| lawyer_refuses_case
+  lawyer_downplay -->|"「次までに、整理してきます」"| lawyer_refuses_case
   lawyer_downplay -->|"「やっぱり、もう30分いいです..."| evidence_collection_phase
   lawyer_downplay -->|"「請求の計算だけ、お願いします..."| lawyer_numbers_only
   lawyer_numbers_only -->|"今は考えないことにして、記録を..."| evidence_collection_phase
-  lawyer_numbers_only -->|"数字だけなら、どこでも同じだ。..."| incompetent_lawyer
+  lawyer_numbers_only -->|"請求の計算だけなら、と費用の安..."| incompetent_lawyer
   evidence_collection_phase -->|"記憶が新しいうちに、今ある分を..."| lawyer_strategy_meeting_rushed
   evidence_collection_phase -->|"会社に通いながら、もうひと月書..."| deleted_mail
   evidence_collection_phase -->|"自分の名前の欄だけ、会社の勤怠..."| evidence_discovered
@@ -509,7 +509,7 @@ graph TD
   negotiation_pressure_tactics -->|"会社を辞めて、外から争う"| leave_while_fighting
   negotiation_pressure_tactics -->|"いったん取り下げて、体を休めて..."| intimidation_success
   leave_while_fighting -->|"節約しながら、審判の日を待つ"| labor_tribunal
-  leave_while_fighting -->|"貯金が尽きる前に、30万円で終..."| quick_low_settlement
+  leave_while_fighting -->|"生活を立て直すのを先にして、3..."| quick_low_settlement
   labor_tribunal -->|"手帳を開いて、時刻と金額を読み..."| lawyer_low_settlement
   labor_tribunal -.->|"「断れませんでした」と、覚えて..."| settlement_amount_negotiation
   labor_tribunal -->|"「それは違います」と、部長のほ..."| lawyer_negotiation_breakdown
@@ -522,11 +522,11 @@ graph TD
   ask_for_apology -->|"謝られても足りない。裁判で白黒..."| lawyer_demand_full_amount
   lawyer_demand_full_amount -->|"和解に応じる"| company_counteroffer
   lawyer_demand_full_amount -->|"判決が出るまで続ける"| judgment_too_late
-  company_counteroffer -->|"要点だけ確かめて、「お願いしま..."| unfair_contract_terms
+  company_counteroffer -->|"話し合った額かを確かめて、署名..."| unfair_contract_terms
   company_counteroffer -->|"返事は明日にすると伝えて、弁護..."| settlement_agreement_review
   company_counteroffer -->|"振り込みを早めてくれるなら、今..."| rushed_signature
   settlement_agreement_review -->|"額が下がっても、一文を外しても..."| receive_settlement_money
-  settlement_agreement_review -->|"この業界はもう嫌だ。このまま署..."| unfair_contract_terms
+  settlement_agreement_review -->|"額を下げられないように、このま..."| unfair_contract_terms
   labor_inspection -->|"一人では心細い。同期と後輩に、..."| union_member_recruitment
   labor_inspection -->|"自分の分を取り返すため、弁護士..."| consult_lawyer_first
   labor_inspection -->|"名前を伏せて申告できないか、聞..."| plan_anonymous_report

@@ -776,7 +776,7 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "話を聞いてみる", "next": "quick_offer" },
-      { "text": "しばらく応募は休んで、仕事に集中する", "next": "job_search_burnout" }
+      { "text": "今の仕事で評価を上げてから、次を探す", "next": "job_search_burnout" }
     ]
   },
 
@@ -1294,7 +1294,7 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "着手金がかからず、今日会える事務所にする", "next": "incompetent_lawyer" },
+      { "text": "初回無料で、今日会える事務所にお願いする", "next": "incompetent_lawyer" },
       { "text": "知り合いが薦めてくれた弁護士に、すぐ会う", "next": "lawyer_friend_call" },
       { "text": "時間をかけて、労働問題に詳しい弁護士を探す", "next": "research_lawyers" }
     ]
@@ -1318,7 +1318,7 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "その事務所に、相談を申し込む", "next": "lawyer_initial_consultation" },
-      { "text": "やはり費用が怖い。着手金のない事務所に変える", "next": "incompetent_lawyer" }
+      { "text": "費用を抑えられる事務所にお願いする", "next": "incompetent_lawyer" }
     ]
   },
 
@@ -1351,7 +1351,7 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "「今日は、ここまでにします」", "next": "lawyer_refuses_case" },
+      { "text": "「次までに、整理してきます」", "next": "lawyer_refuses_case" },
       { "text": "「やっぱり、もう30分いいですか」と、座り直して話す", "next": "evidence_collection_phase" },
       { "text": "「請求の計算だけ、お願いします」", "next": "lawyer_numbers_only" }
     ]
@@ -1364,7 +1364,7 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "今は考えないことにして、記録を集め始める", "next": "evidence_collection_phase" },
-      { "text": "数字だけなら、どこでも同じだ。安い事務所に変える", "next": "incompetent_lawyer" }
+      { "text": "請求の計算だけなら、と費用の安い事務所に移る", "next": "incompetent_lawyer" }
     ]
   },
 
@@ -1517,7 +1517,7 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "節約しながら、審判の日を待つ", "next": "labor_tribunal" },
-      { "text": "貯金が尽きる前に、30万円で終わらせる", "next": "quick_low_settlement" }
+      { "text": "生活を立て直すのを先にして、30万円で区切る", "next": "quick_low_settlement" }
     ]
   },
 
@@ -1600,7 +1600,7 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "要点だけ確かめて、「お願いします」と言う", "next": "unfair_contract_terms" },
+      { "text": "話し合った額かを確かめて、署名する", "next": "unfair_contract_terms" },
       { "text": "返事は明日にすると伝えて、弁護士に回す", "next": "settlement_agreement_review" },
       { "text": "振り込みを早めてくれるなら、今日署名すると返す", "next": "rushed_signature" }
     ]
@@ -1613,7 +1613,7 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "額が下がっても、一文を外してもらう", "next": "receive_settlement_money" },
-      { "text": "この業界はもう嫌だ。このまま署名する", "next": "unfair_contract_terms" }
+      { "text": "額を下げられないように、このまま署名する", "next": "unfair_contract_terms" }
     ]
   },
 
@@ -2085,13 +2085,25 @@ export const storyData: StoryDataType = {
 
   "gather_union_evidence": {
     "title": "三枚の明細",
-    "text": "ファミレスの机に、三人の給与明細を並べた。\n\n残業代、110円。110円。110円。\n\n「見事にそろってるな」と同期が言った。それから、長い息を吐いた。\n\n「主任になったら、これを誰かに渡す側になるんだよな」\n\n「俺、断ってきます」と後輩が言った。「一人だけもらっても、使えないっすよ」\n\n次は、働いた時間が分かる記録を、三人分そろえる。",
+    "text": "ファミレスの机に、三人の給与明細を並べた。\n\n残業代、110円。110円。110円。\n\n「見事にそろってるな」と同期が言った。それから、長い息を吐いた。\n\n「主任になったら、これを誰かに渡す側になるんだよな」\n\n次は、働いた時間が分かる記録を、三人分そろえる。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "三人で、自分の手元にある記録を持ち寄る", "next": "union_legal_support" },
       { "text": "二人を危ない目にあわせないよう、俺が夜に残って記録を写す", "next": "union_night_copy" }
-    ]
+    ],
+    "arrival": {
+      "at": 106,
+      "lines": [
+        {
+          "ifPassed": "union_failed_bluff",
+          "text": "「俺、ちゃんと断ってきました」と後輩が言った。「ばれたあとじゃ、かっこつかないっすけど」"
+        },
+        {
+          "text": "「俺、断ってきます」と後輩が言った。「一人だけもらっても、使えないっすよ」"
+        }
+      ]
+    }
   },
 
   "union_night_copy": {
@@ -2474,13 +2486,25 @@ export const storyData: StoryDataType = {
 
   "company_reform_negotiation": {
     "title": "「何から変えればいいですか」",
-    "text": "労働委員会に申し立てた。組合への嫌がらせがあったかどうかを調べる所だ。会社にも、書類の提出が求められた。\n\nしばらくして、専務が一人で来た。部長は一緒ではなかった。\n\n「私は、ずっと部長に任せきりでした」\n\nそれは、みんな知っている。\n\n「何から変えればいいですか」\n\nそれを聞かれたのは、この会社に入って初めてだった。",
+    "text": "しばらくして、専務が一人で来た。部長は一緒ではなかった。\n\n「私は、ずっと部長に任せきりでした」\n\nそれは、みんな知っている。\n\n「何から変えればいいですか」\n\nそれを聞かれたのは、この会社に入って初めてだった。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n99.mp3",
     "choices": [
       { "text": "「みんな待っています。残業も土曜も、来月からやめてください」", "next": "union_poster_reform" },
       { "text": "「最初は残業から。土曜と飲み会は、その次に」", "next": "company_wide_union" }
-    ]
+    ],
+    "arrival": {
+      "at": 0,
+      "lines": [
+        {
+          "ifPassed": "union_right_argument",
+          "text": "「残って、また仕事を外されたら、家で何て言えばいいのか」\n\nその人は、ぽつりと言った。すぐに答えられることではなかった。\n\n「抜けても大丈夫です。話を聞かせてくれて、ありがとうございます」\n\nそのあと、俺の名前で労働委員会に申し立てた。組合への嫌がらせがあったかどうかを調べる所だ。会社にも、書類の提出が求められた。"
+        },
+        {
+          "text": "労働委員会に申し立てた。組合への嫌がらせがあったかどうかを調べる所だ。会社にも、書類の提出が求められた。"
+        }
+      ]
+    }
   },
 
   "company_wide_union": {
@@ -2587,10 +2611,22 @@ export const storyData: StoryDataType = {
   },
 
   "union_internal_conflict": {
-    "text": "後輩は「はい」と頭を下げた。俺が頼んだことには、誰も触れなかった。少しだけ、楽だった。\n\nそのまま次の話に移ろうとしたとき、同期が、ゆっくり立ち上がった。\n\n「お前さ。今の言い方、部長にそっくりだぞ」\n\n返す言葉がなかった。\n\n「すみません」と、小さな声がくり返している。謝らせたかったわけではない。\n\n次の集まりには、誰も来なかった。\n\n会社は、もう何もしてこなかった。する必要がなくなったのだ。\n\n組合を壊したのは、会社ではなかった。\n\n【バッドエンド：内部対立で組合崩壊】",
+    "text": "そのまま次の話に移ろうとしたとき、同期が、ゆっくり立ち上がった。\n\n「お前さ。今の言い方、部長にそっくりだぞ」\n\n返す言葉がなかった。\n\n「すみません」と、小さな声がくり返している。謝らせたかったわけではない。\n\n次の集まりには、誰も来なかった。\n\n会社は、もう何もしてこなかった。する必要がなくなったのだ。\n\n組合を壊したのは、会社ではなかった。\n\n【バッドエンド：内部対立で組合崩壊】",
     "background": "/images/bg/bad_end_office.jpg",
     "bgm": "/bgm/d6.mp3",
-    "choices": []
+    "choices": [],
+    "arrival": {
+      "at": 0,
+      "lines": [
+        {
+          "ifPassed": "union_right_argument",
+          "text": "その人は、何も言わずにうつむいた。言い負かした。少しだけ、そう思ってしまった。"
+        },
+        {
+          "text": "後輩は「はい」と頭を下げた。俺が頼んだことには、誰も触れなかった。少しだけ、楽だった。"
+        }
+      ]
+    }
   },
 
   "weak_union_settlement": {
