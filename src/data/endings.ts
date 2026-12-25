@@ -67,21 +67,6 @@ export const endings: Record<string, Ending> = {
     }
   },
 
-  "quit_by_agency": {
-    "type": "good",
-    "name": "行かない朝",
-    "title": "行かない朝 - ブラック企業からの脱出",
-    "description": "目覚ましを止めて、会社に行かなかった。 昼に、焼きたてのパンを選んで買った。",
-    "shareText": "目覚ましを止めて、会社に行かなかった。\n昼に、焼きたてのパンを選んで買った。\n\n#ブラック企業脱出 #ノベルゲーム",
-    "emoji": "🥐",
-    "shareMessage": {
-      "icon": "🥐",
-      "title": "誰かが、会社に行くのをやめました",
-      "subtitle": "焼きたてのパンを買ったそうです",
-      "color": "text-green-300"
-    }
-  },
-
   "health_breakdown": {
     "type": "bad",
     "name": "過労で体調崩して強制退職",

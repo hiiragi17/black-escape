@@ -260,8 +260,6 @@ first_interview:
       next: interview_rehearsed
     - text: 鞄から、明細を取り出す
       next: interview_honest
-    - text: 「楽がしたいんです」
-      next: interview_easy
 
 interview_rehearsed:
   title: 練習した答え
@@ -380,25 +378,6 @@ interview_no_questions:
       next: job_search_burnout
     - text: 鞄から、明細を取り出す
       next: interview_honest
-
-interview_easy:
-  title: 正直でいい
-  scene: office_hope
-  text: |
-    口から出たのは、練習していない言葉だった。
-
-    面接官は、二人で顔を見合わせた。それから、声を出して笑った。
-
-    「正直でいいですね。じゃあ、楽に働ける話をしましょう」
-
-    残業の時間、休みの日、有給の取り方。聞く前に、紙に書いて見せてくれた。
-
-    3日後、内定の通知と、働く条件の書かれた書面が届いた。
-  choices:
-    - text: 受けると返事をして、退職届を書く
-      next: resignation_day
-    - text: 同期と後輩の顔が浮かび、返事を待ってもらう
-      next: offer_hesitation
 
 interview_honest:
   title: 給与明細を見せる
@@ -834,8 +813,6 @@ resign_phone_threat:
     - text: 同期が、自分の携帯を机に置く
       next: colleague_recording
       if_passed: boss_finds_out
-    - text: 「どうぞ。番号、お教えしましょうか」
-      next: offer_number
 
 boss_called_company:
   title: 10分の電話
@@ -861,27 +838,6 @@ boss_called_company:
       unless_passed: job_hunt_together
     - text: 部長に「えらく長い電話でしたね」と言う
       next: boss_long_call
-
-offer_number:
-  title: 番号、教えます
-  scene: office_tense
-  text: |
-    部長の指が、止まった。
-
-    「……は？」
-
-    「番号です。人事の書類に、書いた欄ですよね」
-
-    部長は、携帯と俺を何度か見比べた。それから、煙草の箱を持って出ていった。
-  choices:
-    - text: 最後の日まで働く
-      next: walk_home_together
-      if_passed: job_hunt_together
-    - text: 最後の日まで働く
-      next: walk_home_last_day
-      unless_passed: job_hunt_together
-    - text: 同期に「お前も、一緒に辞めないか」と聞く
-      next: colleague_stays
 
 boss_long_call:
   title: えらく長い
@@ -1128,8 +1084,6 @@ walk_home_last_day:
       text: 引き継ぎのノートは、後輩の引き出しに入れてきた。
     - if_passed: resign_call_first
       text: 部長は、電話の話を二度としなかった。
-    - if_passed: offer_number
-      text: 部長は、番号の話を二度としなかった。
     - if_passed: resign_phone_notebook
       text: 部長は、朝から一度も怒鳴らなかった。机の上に、手帳を出しておいたからだ。
     - if_passed: colleague_recording
@@ -1202,8 +1156,6 @@ walk_home_together:
       text: 引き継ぎのノートは、後輩の引き出しに入れてきた。
     - if_passed: resign_call_first
       text: 部長は、電話の話を二度としなかった。
-    - if_passed: offer_number
-      text: 部長は、番号の話を二度としなかった。
     - if_passed: resign_phone_notebook
       text: 部長は、朝から一度も怒鳴らなかった。机の上に、手帳を出しておいたからだ。
     - if_passed: boss_called_company
