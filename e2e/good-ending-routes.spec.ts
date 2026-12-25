@@ -104,6 +104,7 @@ const ALLOWED_REGRESSIONS = new Set<string>([
   'work_alone_midnight->complain_to_colleague',          // 終電で帰る→冒頭の「次の日」で翌日の話になる（前進）
   'admit_report->job_hunt_start',                           // 申告したと名乗った後、次の会社を探す（前進）
   'continue_improved_company->job_hunt_start',              // 良くなったはずの会社が元に戻り、転職を決める（前進）
+  'listen_silently_to_lecture->job_hunt_start',             // 後輩を見送って泣き、転職サイトに登録する（本文の最初で説明している）
 ]);
 
 test.describe('物語整合性リント', () => {
