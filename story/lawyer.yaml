@@ -146,11 +146,11 @@ evidence_collection_phase:
 
     たった一行なのに、手が震えた。自分がここにいたことを、初めて自分で残した。
   choices:
-    - text: 早く始めたい。今あるものだけ持っていく
+    - text: 記憶が新しいうちに、今ある分を持っていく
       next: lawyer_strategy_meeting_rushed
-    - text: ひと月続けて、毎日書く
+    - text: 会社に通いながら、もうひと月書き足す
       next: lawyer_strategy_meeting
-    - text: 念のため、会社の勤怠の記録も写しておく
+    - text: 自分の名前の欄だけ、会社の勤怠表を写しておく
       next: evidence_discovered
   arrival:
     - if_passed: lawyer_friend_call
@@ -171,7 +171,7 @@ lawyer_strategy_meeting_rushed:
   choices:
     - text: ひと月かけて、メモと領収書を集め直す
       next: lawyer_strategy_meeting
-    - text: これ以上は待てない。このまま請求する
+    - text: 今ある分だけで、先に請求する
       next: lawyer_individual_negotiation
 
 lawyer_strategy_meeting:
@@ -190,7 +190,7 @@ lawyer_strategy_meeting:
   choices:
     - text: 請求する前に、同期と後輩に打ち明ける
       next: lawyer_group_negotiation
-    - text: 「お金より、部長を辞めさせてください」
+    - text: 「部長を辞めさせたいんです。できないなら、意味がありません」
       next: client_lawyer_conflict
     - text: 自分一人の名前で、会社に請求する
       next: lawyer_individual_negotiation
@@ -332,7 +332,7 @@ company_initial_response:
   choices:
     - text: 労働審判を申し立てる
       next: negotiation_pressure_tactics
-    - text: 裁判所は怖い。30万円で終わりにする
+    - text: 会社に通いながら争うのは避けて、30万円で区切る
       next: quick_low_settlement
   arrival:
     - if_passed: lawyer_talked_back
@@ -419,12 +419,12 @@ labor_tribunal:
 
     簡単な質問だった。なのに、すぐには声が出なかった。
   choices:
-    - text: 感情は出さず、時刻と金額だけを答える
+    - text: 手帳を開いて、時刻と金額を読み上げる
       next: lawyer_low_settlement
     - text: 「断れませんでした」と、覚えていることを話す
       next: settlement_amount_negotiation
       unless_passed: lawyer_numbers_only
-    - text: 「嘘をつくな」と、部長に詰め寄る
+    - text: 「それは違います」と、部長のほうに向き直る
       next: lawyer_negotiation_breakdown
   arrival:
     - if_passed: lawyer_numbers_only
@@ -539,9 +539,9 @@ company_counteroffer:
 
     会社の名前が出るたびに、胃が痛くなる生活が終わる。最後まで読まなくても、もういいのではないか。
   choices:
-    - text: 早く終わらせたい。その場で「お願いします」と言う
+    - text: 中身は聞いたとおりだ。「お願いします」と言う
       next: unfair_contract_terms
-    - text: 電話を切って、弁護士と一行ずつ読む
+    - text: 返事は明日にすると伝えて、弁護士に回す
       next: settlement_agreement_review
 
 settlement_agreement_review:

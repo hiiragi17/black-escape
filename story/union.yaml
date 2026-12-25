@@ -152,7 +152,7 @@ union_preparation_meeting:
       next: union_ask_total
     - text: 専務に、先に話しておく
       next: union_senmu_listens
-    - text: ひと月かけて、組合の作り方を勉強する
+    - text: 三人で、組合の作り方を調べる
       next: union_registration_process
 
 union_ask_total:
@@ -190,7 +190,7 @@ union_small_print:
 
     怒られなかったから、いい人だと思いかけていた。
   choices:
-    - text: 返事はしない。ひと月かけて、組合の作り方を勉強する
+    - text: 返事はしないで、組合の作り方を調べる
       next: union_registration_process
     - text: この紙のことを、専務に話しに行く
       next: union_senmu_listens
@@ -968,9 +968,9 @@ win_overtime_pay:
 
     「組合って、俺でも入れますか」
   choices:
-    - text: 一人ずつ会って、話を聞く
+    - text: 声をかけてくれた人から、順に会う
       next: union_expansion_planning
-    - text: 熱が冷めないうちに、全社員へメールを書く
+    - text: まだ知らない人にも届くように、全社員へメールを書く
       next: premature_expansion
 
 union_expansion_planning:
@@ -1088,9 +1088,9 @@ company_reform_negotiation:
 
     それを聞かれたのは、この会社に入って初めてだった。
   choices:
-    - text: 「全部です。来月までに」
+    - text: 「みんな待っています。残業も土曜も、来月からやめてください」
       next: union_poster_reform
-    - text: 残業、土曜出勤、飲み会。一つずつ、期限を決める
+    - text: 「最初は残業から。土曜と飲み会は、その次に」
       next: company_wide_union
 
 company_wide_union:
