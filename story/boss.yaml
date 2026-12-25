@@ -307,7 +307,7 @@ listen_silently_to_lecture:
     - text: 「いや、こんな会社辞めた方がいいよ」
       next: tell_junior_to_quit
     - text: 「お互い頑張ろうな」
-      next: parting_and_cry_then_jobhunt
+      next: job_hunt_start
 
 tell_junior_the_truth:
   title: 後輩に本音を話す
@@ -328,7 +328,7 @@ tell_junior_the_truth:
     「先輩も、嫌だったんですね。俺だけかと思ってました」
   choices:
     - text: 「一緒に転職活動しようか」
-      next: job_hunt_together
+      next: job_hunt_start
     - text: 「二人で、労基に相談してみるか」
       next: labor_inspection
 
@@ -349,152 +349,44 @@ tell_junior_to_quit:
     - text: 「俺はいいんだよ」と笑う
       next: health_breakdown
     - text: 「……俺も、辞めるよ」
-      next: job_hunt_together
+      next: job_hunt_start
 
 parting_and_cry_then_jobhunt:
   scene: beach
   text: |
-    {来た道}
+    声を上げて泣いた。みっともないくらいに泣いた。
 
-    季節が変わる頃、俺は新しい会社にいた。退職届を出したときの部長の顔は、自分の記憶から消してしまった。
+    後輩は、しばらく黙って立っていた。
 
-    初出勤の朝、携帯に後輩からメッセージが届いた。
+    「……先輩も、限界だったんすね」
+
+    鞄の紐を握っていた手が、離れた。
+
+    「俺も、辞めます」
+
+    季節が変わる頃、俺は新しい会社にいた。初出勤の朝、携帯に後輩からメッセージが届いた。
 
     「俺も、次が決まりました」
 
     {通ってきた道}
 
-    {締め}
+    朝日が眩しい。深く息を吸った。
 
     新しい人生の始まりだ。
-  arrival:
-    - if_passed: junior_still_standing
-      text: |
-        引き返すと、後輩は驚いた顔をした。
-
-        「どうした」と聞いた。
-
-        「……本当は、全然大丈夫じゃないです」
-
-        「知ってる。言ってくれて、よかった」
-
-        後輩は少し黙ってから、言った。
-
-        「もう少しだけ、ここにいてもいいですか」
-
-        終電近くまで、並んで立っていた。帰るころには、後輩の手は鞄の紐から離れていた。
-    - if_passed: platform_apology
-      text: |
-        「はい。……六本目までに、かけます」
-
-        後輩は小さく頭を下げて、歩いていった。
-
-        後輩が角を曲がって見えなくなった。
-
-        その瞬間、俺は泣き崩れた。
-
-        ずっと、限界だったのだ。頑張っている間は、気づかないふりをしていた。
-
-        この会社に居続けたら、きっと壊れていた。
-    - if_passed: job_hunt_together
-      text: |
-        「お互い頑張ろうな」
-
-        「はい。……やっぱり、俺が先に行きます」
-
-        後輩は小さく頭を下げて、歩いていった。
-
-        後輩が角を曲がって見えなくなった。
-
-        その瞬間、俺は泣き崩れた。
-
-        ずっと、限界だったのだ。頑張っている間は、気づかないふりをしていた。
-
-        この会社に居続けたら、きっと壊れていた。
-    - if_passed: resignation_day
-      text: |
-        「お互い頑張ろうな」
-
-        「はい。先輩も」
-
-        後輩は小さく頭を下げて、歩いていった。
-
-        後輩が角を曲がって見えなくなった。
-
-        その瞬間、俺は泣き崩れた。
-
-        ずっと、限界だったのだ。頑張っている間は、気づかないふりをしていた。
-
-        この会社に居続けたら、きっと壊れていた。
-    - text: |
-        「お互い頑張ろうな」
-
-        「はい。先輩も」
-
-        後輩は小さく頭を下げて、歩いていった。
-
-        後輩が角を曲がって見えなくなった。
-
-        その瞬間、俺は泣き崩れた。
-
-        ずっと、限界だったのだ。頑張っている間は、気づかないふりをしていた。
-
-        この会社に居続けたら、きっと壊れていた。
-
-        頑張ろうと言ったのは俺だ。何を、どこまで頑張ればいいのか、自分でも分からなかった。
-
-        その日の昼、起きてすぐ、転職サイトに登録した。
-
-        面接に三つ落ちて、四つ目で決まった。それから、退職届を出した。
   traces:
-    - if_passed: platform_apology
-      text: 「今日は、一本目に乗れました」と続いていた。
-    - if_passed: job_hunt_together
-      text: 「長所は、忍耐力以外で書きました」と続いていた。
-    - if_passed: leave_full_day
-      text: 「先輩が休んだ日、俺も休んでいいんだって思いました」と続いていた。
-    - if_passed: leave_half_day
-      text: 「次の会社は、有休の理由を聞かれません」と続いていた。
-    - if_passed: resign_one_more_month
-      text: 「教わったこと、次の会社でも使えそうです」とも書いてあった。
-    - if_passed: agent_waiting
-      unless_passed: quick_offer
-      text: 求人票の「残業あります」は、本当だった。ただ、20時には、もう誰もいない。
-    - if_passed: colleague_recording
-      text: 同期からも、音声が届いていた。「お前、やればできるじゃん」。部長の口まねをした、同期の声だった。
-    - if_passed: colleague_stays
-      text: 「俺も一社、受けてみるわ」。同期から、求人票の写真が届いた。
-    - if_passed: resign_phone_notebook
-      text: 手帳は、引き出しにしまってきた。今日は、まだ何も書いていない。
-    - if_passed: junior_left_on_platform
-      text: 駅のベンチの前を通るたび、あの朝の後輩を思い出す。
-    - if_passed: boss_called_company
-      text: 前の会社からの電話は、あの10分が最後だったらしい。
-    - if_passed: job_own_terms
-      text: 鞄には、求人票の裏に書いた三つが入っている。もう、書き足すことはなかった。
     - if_passed: run_away_quickly
       text: 下げられた分の給料は、最後まで戻らなかった。それでも、次の給料日は楽しみだ。
     - if_passed: listen_silently_to_lecture
       text: もう、朝まで付き合わされることもない。
     - if_passed: resignation_day
       text: あの月の給与明細は、捨てずに取ってある。もう、見ても怖くない。
-  closing:
-    - if_passed: offer_withdrawn
-      text: 席に着くと、壁に残業時間の一覧が貼ってあった。先月の数字も、隠していなかった。
-    - if_passed: leave_half_day
-      text: 12時になると、隣の人が立ち上がった。「お昼、行きましょう」。誰も、パソコンの前に残らなかった。
-    - if_passed: leave_full_day
-      text: 机の端に、ノートがあった。誰の仕事を、誰が代わったか。全部、名前で書いてあった。
-    - if_passed: job_own_terms
-      text: 自己紹介で、二回噛んだ。誰も、笑わなかった。
-    - text: 朝日が眩しい。深く息を吸った。
   ending:
     type: good
     name: 転職成功で新たな人生へ
     emoji: 🌅
     page_title: 転職成功で新たな人生へ
     share_text: |
-      後輩が角を曲がって見えなくなった瞬間、泣き崩れた。
+      先輩らしくするのをやめて、泣いた。
       新しい会社へ向かう朝日が、眩しかった。
     hashtags: [ブラック企業脱出, ノベルゲーム]
     visitor_title: 誰かが転職で脱出しました

@@ -98,8 +98,8 @@ const ALLOWED_REGRESSIONS = new Set<string>([
   'joint_job_hunting->procrastinate',                       // 「また今度にする」＝現状維持
   'work_with_junior->refuse_boss_task',                     // 飲み会を断る→部長の報復が始まる（前進）
   'attend_drinking_with_boss->refuse_boss_task',            // 反論する→部長の報復が始まる（前進）
-  'tell_junior_the_truth->job_hunt_together',               // 「一緒に転職活動」→二人で転職活動（前進）
-  'tell_junior_to_quit->job_hunt_together',                 // 「俺も辞める」→二人で転職活動（前進）
+  'tell_junior_the_truth->job_hunt_start'    ,               // 「一緒に転職活動」→職務経歴書を書き始める（前進）
+  'tell_junior_to_quit->job_hunt_start'    ,                 // 「俺も辞める」→職務経歴書を書き始める（前進）
   'tell_junior_the_truth->labor_inspection',                // 「二人で労基に」→労基署へ（前進）
   'work_alone_midnight->complain_to_colleague',          // 終電で帰る→冒頭の「次の日」で翌日の話になる（前進）
   'admit_report->job_hunt_start',                           // 申告したと名乗った後、次の会社を探す（前進）

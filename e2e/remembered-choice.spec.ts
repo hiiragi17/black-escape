@@ -36,13 +36,13 @@ test('通っていなければ、増える選択肢は出ない', async ({ page 
 });
 
 for (const [label, before, next] of [
-  ['通っていれば', ['start', 'job_hunt_together'], 'walk_home_together'],
-  ['通っていなければ', ['start'], 'walk_home_last_day'],
+  ['通っていれば', ['start', 'union_senmu_listens'], 'union_ready_paper'],
+  ['通っていなければ', ['start'], 'demand_overtime_pay'],
 ] as const) {
   test(`同じ選択肢でも、${label} ${next} に進む`, async ({ page }) => {
-    await continueFrom(page, [...before, 'boss_called_company']);
-    await choice(page, '席に戻って、最後の日まで働く').click({ timeout: 15000 });
-    await expect(choice(page, storyData[next].choices[0].text)).toBeVisible({ timeout: 15000 });
+    await continueFrom(page, [...before, 'union_day_before']);
+    await choice(page, 'こちらも弁護士に見せてから、返事をする').click({ timeout: 15000 });
+    await expect(page.locator('main p').first()).toHaveText(shown(storyData[next].text), { timeout: 15000 });
   });
 }
 
@@ -69,62 +69,20 @@ test('通っていない場面の文は、結末に出ない', async ({ page }) 
   }
 });
 
-for (const [label, before, shown] of [
-  ['引き返したとき', ['job_hunt_together', 'platform_apology', 'junior_still_standing'], 'junior_still_standing'],
-  ['後輩と一緒に転職活動をしたとき', ['job_hunt_together'], 'job_hunt_together'],
-  ['辞めたあと、ほかに当てはまらないとき', [], 'resignation_day'],
+for (const [label, before, came] of [
+  ['後輩に本音を話したとき', ['listen_silently_to_lecture', 'tell_junior_the_truth'], 'tell_junior_the_truth'],
+  ['黙って帰ったとき', ['listen_silently_to_lecture'], 'listen_silently_to_lecture'],
+  ['ほかに当てはまらないとき', [], undefined],
 ] as const) {
-  test(`来た道に合わせた文が1つだけ出る（${label}）`, async ({ page }) => {
-    const { lines } = storyData['parting_and_cry_then_jobhunt'].arrival!;
-    await continueFrom(page, ['start', ...before, 'resignation_day', 'parting_and_cry_then_jobhunt']);
+  test(`来た道に合わせた文は、当てはまるものが1つだけ出る（${label}）`, async ({ page }) => {
+    const { lines } = storyData['job_hunt_start'].arrival!;
+    await continueFrom(page, ['start', ...before, 'job_hunt_start']);
     const body = page.locator('main p').first();
-    await expect(body).toContainText('新しい人生の始まりだ', { timeout: 15000 });
+    await expect(choice(page, storyData['job_hunt_start'].choices[0].text)).toBeVisible({ timeout: 15000 });
     for (const line of lines) {
-      if (line.ifPassed === shown) await expect(body).toContainText(line.text);
-      else await expect(body).not.toContainText(line.text);
+      if (line.ifPassed === came) await expect(body).toContainText(shown(line.text));
+      else await expect(body).not.toContainText(shown(line.text));
     }
     await expect(body).not.toContainText('来た道');
-  });
-}
-
-for (const [label, before, shown] of [
-  ['内定が一度消えたとき', ['leave_half_day', 'offer_withdrawn'], 'offer_withdrawn'],
-  ['午後だけ休んだとき', ['leave_half_day'], 'leave_half_day'],
-  ['どれにも当てはまらないとき', [], undefined],
-] as const) {
-  test(`結末の締めが、来た道に合わせて1つだけ出る（${label}）`, async ({ page }) => {
-    const id = 'parting_and_cry_then_jobhunt';
-    const { lines } = storyData[id].closing!;
-    await continueFrom(page, ['start', ...before, 'interview_honest', 'boss_called_company', id]);
-    const body = page.locator('main p').first();
-    await expect(body).toContainText('新しい人生の始まりだ', { timeout: 15000 });
-    const text = await body.innerText();
-    for (const line of lines) expect(text.includes(line.text), line.text).toBe(line.ifPassed === shown);
-    // 締めは、通ってきた場面の文より後に出る
-    const trace = storyData[id].traces!.lines.find((line) => line.ifPassed === 'boss_called_company')!.text;
-    const closing = lines.find((line) => line.ifPassed === shown)!.text;
-    expect(text.indexOf(trace)).toBeGreaterThan(-1);
-    expect(text.indexOf(closing)).toBeGreaterThan(text.indexOf(trace));
-    expect(text).not.toContain('締め');
-  });
-}
-
-test('来た道に合わせた文は、途中の場面にも出る', async ({ page }) => {
-  await continueFrom(page, ['start', 'job_hunt_together', 'covered_for_junior', 'first_interview']);
-  await expect(page.locator('main p').first()).toContainText('昨日の朝から眠っていない。', { timeout: 15000 });
-  await expect(choice(page, storyData['first_interview'].choices[0].text)).toBeVisible({ timeout: 15000 });
-});
-
-for (const [label, after, count] of [
-  ['待った会社の面接に行ったとき', [], 1],
-  ['待ちきれず、別の会社へ行ったとき', ['quick_offer', 'offer_withdrawn'], 0],
-] as const) {
-  test(`待った会社の文は、その会社に入った結末にだけ出る（${label}）`, async ({ page }) => {
-    const id = 'parting_and_cry_then_jobhunt';
-    const { text } = storyData[id].traces!.lines.find((line) => line.ifPassed === 'agent_waiting')!;
-    await continueFrom(page, ['start', 'job_hunt_together', 'agent_waiting', ...after, 'interview_honest', id]);
-    const body = page.locator('main p').first();
-    await expect(body).toContainText('新しい人生の始まりだ', { timeout: 15000 });
-    expect((await body.innerText()).split(text).length - 1).toBe(count);
   });
 }

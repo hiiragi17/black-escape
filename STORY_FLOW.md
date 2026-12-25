@@ -5,12 +5,12 @@
 
 ## ストーリー統計
 
-- **総シーン数**: 195
-- **到達可能シーン数**: 195
+- **総シーン数**: 167
+- **到達可能シーン数**: 167
 - **到達不可能シーン数**: 0
-- **総エンディング数**: 47
+- **総エンディング数**: 52
   - グッドエンド: 3 (到達可能: 3)
-  - バッドエンド: 44 (到達可能: 44)
+  - バッドエンド: 49 (到達可能: 49)
 
 ## エンディング一覧
 
@@ -23,6 +23,8 @@
 ### バッドエンド
 
 - ✅ **窓の明かりの、内側** (`another_black_company`)
+- ✅ **携帯を見せるだけで** (`apologized_on_knees`)
+- ✅ **言ってやった、その日だけ** (`bragged_offer`)
 - ✅ **怒る相手を間違えた** (`client_lawyer_conflict`)
 - ✅ **消えたメール** (`deleted_mail`)
 - ✅ **何もない机** (`empty_desk`)
@@ -31,6 +33,7 @@
 - ✅ **過労で体調崩して強制退職** (`health_breakdown`)
 - ✅ **払えたのは、それだけだった** (`incompetent_lawyer`)
 - ✅ **名前を言えなかった組合** (`informal_group_failure`)
+- ✅ **1時間の演説** (`interview_complaint`)
 - ✅ **期限を過ぎていく夜** (`intimidation_success`)
 - ✅ **もう、おかしいと思わない** (`job_search_burnout`)
 - ✅ **勝訴、払う相手なし** (`judgment_too_late`)
@@ -41,16 +44,18 @@
 - ✅ **逃げ切った、ひとりで** (`left_junior_behind`)
 - ✅ **報復で精神を病んで退職** (`mental_breakdown`)
 - ✅ **記録の上では、もう誰もいない** (`moderate_improvement_ending`)
+- ✅ **忍耐力を買われて** (`patience_hired`)
 - ✅ **拙速な拡大で管理職の反撃** (`premature_expansion`)
-- ✅ **守るために残った席で** (`promised_raise`)
 - ✅ **衝動的暴行で人生破綻** (`punch_boss`)
 - ✅ **一晩、500円** (`quick_low_settlement`)
 - ✅ **日付を書き直した退職届** (`resignation_dragged`)
 - ✅ **急いだ署名** (`rushed_signature`)
 - ✅ **小さな成功に満足して全社改革を放棄** (`small_union_success`)
+- ✅ **割れた画面** (`snatched_phone`)
 - ✅ **後輩を見捨てる** (`thirty_minutes_condition`)
 - ✅ **「そのうち慣れるよ」** (`told_junior_to_endure`)
 - ✅ **一つずつ、条件を消していく** (`transfer_regret`)
+- ✅ **この灰皿の下に** (`under_ashtray`)
 - ✅ **11ページ目の一文** (`unfair_contract_terms`)
 - ✅ **話し合いの席を失う** (`union_bargaining_breakdown`)
 - ✅ **会社に先手を打たれて組合潰される** (`union_crushed_early`)
@@ -115,51 +120,23 @@ graph TD
   health_breakdown["過労で体調崩して強制退職"]
   punch_boss["衝動的暴行で人生破綻"]
   job_hunt_start{"職務経歴書の画面を開いて、手が止まった。"}
-  paid_leave_request{"「有休？ 理由は」  「私用です」  「"}
-  leave_full_day{"部長は、俺の机の束を、後輩の机に移した。"}
-  leave_half_day{"「午後だけ？ じゃあ、午前中に全部終わる"}
-  interview_late{"自分の分は、終わらせてきた。駅から走った"}
-  job_hunt_in_secret{"23時に会社を出て、帰ってから書類を書く"}
-  junior_left_on_platform{"扉が閉まった。窓の外で、後輩はまだ座って"}
-  job_hunt_sleepless{"4時に送って、6時半に起きる。一週間で、"}
-  agent_meeting{"エージェントの担当者は、よく笑う人だった"}
-  agent_waiting{"半月たっても、返事は来なかった。その間に"}
-  job_own_terms{"もらった求人票の裏に、書いてみた。  休"}
-  first_interview{"平日の昼間に、会社の外にいる。それだけで"}
-  interview_rehearsed{"「……新しいことに、挑戦したいと思いまし"}
-  interview_rejected{"不採用のメールは、次の日に届いた。  会"}
-  quick_offer{"話は、驚くほど早く進んだ。  「内定です"}
-  offer_withdrawn{"「そこまで細かい方だと、うちには合わない"}
-  interview_no_questions{"次の面接では、何も聞かなかった。  「ご"}
-  interview_honest{"見せてくれたのは、去年の残業時間の一覧だ"}
-  offer_hesitation{"返事の期限は、1週間。  3日目の夕方、"}
-  raise_own_terms{"休みの日は、休めること。残業した分は、払"}
-  raise_promise{"「いいよ、いいよ。約束する」  部長は、"}
-  boss_finds_out{"「面接〜？」  部長は、部屋中に聞こえる"}
-  boss_forgives{"「分かればいいんだよ」  部長は機嫌よく"}
-  junior_confession{"また一本、電車が出ていった。始業まで、あ"}
-  junior_sent_home{"「新人、休み？ いい身分だなあ」  部長"}
-  job_hunt_together{"日曜の昼、ファミレスで、後輩と履歴書を見"}
-  stand_up_together{"「面接〜？ 二人そろって？」  部長は笑"}
-  covered_for_junior{"後輩を送り出し、俺の面接は、次の日の昼に"}
-  resignation_day{"「なんだこれは」  部長は、退職届に触ろ"}
-  resign_phone_threat{"「次の会社、どこだよ。電話して、よーく話"}
-  boss_called_company{"夕方、次の会社から着信があった。廊下に出"}
-  boss_long_call{"部長の手が止まった。  「……なんの話だ"}
-  resign_phone_notebook{"「何書いてんだ」  「今、言われたことで"}
-  colleague_recording{"「それ、前にも聞きましたよ」  同期が、"}
-  colleague_stays{"「二人とも抜けたら、あいつはどうすんだよ"}
-  resign_one_more_month{"部長は、初めて退職届を手に取った。「日付"}
-  job_search_burnout["もう、おかしいと思わない"]
+  job_hunt_in_secret{"「成果」の欄を、そのまま送った。返事はほ"}
+  first_interview{"午後だけ休みを取った。平日の昼間に、会社"}
+  interview_honest{"「一、会社は家族！ 一、残業は愛！ 一、"}
+  resignation_day{"翌日、書面が届いた。残業代は、1分から出"}
+  resign_phone_threat{"「一身上の都合により！」  声は、社訓の"}
+  walk_home_last_day{"番号を最後まで読み上げると、部長は携帯を"}
+  patience_hired["忍耐力を買われて"]
   another_black_company["窓の明かりの、内側"]
-  promised_raise["守るために残った席で"]
-  walk_home_last_day{"最後の日。後輩と一緒に、歩いて帰った。 "}
-  platform_apology{"後輩は、しばらく黙っていた。  「六本で"}
-  walk_home_together{"最後の日。後輩と一緒に、歩いて帰った。 "}
-  junior_still_standing{"少し歩いて、振り返った。  後輩は、まだ"}
-  resignation_dragged["日付を書き直した退職届"]
-  left_junior_behind["逃げ切った、ひとりで"]
   told_junior_to_endure["「そのうち慣れるよ」"]
+  job_search_burnout["もう、おかしいと思わない"]
+  interview_complaint["1時間の演説"]
+  bragged_offer["言ってやった、その日だけ"]
+  under_ashtray["この灰皿の下に"]
+  resignation_dragged["日付を書き直した退職届"]
+  apologized_on_knees["携帯を見せるだけで"]
+  snatched_phone["割れた画面"]
+  left_junior_behind["逃げ切った、ひとりで"]
   consult_lawyer_first{"弁護士に頼む。言葉にすると、急に大ごとに"}
   lawyer_friend_call{"「残業代ねえ。私は相続が専門なんですが、"}
   research_lawyers{"昼休みのたびに、携帯で調べた。残業代の相"}
@@ -309,11 +286,11 @@ graph TD
   attend_drinking_with_boss -->|"席を立つ"| mental_breakdown
   listen_silently_to_lecture -->|"「こんな会社もう嫌だ」"| tell_junior_the_truth
   listen_silently_to_lecture -->|"「いや、こんな会社辞めた方がい..."| tell_junior_to_quit
-  listen_silently_to_lecture -->|"「お互い頑張ろうな」"| parting_and_cry_then_jobhunt
-  tell_junior_the_truth -->|"「一緒に転職活動しようか」"| job_hunt_together
+  listen_silently_to_lecture -->|"「お互い頑張ろうな」"| job_hunt_start
+  tell_junior_the_truth -->|"「一緒に転職活動しようか」"| job_hunt_start
   tell_junior_the_truth -->|"「二人で、労基に相談してみるか..."| labor_inspection
   tell_junior_to_quit -->|"「俺はいいんだよ」と笑う"| health_breakdown
-  tell_junior_to_quit -->|"「……俺も、辞めるよ」"| job_hunt_together
+  tell_junior_to_quit -->|"「……俺も、辞めるよ」"| job_hunt_start
   work_alone_midnight -->|"朝までに仕上げる"| work_alone_suffer
   work_alone_midnight -->|"束を残して、終電で帰る"| complain_to_colleague
   start -->|"そろそろ転職かなあ"| consider_job_change
@@ -356,101 +333,27 @@ graph TD
   accept_overtime_daily -->|"今の仕事が落ち着いたら、病院に..."| health_breakdown
   accept_overtime_daily -->|"このままではまずい。転職活動を..."| job_hunt_start
   accept_overtime_daily -->|"検査の結果を持って、労働基準監..."| labor_inspection
-  job_hunt_start -->|"有給休暇を申請する"| paid_leave_request
-  job_hunt_start -->|"誰にも言わず、深夜に書類を書く"| job_hunt_in_secret
-  job_hunt_start -->|"転職エージェントに頼る"| agent_meeting
-  paid_leave_request -->|"後輩に任せて、休みを取る"| leave_full_day
-  paid_leave_request -->|"「午後だけ、休ませてください」"| leave_half_day
-  paid_leave_request -->|"「面接に行くんです」と、正直に..."| boss_finds_out
-  paid_leave_request -->|"「じゃあ、いいです。俺がやりま..."| job_hunt_in_secret
-  leave_full_day -->|"「悪い。頼む」と言って、休みを..."| first_interview
-  leave_full_day -->|"「半分は、今夜やっておく」と、..."| interview_late
-  leave_half_day -->|"「頼む」と言って、駅まで走る"| first_interview
-  leave_half_day -->|"「いや、俺の分だ」と、終わらせ..."| interview_late
-  interview_late -->|"「いつものことなんです」と打ち..."| interview_honest
-  interview_late -->|"「仕事を、途中で置いてこられな..."| interview_rejected
-  job_hunt_in_secret -->|"隣に座って、後輩の話を聞く"| junior_confession
-  job_hunt_in_secret -->|"「遅れるなよ」とだけ言って、本..."| junior_left_on_platform
-  job_hunt_in_secret -->|"眠る時間を削って、応募の数を増..."| job_hunt_sleepless
-  junior_left_on_platform -->|"昼休みに、後輩へ求人票を見せる"| job_hunt_together
-  junior_left_on_platform -->|"黙って、自分の画面に目を戻す"| first_interview
-  job_hunt_sleepless -->|"悪いのは宛名だけだ。今夜のうち..."| job_search_burnout
-  job_hunt_sleepless -->|"今夜は寝て、この一社だけ、明日..."| first_interview
-  agent_meeting -->|"決まるのが早いほうで、まず話を..."| quick_offer
-  agent_meeting -->|"ひと月待つほうに、応募する"| agent_waiting
-  agent_meeting -->|"どちらにも返事をせず、譲れない..."| job_own_terms
-  agent_waiting -->|"もう半月、待つ"| first_interview
-  agent_waiting -->|"念のため、来週決まるほうにも電..."| quick_offer
-  job_own_terms -->|"この三つを持って、別の会社の面..."| first_interview
-  job_own_terms -->|"紙は持ったまま、来週決まるほう..."| quick_offer
-  first_interview -->|"練習したとおりに答える"| interview_rehearsed
-  first_interview -->|"鞄から、明細を取り出す"| interview_honest
-  interview_rehearsed -->|"「それだけです」と言い張る"| interview_rejected
-  interview_rehearsed -->|"「残業代が、これだけなんです」..."| interview_honest
-  interview_rejected -->|"話を聞いてみる"| quick_offer
-  interview_rejected -->|"しばらく応募は休んで、仕事に集..."| job_search_burnout
-  quick_offer -->|"ほかに行く所はない。その場で承..."| another_black_company
-  quick_offer -->|"働く条件を、書面で出してほしい..."| offer_withdrawn
-  offer_withdrawn -->|"残業のことだけは、最初に聞く"| interview_honest
-  offer_withdrawn -->|"条件の話は、内定が出てからにす..."| interview_no_questions
-  interview_no_questions -->|"「何もありません」と答える"| job_search_burnout
-  interview_no_questions -->|"鞄から、明細を取り出す"| interview_honest
-  interview_honest -->|"受けると返事をして、退職届を書..."| resignation_day
-  interview_honest -->|"同期と後輩の顔が浮かび、返事を..."| offer_hesitation
-  offer_hesitation -->|"「二人の残業を減らしてくれるな..."| raise_promise
-  offer_hesitation -.->|"求人票の裏の三つを、思い出す"| raise_own_terms
-  offer_hesitation -->|"「いえ、辞めます」と、退職届を..."| resignation_day
-  raise_own_terms -->|"「その三つを、約束してもらえま..."| raise_promise
-  raise_own_terms -->|"「辞めます」と、退職届を書く"| resignation_day
-  raise_promise -->|"俺が引き受ければ、二人は帰れる..."| promised_raise
-  raise_promise -->|"「それなら、辞めます」と、退職..."| resignation_day
-  boss_finds_out -->|"「すみませんでした」と謝る"| boss_forgives
-  boss_finds_out -->|"「面接には行きます」と告げる"| first_interview
-  boss_finds_out -->|"同期の録音を持って、弁護士を探..."| consult_lawyer_first
-  boss_forgives -->|"廊下に出て、「伺います」と電話..."| first_interview
-  boss_forgives -->|"落ち着いてから、また探そう。今..."| job_search_burnout
-  junior_confession -->|"「慣れてない。一緒に転職活動し..."| job_hunt_together
-  junior_confession -->|"「今日は休め。部長には、俺が言..."| junior_sent_home
-  junior_confession -->|"「俺は、慣れたよ」と笑ってみせ..."| told_junior_to_endure
-  junior_sent_home -->|"「謝るな。それより、一緒に次を..."| job_hunt_together
-  junior_sent_home -->|"「無理するなよ」と返して、自分..."| first_interview
-  job_hunt_together -->|"「俺が二人分やります」と手を挙..."| covered_for_junior
-  job_hunt_together -->|"「二人とも、面接があります」と..."| stand_up_together
-  stand_up_together -->|"俺も鞄を持ち、面接に向かう"| first_interview
-  stand_up_together -->|"後輩だけを行かせて、俺は残る"| covered_for_junior
-  covered_for_junior -->|"これだけ終わらせてから、と椅子..."| health_breakdown
-  covered_for_junior -->|"束をそのままにして、面接へ向か..."| first_interview
-  resignation_day -->|"退職届を机に置き、最後の日まで..."| resign_phone_threat
-  resignation_day -->|"ひと月あれば、後輩に全部教えら..."| resign_one_more_month
-  resign_phone_threat -->|"「言いません」とだけ答えて、仕..."| boss_called_company
-  resign_phone_threat -.->|"手帳を開いて、今の言葉を書く"| resign_phone_notebook
-  resign_phone_threat -.->|"同期が、自分の携帯を机に置く"| colleague_recording
-  boss_called_company -.->|"席に戻って、最後の日まで働く"| walk_home_together
-  boss_called_company -.->|"席に戻って、最後の日まで働く"| walk_home_last_day
-  boss_called_company -->|"部長に「えらく長い電話でしたね..."| boss_long_call
-  boss_long_call -.->|"最後の日まで働く"| walk_home_together
-  boss_long_call -.->|"最後の日まで働く"| walk_home_last_day
-  boss_long_call -->|"同期に「お前も、一緒に辞めない..."| colleague_stays
-  resign_phone_notebook -.->|"「冗談も、書いておきます」"| walk_home_together
-  resign_phone_notebook -.->|"「冗談も、書いておきます」"| walk_home_last_day
-  resign_phone_notebook -->|"手帳を閉じて、同期に「お前も、..."| colleague_stays
-  colleague_recording -->|"「ありがとう」と言って、最後の..."| walk_home_last_day
-  colleague_recording -->|"「お前も、一緒に辞めないか」"| colleague_stays
-  colleague_stays -.->|"「あいつのこと、頼む」"| walk_home_together
-  colleague_stays -.->|"「あいつのこと、頼む」"| walk_home_last_day
-  colleague_stays -->|"「あいつに教える時間だけ、もら..."| resign_one_more_month
-  resign_one_more_month -.->|"「今日で、最後です」"| walk_home_together
-  resign_one_more_month -.->|"「今日で、最後です」"| walk_home_last_day
-  resign_one_more_month -->|"「来月の締めまでなら」"| resignation_dragged
-  walk_home_last_day -->|"「お互い頑張ろうな」と言って、..."| parting_and_cry_then_jobhunt
-  walk_home_last_day -->|"「元気でな」と手を振って、先に..."| junior_still_standing
-  walk_home_last_day -.->|"「あの朝、置いていって悪かった..."| platform_apology
-  platform_apology -->|"「次に乗れない朝は、電話しろ」"| parting_and_cry_then_jobhunt
-  platform_apology -->|"「そうか。なら、よかった」"| junior_still_standing
-  walk_home_together -->|"「お互い頑張ろうな」"| parting_and_cry_then_jobhunt
-  walk_home_together -->|"「わかった。先に行ってる」と、..."| junior_still_standing
-  junior_still_standing -->|"手を振って、そのまま帰る"| left_junior_behind
-  junior_still_standing -->|"引き返して、もう一度だけ隣に立..."| parting_and_cry_then_jobhunt
+  job_hunt_start -->|"「忍耐力」を、3行かけて書く"| patience_hired
+  job_hunt_start -->|"「一度も、定時で帰れていません..."| job_hunt_in_secret
+  job_hunt_start -->|"担当者の言う、来週決まる会社に..."| another_black_company
+  job_hunt_in_secret -->|"「俺は、慣れたよ」と笑ってみせ..."| told_junior_to_endure
+  job_hunt_in_secret -->|"眠る時間を削って、応募の数を増..."| job_search_burnout
+  job_hunt_in_secret -->|"隣に座って、一緒に電車を1本見..."| first_interview
+  first_interview -->|"立ち上がって、今の会社の社訓を..."| interview_honest
+  first_interview -->|"練習したとおり「挑戦したい」と..."| job_search_burnout
+  first_interview -->|"今の会社の悪口を、1時間かけて..."| interview_complaint
+  interview_honest -->|"「よろしくお願いします」と、そ..."| another_black_company
+  interview_honest -->|"「書面をもらうまで、お断りしま..."| resignation_day
+  interview_honest -->|"返事の前に、部長に内定を自慢す..."| bragged_offer
+  resignation_day -->|"部長の机に、退職届をそっと置く"| under_ashtray
+  resignation_day -->|"ひと月延ばして、後輩に仕事を全..."| resignation_dragged
+  resignation_day -->|"社訓の代わりに、退職届を大声で..."| resign_phone_threat
+  resign_phone_threat -->|"土下座して、「それだけは」と謝..."| apologized_on_knees
+  resign_phone_threat -->|"「どうぞ。番号、読み上げます」"| walk_home_last_day
+  resign_phone_threat -->|"部長の携帯を、力ずくで奪う"| snatched_phone
+  walk_home_last_day -->|"「お互い頑張ろうな」と、笑って..."| left_junior_behind
+  walk_home_last_day -->|"先輩らしくするのをやめて、声を..."| parting_and_cry_then_jobhunt
+  walk_home_last_day -->|"会社に戻って、後輩の分の仕事を..."| health_breakdown
   consult_lawyer_first -->|"初回無料で、今日会える事務所に..."| incompetent_lawyer
   consult_lawyer_first -->|"知り合いが薦めてくれた弁護士に..."| lawyer_friend_call
   consult_lawyer_first -->|"時間をかけて、労働問題に詳しい..."| research_lawyers
@@ -638,7 +541,7 @@ graph TD
   %% スタイルクラスの適用
   class start start
   class parting_and_cry_then_jobhunt,receive_settlement_money,company_wide_union goodEnding
-  class work_alone_suffer,thirty_minutes_condition,mental_breakdown,health_breakdown,punch_boss,job_search_burnout,another_black_company,promised_raise,resignation_dragged,left_junior_behind,told_junior_to_endure,lawyer_white_days,incompetent_lawyer,lawyer_initial_consultation_bad,lawyer_refuses_case,client_lawyer_conflict,lawyer_negotiation_breakdown,intimidation_success,quick_low_settlement,deleted_mail,empty_desk,rushed_signature,unfair_contract_terms,judgment_too_late,moderate_improvement_ending,transfer_regret,evidence_discovered,union_solo_failure,union_info_leak,union_legal_mistake,union_crushed_early,informal_group_failure,violent_confrontation,union_dissolution,union_split,union_internal_conflict,weak_union_settlement,union_verbal_promise,evidence_backfire,premature_expansion,union_six_strike,small_union_success,union_bargaining_breakdown,union_poster_reform badEnding
+  class work_alone_suffer,thirty_minutes_condition,mental_breakdown,health_breakdown,punch_boss,patience_hired,another_black_company,told_junior_to_endure,job_search_burnout,interview_complaint,bragged_offer,under_ashtray,resignation_dragged,apologized_on_knees,snatched_phone,left_junior_behind,lawyer_white_days,incompetent_lawyer,lawyer_initial_consultation_bad,lawyer_refuses_case,client_lawyer_conflict,lawyer_negotiation_breakdown,intimidation_success,quick_low_settlement,deleted_mail,empty_desk,rushed_signature,unfair_contract_terms,judgment_too_late,moderate_improvement_ending,transfer_regret,evidence_discovered,union_solo_failure,union_info_leak,union_legal_mistake,union_crushed_early,informal_group_failure,violent_confrontation,union_dissolution,union_split,union_internal_conflict,weak_union_settlement,union_verbal_promise,evidence_backfire,premature_expansion,union_six_strike,small_union_success,union_bargaining_breakdown,union_poster_reform badEnding
 ```
 
 ## 凡例

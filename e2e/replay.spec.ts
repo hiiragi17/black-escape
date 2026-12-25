@@ -43,10 +43,10 @@ test('最後まで読んだ文は、次からは文字送りをしない', async
 });
 
 test('同じ場面でも、来た道で文が変わったら文字送りをする', async ({ page }) => {
-  const id = 'first_interview';
+  const id = 'job_hunt_start';
   const [one, other] = [
-    ['start', 'leave_half_day', id],
-    ['start', 'agent_waiting', id],
+    ['start', 'tell_junior_the_truth', id],
+    ['start', 'tell_junior_to_quit', id],
   ];
   expect(textFor(id, one)).not.toBe(textFor(id, other));
 
@@ -54,7 +54,7 @@ test('同じ場面でも、来た道で文が変わったら文字送りをす�
   await typing(page).click({ timeout: 15000 });
   await expect(choice(page, storyData[id].choices[0].text)).toBeVisible({ timeout: 2000 });
   await open(page, other, 'slow');
-  await expect(body(page)).toContainText('平日の昼間に');
+  await expect(body(page)).toContainText('職務経歴書の画面');
   await expect(typing(page)).toBeVisible();
   await open(page, one, 'slow');
   await expect.poll(() => bodyText(page), { timeout: 1500 }).toBe(textFor(id, one));

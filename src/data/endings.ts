@@ -11,8 +11,8 @@ export const endings: Record<string, Ending> = {
     "type": "good",
     "name": "転職成功で新たな人生へ",
     "title": "転職成功で新たな人生へ - ブラック企業からの脱出",
-    "description": "後輩が角を曲がって見えなくなった瞬間、泣き崩れた。 新しい会社へ向かう朝日が、眩しかった。",
-    "shareText": "後輩が角を曲がって見えなくなった瞬間、泣き崩れた。\n新しい会社へ向かう朝日が、眩しかった。\n\n#ブラック企業脱出 #ノベルゲーム",
+    "description": "先輩らしくするのをやめて、泣いた。 新しい会社へ向かう朝日が、眩しかった。",
+    "shareText": "先輩らしくするのをやめて、泣いた。\n新しい会社へ向かう朝日が、眩しかった。\n\n#ブラック企業脱出 #ノベルゲーム",
     "emoji": "🌅",
     "shareMessage": {
       "icon": "🌅",
@@ -97,6 +97,51 @@ export const endings: Record<string, Ending> = {
     }
   },
 
+  "patience_hired": {
+    "type": "bad",
+    "name": "忍耐力を買われて",
+    "title": "忍耐力を買われて - ブラック企業からの脱出",
+    "description": "職務経歴書に「忍耐力」と3行書いた。 それを買ってくれる会社があった。",
+    "shareText": "職務経歴書に「忍耐力」と3行書いた。\nそれを買ってくれる会社があった。\n\n#転職の落とし穴 #ノベルゲーム",
+    "emoji": "🧱",
+    "shareMessage": {
+      "icon": "🧱",
+      "title": "誰かが、忍耐力を買われました",
+      "subtitle": "新しい上司にも、煙草休憩があったそうです",
+      "color": "text-gray-300"
+    }
+  },
+
+  "another_black_company": {
+    "type": "bad",
+    "name": "窓の明かりの、内側",
+    "title": "窓の明かりの、内側 - ブラック企業からの脱出",
+    "description": "書面を待たずに、返事をした。 次の会社の窓も、22時に全部明るかった。",
+    "shareText": "書面を待たずに、返事をした。\n次の会社の窓も、22時に全部明るかった。\n\n#転職の落とし穴 #ノベルゲーム",
+    "emoji": "🏢",
+    "shareMessage": {
+      "icon": "🏢",
+      "title": "誰かが、次の会社に入りました",
+      "subtitle": "名札には、前の人の名前が残っていたそうです",
+      "color": "text-purple-300"
+    }
+  },
+
+  "told_junior_to_endure": {
+    "type": "bad",
+    "name": "「そのうち慣れるよ」",
+    "title": "「そのうち慣れるよ」 - ブラック企業からの脱出",
+    "description": "励ましたつもりだった。 後輩のノートの1ページ目に、俺の言葉が書いてあった。",
+    "shareText": "励ましたつもりだった。\n後輩のノートの1ページ目に、俺の言葉が書いてあった。\n\n#届かなかったSOS #ノベルゲーム",
+    "emoji": "📒",
+    "shareMessage": {
+      "icon": "📒",
+      "title": "誰かが、後輩を励ましました",
+      "subtitle": "ノートには「そのうち慣れる」と書いてあったそうです",
+      "color": "text-purple-300"
+    }
+  },
+
   "job_search_burnout": {
     "type": "bad",
     "name": "もう、おかしいと思わない",
@@ -112,33 +157,48 @@ export const endings: Record<string, Ending> = {
     }
   },
 
-  "another_black_company": {
+  "interview_complaint": {
     "type": "bad",
-    "name": "窓の明かりの、内側",
-    "title": "窓の明かりの、内側 - ブラック企業からの脱出",
-    "description": "22時に全部の窓が明るい会社だった。 知っていて、サインした。",
-    "shareText": "22時に全部の窓が明るい会社だった。\n知っていて、サインした。\n\n#転職の落とし穴 #ノベルゲーム",
-    "emoji": "🏢",
+    "name": "1時間の演説",
+    "title": "1時間の演説 - ブラック企業からの脱出",
+    "description": "面接で、今の会社の悪口を1時間話した。 聞いてもらえたのは、そこまでだった。",
+    "shareText": "面接で、今の会社の悪口を1時間話した。\n聞いてもらえたのは、そこまでだった。\n\n#面接の落とし穴 #ノベルゲーム",
+    "emoji": "🎤",
     "shareMessage": {
-      "icon": "🏢",
-      "title": "誰かが、次の会社に入りました",
-      "subtitle": "名札には、前の人の名前が残っていたそうです",
-      "color": "text-purple-300"
+      "icon": "🎤",
+      "title": "誰かが、面接で語りすぎました",
+      "subtitle": "1時間、止まらなかったそうです",
+      "color": "text-blue-300"
     }
   },
 
-  "promised_raise": {
+  "bragged_offer": {
     "type": "bad",
-    "name": "守るために残った席で",
-    "title": "守るために残った席で - ブラック企業からの脱出",
-    "description": "後輩を守るために、主任になった。 渡されたのは、書き換えられた勤務時間と、朱肉だった。",
-    "shareText": "後輩を守るために、主任になった。\n渡されたのは、書き換えられた勤務時間と、朱肉だった。\n\n#昇進の代償 #ノベルゲーム",
-    "emoji": "🔏",
+    "name": "言ってやった、その日だけ",
+    "title": "言ってやった、その日だけ - ブラック企業からの脱出",
+    "description": "部長に内定を自慢した。 気持ちよかったのは、その日だけだった。",
+    "shareText": "部長に内定を自慢した。\n気持ちよかったのは、その日だけだった。\n\n#勝ち急ぎ #ノベルゲーム",
+    "emoji": "📢",
     "shareMessage": {
-      "icon": "🔏",
-      "title": "誰かが、主任になりました",
-      "subtitle": "話し方が、部長に似てきたそうです",
-      "color": "text-purple-300"
+      "icon": "📢",
+      "title": "誰かが、内定を自慢しました",
+      "subtitle": "次の日、内定はなくなったそうです",
+      "color": "text-red-300"
+    }
+  },
+
+  "under_ashtray": {
+    "type": "bad",
+    "name": "この灰皿の下に",
+    "title": "この灰皿の下に - ブラック企業からの脱出",
+    "description": "退職届を、そっと置いた。 今も灰皿の下にある。",
+    "shareText": "退職届を、そっと置いた。\n今も灰皿の下にある。\n\n#引き止め #ノベルゲーム",
+    "emoji": "🚬",
+    "shareMessage": {
+      "icon": "🚬",
+      "title": "誰かの退職届が、灰皿の下にあります",
+      "subtitle": "端から、茶色くなってきたそうです",
+      "color": "text-gray-300"
     }
   },
 
@@ -157,6 +217,36 @@ export const endings: Record<string, Ending> = {
     }
   },
 
+  "apologized_on_knees": {
+    "type": "bad",
+    "name": "携帯を見せるだけで",
+    "title": "携帯を見せるだけで - ブラック企業からの脱出",
+    "description": "電話されるのが怖くて、土下座した。 部長は、携帯を見せるだけでよくなった。",
+    "shareText": "電話されるのが怖くて、土下座した。\n部長は、携帯を見せるだけでよくなった。\n\n#引き止め #ノベルゲーム",
+    "emoji": "🙇",
+    "shareMessage": {
+      "icon": "🙇",
+      "title": "誰かが、土下座しました",
+      "subtitle": "部長は、携帯を見せるだけでよくなったそうです",
+      "color": "text-purple-300"
+    }
+  },
+
+  "snatched_phone": {
+    "type": "bad",
+    "name": "割れた画面",
+    "title": "割れた画面 - ブラック企業からの脱出",
+    "description": "部長の携帯を奪ったら、画面が割れた。 電話は、一度もかかっていなかった。",
+    "shareText": "部長の携帯を奪ったら、画面が割れた。\n電話は、一度もかかっていなかった。\n\n#早まった一手 #ノベルゲーム",
+    "emoji": "📱",
+    "shareMessage": {
+      "icon": "📱",
+      "title": "誰かが、携帯を奪いました",
+      "subtitle": "画面は割れ、内定は消えたそうです",
+      "color": "text-red-300"
+    }
+  },
+
   "left_junior_behind": {
     "type": "bad",
     "name": "逃げ切った、ひとりで",
@@ -169,21 +259,6 @@ export const endings: Record<string, Ending> = {
       "title": "誰かが、ひとりで逃げ切りました",
       "subtitle": "後輩は「俺は大丈夫っす」と言っていたそうです",
       "color": "text-gray-300"
-    }
-  },
-
-  "told_junior_to_endure": {
-    "type": "bad",
-    "name": "「そのうち慣れるよ」",
-    "title": "「そのうち慣れるよ」 - ブラック企業からの脱出",
-    "description": "励ましたつもりだった。 後輩のノートの1ページ目に、俺の言葉が書いてあった。",
-    "shareText": "励ましたつもりだった。\n後輩のノートの1ページ目に、俺の言葉が書いてあった。\n\n#届かなかったSOS #ノベルゲーム",
-    "emoji": "📒",
-    "shareMessage": {
-      "icon": "📒",
-      "title": "誰かが、後輩を励ましました",
-      "subtitle": "ノートには「そのうち慣れる」と書いてあったそうです",
-      "color": "text-purple-300"
     }
   },
 
