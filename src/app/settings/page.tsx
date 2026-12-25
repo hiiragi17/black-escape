@@ -68,7 +68,7 @@ export default function SettingsPage() {
               このゲームはフィクションです。
               <span className="inline-block">実在の人物・団体とは関係ありません。</span>
               <br />
-              v1.0.0（2025年）
+              v1.0.0（2026年）
             </p>
           </section>
         </div>
