@@ -214,7 +214,7 @@ graph TD
   union_ask_total{"「未払いの残業代を、払ってください」  "}
   union_small_print{"帰りの電車で、持ち帰った紙を三人で読んだ"}
   union_senmu_listens{"「君たちの気持ちは、よく分かるよ」  専"}
-  union_registration_process{"日曜のたびに集まって、ひと月かけて勉強し"}
+  union_registration_process{"「登録って、どこかに出しに行くんすか」 "}
   union_rules_unfinished{"「組合として、残業代の話をしに来ました」"}
   form_union_three{"俺と、同期と、後輩。三人で労働組合を作っ"}
   union_quiet_weeks{"二週間、何も起きなかった。誰も何も言わな"}
@@ -241,12 +241,12 @@ graph TD
   union_junior_hides{"次の交渉でも、頼んだ答えは出てこないまま"}
   union_junior_tells{"後輩は、膝の上で手を握っていた。  「俺"}
   union_walkout{"立ち上がると、弁護士が小声で言った。「次"}
-  cut_executive_pay{"「赤字なら、役員の報酬は減らしたんですか"}
+  cut_executive_pay{"同期が言った。いつもの軽い調子だった。 "}
   union_recording_power{"部長の怒鳴り声が、小さな機械から流れた。"}
   recording_evidence_timing{"次の交渉に、部長はいなかった。  「部長"}
   union_notebook_line{"「『あの子は、少し要領が悪いでしょう。来"}
   union_boss_first{"専務は、しばらく黙っていた。  「……そ"}
-  negotiation_final_stage{"「全額、お支払いします」  人事部長が言"}
+  negotiation_final_stage{"人事部長が言った。後輩が、俺の袖をつかん"}
   union_safe_answer{"「全額です。受けたほうが、安全です」  "}
   union_way_home{"「俺たち、よくやったよな」と同期が言った"}
   win_overtime_pay{"条件は受けられない、と伝えた。  長い沈"}
