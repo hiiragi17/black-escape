@@ -108,9 +108,9 @@ graph TD
   evidence_collection_phase{"2番まで歌ったところで、弁護士は目頭を押"}
   lawyer_strategy_meeting{"ピースの写真が、ふた月分たまった。どの写"}
   lawyer_individual_negotiation{"同期は「やっと数字の使い道ができた」と言"}
-  company_initial_response{"請求額を読み上げると、部屋がざわついた。"}
+  company_initial_response{"請求額を読み上げて、手を叩いた。部屋がざ"}
   negotiation_pressure_tactics{"赤ペンの返事の次の週、俺の席は、部屋の一"}
-  labor_tribunal{"裁判所の部屋は、思っていたより狭かった。"}
+  labor_tribunal{"「お先です」と叫んで帰る俺を、部長は毎日"}
   settlement_amount_negotiation{"「おう、今日中な。俺がそう言ったら、残る"}
   company_counteroffer{"部長は長いこと黙って、「……全額で」と言"}
   settlement_agreement_review{"11羽目を折ろうとして、手が止まった。こ"}
