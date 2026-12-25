@@ -4,6 +4,9 @@ labor_inspection:
   title: 労基署の窓口
   scene: office
   arrival:
+    - if_passed: accept_overtime_daily
+      text: |
+        労働基準監督署の窓口は、思っていたより静かだった。カウンターに、給与明細と「要精密検査」の紙を並べた。
     - if_passed: tell_junior_the_truth
       text: |
         二人で来るつもりだった。朝、後輩から「部長に呼ばれて、抜けられません」と届いた。

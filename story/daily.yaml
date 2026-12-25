@@ -175,7 +175,7 @@ leave_confidently:
       next: labor_inspection
     - text: このまま転職活動を始める
       next: job_hunt_start
-    - text: 残してきた仕事が気になって、会社に戻る
+    - text: 残してきた仕事が気になって、次の日からは残る
       next: eat_overtime_bread
 
 eat_overtime_bread:
@@ -226,7 +226,7 @@ complain_to_colleague:
   arrival:
     - if_passed: work_alone_midnight
       text: 次の日、残した束を見た部長に、全員の前で怒鳴られた。眠れた分、声がよく聞こえた。
-    - text: 給湯室に、同期がいた。
+    - text: 同期の顔を見たら、言葉が止まらなくなった。
   text: |
     {来た道}
 
@@ -363,6 +363,14 @@ punch_boss:
     そう言いつつ、心は穏やかだった。
 
     もう二度と、あの会社に行かなくていいから。
+
+    そう思えたのは、次の面接で、辞めた理由を聞かれるまでだった。
+
+    どの会社でも、話はそこで終わった。
+
+    貯金が底をついた夜、同期からメッセージが届いた。
+
+    「お前の分、俺に回ってきたぞ」
   ending:
     type: bad
     name: 衝動的暴行で人生破綻

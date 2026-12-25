@@ -5,12 +5,12 @@
 
 ## ストーリー統計
 
-- **総シーン数**: 201
-- **到達可能シーン数**: 201
+- **総シーン数**: 205
+- **到達可能シーン数**: 205
 - **到達不可能シーン数**: 0
-- **総エンディング数**: 45
+- **総エンディング数**: 49
   - グッドエンド: 3 (到達可能: 3)
-  - バッドエンド: 42 (到達可能: 42)
+  - バッドエンド: 46 (到達可能: 46)
 
 ## エンディング一覧
 
@@ -24,6 +24,8 @@
 
 - ✅ **窓の明かりの、内側** (`another_black_company`)
 - ✅ **怒る相手を間違えた** (`client_lawyer_conflict`)
+- ✅ **消えたメール** (`deleted_mail`)
+- ✅ **何もない机** (`empty_desk`)
 - ✅ **切り札の使い方を間違える** (`evidence_backfire`)
 - ✅ **証拠集めがバレて退職勧告** (`evidence_discovered`)
 - ✅ **過労で体調崩して強制退職** (`health_breakdown`)
@@ -35,6 +37,7 @@
 - ✅ **話せば分かる、と言われて** (`lawyer_initial_consultation_bad`)
 - ✅ **怒鳴ったのは、一度だけ** (`lawyer_negotiation_breakdown`)
 - ✅ **大したことじゃないんですが** (`lawyer_refuses_case`)
+- ✅ **白い日** (`lawyer_white_days`)
 - ✅ **逃げ切った、ひとりで** (`left_junior_behind`)
 - ✅ **報復で精神を病んで退職** (`mental_breakdown`)
 - ✅ **記録の上では、もう誰もいない** (`moderate_improvement_ending`)
@@ -43,6 +46,7 @@
 - ✅ **衝動的暴行で人生破綻** (`punch_boss`)
 - ✅ **一晩、500円** (`quick_low_settlement`)
 - ✅ **日付を書き直した退職届** (`resignation_dragged`)
+- ✅ **急いだ署名** (`rushed_signature`)
 - ✅ **小さな成功に満足して全社改革を放棄** (`small_union_success`)
 - ✅ **後輩を見捨てる** (`thirty_minutes_condition`)
 - ✅ **「そのうち慣れるよ」** (`told_junior_to_endure`)
@@ -140,7 +144,7 @@ graph TD
   junior_sent_home{"「新人、休み？ いい身分だなあ」  部長"}
   job_hunt_together{"日曜の昼、ファミレスで、後輩と履歴書を見"}
   stand_up_together{"「面接〜？ 二人そろって？」  部長は笑"}
-  covered_for_junior{"後輩を送り出し、自分の面接は、次の日の昼"}
+  covered_for_junior{"後輩を送り出し、俺の面接は、次の日の昼に"}
   resignation_day{"「なんだこれは」  部長は、退職届に触ろ"}
   resign_phone_threat{"「次の会社、どこだよ。電話して、よーく話"}
   boss_called_company{"夕方、次の会社から着信があった。廊下に出"}
@@ -164,11 +168,12 @@ graph TD
   consult_lawyer_first{"弁護士に頼む。言葉にすると、急に大ごとに"}
   lawyer_friend_call{"「残業代ねえ。私は相続が専門なんですが、"}
   research_lawyers{"昼休みのたびに、携帯で調べた。残業代の相"}
-  lawyer_initial_consultation{"弁護士は、給与明細を長いこと見ていた。 "}
+  lawyer_initial_consultation{"「残業の分のお給料、ずいぶん少ないですね"}
   lawyer_downplay{"「残業は、まあ、みんなやってるので。部長"}
   lawyer_numbers_only{"部長の話は、一つもしないで済んだ。相談は"}
   evidence_collection_phase{"「働いた時間が分かるものを集めてください"}
   lawyer_strategy_meeting_rushed{"机に並べると、思ったより少なかった。領収"}
+  lawyer_white_days["白い日"]
   lawyer_strategy_meeting{"弁護士が、計算した紙を差し出した。  一"}
   lawyer_group_negotiation{"帰り道、二人に話した。  同期は、しばら"}
   lawyer_demanding_negotiation{"後輩が書いた紙を添えて、会社に請求書を送"}
@@ -183,7 +188,7 @@ graph TD
   settlement_amount_negotiation{"帰ろうとするたびに、机に束が置かれたこと"}
   ask_for_apology{"「はっ？ なんで俺が」  部長は、本当に"}
   lawyer_demand_full_amount{"話し合いはまとまらず、裁判になった。  "}
-  company_counteroffer{"合意の書類は、12ページあった。これに署"}
+  company_counteroffer{"中身は裁判所の外で書面にしたい、と会社は"}
   settlement_agreement_review{"弁護士の指が、11ページ目で止まった。 "}
   receive_settlement_money["弁護士による和解成功"]
   incompetent_lawyer["払えたのは、それだけだった"]
@@ -193,6 +198,9 @@ graph TD
   lawyer_negotiation_breakdown["怒鳴ったのは、一度だけ"]
   intimidation_success["期限を過ぎていく夜"]
   quick_low_settlement["一晩、500円"]
+  deleted_mail["消えたメール"]
+  empty_desk["何もない机"]
+  rushed_signature["急いだ署名"]
   unfair_contract_terms["11ページ目の一文"]
   judgment_too_late["勝訴、払う相手なし"]
   labor_inspection{"向かいに座った職員は、給与明細の「残業代"}
@@ -216,7 +224,6 @@ graph TD
   union_small_print{"帰りの電車で、持ち帰った紙を三人で読んだ"}
   union_senmu_listens{"「君たちの気持ちは、よく分かるよ」  専"}
   union_registration_process{"「登録って、どこかに出しに行くんすか」 "}
-  union_rules_unfinished{"「組合として、残業代の話をしに来ました」"}
   form_union_three{"俺と、同期と、後輩。三人で労働組合を作っ"}
   union_quiet_weeks{"二週間、何も起きなかった。誰も何も言わな"}
   company_union_busting{"交渉を申し入れた次の日、後輩が人事部に呼"}
@@ -232,6 +239,7 @@ graph TD
   union_ready_paper{"団体交渉の日が来た。  会議室の向かいに"}
   demand_overtime_pay{"団体交渉の日が来た。  会議室の向かいに"}
   union_he_said{"「残れなんて、一度も言ってないぞ」  部"}
+  union_read_payslip{"何も言わずに、給与明細を部長の前に置いた"}
   first_negotiation_tactics{"4月3日、23時12分。4月4日、22時"}
   union_same_numbers{"会社の弁護士が、勤怠表を開いた。俺の写し"}
   union_smiling_promise{"弁護士が先に帰ったあと、人事部長が追いか"}
@@ -250,13 +258,13 @@ graph TD
   negotiation_final_stage{"人事部長が言った。後輩が、俺の袖をつかん"}
   union_safe_answer{"「全額です。受けたほうが、安全です」  "}
   union_way_home{"「俺たち、よくやったよな」と同期が言った"}
-  win_overtime_pay{"条件は受けられない、と伝えた。  長い沈"}
+  win_overtime_pay{"長い沈黙のあと、専務が言った。  「……"}
   union_expansion_planning{"昼休みに一人ずつ会った。話を聞くだけの日"}
   union_six_hands{"「やりましょう」と手を挙げたのは、六人だ"}
   union_step_in{"廊下で、部長の声がした。違う部署の部長を"}
   management_resistance{"次の週から、違う部署の組合員も、仕事を外"}
   union_right_argument{"残業代のこと。法律のこと。会社は辞めさせ"}
-  company_reform_negotiation{"労働委員会に申し立てた。組合への嫌がらせ"}
+  company_reform_negotiation{"しばらくして、専務が一人で来た。部長は一"}
   company_wide_union["労働組合で会社改革成功"]
   union_solo_failure["一人で抱え込み組合が成立せず空回り"]
   union_info_leak["情報漏洩で組合が潰される"]
@@ -342,7 +350,7 @@ graph TD
   leave_on_time -->|"気が引けて、席に戻る"| eat_overtime_bread
   leave_confidently -->|"明細を持って、労働基準監督署に..."| labor_inspection
   leave_confidently -->|"このまま転職活動を始める"| job_hunt_start
-  leave_confidently -->|"残してきた仕事が気になって、会..."| eat_overtime_bread
+  leave_confidently -->|"残してきた仕事が気になって、次..."| eat_overtime_bread
   eat_overtime_bread -->|"23時まで続ける"| taxi_home
   eat_overtime_bread -->|"同期に愚痴をこぼす"| complain_to_colleague
   taxi_home -->|"今夜のうちに、転職サイトに登録..."| job_hunt_start
@@ -422,8 +430,8 @@ graph TD
   junior_sent_home -->|"「無理するなよ」と返して、自分..."| first_interview
   job_hunt_together -->|"「俺が二人分やります」と手を挙..."| covered_for_junior
   job_hunt_together -->|"「二人とも、面接があります」と..."| stand_up_together
-  stand_up_together -->|"自分も鞄を持ち、面接に向かう"| first_interview
-  stand_up_together -->|"後輩だけを行かせて、自分は残る"| covered_for_junior
+  stand_up_together -->|"俺も鞄を持ち、面接に向かう"| first_interview
+  stand_up_together -->|"後輩だけを行かせて、俺は残る"| covered_for_junior
   covered_for_junior -->|"これだけ終わらせてから、と椅子..."| health_breakdown
   covered_for_junior -->|"束をそのままにして、面接へ向か..."| first_interview
   resignation_day -->|"退職届を机に置き、最後の日まで..."| resign_phone_threat
@@ -464,25 +472,25 @@ graph TD
   walk_home_together -->|"「わかった。先に行ってる」と、..."| junior_still_standing
   junior_still_standing -->|"手を振って、そのまま帰る"| left_junior_behind
   junior_still_standing -->|"引き返して、もう一度だけ隣に立..."| parting_and_cry_then_jobhunt
-  consult_lawyer_first -->|"今の自分に払える、いちばん安い..."| incompetent_lawyer
+  consult_lawyer_first -->|"初回無料で、今日会える事務所に..."| incompetent_lawyer
   consult_lawyer_first -->|"知り合いが薦めてくれた弁護士に..."| lawyer_friend_call
   consult_lawyer_first -->|"時間をかけて、労働問題に詳しい..."| research_lawyers
   lawyer_friend_call -->|"このまま、この弁護士に任せる"| lawyer_initial_consultation_bad
   lawyer_friend_call -->|"断って、労働問題に詳しい弁護士..."| research_lawyers
   research_lawyers -->|"その事務所に、相談を申し込む"| lawyer_initial_consultation
-  research_lawyers -->|"やはり費用が怖い。安い事務所に..."| incompetent_lawyer
+  research_lawyers -->|"費用を抑えられる事務所にお願い..."| incompetent_lawyer
   lawyer_initial_consultation -->|"「大したことじゃないんですが」..."| lawyer_downplay
   lawyer_initial_consultation -->|"時間がかかっても、最初から全部..."| evidence_collection_phase
-  lawyer_downplay -->|"「今日は、ここまでにします」"| lawyer_refuses_case
+  lawyer_downplay -->|"「次までに、整理してきます」"| lawyer_refuses_case
   lawyer_downplay -->|"「やっぱり、もう30分いいです..."| evidence_collection_phase
   lawyer_downplay -->|"「請求の計算だけ、お願いします..."| lawyer_numbers_only
   lawyer_numbers_only -->|"今は考えないことにして、記録を..."| evidence_collection_phase
-  lawyer_numbers_only -->|"数字だけなら、どこでも同じだ。..."| incompetent_lawyer
+  lawyer_numbers_only -->|"請求の計算だけなら、と費用の安..."| incompetent_lawyer
   evidence_collection_phase -->|"記憶が新しいうちに、今ある分を..."| lawyer_strategy_meeting_rushed
-  evidence_collection_phase -->|"会社に通いながら、もうひと月書..."| lawyer_strategy_meeting
+  evidence_collection_phase -->|"会社に通いながら、もうひと月書..."| deleted_mail
   evidence_collection_phase -->|"自分の名前の欄だけ、会社の勤怠..."| evidence_discovered
   lawyer_strategy_meeting_rushed -->|"ひと月かけて、メモと領収書を集..."| lawyer_strategy_meeting
-  lawyer_strategy_meeting_rushed -->|"今ある分だけで、先に請求する"| lawyer_individual_negotiation
+  lawyer_strategy_meeting_rushed -->|"今ある分だけで、先に請求する"| lawyer_white_days
   lawyer_strategy_meeting -->|"請求する前に、同期と後輩に打ち..."| lawyer_group_negotiation
   lawyer_strategy_meeting -->|"「部長を辞めさせたいんです。で..."| client_lawyer_conflict
   lawyer_strategy_meeting -->|"自分一人の名前で、会社に請求す..."| lawyer_individual_negotiation
@@ -499,11 +507,11 @@ graph TD
   lawyer_listen_first -->|"書類を持ち帰って、弁護士に見せ..."| company_initial_response
   company_initial_response -->|"労働審判を申し立てる"| negotiation_pressure_tactics
   company_initial_response -->|"会社に通いながら争うのは避けて..."| quick_low_settlement
-  negotiation_pressure_tactics -->|"されたことを手帳に書きながら、..."| labor_tribunal
+  negotiation_pressure_tactics -->|"されたことを手帳に書きながら、..."| empty_desk
   negotiation_pressure_tactics -->|"会社を辞めて、外から争う"| leave_while_fighting
-  negotiation_pressure_tactics -->|"「取り下げます」と答える"| intimidation_success
+  negotiation_pressure_tactics -->|"いったん取り下げて、体を休めて..."| intimidation_success
   leave_while_fighting -->|"節約しながら、審判の日を待つ"| labor_tribunal
-  leave_while_fighting -->|"貯金が尽きる前に、30万円で終..."| quick_low_settlement
+  leave_while_fighting -->|"生活を立て直すのを先にして、3..."| quick_low_settlement
   labor_tribunal -->|"手帳を開いて、時刻と金額を読み..."| lawyer_low_settlement
   labor_tribunal -.->|"「断れませんでした」と、覚えて..."| settlement_amount_negotiation
   labor_tribunal -->|"「それは違います」と、部長のほ..."| lawyer_negotiation_breakdown
@@ -516,10 +524,11 @@ graph TD
   ask_for_apology -->|"謝られても足りない。裁判で白黒..."| lawyer_demand_full_amount
   lawyer_demand_full_amount -->|"和解に応じる"| company_counteroffer
   lawyer_demand_full_amount -->|"判決が出るまで続ける"| judgment_too_late
-  company_counteroffer -->|"中身は聞いたとおりだ。「お願い..."| unfair_contract_terms
+  company_counteroffer -->|"話し合った額かを確かめて、署名..."| unfair_contract_terms
   company_counteroffer -->|"返事は明日にすると伝えて、弁護..."| settlement_agreement_review
+  company_counteroffer -->|"振り込みを早めてくれるなら、今..."| rushed_signature
   settlement_agreement_review -->|"額が下がっても、一文を外しても..."| receive_settlement_money
-  settlement_agreement_review -->|"お金のほうが大事だ。このまま署..."| unfair_contract_terms
+  settlement_agreement_review -->|"額を下げられないように、このま..."| unfair_contract_terms
   labor_inspection -->|"一人では心細い。同期と後輩に、..."| union_member_recruitment
   labor_inspection -->|"自分の分を取り返すため、弁護士..."| consult_lawyer_first
   labor_inspection -->|"名前を伏せて申告できないか、聞..."| plan_anonymous_report
@@ -562,10 +571,8 @@ graph TD
   union_small_print -->|"この紙のことを、専務に話しに行..."| union_senmu_listens
   union_senmu_listens -->|"「同期と、後輩です」と答える"| union_crushed_early
   union_senmu_listens -->|"「みんな困っています」とだけ答..."| union_registration_process
-  union_registration_process -->|"後輩がもたない。規約はあとにし..."| union_rules_unfinished
+  union_registration_process -->|"後輩がもたない。規約はあとにし..."| informal_group_failure
   union_registration_process -->|"規約を作り終えてから、会社に知..."| form_union_three
-  union_rules_unfinished -->|"「できたら、また来ます」"| form_union_three
-  union_rules_unfinished -->|"「みんなの相談です」"| informal_group_failure
   form_union_three -->|"すぐに、残業代の団体交渉を申し..."| company_union_busting
   form_union_three -->|"空気が落ち着くまで、少し待つ"| union_quiet_weeks
   union_quiet_weeks -->|"話を聞いてもらえるなら、いった..."| union_dissolution
@@ -596,9 +603,14 @@ graph TD
   union_ready_paper -->|"「では、この日付より前の分から..."| first_negotiation_tactics
   union_ready_paper -->|"「許可も何も、残れと言ったのは..."| union_he_said
   demand_overtime_pay -->|"「残れと言ったのは、部長です」..."| union_he_said
-  demand_overtime_pay -->|"部長には答えず、記録を一日ずつ..."| first_negotiation_tactics
+  demand_overtime_pay -->|"何も言い返さず、明細を渡して「..."| union_read_payslip
   union_he_said -->|"「認めるまで、次の話には進みま..."| union_bargaining_breakdown
   union_he_said -->|"「では、記録を見てください」と..."| first_negotiation_tactics
+  union_read_payslip -.->|"「先に、会社の勤怠表と見比べて..."| union_same_numbers
+  union_read_payslip -->|"「分割でもいいので、全額払って..."| union_smiling_promise
+  union_read_payslip -->|"「次までに、払える額を出してく..."| union_same_amount
+  union_read_payslip -.->|"「赤字だと分かる資料を見せてく..."| union_junior_hides
+  union_read_payslip -.->|"「赤字だと分かる資料を見せてく..."| company_divide_strategy
   first_negotiation_tactics -.->|"「先に、会社の勤怠表と見比べて..."| union_same_numbers
   first_negotiation_tactics -->|"「分割でもいいので、全額払って..."| union_smiling_promise
   first_negotiation_tactics -->|"「次までに、払える額を出してく..."| union_same_amount
@@ -663,7 +675,7 @@ graph TD
   %% スタイルクラスの適用
   class start start
   class parting_and_cry_then_jobhunt,receive_settlement_money,company_wide_union goodEnding
-  class work_alone_suffer,thirty_minutes_condition,mental_breakdown,health_breakdown,punch_boss,job_search_burnout,another_black_company,promised_raise,resignation_dragged,left_junior_behind,told_junior_to_endure,incompetent_lawyer,lawyer_initial_consultation_bad,lawyer_refuses_case,client_lawyer_conflict,lawyer_negotiation_breakdown,intimidation_success,quick_low_settlement,unfair_contract_terms,judgment_too_late,moderate_improvement_ending,transfer_regret,evidence_discovered,union_solo_failure,union_info_leak,union_legal_mistake,union_crushed_early,informal_group_failure,violent_confrontation,union_dissolution,union_split,union_junior_alone,union_internal_conflict,weak_union_settlement,union_just_a_little,union_verbal_promise,evidence_backfire,premature_expansion,union_six_strike,small_union_success,union_bargaining_breakdown,union_poster_reform badEnding
+  class work_alone_suffer,thirty_minutes_condition,mental_breakdown,health_breakdown,punch_boss,job_search_burnout,another_black_company,promised_raise,resignation_dragged,left_junior_behind,told_junior_to_endure,lawyer_white_days,incompetent_lawyer,lawyer_initial_consultation_bad,lawyer_refuses_case,client_lawyer_conflict,lawyer_negotiation_breakdown,intimidation_success,quick_low_settlement,deleted_mail,empty_desk,rushed_signature,unfair_contract_terms,judgment_too_late,moderate_improvement_ending,transfer_regret,evidence_discovered,union_solo_failure,union_info_leak,union_legal_mistake,union_crushed_early,informal_group_failure,violent_confrontation,union_dissolution,union_split,union_junior_alone,union_internal_conflict,weak_union_settlement,union_just_a_little,union_verbal_promise,evidence_backfire,premature_expansion,union_six_strike,small_union_success,union_bargaining_breakdown,union_poster_reform badEnding
 ```
 
 ## 凡例

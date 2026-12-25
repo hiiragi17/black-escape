@@ -14,7 +14,7 @@ consult_lawyer_first:
 
     迷っている間にも、毎日は続く。早く誰かに預けて、楽になりたかった。
   choices:
-    - text: 今の自分に払える、いちばん安い事務所にする
+    - text: 初回無料で、今日会える事務所にお願いする
       next: incompetent_lawyer
     - text: 知り合いが薦めてくれた弁護士に、すぐ会う
       next: lawyer_friend_call
@@ -62,18 +62,22 @@ research_lawyers:
   choices:
     - text: その事務所に、相談を申し込む
       next: lawyer_initial_consultation
-    - text: やはり費用が怖い。安い事務所に変える
+    - text: 費用を抑えられる事務所にお願いする
       next: incompetent_lawyer
 
 lawyer_initial_consultation:
   title: 初めての相談
   scene: office
+  arrival:
+    - if_passed: refuse_boss_task
+      text: 手帳を出すと、弁護士は日付を指でたどって、「いい記録です。続けてください」と言った。それから、給与明細を長いこと見ていた。
+    - text: 弁護士は、給与明細を長いこと見ていた。
   text: |
-    弁護士は、給与明細を長いこと見ていた。
+    {来た道}
 
-    「お給料、ずいぶん少ないですね。残業の分は、これで何時間分ですか」
+    「残業の分のお給料、ずいぶん少ないですね。これは、いつからいつまでの分ですか」
 
-    「……ひと月分です」
+    「……まるまる、ひと月分です」
 
     ペンが止まった。
 
@@ -104,7 +108,7 @@ lawyer_downplay:
 
     「今日は、ここまでにしますか。それとも、数字のことだけ進めましょうか」
   choices:
-    - text: 「今日は、ここまでにします」
+    - text: 「次までに、整理してきます」
       next: lawyer_refuses_case
     - text: 「やっぱり、もう30分いいですか」と、座り直して話す
       next: evidence_collection_phase
@@ -125,7 +129,7 @@ lawyer_numbers_only:
   choices:
     - text: 今は考えないことにして、記録を集め始める
       next: evidence_collection_phase
-    - text: 数字だけなら、どこでも同じだ。安い事務所に変える
+    - text: 請求の計算だけなら、と費用の安い事務所に移る
       next: incompetent_lawyer
 
 # --- 準備 ---
@@ -134,22 +138,28 @@ evidence_collection_phase:
   title: 働いた時間を集める
   scene: office
   text: |
+    {通ってきた道}
+
     「働いた時間が分かるものを集めてください。退社した時刻のメモ、夜に送ったメール、タクシーの領収書。ご自分のもので構いません」
 
     弁護士は、そこで少し声を強くした。
 
-    「会社の資料を、勝手に持ち出すことはしないでください。そこを責められます」
+    「会社の資料の扱いには、気をつけてください。そこを責められます。そろったら、早めに持ってきてください」
 
     {来た道}
 
     その夜、23時10分。会社を出て、手帳に時刻を書いた。
 
-    たった一行なのに、手が震えた。自分がここにいたことを、初めて自分で残した。
+    たった一行なのに、手が震えた。退社した時刻を自分で残したのは、これが初めてだった。
+  traces:
+    - if_passed: lawyer_initial_consultation
+      unless_passed: lawyer_numbers_only
+      text: 最初から全部話した。弁護士は、一度も遮らなかった。
   choices:
     - text: 記憶が新しいうちに、今ある分を持っていく
       next: lawyer_strategy_meeting_rushed
     - text: 会社に通いながら、もうひと月書き足す
-      next: lawyer_strategy_meeting
+      next: deleted_mail
     - text: 自分の名前の欄だけ、会社の勤怠表を写しておく
       next: evidence_discovered
   arrival:
@@ -172,7 +182,39 @@ lawyer_strategy_meeting_rushed:
     - text: ひと月かけて、メモと領収書を集め直す
       next: lawyer_strategy_meeting
     - text: 今ある分だけで、先に請求する
-      next: lawyer_individual_negotiation
+      next: lawyer_white_days
+
+lawyer_white_days:
+  scene: bad_end
+  text: |
+    ふた月後、会社の弁護士と向かい合った。
+
+    「この日は、定時で帰っていますね」
+
+    会社の弁護士は、カレンダーの白い日を一つずつ指で数えた。
+
+    いた。その日も、いた。なのに、言えるものがない。
+
+    認められた分は、思っていた額の、ずっと手前だった。
+
+    次の朝も、8時に席に着いた。
+
+    「会社に請求して、それだけ？」
+
+    部長は笑って、束を置いた。
+  choices: []
+  ending:
+    type: bad
+    name: 白い日
+    emoji: 📅
+    page_title: 白い日
+    share_text: |
+      「この日は、定時で帰っていますね」
+      いた。その日も、いた。なのに、言えるものがない。
+    hashtags: [白い日, ノベルゲーム]
+    visitor_title: 誰かが、記録がそろう前に請求しました
+    visitor_subtitle: カレンダーには、白い日がいくつもあったそうです
+    visitor_color: yellow
 
 lawyer_strategy_meeting:
   title: 請求する金額
@@ -322,7 +364,7 @@ company_initial_response:
 
     {来た道}
 
-    「怒っていいところですよ」と弁護士が言った。
+    弁護士は、会社の書面を指でたたいた。「これは、怒っていいところですよ」
 
     机の上には、印刷した部長のメールがある。届いた時刻は、22時。
 
@@ -352,7 +394,7 @@ company_initial_response:
 
         「先輩、俺はまだ平気っす」
 
-        弁護士は、やめるまで何度でも書くと言った。
+        弁護士が二度目の手紙を出すと、次の週、後輩の席に仕事が戻った。
     - text: 読み終えて、笑いそうになった。命じた事実はない。
 
 negotiation_pressure_tactics:
@@ -372,10 +414,10 @@ negotiation_pressure_tactics:
     「居づらいでしょう。取り下げれば、すぐ元に戻しますよ」
   choices:
     - text: されたことを手帳に書きながら、席に座り続ける
-      next: labor_tribunal
+      next: empty_desk
     - text: 会社を辞めて、外から争う
       next: leave_while_fighting
-    - text: 「取り下げます」と答える
+    - text: いったん取り下げて、体を休めてから出し直す
       next: intimidation_success
 
 leave_while_fighting:
@@ -398,7 +440,7 @@ leave_while_fighting:
   choices:
     - text: 節約しながら、審判の日を待つ
       next: labor_tribunal
-    - text: 貯金が尽きる前に、30万円で終わらせる
+    - text: 生活を立て直すのを先にして、30万円で区切る
       next: quick_low_settlement
 
 labor_tribunal:
@@ -529,9 +571,11 @@ company_counteroffer:
   title: 会社からの電話
   scene: office
   text: |
-    合意の書類は、12ページあった。これに署名すれば、あの会社との関係は全部終わる。
+    中身は裁判所の外で書面にしたい、と会社は言った。
 
-    読み始めてすぐ、電話が鳴った。人事部長だった。
+    数日後、合意の書類が、弁護士ではなく俺の家に届いた。12ページあった。これに署名すれば、あの会社との関係は全部終わる。
+
+    読み始めてすぐ、携帯が鳴った。人事部長だった。弁護士を通さず、直接かけてきた。
 
     「今日中にお返事をいただければ、来週には振り込めます。中身は、話し合ったとおりですから」
 
@@ -539,10 +583,12 @@ company_counteroffer:
 
     会社の名前が出るたびに、胃が痛くなる生活が終わる。最後まで読まなくても、もういいのではないか。
   choices:
-    - text: 中身は聞いたとおりだ。「お願いします」と言う
+    - text: 話し合った額かを確かめて、署名する
       next: unfair_contract_terms
     - text: 返事は明日にすると伝えて、弁護士に回す
       next: settlement_agreement_review
+    - text: 振り込みを早めてくれるなら、今日署名すると返す
+      next: rushed_signature
 
 settlement_agreement_review:
   title: 11ページ目の一文
@@ -564,22 +610,17 @@ settlement_agreement_review:
   choices:
     - text: 額が下がっても、一文を外してもらう
       next: receive_settlement_money
-    - text: お金のほうが大事だ。このまま署名する
+    - text: 額を下げられないように、このまま署名する
       next: unfair_contract_terms
 
 receive_settlement_money:
   scene: beach
   arrival:
-    - if_passed: leave_while_fighting
-      text: 弁護士に礼を言うと、「記録を残したのは、あなたですよ」と返ってきた。
-    - text: |
-        弁護士に礼を言うと、「記録を残したのは、あなたですよ」と返ってきた。
-
-        その週のうちに、退職届を出した。部長は、こちらを見ずに受け取った。
+    - text: 弁護士に礼を言うと、「記録を残したのは、あなたですよ」と返ってきた。
   text: |
     振り込まれた日、銀行の機械の前で、しばらく動けなかった。
 
-    少し額は下がった。それでも、110円ではなかった。
+    少し額は下がった。それでも、今までの明細とは、比べものにならなかった。
 
     あの夜も、あの夜も、俺は働いていた。それがようやく、本当のことになった。
 
@@ -602,7 +643,7 @@ receive_settlement_money:
     emoji: ⚖️
     page_title: 弁護士による和解成功
     share_text: |
-      110円ではない数字が、振り込まれた。
+      見たことのない数字が、振り込まれた。
       あの夜も働いていたことが、ようやく本当のことになった。
     hashtags: [弁護士, ノベルゲーム]
     visitor_title: 誰かが、働いた分を取り戻しました
@@ -738,7 +779,7 @@ lawyer_negotiation_breakdown:
 
     話し合いは長引いて、最後に残ったのは、わずかなお金と、怒鳴る男という評判だった。
 
-    3年間、怒鳴り続けていたのは、あっちだったのに。
+    入社してからずっと、怒鳴り続けていたのは、あっちだったのに。
   ending:
     type: bad
     name: 怒鳴ったのは、一度だけ
@@ -810,14 +851,97 @@ quick_low_settlement:
     visitor_subtitle: 一晩あたり、500円に届かなかったそうです
     visitor_color: yellow
 
+deleted_mail:
+  scene: bad_end
+  text: |
+    ひと月かけて、手帳の白い日を埋めた。
+
+    事務所へ持っていく朝、会社のメールを開くと、受信箱が空だった。携帯を開いても、同じだった。見ていたのは、会社の受信箱そのものだった。
+
+    「システムを入れ替えたんだよ。古いのは消えちゃったなあ」
+
+    部長は、笑っていた。
+
+    手帳には、俺の字しかない。命じられた証拠は、どこにもなくなった。
+  ending:
+    type: bad
+    name: 消えたメール
+    emoji: 📭
+    page_title: 消えたメール
+    share_text: |
+      もうひと月書き足してから、持っていくつもりだった。
+      その朝、会社のメールは空になっていた。
+    hashtags: [弁護士, ノベルゲーム]
+    visitor_title: 誰かの、命じられた証拠が消えました
+    visitor_subtitle: もうひと月、待ったそうです
+    visitor_color: blue
+
+empty_desk:
+  scene: bad_end
+  text: |
+    書くことは、毎日あった。8時、机には何もない。10時、誰も話しかけてこない。
+
+    三週目の朝、手帳を開いても、字が書けなかった。
+
+    「よく座ってられるなあ。感心するよ」
+
+    部長の声が、遠くから聞こえた。
+
+    病院の帰り、弁護士に電話をした。「続けられません」と言うのが、やっとだった。
+  ending:
+    type: bad
+    name: 何もない机
+    emoji: 🪑
+    page_title: 何もない机
+    share_text: |
+      何も置かれていない机に、座り続けた。
+      三週目の朝、手帳に字が書けなかった。
+    hashtags: [弁護士, ノベルゲーム]
+    visitor_title: 誰かが、何もない机に座り続けました
+    visitor_subtitle: 「続けられません」と言うのが、やっとだったそうです
+    visitor_color: blue
+
+rushed_signature:
+  scene: bad_end
+  text: |
+    「それなら、今日中に」と人事部長は言った。
+
+    送り返した署名の上には、「今後、一切の請求をしない」という一行があった。
+
+    書類の金額は、書き換えられていた。振り込まれたのは、話し合った額の半分にも届かなかった。
+
+    「どうして、相談してくれなかったんですか」
+
+    弁護士の声は、静かだった。
+
+    早く終わらせたかった。それだけだった。
+
+    残りは、もう誰にも請求できない。
+  ending:
+    type: bad
+    name: 急いだ署名
+    emoji: 🖊️
+    page_title: 急いだ署名
+    share_text: |
+      今日署名すると、返事をした。
+      振り込まれたのは、話し合った額の半分にも届かなかった。
+    hashtags: [契約書, ノベルゲーム]
+    visitor_title: 誰かが、署名を急ぎました
+    visitor_subtitle: 弁護士の声は、静かだったそうです
+    visitor_color: blue
+
 unfair_contract_terms:
   scene: bad_end
+  arrival:
+    - if_passed: settlement_agreement_review
+      text: 十一ページ目の一行。分かっていて、俺が署名した。こんなに早く効くとは、思っていなかった。
+    - text: 書類の11ページ目に、たしかに俺の署名の上に、そう書いてある。
   text: |
     お金は、約束どおり振り込まれた。会社とは、もう関係がない。
 
     そう思っていた。
 
-    春、いい会社に出会えた。面接で、これまでの仕事の話をした。初めて、自分の3年間を褒めてもらえた。
+    春、いい会社に出会えた。面接で、これまでの仕事の話をした。初めて、これまでの自分を褒めてもらえた。
 
     内定の連絡の次に来たのは、取り消しの連絡だった。
 
@@ -825,7 +949,7 @@ unfair_contract_terms:
 
     退職後2年間、同じ業界の会社に勤めないこと。
 
-    書類の11ページ目に、たしかに俺の署名の上に、そう書いてある。
+    {来た道}
 
     「この業界は狭いからなあ」
 
