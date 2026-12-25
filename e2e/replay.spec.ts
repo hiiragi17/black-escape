@@ -43,21 +43,24 @@ test('最後まで読んだ文は、次からは文字送りをしない', async
 });
 
 test('同じ場面でも、来た道で文が変わったら文字送りをする', async ({ page }) => {
-  const id = 'job_hunt_start';
+  const id = 'quick_low_settlement';
   const [one, other] = [
-    ['start', 'tell_junior_the_truth', id],
-    ['start', 'tell_junior_to_quit', id],
+    ['start', 'labor_tribunal', id],
+    ['start', 'company_initial_response', id],
   ];
   expect(textFor(id, one)).not.toBe(textFor(id, other));
+  const back = page.getByRole('link', { name: 'タイトルに戻る' });
+  // エンド名は見出しに出るので、本文からは除く
+  const shownText = textFor(id, one).replace(/\n*【[^】]*】\s*$/, '');
 
   await open(page, one, 'slow');
   await typing(page).click({ timeout: 15000 });
-  await expect(choice(page, storyData[id].choices[0].text)).toBeVisible({ timeout: 2000 });
+  await expect(back).toBeVisible({ timeout: 2000 });
   await open(page, other, 'slow');
-  await expect(body(page)).toContainText('職務経歴書の画面');
+  await expect(body(page)).toContainText('書面の');
   await expect(typing(page)).toBeVisible();
   await open(page, one, 'slow');
-  await expect.poll(() => bodyText(page), { timeout: 1500 }).toBe(textFor(id, one));
+  await expect.poll(() => bodyText(page), { timeout: 1500 }).toBe(shownText);
 });
 
 for (const saved of ['{broken', '{"a":1}', '[1,null]']) {

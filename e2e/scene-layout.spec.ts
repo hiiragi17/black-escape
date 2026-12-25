@@ -22,8 +22,8 @@ test.describe('本文の表示（スマホ幅）', () => {
   test.use({ viewport: { width: 375, height: 667 } });
 
   test('長い本文でも末尾と選択肢が画面内に見え、読み返せる', async ({ page }) => {
-    await playTo(page, 'refuse_boss_task');
-    const { choices } = storyData['refuse_boss_task'];
+    await playTo(page, 'eat_overtime_bread');
+    const { choices } = storyData['eat_overtime_bread'];
     for (const choice of choices) {
       await expect(page.getByRole('button', { name: choice.text })).toBeInViewport({
         ratio: 1,
@@ -73,7 +73,7 @@ test.describe('本文の表示（スマホ幅）', () => {
   });
 
   test('読み返している間は自動スクロールで引き戻さない', async ({ page }) => {
-    await playTo(page, 'refuse_boss_task');
+    await playTo(page, 'eat_overtime_bread');
     await expect.poll(() => scrollTop(page), { intervals: [20] }).toBeGreaterThan(50);
     await scroller(page).evaluate((el) => { el.scrollTop = 0; });
     await expect(page.getByText('選択してください')).toBeAttached({ timeout: 15000 });
@@ -105,7 +105,7 @@ test('文字送り中もカードの幅が変わらない', async ({ page }) => 
   await page.goto('/novel');
   const width = () => scroller(page).evaluate((el) => el.clientWidth);
   const atStart = await width();
-  await playTo(page, 'refuse_boss_task');
+  await playTo(page, 'eat_overtime_bread');
   expect(await width()).toBe(atStart);
 });
 

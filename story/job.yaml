@@ -5,8 +5,6 @@ job_hunt_start:
   title: 書けない職務経歴書
   scene: office
   text: |
-    {来た道}
-
     職務経歴書の画面を開いて、手が止まった。
 
     「成果」の欄に、書けることが見つからない。毎日あれだけ働いているのに、何をしたのかと聞かれると答えられない。
@@ -16,17 +14,6 @@ job_hunt_start:
     「書類は何でもいいですよ。どうせ読まないんで。それより、来週で決まる会社があるんです」
 
     まともな会社なら、この欄を読むのだろうか。
-  arrival:
-    - if_passed: tell_junior_the_truth
-      text: 後輩と、二人で辞めようと約束した。まず、俺からだ。
-    - if_passed: tell_junior_to_quit
-      text: 「俺も、辞めるよ」と言ったからには、やるしかない。
-    - if_passed: listen_silently_to_lecture
-      text: |
-        後輩が角を曲がって見えなくなった瞬間、俺は泣き崩れた。
-
-        ずっと、限界だったのだ。その日の昼、起きてすぐ、転職サイトに登録した。
-    - text: もう限界だ。転職サイトに登録した。
   choices:
     - text: 「忍耐力」を、3行かけて書く
       next: patience_hired
@@ -481,3 +468,70 @@ left_junior_behind:
     visitor_title: 誰かが、ひとりで逃げ切りました
     visitor_subtitle: 後輩は「俺は大丈夫っす」と言っていたそうです
     visitor_color: gray
+
+parting_and_cry_then_jobhunt:
+  scene: beach
+  text: |
+    声を上げて泣いた。みっともないくらいに泣いた。
+
+    後輩は、しばらく黙って立っていた。
+
+    「……先輩も、限界だったんすね」
+
+    鞄の紐を握っていた手が、離れた。
+
+    「俺も、辞めます」
+
+    季節が変わる頃、俺は新しい会社にいた。初出勤の朝、携帯に後輩からメッセージが届いた。
+
+    「俺も、次が決まりました」
+
+    {通ってきた道}
+
+    朝日が眩しい。深く息を吸った。
+
+    新しい人生の始まりだ。
+  traces:
+    - if_passed: resignation_day
+      text: あの月の給与明細は、捨てずに取ってある。もう、見ても怖くない。
+  ending:
+    type: good
+    name: 転職成功で新たな人生へ
+    emoji: 🌅
+    page_title: 転職成功で新たな人生へ
+    share_text: |
+      先輩らしくするのをやめて、泣いた。
+      新しい会社へ向かう朝日が、眩しかった。
+    hashtags: [ブラック企業脱出, ノベルゲーム]
+    visitor_title: 誰かが転職で脱出しました
+    visitor_subtitle: 後輩も、次の会社が決まったそうです
+    visitor_color: green
+
+health_breakdown:
+  scene: bad_end
+  text: |
+    会社の廊下を歩いていたはずだった。
+
+    気がつくと、白い天井が見えた。過労で倒れたのだと、医師が教えてくれた。
+
+    「しばらく休養が必要です」
+
+    枕元で携帯が鳴った。部長だった。
+
+    「休む？ 困るなあ。で、あの資料はどこにある？」
+
+    場所を答えた。答えてしまった。「助かった」と言って、電話は切れた。
+
+    体調が戻る前に、退職することになった。俺がいなくなっても、会社は明日も8時に始まる。
+  ending:
+    type: bad
+    name: 過労で体調崩して強制退職
+    emoji: 🏥
+    page_title: 過労で体調崩して強制退職
+    share_text: |
+      過労で倒れて、病院にいる。
+      部長からの電話は、資料の場所を聞くためのものだった。
+    hashtags: [過労, ノベルゲーム]
+    visitor_title: 誰かが過労で倒れてしまいました
+    visitor_subtitle: 会社は、次の日も8時に始まったそうです
+    visitor_color: red

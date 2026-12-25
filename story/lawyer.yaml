@@ -26,19 +26,13 @@ lawyer_initial_consultation:
   title: 初めての相談
   scene: office
   text: |
-    {来た道}
+    下手な字の看板の奥に、弁護士は一人で座っていた。
 
     「さかのぼって請求できるのは、今の法律では3年分です。まだ全部間に合いますよ」
 
     弁護士は、明細を机に置いた。
 
     「数字は分かりました。分からないのは、会社の空気です。聞かせてください。できれば、体ごと」
-  arrival:
-    - if_passed: refuse_boss_task
-      text: |
-        手帳を出すと、弁護士は日付を指でたどって、「いい記録です」と言った。
-    - text: |
-        下手な字の看板の奥に、弁護士は一人で座っていた。
   choices:
     - text: 「大したことじゃないんですが」と前置きする
       next: lawyer_refuses_case

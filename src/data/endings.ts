@@ -7,48 +7,18 @@ export interface Ending extends EndingConfig {
 }
 
 export const endings: Record<string, Ending> = {
-  "parting_and_cry_then_jobhunt": {
-    "type": "good",
-    "name": "転職成功で新たな人生へ",
-    "title": "転職成功で新たな人生へ - ブラック企業からの脱出",
-    "description": "先輩らしくするのをやめて、泣いた。 新しい会社へ向かう朝日が、眩しかった。",
-    "shareText": "先輩らしくするのをやめて、泣いた。\n新しい会社へ向かう朝日が、眩しかった。\n\n#ブラック企業脱出 #ノベルゲーム",
-    "emoji": "🌅",
-    "shareMessage": {
-      "icon": "🌅",
-      "title": "誰かが転職で脱出しました",
-      "subtitle": "後輩も、次の会社が決まったそうです",
-      "color": "text-green-300"
-    }
-  },
-
-  "work_alone_suffer": {
+  "punch_boss": {
     "type": "bad",
-    "name": "過労で限界に達する",
-    "title": "過労で限界に達する - ブラック企業からの脱出",
-    "description": "朝までかけて、一人で資料を仕上げた。 「ああ、これな。急ぎじゃなくなったわ」",
-    "shareText": "朝までかけて、一人で資料を仕上げた。\n「ああ、これな。急ぎじゃなくなったわ」\n\n#孤独な戦い #ノベルゲーム",
-    "emoji": "🌙",
+    "name": "衝動的暴行で人生破綻",
+    "title": "衝動的暴行で人生破綻 - ブラック企業からの脱出",
+    "description": "部長を殴って、懲戒解雇になった。 心は穏やかだった。もう二度と、あの会社に行かなくていいから。",
+    "shareText": "部長を殴って、懲戒解雇になった。\n心は穏やかだった。もう二度と、あの会社に行かなくていいから。\n\n#懲戒解雇 #ノベルゲーム",
+    "emoji": "💥",
     "shareMessage": {
-      "icon": "🌙",
-      "title": "誰かが一人で抱え込んでしまいました",
-      "subtitle": "朝までかけた資料は、急ぎではなくなったそうです",
-      "color": "text-gray-300"
-    }
-  },
-
-  "thirty_minutes_condition": {
-    "type": "bad",
-    "name": "後輩を見捨てる",
-    "title": "後輩を見捨てる - ブラック企業からの脱出",
-    "description": "「30分だけなら」と言ったら、連れていかれたのは後輩だった。 俺が行きます、とは言えなかった。",
-    "shareText": "「30分だけなら」と言ったら、連れていかれたのは後輩だった。\n俺が行きます、とは言えなかった。\n\n#後輩 #ノベルゲーム",
-    "emoji": "🚪",
-    "shareMessage": {
-      "icon": "🚪",
-      "title": "誰かが後輩を見捨ててしまいました",
-      "subtitle": "週明け、後輩は会社に来なかったそうです",
-      "color": "text-purple-300"
+      "icon": "💥",
+      "title": "誰かが部長を殴ってしまいました",
+      "subtitle": "履歴に傷はつきましたが、心は穏やかだったそうです",
+      "color": "text-red-300"
     }
   },
 
@@ -64,36 +34,6 @@ export const endings: Record<string, Ending> = {
       "title": "誰かが精神的に追い詰められてしまいました",
       "subtitle": "会社の返事は「個人的な問題」だったそうです",
       "color": "text-purple-300"
-    }
-  },
-
-  "health_breakdown": {
-    "type": "bad",
-    "name": "過労で体調崩して強制退職",
-    "title": "過労で体調崩して強制退職 - ブラック企業からの脱出",
-    "description": "過労で倒れて、病院にいる。 部長からの電話は、資料の場所を聞くためのものだった。",
-    "shareText": "過労で倒れて、病院にいる。\n部長からの電話は、資料の場所を聞くためのものだった。\n\n#過労 #ノベルゲーム",
-    "emoji": "🏥",
-    "shareMessage": {
-      "icon": "🏥",
-      "title": "誰かが過労で倒れてしまいました",
-      "subtitle": "会社は、次の日も8時に始まったそうです",
-      "color": "text-red-300"
-    }
-  },
-
-  "punch_boss": {
-    "type": "bad",
-    "name": "衝動的暴行で人生破綻",
-    "title": "衝動的暴行で人生破綻 - ブラック企業からの脱出",
-    "description": "部長を殴って、懲戒解雇になった。 心は穏やかだった。もう二度と、あの会社に行かなくていいから。",
-    "shareText": "部長を殴って、懲戒解雇になった。\n心は穏やかだった。もう二度と、あの会社に行かなくていいから。\n\n#懲戒解雇 #ノベルゲーム",
-    "emoji": "💥",
-    "shareMessage": {
-      "icon": "💥",
-      "title": "誰かが部長を殴ってしまいました",
-      "subtitle": "履歴に傷はつきましたが、心は穏やかだったそうです",
-      "color": "text-red-300"
     }
   },
 
@@ -259,6 +199,36 @@ export const endings: Record<string, Ending> = {
       "title": "誰かが、ひとりで逃げ切りました",
       "subtitle": "後輩は「俺は大丈夫っす」と言っていたそうです",
       "color": "text-gray-300"
+    }
+  },
+
+  "parting_and_cry_then_jobhunt": {
+    "type": "good",
+    "name": "転職成功で新たな人生へ",
+    "title": "転職成功で新たな人生へ - ブラック企業からの脱出",
+    "description": "先輩らしくするのをやめて、泣いた。 新しい会社へ向かう朝日が、眩しかった。",
+    "shareText": "先輩らしくするのをやめて、泣いた。\n新しい会社へ向かう朝日が、眩しかった。\n\n#ブラック企業脱出 #ノベルゲーム",
+    "emoji": "🌅",
+    "shareMessage": {
+      "icon": "🌅",
+      "title": "誰かが転職で脱出しました",
+      "subtitle": "後輩も、次の会社が決まったそうです",
+      "color": "text-green-300"
+    }
+  },
+
+  "health_breakdown": {
+    "type": "bad",
+    "name": "過労で体調崩して強制退職",
+    "title": "過労で体調崩して強制退職 - ブラック企業からの脱出",
+    "description": "過労で倒れて、病院にいる。 部長からの電話は、資料の場所を聞くためのものだった。",
+    "shareText": "過労で倒れて、病院にいる。\n部長からの電話は、資料の場所を聞くためのものだった。\n\n#過労 #ノベルゲーム",
+    "emoji": "🏥",
+    "shareMessage": {
+      "icon": "🏥",
+      "title": "誰かが過労で倒れてしまいました",
+      "subtitle": "会社は、次の日も8時に始まったそうです",
+      "color": "text-red-300"
     }
   },
 
@@ -472,78 +442,18 @@ export const endings: Record<string, Ending> = {
     }
   },
 
-  "moderate_improvement_ending": {
-    "type": "bad",
-    "name": "記録の上では、もう誰もいない",
-    "title": "記録の上では、もう誰もいない - ブラック企業からの脱出",
-    "description": "20時に打刻をして、22時まで働く。 「きちんと、改善されていますね」",
-    "shareText": "20時に打刻をして、22時まで働く。\n「きちんと、改善されていますね」\n\n#打刻 #ノベルゲーム",
-    "emoji": "🕗",
-    "shareMessage": {
-      "icon": "🕗",
-      "title": "誰かが、20時に打刻をしました",
-      "subtitle": "そのあと、席に戻ったそうです",
-      "color": "text-orange-300"
-    }
-  },
-
-  "transfer_regret": {
-    "type": "bad",
-    "name": "一つずつ、条件を消していく",
-    "title": "一つずつ、条件を消していく - ブラック企業からの脱出",
-    "description": "土日休み。残業なし。残業代、全額支給。 家賃の日が近づくたびに、条件を消していった。",
-    "shareText": "土日休み。残業なし。残業代、全額支給。\n家賃の日が近づくたびに、条件を消していった。\n\n#次を決めずに #ノベルゲーム",
-    "emoji": "☑️",
-    "shareMessage": {
-      "icon": "☑️",
-      "title": "誰かが、次を決めずに辞めました",
-      "subtitle": "次の会社も、8時から20時までだそうです",
-      "color": "text-blue-300"
-    }
-  },
-
-  "evidence_discovered": {
-    "type": "bad",
-    "name": "証拠集めがバレて退職勧告",
-    "title": "証拠集めがバレて退職勧告 - ブラック企業からの脱出",
-    "description": "「会社の情報ですよね」 自分が何時まで働いたか、知ろうとしただけだった。",
-    "shareText": "「会社の情報ですよね」\n自分が何時まで働いたか、知ろうとしただけだった。\n\n#証拠集め #ノベルゲーム",
-    "emoji": "📱",
-    "shareMessage": {
-      "icon": "📱",
-      "title": "誰かの証拠集めが、会社に知られました",
-      "subtitle": "自分の働いた時間を、写していただけだそうです",
-      "color": "text-cyan-300"
-    }
-  },
-
   "company_wide_union": {
     "type": "good",
-    "name": "労働組合で会社改革成功",
-    "title": "労働組合で会社改革成功 - ブラック企業からの脱出",
-    "description": "17時に、後輩が「お先に失礼します」と席を立った。 今週の土曜は、休みだ。",
-    "shareText": "17時に、後輩が「お先に失礼します」と席を立った。\n今週の土曜は、休みだ。\n\n#労働組合 #ノベルゲーム",
+    "name": "全員まとめて脱出",
+    "title": "全員まとめて脱出 - ブラック企業からの脱出",
+    "description": "朝礼で、20人分の退職届を読み上げた。 今週の土曜は、三人で海へ行く。",
+    "shareText": "朝礼で、20人分の退職届を読み上げた。\n今週の土曜は、三人で海へ行く。\n\n#ブラック企業脱出 #ノベルゲーム",
     "emoji": "✊",
     "shareMessage": {
       "icon": "✊",
-      "title": "誰かが労働組合で会社を変えました",
-      "subtitle": "土曜は三人で、海へ行くそうです",
+      "title": "誰かが、全員まとめて脱出しました",
+      "subtitle": "部長は、一人で社訓を唱えているそうです",
       "color": "text-orange-300"
-    }
-  },
-
-  "union_solo_failure": {
-    "type": "bad",
-    "name": "一人で抱え込み組合が成立せず空回り",
-    "title": "一人で抱え込み組合が成立せず空回り - ブラック企業からの脱出",
-    "description": "二人を巻き込みたくなくて、一人で会社に行った。 「それは、あなた一人のご意見ですか」",
-    "shareText": "二人を巻き込みたくなくて、一人で会社に行った。\n「それは、あなた一人のご意見ですか」\n\n#抱え込み #ノベルゲーム",
-    "emoji": "🚪",
-    "shareMessage": {
-      "icon": "🚪",
-      "title": "誰かが、一人で組合を作ろうとしました",
-      "subtitle": "仲間は、すぐ隣の部屋にいたそうです",
-      "color": "text-yellow-300"
     }
   },
 
@@ -562,18 +472,18 @@ export const endings: Record<string, Ending> = {
     }
   },
 
-  "union_legal_mistake": {
+  "union_solo_failure": {
     "type": "bad",
-    "name": "法的知識不足で組合活動失敗",
-    "title": "法的知識不足で組合活動失敗 - ブラック企業からの脱出",
-    "description": "「全部で、おいくらですか」 答えられないまま、読まずに署名した。",
-    "shareText": "「全部で、おいくらですか」\n答えられないまま、読まずに署名した。\n\n#準備不足 #ノベルゲーム",
-    "emoji": "🖊️",
+    "name": "一人で抱え込み組合が成立せず空回り",
+    "title": "一人で抱え込み組合が成立せず空回り - ブラック企業からの脱出",
+    "description": "二人を巻き込みたくなくて、一人で会社に行った。 「それは、あなた一人のご意見ですか」",
+    "shareText": "二人を巻き込みたくなくて、一人で会社に行った。\n「それは、あなた一人のご意見ですか」\n\n#抱え込み #ノベルゲーム",
+    "emoji": "🚪",
     "shareMessage": {
-      "icon": "🖊️",
-      "title": "誰かが、読まずに署名してしまいました",
-      "subtitle": "小さな字に気づいたのは、帰りの電車だったそうです",
-      "color": "text-blue-300"
+      "icon": "🚪",
+      "title": "誰かが、一人で組合を作ろうとしました",
+      "subtitle": "仲間は、すぐ隣の部屋にいたそうです",
+      "color": "text-yellow-300"
     }
   },
 
@@ -607,18 +517,18 @@ export const endings: Record<string, Ending> = {
     }
   },
 
-  "violent_confrontation": {
+  "union_legal_mistake": {
     "type": "bad",
-    "name": "暴力沙汰で解雇",
-    "title": "暴力沙汰で解雇 - ブラック企業からの脱出",
-    "description": "後輩を守りたくて、人事部長につかみかかった。 「俺のせいで、すみません」と届いた。",
-    "shareText": "後輩を守りたくて、人事部長につかみかかった。\n「俺のせいで、すみません」と届いた。\n\n#守りたかった #ノベルゲーム",
-    "emoji": "🍵",
+    "name": "法的知識不足で組合活動失敗",
+    "title": "法的知識不足で組合活動失敗 - ブラック企業からの脱出",
+    "description": "「全部で、おいくらですか」 答えられないまま、読まずに署名した。",
+    "shareText": "「全部で、おいくらですか」\n答えられないまま、読まずに署名した。\n\n#準備不足 #ノベルゲーム",
+    "emoji": "🖊️",
     "shareMessage": {
-      "icon": "🍵",
-      "title": "誰かが、人事部長につかみかかりました",
-      "subtitle": "後輩は「俺のせいで」と謝っていたそうです",
-      "color": "text-red-300"
+      "icon": "🖊️",
+      "title": "誰かが、読まずに署名してしまいました",
+      "subtitle": "小さな字に気づいたのは、帰りの電車だったそうです",
+      "color": "text-blue-300"
     }
   },
 
@@ -634,6 +544,21 @@ export const endings: Record<string, Ending> = {
       "title": "誰かの組合が解散しました",
       "subtitle": "仕事は、前より増えたそうです",
       "color": "text-purple-300"
+    }
+  },
+
+  "violent_confrontation": {
+    "type": "bad",
+    "name": "暴力沙汰で解雇",
+    "title": "暴力沙汰で解雇 - ブラック企業からの脱出",
+    "description": "後輩を守りたくて、人事部長につかみかかった。 「俺のせいで、すみません」と届いた。",
+    "shareText": "後輩を守りたくて、人事部長につかみかかった。\n「俺のせいで、すみません」と届いた。\n\n#守りたかった #ノベルゲーム",
+    "emoji": "🍵",
+    "shareMessage": {
+      "icon": "🍵",
+      "title": "誰かが、人事部長につかみかかりました",
+      "subtitle": "後輩は「俺のせいで」と謝っていたそうです",
+      "color": "text-red-300"
     }
   },
 
@@ -784,6 +709,21 @@ export const endings: Record<string, Ending> = {
       "title": "誰かの会社に、貼り紙が出ました",
       "subtitle": "17時に打刻をして、みんな席に戻ったそうです",
       "color": "text-gray-300"
+    }
+  },
+
+  "evidence_discovered": {
+    "type": "bad",
+    "name": "証拠集めがバレて退職勧告",
+    "title": "証拠集めがバレて退職勧告 - ブラック企業からの脱出",
+    "description": "「会社の情報ですよね」 自分が何時まで働いたか、知ろうとしただけだった。",
+    "shareText": "「会社の情報ですよね」\n自分が何時まで働いたか、知ろうとしただけだった。\n\n#証拠集め #ノベルゲーム",
+    "emoji": "📱",
+    "shareMessage": {
+      "icon": "📱",
+      "title": "誰かの証拠集めが、会社に知られました",
+      "subtitle": "自分の働いた時間を、写していただけだそうです",
+      "color": "text-cyan-300"
     }
   },
 };

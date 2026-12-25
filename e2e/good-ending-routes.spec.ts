@@ -93,19 +93,7 @@ test.describe('ルート接続性の静的検証', () => {
 // 下記は内容をレビュー済みで、選択肢テキストが遷移を明示しているため
 // 物語上の矛盾がない（許可済み）合流エッジ。新たな逆行が増えたら
 // このテストが失敗するので、その都度本文の整合性を確認すること。
-const ALLOWED_REGRESSIONS = new Set<string>([
-  'taxi_home->procrastinate',                               // 「考えるのをやめて」＝現状維持
-  'joint_job_hunting->procrastinate',                       // 「また今度にする」＝現状維持
-  'work_with_junior->refuse_boss_task',                     // 飲み会を断る→部長の報復が始まる（前進）
-  'attend_drinking_with_boss->refuse_boss_task',            // 反論する→部長の報復が始まる（前進）
-  'tell_junior_the_truth->job_hunt_start'    ,               // 「一緒に転職活動」→職務経歴書を書き始める（前進）
-  'tell_junior_to_quit->job_hunt_start'    ,                 // 「俺も辞める」→職務経歴書を書き始める（前進）
-  'tell_junior_the_truth->labor_inspection',                // 「二人で労基に」→労基署へ（前進）
-  'work_alone_midnight->complain_to_colleague',          // 終電で帰る→冒頭の「次の日」で翌日の話になる（前進）
-  'admit_report->job_hunt_start',                           // 申告したと名乗った後、次の会社を探す（前進）
-  'continue_improved_company->job_hunt_start',              // 良くなったはずの会社が元に戻り、転職を決める（前進）
-  'listen_silently_to_lecture->job_hunt_start',             // 後輩を見送って泣き、転職サイトに登録する（本文の最初で説明している）
-]);
+const ALLOWED_REGRESSIONS = new Set<string>([]);
 
 test.describe('物語整合性リント', () => {
   test('レビュー外の「巻き戻り」合流エッジが存在しない', () => {

@@ -29,236 +29,32 @@ interface StoryDataType {
 }
 
 export const storyData: StoryDataType = {
-  "talk_to_boss_comment_break": {
-    "title": "部長に呼ばれる",
-    "text": "「なんですか」\n\n渋々部長の元へ行く。どうせいつもの無茶振りだ。\n\n自分はいつも遅れてくるくせに、社員の遅刻は許さない。出社したと思ったら、すぐ煙草休憩。仕事をしていないのに、部長職でいばり散らかしている。こんなんだから、この会社は良くならないんだよ。\n\n「夏の忘年会の準備、手伝ってやれ。あと、お前まだ書類提出してないぞ」\n\n夏の忘年会。何度聞いても、意味が分からない。\n\n「それから、これ。今日中にまとめろ」",
+  "start": {
+    "title": "片田舎の会社",
+    "text": "ここは片田舎のとある会社。8時出社で20時退社がデフォルト。定時は17時。給料は安く、残業時間は多い。なのに売上は伸びていないらしい。\n\n毎朝8時、全員起立で社訓を唱和する。「一、会社は家族。一、残業は愛。一、有給は甘え」。声が小さいと、最初からやり直しだ。\n\n遅れて出社してきた部長が、俺の机に資料の束を置いた。「これ、今日中な」\n\n「お前、今年で何歳だっけ」\n\n「……25歳っす」\n\n「お前もそんな若くないんだなw もうアラサーじゃんww」\n\nはっ？ 25でアラサー？ 40後半のおじさんに言われたくないんだが。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "「これ」を見る", "next": "receive_document_task" },
-      { "text": "「自分の仕事が、まだ終わっていません」", "next": "refuse_boss_task" }
-    ]
-  },
-
-  "talk_to_boss_ignore": {
-    "title": "頭を下げる",
-    "text": "「すみません、冗談です」\n\n頭を下げた。1時間以上も休憩していたのは、向こうなのに。\n\n「冗談ね。まあいい。ちょうどよかった」\n\n部長がニヤリと笑う。この笑顔を見るたびに、嫌な予感しかしない。\n\n「暇そうだから、これ。今日中にまとめろ」",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "「これ」を見る", "next": "receive_document_task" },
-      { "text": "「暇ではないです」", "next": "refuse_boss_task" }
-    ]
-  },
-
-  "receive_document_task": {
-    "title": "14時に渡された資料",
-    "text": "「……えっ」\n\n渡されたのは大量の資料。もう既に14時。定時まで後3時間だ。一人で作業したらどれくらい時間がかかってしまうか。\n\n「コピーは30部な。ホチキスの角度が違ったら、全部やり直し」\n\nそもそも他に暇そうな奴がいるのに、なんで既に仕事をしている人に依頼するんだ。おかしいだろ。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "「なぜ今日中なんですか？」", "next": "ask_boss_why" },
-      { "text": "「わかりました……」", "next": "accept_task_reluctantly" },
-      { "text": "「無理です」", "next": "refuse_boss_task" }
-    ]
-  },
-
-  "ask_boss_why": {
-    "title": "なぜ今日中なのか",
-    "text": "「なぜ今日中なんですか？」\n\n「俺が今日中って言ったら、今日中なんだよ」\n\n「俺がカラスは白いと言ったら、白いんだ」\n\n理由になっていない。\n\n「みんな忙しいんだ。お前だけだぞ、そんなこと言うの」\n\n「俺の若い頃はな、3日寝ないで会社に泊まったもんだ。根性が足りないんだよ、根性が」\n\n部長は、山盛りの灰皿に煙草を押しつけた。\n\n部長の後ろで、暇そうな先輩社員がスマホを見ている。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "「……わかりました」", "next": "accept_task_reluctantly" },
-      { "text": "「やっぱり無理です」", "next": "refuse_boss_task" }
-    ]
-  },
-
-  "refuse_boss_task": {
-    "title": "部長の誘いや命令を断る",
-    "text": "部長の顔つきが、変わった。\n\n「……ふーん。お前、そういうスタンスなんだ」\n\n短く返されただけだったが、空気が凍るのが分かった。\n\n翌週から、部長の態度はあからさまに変わった。\n\n大事な会議には呼ばれない。評価面談では「協調性に欠ける」と書かれる。誰でもできる雑用ばかり押し付けられ、本来の仕事からは外された。同期も、部長の前では目を合わせなくなった。\n\n逆らったら、これだ。\n\n家に帰ってから、日付と、されたことを手帳に書いた。書いてみると、思っていたより多かった。\n\n最後の行に、明細の残業代の欄も、書き写した。\n\nおかしいのは、俺じゃない。文字にすると、それが分かった。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "手帳を持って、弁護士に相談する", "next": "consult_lawyer_first" },
-      { "text": "一人では勝てない。労働組合の作り方を調べる", "next": "research_union" },
-      { "text": "労働基準監督署に相談する", "next": "labor_inspection" },
-      { "text": "手帳を鞄に入れて、転職先を探す", "next": "job_hunt_start" }
-    ]
-  },
-
-  "accept_task_reluctantly": {
-    "title": "引き受けるしかない",
-    "text": "自分に拒否権などあるわけがない。仕事を引き受けるしかなかった。\n\nその場を去ろうとすると、部長が後ろから声を掛けてくる。\n\n「お前今年で何歳だっけ」\n\n「……25歳っす」\n\n「あ〜そうなのか。お前もそんな若くないんだなw もうアラサーじゃんww」\n\nはっ？ 25でアラサー？ 40後半のおじさんに言われたくないんだが。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
+      { "text": "適当に笑って、束を引き受ける", "next": "eat_overtime_bread" },
       { "text": "よし殴ろう", "next": "punch_boss" },
-      { "text": "適当に笑って誤魔化す", "next": "laugh_off_and_work" },
-      { "text": "無視して仕事に戻る", "next": "ignore_age_remark" }
+      { "text": "「無理です」と、束を突き返す", "next": "mental_breakdown" }
     ]
   },
 
-  "laugh_off_and_work": {
-    "title": "笑ってごまかす",
-    "text": "「ははは……そうですね」\n\n適当に笑って誤魔化す。何か言い返したところで、ろくな目に合わないことはわかっている。\n\n「じゃあお前ちゃんとやれよ？」\n\nそう言い残して、部長はまた部屋を出ていく。\n\n書類を自分の机に運んだ。一人で終わりそうもない。",
+  "eat_overtime_bread": {
+    "title": "残業パン",
+    "text": "17時、総務の机に段ボールが置かれる。残業パンだ。なぜ配られるのかは、誰も知らない。定時で帰る人たちも、一つずつ持っていく。\n\n俺が手を伸ばせるのは、仕事が切れた22時過ぎ。残っているのは、誰も選ばなかった味だけだ。最後まで頑張った人ほど、まずいのを食べることになる。\n\n残業代がつくのは、22時からだ。昨日は23時過ぎまで残った。そのあと部長の飲み会に連れていかれ、後輩は潰れるまで飲まされた。帰りのタクシーは自腹だ。\n\n今日、明細が配られた。残業代、110円。\n\n部長は煙草を吸いに出たまま、今日も戻らない。\n\nもう、笑うしかない。笑っている場合でもない。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "後輩の手も借りよう", "next": "ask_junior_for_help" },
-      { "text": "同期の手も借りよう", "next": "ask_colleague_for_help" },
-      { "text": "けど、一人でやるしかない", "next": "work_alone_midnight" }
+      { "text": "帰って、転職サイトに登録する", "next": "job_hunt_start" },
+      { "text": "帰って、弁護士を探す", "next": "consult_lawyer_first" },
+      { "text": "隣の同期に、労働組合の話をする", "next": "union_route" }
     ]
   },
 
-  "ignore_age_remark": {
-    "title": "年齢いじりを無視する",
-    "text": "聞こえなかったことにして、書類を自分の机に運んだ。\n\n「うわ、無視かよ。感じ悪いなあ」\n\n部屋中に聞こえる声だった。同期が、気まずそうに目をそらす。\n\n資料は、どう見ても一人で終わる量ではない。でも、今の空気で同期に頼むのは気が引けた。\n\n後輩だけが、心配そうにこちらを見ている。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "誰も巻き込めない。一人でやろう", "next": "work_alone_suffer" },
-      { "text": "後輩の手を借りよう", "next": "ask_junior_for_help" }
-    ]
-  },
-
-  "ask_junior_for_help": {
-    "title": "後輩に頼む",
-    "text": "今年入ったばかりの新人で、気立てが良い。けれど少し要領が悪いこともあって、部長の使いっ走りにさせられていることが多い。今日は先ほどから、雑用ばかりしていた。少しくらい手を借りても大丈夫だろう。\n\n「ちょっと手を借りてもいいか？」\n\n「勿論っすよ。俺に出来ることなら」\n\nなんで部長の目の敵にされてるんだろうなあ。\n\n本当なら、他の暇そうな人に声を掛けても良かった。でも、あいつらはもういない。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "後輩と二人で仕上げる", "next": "work_with_junior" },
-      { "text": "同期にも声をかける", "next": "ask_colleague_for_help" },
-      { "text": "やっぱり悪い。一人でやることにする", "next": "work_alone_suffer" }
-    ]
-  },
-
-  "ask_colleague_for_help": {
-    "title": "同期に頼む",
-    "text": "「ちょっと、手伝ってくれないか？ この量は一人じゃ無理だ」\n\n同期は自分の仕事の手を止めて、こちらの資料を見た。\n\n「……またかよ、部長の無茶振り」\n\nそう言いながら、束を半分持っていく。後輩も寄ってきた。\n\n「俺もやりますよ」\n\n一人じゃないと思うだけで、少し気が楽になった。\n\n「終電が早いから、23時までな」と、同期が言った。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "やっぱり二人には帰ってもらう", "next": "work_alone_suffer" },
-      { "text": "三人で仕上げる", "next": "work_with_junior" }
-    ]
-  },
-
-  "work_with_junior": {
-    "title": "0時前の提出",
-    "text": "「できました……」\n\n結局0時前までかかって、部長に資料を提出する。\n\n「おお、やるじゃないか」\n\n部長が褒めるが、全く嬉しくない。残っているのは、もう俺と後輩だけだ。\n\nやっと終わった。これで帰れる。終電に間に合うかな……。そう考えていた時、驚くような言葉が部長から飛び出た。\n\n「よし。飲み行くか」\n\n……はっ？",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "断固として断る", "next": "refuse_boss_task" },
-      { "text": "仕方なく付き合う", "next": "attend_drinking_with_boss" },
-      { "text": "「30分だけなら」と条件をつける", "next": "thirty_minutes_condition" }
-    ]
-  },
-
-  "attend_drinking_with_boss": {
-    "title": "朝まで続く飲み会",
-    "text": "ここで断ったら面倒なことになる。俺は後輩と共に、渋々飲み会へ付き合った。\n\n昔の武勇伝をご機嫌に語られた後、なぜか入る説教タイム。\n\n「もっとお前頑張れよな〜。今日だってもっと早くできただろ」\n\n「俺の若い頃なんてもっと……」\n\n部長はネクタイを頭に巻いている。\n\n「おい、グラスが空いてるぞ。気が利かねえな」\n\nなんで俺は、夜遅くまで一生懸命働いた後、部長に説教をされないといけないのだろう。\n\n「なんだ、俺の酒が飲めないのか」\n\n隣で後輩が、注がれた酒を無理に飲み干した。\n\nグラスが空くそばから、部長がまた注ぐ。何杯目かで、後輩がテーブルに突っ伏した。\n\n「なんだ、もう潰れたのか。最近の若いのは弱いなあ」\n\n部長は笑いながら、今度は俺のグラスに瓶を傾けた。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "反論する", "next": "refuse_boss_task" },
-      { "text": "黙って聞く", "next": "listen_silently_to_lecture" },
-      { "text": "席を立つ", "next": "mental_breakdown" }
-    ]
-  },
-
-  "listen_silently_to_lecture": {
-    "title": "後輩との帰り道",
-    "text": "結局黙って聞き、空が明るくなる少し前に解散になった。部長は繁華街に消えていった。解散の頃には、後輩もなんとか歩けるようになっていた。とっくに電車がないため、後輩と一緒に歩いて帰ることにした。\n\n「先輩、今日もお疲れ様でした」\n\n「お疲れ。お前まで遅くまで付き合わせて、ごめんな」\n\n本当は心の中はボロボロだけど、後輩の前では先輩らしくいないと。\n\n「この会社、けっこう大変ですよね……」\n\n「まあ、どこの会社も大変だよ。お前は真面目だから大丈夫」\n\n本当は俺も限界なんだけど、後輩を不安にさせたくない。\n\n分かれ道まで来て、後輩が足を止めた。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "「こんな会社もう嫌だ」", "next": "tell_junior_the_truth" },
-      { "text": "「いや、こんな会社辞めた方がいいよ」", "next": "tell_junior_to_quit" },
-      { "text": "「お互い頑張ろうな」", "next": "job_hunt_start" }
-    ]
-  },
-
-  "tell_junior_the_truth": {
-    "title": "後輩に本音を話す",
-    "text": "「……え？」\n\n「こんな会社、もう嫌だ」\n\n言うつもりはなかった。先輩らしくいるはずだったのに、一度こぼれたら止まらなかった。部長のこと。土曜出勤のこと。給料のこと。\n\n後輩は、黙って聞いていた。\n\n「俺も、全然もらえてないです」\n\nそれから、笑った。\n\n「先輩も、嫌だったんですね。俺だけかと思ってました」",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "「一緒に転職活動しようか」", "next": "job_hunt_start" },
-      { "text": "「二人で、労基に相談してみるか」", "next": "labor_inspection" }
-    ]
-  },
-
-  "tell_junior_to_quit": {
-    "title": "「辞めた方がいいよ」",
-    "text": "「いや、こんな会社辞めた方がいいよ」\n\n後輩は、驚いた顔をした。それから、まっすぐ俺を見た。\n\n「先輩は、辞めないんですか」\n\nすぐには答えられなかった。\n\n人には言えるのに、自分のことになると、何ひとつ決めていなかった。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "「俺はいいんだよ」と笑う", "next": "health_breakdown" },
-      { "text": "「……俺も、辞めるよ」", "next": "job_hunt_start" }
-    ]
-  },
-
-  "parting_and_cry_then_jobhunt": {
-    "text": "声を上げて泣いた。みっともないくらいに泣いた。\n\n後輩は、しばらく黙って立っていた。\n\n「……先輩も、限界だったんすね」\n\n鞄の紐を握っていた手が、離れた。\n\n「俺も、辞めます」\n\n季節が変わる頃、俺は新しい会社にいた。初出勤の朝、携帯に後輩からメッセージが届いた。\n\n「俺も、次が決まりました」\n\n朝日が眩しい。深く息を吸った。\n\n新しい人生の始まりだ。\n\n【グッドエンド：転職成功で新たな人生へ】",
-    "background": "/images/bg/beach.jpg",
-    "bgm": "/bgm/n99.mp3",
-    "choices": [],
-    "traces": {
-      "at": 150,
-      "lines": [
-        {
-          "ifPassed": "run_away_quickly",
-          "text": "下げられた分の給料は、最後まで戻らなかった。それでも、次の給料日は楽しみだ。"
-        },
-        {
-          "ifPassed": "listen_silently_to_lecture",
-          "text": "もう、朝まで付き合わされることもない。"
-        },
-        {
-          "ifPassed": "resignation_day",
-          "text": "あの月の給与明細は、捨てずに取ってある。もう、見ても怖くない。"
-        }
-      ]
-    }
-  },
-
-  "work_alone_midnight": {
-    "title": "0時を回って",
-    "text": "17時になった瞬間、いつもの数人が帰っていく。20時を過ぎて、最後の一人も帰った。\n\n時計は0時を回った。束は、まだ半分残っている。\n\n今出れば、終電に間に合う。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "朝までに仕上げる", "next": "work_alone_suffer" },
-      { "text": "束を残して、終電で帰る", "next": "complain_to_colleague" }
-    ]
-  },
-
-  "work_alone_suffer": {
-    "text": "こんなことをやっていて、何の意味があるのだろう。\n\n昼前になって、ようやく出社してきた部長に資料を渡した。\n\n「ああ、これな。急ぎじゃなくなったわ」\n\n部長はそのまま、煙草休憩に出ていった。\n\n怒りはわいてこなかった。何も感じない。次の日も、その次の日も。\n\n心が、折れていた。\n\n【バッドエンド：過労で限界に達する】",
-    "background": "/images/bg/bad_end_office.jpg",
-    "bgm": "/bgm/d6.mp3",
-    "choices": [],
-    "arrival": {
-      "at": 0,
-      "lines": [
-        {
-          "ifPassed": "work_alone_midnight",
-          "text": "1時を過ぎても、まだある。"
-        },
-        {
-          "text": "一人で黙々と作業した。\n\n0時を過ぎても終わらない。1時を過ぎても、まだある。"
-        }
-      ]
-    }
-  },
-
-  "thirty_minutes_condition": {
-    "text": "「30分〜？ 意味わからんこと言うなよな。じゃあもういい」\n\n部長は、俺の後ろを見た。\n\n「おい、お前付き合え」\n\n「は、はい……」\n\n震える声で連行される後輩。俺が残業に付き合わせたばっかりに。\n\nでも、ここから俺が行きますとは言えなかった。だって俺は、もう家に帰りたかったから。\n\nそして週明け。後輩は、メンタルの不調により退職してしまっていた。\n\n俺が、後輩を見捨てたんだ……。\n\n【バッドエンド：後輩を見捨てる】",
+  "punch_boss": {
+    "text": "カッとなって、拳を振り上げた。思いっきり殴りつける。\n\n嫌な音と共に、部長が崩れ落ちた。\n\n部屋が静まり返った。誰も、俺に書類を持ってこなかった。ほんの数秒、気分がよかった。\n\n「おい、何やってんだお前！」\n\n即座に人事部に連れて行かれ、懲戒解雇が決まった。履歴に傷がついてしまった。\n\n「あー、やっちまった……」\n\nそう言いつつ、心は穏やかだった。\n\nもう二度と、あの会社に行かなくていいから。\n\nそう思えたのは、次の面接で、辞めた理由を聞かれるまでだった。\n\nどの会社でも、話はそこで終わった。\n\n貯金が底をついた夜、同期からメッセージが届いた。\n\n「お前の分、俺に回ってきたぞ」\n\n【バッドエンド：衝動的暴行で人生破綻】",
     "background": "/images/bg/bad_end_office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": []
@@ -266,198 +62,6 @@ export const storyData: StoryDataType = {
 
   "mental_breakdown": {
     "text": "その日から、部長の嫌がらせが始まった。\n\n挨拶をしても返ってこない。みんなの前で、小さなミスを何十分も責められる。「アラサーのくせに」と笑われる。飲み会には、断っても連れていかれた。\n\nひと月たった朝、会社のある駅で、電車を降りられなかった。体が動かなかった。\n\n「うつ病です」と、医師が言った。\n\n会社に診断書を送ると、「個人的な問題」と返ってきた。労災の申請は、認められるまで長くかかるという。\n\n退職の手続きは、郵便で済んだ。部長からは、最後まで何の連絡もなかった。\n\n【バッドエンド：報復で精神を病んで退職】",
-    "background": "/images/bg/bad_end_office.jpg",
-    "bgm": "/bgm/d6.mp3",
-    "choices": []
-  },
-
-  "start": {
-    "title": "片田舎の会社",
-    "text": "ここは片田舎のとある会社。8時出社で20時退社がデフォルト。定時は17時。どうしようもない上司と訳のわからない人しかいない、変人の巣窟。給料は安く、残業時間は多い。なのに売上は伸びていないらしい。\n\n毎朝8時、全員起立で社訓を唱和する。「一、会社は家族。一、残業は愛。一、有給は甘え」。声が小さいと、最初からやり直しだ。\n\n同期が囁く。「今週土曜日も出勤だけど、そんな売上ないのに、何のために出社してるんだろうなあ」\n\n本当にそうだ。こんな会社、辞めてやりたい。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "そろそろ転職かなあ", "next": "consider_job_change" },
-      { "text": "転職活動面倒だしなあ", "next": "procrastinate" },
-      { "text": "専務に相談かなあ", "next": "consult_senmu" },
-      { "text": "労働組合とかないのかなあ", "next": "union_route" }
-    ]
-  },
-
-  "consider_job_change": {
-    "title": "転職が頭をよぎる",
-    "text": "このところずっと脳内にちらついていた。でもまだ3年経っていないのに転職なんてできるのだろうか。新卒で入ってまだ2年ちょっと。市場価値なんてそんなになさそうだ。けれどこのままこの会社にいても……。\n\nつい溜息を吐く。そんな時、部長に声を掛けられた。\n\n「おい！」\n\nようやく煙草休憩から帰ってきたようだ。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "「なんですか」", "next": "talk_to_boss_comment_break" },
-      { "text": "「えらく長い休憩でしたね」", "next": "sarcastic_reply" },
-      { "text": "気がつかないフリをする", "next": "awkward_smile" }
-    ]
-  },
-
-  "consult_senmu": {
-    "title": "専務に相談してみるか",
-    "text": "専務の席は、部長より奥にある。役職は上のはずだ。\n\n「残業のことで、少しご相談が」\n\n「残業ね。うん、大変だよなあ」\n\nそこへ、部長が戻ってきた。専務は、急に書類をめくり始めた。\n\n「……また今度、ゆっくり聞くよ」\n\n次の日、俺の机の束は、いつもより一つ多かった。\n\n給湯室で、同期が鼻で笑った。\n\n「そりゃそうだろ。あいつ、部長の言うがままじゃん」\n\n「将来あいつが社長になるだろうけど、何も変わらないどころか悪化しそうだよなあ」",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "「社内改革するしかないのか」", "next": "union_route" },
-      { "text": "「やっぱり転職しかないかあ」", "next": "consider_job_change" },
-      { "text": "「労基に相談してみるか」", "next": "labor_inspection" }
-    ]
-  },
-
-  "awkward_smile": {
-    "title": "聞こえないフリ",
-    "text": "聞こえないフリをして、画面を見つめ続ける。\n\n「おい、聞こえてんだろ」\n\n足音が近づいてきて、椅子の背を軽く蹴られた。\n\n「お前、ちゃんとやれよ？」\n\nそれだけ言い残して、部長はまた部屋を出ていく。何度目の煙草休憩だよ。お前がやれよ。喉まで出かかった言葉を押さえ付けて、もう一度溜息をついた。\n\n今日も定時退社は無理そうだ。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "それでも、今日こそ定時で帰る", "next": "leave_on_time" },
-      { "text": "諦めて残業する", "next": "eat_overtime_bread" },
-      { "text": "同期に愚痴る", "next": "complain_to_colleague" }
-    ]
-  },
-
-  "sarcastic_reply": {
-    "title": "休憩への皮肉",
-    "text": "「えらく長い休憩でしたね」\n\n思わず口から出てしまった。出ていったのは、1時間以上前だ。\n\n「……なんだそれは？」\n\n低い声で聞き返される。周りの手が止まった。同期は画面を見たまま、動かない。\n\n言い過ぎた。部長の機嫌を損ねたら、後が怖い。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "「すみません、冗談です」と謝る", "next": "talk_to_boss_ignore" },
-      { "text": "そのまま逃げる", "next": "run_away_quickly" }
-    ]
-  },
-
-  "run_away_quickly": {
-    "title": "会社を飛び出す",
-    "text": "「待てよ！」\n\n背中で怒鳴り声を聞きながら、鞄をつかんで外に出た。仕事は机に広げたままだ。\n\n翌朝、人事部から呼び出された。\n\n「昨日の件は、職場放棄です。来月から給料を下げます。ここに署名を」\n\n「……理由を、聞いてもらえませんか」\n\n「理由なら、部長から聞いています」\n\n部長は1時間休憩しても、何も言われないのに。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "署名せずに、弁護士を探す", "next": "consult_lawyer_first" },
-      { "text": "署名して、転職活動を始める", "next": "job_hunt_start" },
-      { "text": "署名して、部長の下で働き続ける", "next": "mental_breakdown" }
-    ]
-  },
-
-  "leave_on_time": {
-    "title": "17時、席を立つ人たち",
-    "text": "17時。いつもの数人が、当たり前のように席を立つ。\n\nあの人たちは絶対に定時で帰る。部長も、それには何も言わない。\n\nそれなら、俺が帰ってもいいはずだ。パソコンを閉じて鞄を持った。\n\n「おい、お前は帰るのか」\n\n後ろから、声が飛んできた。なんで俺だけなんだ。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "「お先に失礼します」と言って帰る", "next": "leave_confidently" },
-      { "text": "気が引けて、席に戻る", "next": "eat_overtime_bread" }
-    ]
-  },
-
-  "leave_confidently": {
-    "title": "明るいうちの帰り道",
-    "text": "部長が後ろで何か言っていたが、聞こえないことにした。\n\n外は、まだ明るかった。明るいうちに会社を出たのは、いつ以来だろう。\n\nベンチに座って、今日もらった給与明細を開いた。\n\n残業代、110円。\n\n見間違いかと思って、もう一度見た。毎日3時間は残業している。土曜だって出ている。それで、110円。\n\nこれが普通なわけがない。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "明細を持って、労働基準監督署に相談する", "next": "labor_inspection" },
-      { "text": "このまま転職活動を始める", "next": "job_hunt_start" },
-      { "text": "残してきた仕事が気になって、次の日からは残る", "next": "eat_overtime_bread" }
-    ]
-  },
-
-  "eat_overtime_bread": {
-    "title": "残業パン",
-    "text": "17時、総務の机に段ボールが置かれる。残業パンだ。なぜ配られるのかは、誰も知らない。\n\n定時で帰る人たちも、一つずつ持っていく。\n\n俺が手を伸ばせるのは、仕事が切れた22時過ぎ。残っているのは、誰も選ばなかった味だけだ。\n\nぼそぼそして、うまくない。最後まで頑張った人ほど、まずいのを食べることになる。\n\nこの会社の残業代は、22時を過ぎないとつかない。定時は17時なのに。\n\nだから23時過ぎまで残っても、今月の残業代は110円だった。\n\n隣で同期が、同じパンをかじっている。もう、誰も笑わない。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "23時まで続ける", "next": "taxi_home" },
-      { "text": "同期に愚痴をこぼす", "next": "complain_to_colleague" }
-    ]
-  },
-
-  "taxi_home": {
-    "title": "自腹のタクシー",
-    "text": "終電がなくなった。タクシーで帰るしかない。もちろん自腹だ。\n\nメーターが上がっていく。今月の給料では、とても足りない。\n\n働けば働くほど、金が減っていく。\n\n車窓の街の灯りが、ぼやけて見えた。疲れているんだな。明日も、8時出社だ。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "今夜のうちに、転職サイトに登録する", "next": "job_hunt_start" },
-      { "text": "会社と話し合う方法を調べる", "next": "research_union" },
-      { "text": "考えるのをやめて、目を閉じる", "next": "procrastinate" }
-    ]
-  },
-
-  "complain_to_colleague": {
-    "title": "同期と愚痴",
-    "text": "「部長、本当にひどいよな」\n\n「自分は1時間も戻ってこないくせにな」\n\n給湯室で、同期が声をひそめる。\n\n「しかも、今年はボーナスカットらしいぞ。赤字だからって」\n\n「じゃあ、この土曜出勤は何なんだよ」\n\n同期は答えなかった。いつもなら軽口で返してくるのに。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "「一緒に転職活動しないか」", "next": "joint_job_hunting" },
-      { "text": "「会社のほうを変えられないかな」", "next": "union_route" },
-      { "text": "何も言わず、一人で転職活動を始める", "next": "job_hunt_start" }
-    ],
-    "arrival": {
-      "at": 0,
-      "lines": [
-        {
-          "ifPassed": "work_alone_midnight",
-          "text": "次の日、残した束を見た部長に、全員の前で怒鳴られた。眠れた分、声がよく聞こえた。"
-        },
-        {
-          "text": "同期の顔を見たら、言葉が止まらなくなった。"
-        }
-      ]
-    }
-  },
-
-  "joint_job_hunting": {
-    "title": "同期と転職の約束",
-    "text": "同期と一緒に、転職活動を始めることにした。\n\n「お互い情報共有しような」\n\n「おう」\n\n求人は見つかる。でも、受けに行く日がない。土曜は出勤で、日曜は二人とも寝て終わった。\n\n「これ、いつ受けに行くんだよ」\n\n同期が笑った。その週のうちに、同期は求人を送ってこなくなった。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "自分だけでも続ける", "next": "job_hunt_start" },
-      { "text": "先に、休みが取れる会社に変えられないか調べる", "next": "research_union" },
-      { "text": "自分も、また今度にする", "next": "procrastinate" }
-    ]
-  },
-
-  "procrastinate": {
-    "title": "また今度でいいや",
-    "text": "履歴書を書いて、休みを取って、面接に行って。考えただけで疲れる。\n\nまた今度でいいや。\n\n次の日も、残業だった。\n\n「お前ら、今週も土曜出勤な」\n\n「日曜があるだけ、ありがたく思え」\n\n部長が通り過ぎていく。同期と目が合って、二人とも何も言わなかった。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "残業は当たり前だと思うことにする", "next": "accept_overtime_daily" },
-      { "text": "やっぱり、転職活動を始める", "next": "job_hunt_start" },
-      { "text": "「労働組合とか、ないのかなあ」と同期に言ってみる", "next": "union_route" }
-    ]
-  },
-
-  "accept_overtime_daily": {
-    "title": "残業が当たり前になる",
-    "text": "残業は当たり前。そう思うことにしたら、少し楽になった。\n\n毎晩23時まで仕事。夕食は残業パン。土日も気が休まらず、月曜の朝にはまた憂鬱が押し寄せる。\n\nそうして、半年が過ぎた。\n\n肩が凝る。頭痛も毎日だ。健康診断の結果には「要精密検査」とあった。\n\n病院は平日しか開いていない。休みたいと言えば、部長が何と言うかは分かっている。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "今の仕事が落ち着いたら、病院に行く", "next": "health_breakdown" },
-      { "text": "このままではまずい。転職活動を始める", "next": "job_hunt_start" },
-      { "text": "検査の結果を持って、労働基準監督署に相談する", "next": "labor_inspection" }
-    ]
-  },
-
-  "health_breakdown": {
-    "text": "会社の廊下を歩いていたはずだった。\n\n気がつくと、白い天井が見えた。過労で倒れたのだと、医師が教えてくれた。\n\n「しばらく休養が必要です」\n\n枕元で携帯が鳴った。部長だった。\n\n「休む？ 困るなあ。で、あの資料はどこにある？」\n\n場所を答えた。答えてしまった。「助かった」と言って、電話は切れた。\n\n体調が戻る前に、退職することになった。俺がいなくなっても、会社は明日も8時に始まる。\n\n【バッドエンド：過労で体調崩して強制退職】",
-    "background": "/images/bg/bad_end_office.jpg",
-    "bgm": "/bgm/d6.mp3",
-    "choices": []
-  },
-
-  "punch_boss": {
-    "text": "カッとなって、拳を振り上げた。思いっきり殴りつける。\n\n嫌な音と共に、部長が崩れ落ちた。\n\n部屋が静まり返った。誰も、俺に書類を持ってこなかった。ほんの数秒、気分がよかった。\n\n「おい、何やってんだお前！」\n\n即座に人事部に連れて行かれ、懲戒解雇が決まった。履歴に傷がついてしまった。\n\n「あー、やっちまった……」\n\nそう言いつつ、心は穏やかだった。\n\nもう二度と、あの会社に行かなくていいから。\n\nそう思えたのは、次の面接で、辞めた理由を聞かれるまでだった。\n\nどの会社でも、話はそこで終わった。\n\n貯金が底をついた夜、同期からメッセージが届いた。\n\n「お前の分、俺に回ってきたぞ」\n\n【バッドエンド：衝動的暴行で人生破綻】",
     "background": "/images/bg/bad_end_office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": []
@@ -472,27 +76,7 @@ export const storyData: StoryDataType = {
       { "text": "「忍耐力」を、3行かけて書く", "next": "patience_hired" },
       { "text": "「一度も、定時で帰れていません」と書く", "next": "job_hunt_in_secret" },
       { "text": "担当者の言う、来週決まる会社に決める", "next": "another_black_company" }
-    ],
-    "arrival": {
-      "at": 0,
-      "lines": [
-        {
-          "ifPassed": "tell_junior_the_truth",
-          "text": "後輩と、二人で辞めようと約束した。まず、俺からだ。"
-        },
-        {
-          "ifPassed": "tell_junior_to_quit",
-          "text": "「俺も、辞めるよ」と言ったからには、やるしかない。"
-        },
-        {
-          "ifPassed": "listen_silently_to_lecture",
-          "text": "後輩が角を曲がって見えなくなった瞬間、俺は泣き崩れた。\n\nずっと、限界だったのだ。その日の昼、起きてすぐ、転職サイトに登録した。"
-        },
-        {
-          "text": "もう限界だ。転職サイトに登録した。"
-        }
-      ]
-    }
+    ]
   },
 
   "job_hunt_in_secret": {
@@ -644,6 +228,29 @@ export const storyData: StoryDataType = {
     "choices": []
   },
 
+  "parting_and_cry_then_jobhunt": {
+    "text": "声を上げて泣いた。みっともないくらいに泣いた。\n\n後輩は、しばらく黙って立っていた。\n\n「……先輩も、限界だったんすね」\n\n鞄の紐を握っていた手が、離れた。\n\n「俺も、辞めます」\n\n季節が変わる頃、俺は新しい会社にいた。初出勤の朝、携帯に後輩からメッセージが届いた。\n\n「俺も、次が決まりました」\n\n朝日が眩しい。深く息を吸った。\n\n新しい人生の始まりだ。\n\n【グッドエンド：転職成功で新たな人生へ】",
+    "background": "/images/bg/beach.jpg",
+    "bgm": "/bgm/n99.mp3",
+    "choices": [],
+    "traces": {
+      "at": 150,
+      "lines": [
+        {
+          "ifPassed": "resignation_day",
+          "text": "あの月の給与明細は、捨てずに取ってある。もう、見ても怖くない。"
+        }
+      ]
+    }
+  },
+
+  "health_breakdown": {
+    "text": "会社の廊下を歩いていたはずだった。\n\n気がつくと、白い天井が見えた。過労で倒れたのだと、医師が教えてくれた。\n\n「しばらく休養が必要です」\n\n枕元で携帯が鳴った。部長だった。\n\n「休む？ 困るなあ。で、あの資料はどこにある？」\n\n場所を答えた。答えてしまった。「助かった」と言って、電話は切れた。\n\n体調が戻る前に、退職することになった。俺がいなくなっても、会社は明日も8時に始まる。\n\n【バッドエンド：過労で体調崩して強制退職】",
+    "background": "/images/bg/bad_end_office.jpg",
+    "bgm": "/bgm/d6.mp3",
+    "choices": []
+  },
+
   "consult_lawyer_first": {
     "title": "弁護士を探す",
     "text": "弁護士に頼む。言葉にすると、急に大ごとに思えた。\n\n検索すると、事務所の名前がいくつも並んだ。「即日解決」の大きな広告。駅前の、ガラス張りの立派な事務所。\n\nその下に、一軒だけ、手書きの看板の写真があった。字がひどく下手だ。\n\n「残業代の相談ばかり来ます。看板を直すお金は、まだありません」\n\nまともな選び方をして、ここまでまともな目にあってきただろうか。",
@@ -658,26 +265,14 @@ export const storyData: StoryDataType = {
 
   "lawyer_initial_consultation": {
     "title": "初めての相談",
-    "text": "「さかのぼって請求できるのは、今の法律では3年分です。まだ全部間に合いますよ」\n\n弁護士は、明細を机に置いた。\n\n「数字は分かりました。分からないのは、会社の空気です。聞かせてください。できれば、体ごと」",
+    "text": "下手な字の看板の奥に、弁護士は一人で座っていた。\n\n「さかのぼって請求できるのは、今の法律では3年分です。まだ全部間に合いますよ」\n\n弁護士は、明細を机に置いた。\n\n「数字は分かりました。分からないのは、会社の空気です。聞かせてください。できれば、体ごと」",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "「大したことじゃないんですが」と前置きする", "next": "lawyer_refuses_case" },
       { "text": "要点を、3分できれいにまとめる", "next": "quick_low_settlement" },
       { "text": "立ち上がって、社訓を歌にして聞かせる", "next": "evidence_collection_phase" }
-    ],
-    "arrival": {
-      "at": 0,
-      "lines": [
-        {
-          "ifPassed": "refuse_boss_task",
-          "text": "手帳を出すと、弁護士は日付を指でたどって、「いい記録です」と言った。"
-        },
-        {
-          "text": "下手な字の看板の奥に、弁護士は一人で座っていた。"
-        }
-      ]
-    }
+    ]
   },
 
   "evidence_collection_phase": {
@@ -958,780 +553,216 @@ export const storyData: StoryDataType = {
     "choices": []
   },
 
-  "labor_inspection": {
-    "title": "労基署の窓口",
-    "text": "向かいに座った職員は、給与明細の「残業代 110円」を見て、もう一度見た。\n\n「残業は、月にどのくらいですか」\n\n「平日は20時か23時までで、土曜も出ています。80時間は超えていると思います」\n\n「残業には、2割5分以上の割増賃金が必要です。これは、話を聞かせてもらう必要がありますね」\n\n責められているわけではないのに、泣きそうになった。\n\n「働いた時間が分かるものは、ありますか」\n\n答えられなかった。何時に帰ったかなんて、どこにも残していない。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "一人では心細い。同期と後輩に、組合の話をする", "next": "union_member_recruitment" },
-      { "text": "自分の分を取り返すため、弁護士を探す", "next": "consult_lawyer_first" },
-      { "text": "名前を伏せて申告できないか、聞いてみる", "next": "plan_anonymous_report" }
-    ],
-    "arrival": {
-      "at": 0,
-      "lines": [
-        {
-          "ifPassed": "accept_overtime_daily",
-          "text": "労働基準監督署の窓口は、思っていたより静かだった。カウンターに、給与明細と「要精密検査」の紙を並べた。"
-        },
-        {
-          "ifPassed": "tell_junior_the_truth",
-          "text": "二人で来るつもりだった。朝、後輩から「部長に呼ばれて、抜けられません」と届いた。\n\n労働基準監督署の窓口は、思っていたより静かだった。"
-        },
-        {
-          "text": "労働基準監督署の窓口は、思っていたより静かだった。"
-        }
-      ]
-    }
-  },
-
-  "plan_anonymous_report": {
-    "title": "名前を伏せて申告する",
-    "text": "「会社に、誰が言ったか知られますか」\n\n「お名前を伏せて調べることはできます。申告したことを理由に、会社が不利益な扱いをすることも、法律で禁じられています」\n\n職員は、少し間を置いた。\n\n「ただ、会社の側で、誰だろうと探すことはあるかもしれません」\n\n部長の顔が浮かんだ。間違いなく、探すだろう。\n\n申告の用紙が、目の前に置かれている。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "手元の明細だけで、今日申告する", "next": "submit_evidence_report" },
-      { "text": "いったん持ち帰り、同期と記録を集める", "next": "gather_evidence_with_colleague" }
-    ]
-  },
-
-  "gather_evidence_with_colleague": {
-    "title": "同期と記録を集める",
-    "text": "「労基に行ったのか。お前が？」\n\n同期は、しばらく俺の顔を見ていた。それから、手帳を出した。\n\n「じゃあ、俺も書く。帰った時間だけでいいんだよな」\n\nその日から、会社を出るたびに二人で時刻を書いた。23時5分。22時40分。土曜日、19時。\n\nふた月で、手帳が埋まっていく。並べて見ると、自分たちの生活がどこにもなかった。\n\n「会社のパソコンにも、記録が残ってるはずだよな」と同期が言った。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "二人の手帳を持って、申告に行く", "next": "submit_evidence_report" },
-      { "text": "会社のパソコンの記録も、写しておく", "next": "evidence_discovered" }
-    ]
-  },
-
-  "submit_evidence_report": {
-    "title": "会社に調査が入る",
-    "text": "ひと月後、会社に労基署の人が来た。\n\n会議室のドアが閉まり、部長の声が低くなった。あの人が敬語で話すのを、初めて聞いた。\n\n調査が帰った後、部長は部屋の真ん中に立った。\n\n「誰だよ。言ったやつ」\n\n誰も答えない。部長は一人ずつ顔を見て、後輩の前で止まった。\n\n「お前か？ 最近、元気なかったもんなあ」\n\n「お、俺じゃないです」\n\n後輩の声が、震えていた。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "「俺です」と手を挙げる", "next": "admit_report" },
-      { "text": "黙ったまま、調査の結果を待つ", "next": "wait_investigation_results" }
-    ]
-  },
-
-  "admit_report": {
-    "title": "「俺です」",
-    "text": "「……へえ。お前が」\n\n部長は、それ以上何も言わなかった。怒鳴られるより、ずっと怖かった。\n\n帰り道、同期と後輩が追いかけてきた。\n\n「お前なあ。一人で背負うなよ」\n\n「先輩。俺、言えませんでした。すみません」\n\n謝らなくていい、と言った。俺だって、手を挙げるまで足が震えていた。\n\n明日から、何をされるか分からない。\n\nけれど、もう隠すものがない。そう思ったら、少しだけ息がしやすかった。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "何かされる前に、弁護士を探す", "next": "consult_lawyer_first" },
-      { "text": "「三人で、組合を作らないか」と言う", "next": "union_after_report" },
-      { "text": "ここまでにして、次の会社を探す", "next": "job_hunt_start" }
-    ]
-  },
-
-  "wait_investigation_results": {
-    "title": "是正勧告",
-    "text": "会社に、是正勧告が出た。法律に違反している所を直しなさい、という文書だ。\n\n次の給料日、明細を開いた。残業代の桁が、増えている。\n\n「これで文句ないだろ」と、部長は明細を配って回った。\n\n払われたのは、先月の分からだけだった。その前の夜のことは、何も書かれていない。\n\n労基署に電話で聞くと、職員は申し訳なさそうに言った。\n\n「これまでの分を取り返すには、ご自身で会社に請求していただくことになります」",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "これまでの分も取り返すため、弁護士を探す", "next": "consult_lawyer_first" },
-      { "text": "元に戻されないよう、組合を作る話をする", "next": "union_member_recruitment" },
-      { "text": "少しは良くなった。しばらく様子を見る", "next": "continue_improved_company" }
-    ]
-  },
-
-  "continue_improved_company": {
-    "title": "20時の打刻",
-    "text": "三か月は、本当に良かった。20時には、部屋の電気が消えた。\n\n四か月目に、部長が言った。\n\n「これからは、20時になったら全員、退社の打刻をしろ。労基がうるさいからな」\n\nみんなが打刻をした。そして、席に戻った。\n\n「ほら、今日中の分、残ってるぞ」\n\n記録の上では、もう誰も会社にいない。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "前よりはましだと、打刻をして席に戻る", "next": "moderate_improvement_ending" },
-      { "text": "もう無理だ。その場で辞めると言う", "next": "transfer_regret" },
-      { "text": "残りながら、転職活動を始める", "next": "job_hunt_start" }
-    ]
-  },
-
-  "moderate_improvement_ending": {
-    "text": "20時に打刻をして、22時まで働く。\n\n明細には、正しい残業代が載っている。20時までの分だけが。\n\n半年後、労基署の人がもう一度来た。記録を見て、うなずいた。\n\n「きちんと、改善されていますね」\n\n人事部長が、にこやかに頭を下げる。\n\n違うんです。そう言えばよかった。席を立てば、五歩で届く距離だった。\n\nけれど、打刻をしたのは俺だ。毎晩、自分の手で。\n\n「お疲れ様でした」と、その人は帰っていった。外は、まだ明るかった。\n\n【バッドエンド：記録の上では、もう誰もいない】",
-    "background": "/images/bg/bad_end_office.jpg",
-    "bgm": "/bgm/d6.mp3",
-    "choices": []
-  },
-
-  "transfer_regret": {
-    "text": "「辞めます」\n\n言えた。鞄を持って、外に出た。夜の風が気持ちよかった。\n\nよく眠れたのは、最初の一週間だけだった。\n\n次を決めていなかった。貯金は、ふた月分もない。あの給料では、貯まるわけがなかった。\n\n家賃の日が近づくたびに、応募する会社の条件を、一つずつ消していった。土日休み。残業なし。残業代、全額支給。\n\n最後に残った求人に、電話をかけた。\n\n「うちは8時から20時までだけど、大丈夫？」\n\n「……大丈夫です」\n\n聞き覚えのある時間だった。\n\n【バッドエンド：一つずつ、条件を消していく】",
-    "background": "/images/bg/bad_end_office.jpg",
-    "bgm": "/bgm/d6.mp3",
-    "choices": []
-  },
-
-  "evidence_discovered": {
-    "text": "「それは、何の写しですか」\n\n振り返ると、人事部長が立っていた。いつからそこにいたのか、分からない。\n\n「自分の、働いた時間です」\n\n「会社の情報ですよね。持ち出そうとしていた、ということになりますが」\n\n怒鳴られるほうが、まだよかった。\n\n会議室で、退職届の用紙を渡された。「大ごとにしたくないのは、お互い様でしょう」\n\n書いている間、廊下から部長の笑い声が聞こえた。\n\n自分が何時まで働いたか。それを知ろうとしただけだった。\n\n【バッドエンド：証拠集めがバレて退職勧告】",
-    "background": "/images/bg/bad_end_office.jpg",
-    "bgm": "/bgm/d6.mp3",
-    "choices": []
-  },
-
   "union_route": {
     "title": "組合、ないのかなあ",
-    "text": "「労働組合とか、ないのかなあ」\n\n「うちにはないだろ、そんなの」同期は声を落とした。\n\n「ないなら、作れないのかな」\n\n言ってから、自分で驚いた。愚痴のつもりだったのに、本気の声が出た。\n\n同期は部長の席をちらりと見る。煙草休憩から、まだ戻っていない。\n\n「作った次の日に、俺たちの席が残ってると思うか」\n\n思わない。だから今まで、誰も言わなかったのだ。",
+    "text": "「労働組合とか、ないのかなあ」\n\n「うちにはないだろ、そんなの」同期は声を落とした。\n\nないなら、作れないのかな。言ってから、自分で驚いた。\n\n壁の社訓が目に入る。「一、会社は家族」\n\n家族の困りごとは、どこで話すものだろう。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "それでも、作り方を調べてみる", "next": "research_union" },
-      { "text": "会社を変えるより、自分が移る道を選ぶ", "next": "job_hunt_start" },
-      { "text": "まず、外の窓口である労基署に聞きに行く", "next": "labor_inspection" }
+      { "text": "社内の五人に声をかけて、返事を待つ", "next": "union_info_leak" },
+      { "text": "給湯室に二人を呼んで「家族会議をします」", "next": "research_union" },
+      { "text": "まず一人で、人事部に聞きに行く", "next": "union_solo_failure" }
     ]
   },
 
   "research_union": {
-    "title": "作り方を調べる",
-    "text": "組合は、二人いれば作れる。役所への届け出もいらない。\n\n会社は、組合との話し合いを、正当な理由なく断れない。組合に入ったことを理由に、辞めさせることもできない。\n\n次の日の昼休み、同期と画面を並んで読んだ。\n\n「書いてあることと、うちの会社がやることは、別だけどな」\n\n同期の言うとおりだった。守ってくれる決まりがあっても、最初の一歩を踏み出すのは、俺たちだ。\n\n部長の足音がして、画面を閉じた。",
+    "title": "名乗り",
+    "text": "「家族会議って何だよ」と言いながら、同期は来た。後輩も来た。\n\n組合は、二人いれば作れる。役所への届け出もいらない。\n\nただ、部長は「組合」という言葉が何より嫌いだ。社訓の話をしている間だけは、なぜか機嫌がいい。\n\n後輩が聞いた。「名前、どうするんすか」",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "信頼できる人に、声をかける", "next": "union_member_recruitment" },
-      { "text": "巻き込む怖さが勝ち、一人で会社を出る準備をする", "next": "job_hunt_start" },
-      { "text": "労基署で、会社のしていることを確かめる", "next": "labor_inspection" }
+      { "text": "先に専務に相談してから決める", "next": "union_crushed_early" },
+      { "text": "規約はあとにして、要求だけ先に出す", "next": "informal_group_failure" },
+      { "text": "規約を作り、「社訓を守る会」と名乗る", "next": "form_union_three" }
     ]
-  },
-
-  "union_member_recruitment": {
-    "title": "給湯室で声をかける",
-    "text": "給湯室に、同期と後輩を呼んだ。\n\n「組合、本気で作らないか」\n\n「勿論っすよ。俺に出来ることなら」\n\n後輩は、いつもと同じ返事をした。意味を分かっているのか、不安になるくらい早かった。\n\n同期は、しばらく黙っていた。\n\n「部長の耳に入ったら、終わりだぞ」\n\n「分かってる」\n\n「……まあ、もう終わってるようなもんか。この会社」",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "二人は巻き込まず、まず一人で人事部に聞いてみる", "next": "union_ask_alone" },
-      { "text": "この三人で、日曜に集まる", "next": "union_preparation_meeting" },
-      { "text": "信用できそうな人にも、声をかけておく", "next": "union_nice_replies" }
-    ]
-  },
-
-  "union_after_report": {
-    "title": "隠すものもない",
-    "text": "「三人で、組合を作らないか」\n\n「部長に名乗った、その日にか」と同期が言った。\n\n「もう、隠すものもないしな」\n\n同期が、吹き出した。\n\n「……まあ、そうだな」\n\n「勿論っすよ」と後輩が言った。「今度は、俺も言います」",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "この三人で、日曜に集まる", "next": "union_preparation_meeting" },
-      { "text": "信用できそうな人にも、声をかけておく", "next": "union_nice_replies" }
-    ]
-  },
-
-  "union_ask_alone": {
-    "title": "一人で人事部へ",
-    "text": "二人の名前が出る前に、俺だけで確かめておきたかった。\n\n「残業代が、これだけなのはなぜですか」\n\n人事部長は、手帳を開いた。\n\n「それは、あなた一人のご意見ですか」\n\n丁寧な声だった。ペン先が、紙の上で止まっている。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "「俺一人の意見です」", "next": "union_solo_failure" },
-      { "text": "「また来ます」と、答えずに部屋を出る", "next": "union_preparation_meeting" }
-    ]
-  },
-
-  "union_nice_replies": {
-    "title": "「いいね」",
-    "text": "三日で、五人に声をかけた。みんな「いいね」と言ってくれた。\n\n「で、誰が入るって？」と同期が聞く。\n\n思い返してみる。「いいね」とは言われた。「入る」とは、誰も言っていない。\n\n「まあ、断られてもいないけどな」",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "返事は待たず、三人で日曜に集まる", "next": "union_preparation_meeting" },
-      { "text": "五人の返事を、もう少し待つ", "next": "union_info_leak" }
-    ]
-  },
-
-  "union_preparation_meeting": {
-    "title": "日曜のファミレス",
-    "text": "日曜の昼、ファミレスに三人で集まった。本当なら、寝ていたい時間だ。\n\n「組合って、作ったら何ができるんですか」\n\n「会社と話し合いができる。残業代のこととか、土曜出勤のこととか」\n\n「今だって話せるだろ。聞いてもらえないだけで」\n\n同期の言葉に、少し笑った。そのとおりだ。\n\n三人とも、法律のことはほとんど知らない。何から始めればいいのだろう。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "三人の給与明細を集めて、明日、会社に言いに行く", "next": "union_ask_total" },
-      { "text": "専務に、先に話しておく", "next": "union_senmu_listens" },
-      { "text": "三人で、組合の作り方を調べる", "next": "union_registration_process" }
-    ]
-  },
-
-  "union_ask_total": {
-    "title": "「全部で、おいくらですか」",
-    "text": "「未払いの残業代を、払ってください」\n\n人事部長は、うなずきながら聞いていた。\n\n「全部で、おいくらですか」\n\n三人で顔を見合わせた。誰も計算していなかった。\n\n「では、金額が分かったらまた。これは、今日お話しした記録です。三人とも、お名前だけ」\n\n怒られると思っていたから、拍子抜けした。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "「持ち帰って読みます」と、紙を鞄に入れる", "next": "union_small_print" },
-      { "text": "名前を書いて、計算してから出直す", "next": "union_legal_mistake" }
-    ]
-  },
-
-  "union_small_print": {
-    "title": "小さな字",
-    "text": "帰りの電車で、持ち帰った紙を三人で読んだ。\n\nいちばん下に、小さな字があった。\n\n「今後、残業代の請求はしません」\n\n「……名前、書かなくてよかったっすね」と後輩が言った。\n\n怒られなかったから、いい人だと思いかけていた。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "返事はしないで、組合の作り方を調べる", "next": "union_registration_process" },
-      { "text": "この紙のことを、専務に話しに行く", "next": "union_senmu_listens" }
-    ]
-  },
-
-  "union_senmu_listens": {
-    "title": "「悪いようにはしない」",
-    "text": "「君たちの気持ちは、よく分かるよ」\n\n専務は、最後まで話を聞いてくれた。この会社で、初めてのことだった。\n\n「私から、うまく言っておく。ところで、君のほかには、誰が困っているのかな」",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "「同期と、後輩です」と答える", "next": "union_crushed_early" },
-      { "text": "「みんな困っています」とだけ答える", "next": "union_registration_process" }
-    ]
-  },
-
-  "union_registration_process": {
-    "title": "ひと月の勉強",
-    "text": "「登録って、どこかに出しに行くんすか」\n\n「いらないんだってさ。その代わり、規約を作って、誰が組合員かをはっきりさせる。それから、会社に書面で知らせる」\n\n「会社に知らせるのか。わざわざ？」\n\n「知らせないと、話し合いを申し込めない」\n\n後輩は、ドリンクバーのコップを持ったまま、目を閉じかけていた。この一週間、毎日23時まで残っている。\n\n規約は、まだ半分しかできていない。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "後輩がもたない。規約はあとにして、要求だけ先に出す", "next": "informal_group_failure" },
-      { "text": "規約を作り終えてから、会社に知らせる", "next": "form_union_three" }
-    ],
-    "arrival": {
-      "at": 0,
-      "lines": [
-        {
-          "ifPassed": "union_senmu_listens",
-          "text": "「みんな、か」\n専務は少し黙って、紙に何か書きつけた。\n「分かった。部長にも、それとなく聞いておくよ」\n何を聞くのかは、言わなかった。\n\n日曜のたびに集まって、ひと月かけて勉強した。"
-        },
-        {
-          "text": "日曜のたびに集まって、ひと月かけて勉強した。"
-        }
-      ]
-    }
   },
 
   "form_union_three": {
-    "title": "三人の組合",
-    "text": "俺と、同期と、後輩。三人で労働組合を作った。\n\n規約に名前を書く。委員長は俺になった。\n\n「委員長って感じじゃないよな、お前」\n\n「お前もだろ、書記長」\n\n後輩が笑った。三人で笑ったのは、いつ以来だろう。\n\n翌朝、人事部に書面を出した。人事部長は、二回読んでから顔を上げた。\n\n「……分かりました。お預かりします」\n\nその日の昼には、部屋の誰も俺たちと目を合わせなくなった。",
+    "title": "最初の一手",
+    "text": "社訓を守る会。部長は「感心じゃないか」と言った。\n\n委員長は俺になった。\n\n人事部長の口癖がある。「残業代は、申請書を出した分しか払えません」\n\nその申請書の束は、棚で黄ばんでいる。出した人を、見たことがない。手元の手帳には、3年分の退社時刻がある。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "すぐに、残業代の団体交渉を申し入れる", "next": "company_union_busting" },
-      { "text": "空気が落ち着くまで、少し待つ", "next": "union_quiet_weeks" }
-    ]
-  },
-
-  "union_quiet_weeks": {
-    "title": "静かな二週間",
-    "text": "二週間、何も起きなかった。誰も何も言わない。仕事だけが、少しずつ増えた。\n\n人事部長が、机の横で足を止めた。\n\n「組合の形だと、こちらも構えてしまいます。いったん解散していただければ、ゆっくりお話を聞けるのですが」\n\n待っていた言葉に、聞こえた。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "話を聞いてもらえるなら、いったん解散する", "next": "union_dissolution" },
-      { "text": "解散はせず、日を決めて団体交渉を申し入れる", "next": "company_union_busting" }
+      { "text": "人事部長が用意した紙に、名前を書く", "next": "union_legal_mistake" },
+      { "text": "残業の申請書を、3年分まとめて出す", "next": "company_union_busting" },
+      { "text": "空気が悪くならないか、様子を見る", "next": "union_dissolution" }
     ]
   },
 
   "company_union_busting": {
     "title": "呼ばれた後輩",
-    "text": "交渉を申し入れた次の日、後輩が人事部に呼ばれた。\n\n30分たって、真っ青な顔で戻ってきた。\n\n「『組合なんかやめて、真面目に仕事しろ』って。『将来のことも考えなさい』って」\n\n部長が通りかかる。\n\n「お前ら、組合ごっこしてるんだって？w」\n\n一番断れない人間から、先に狙われた。",
+    "text": "申請書は、台車で運んだ。\n\n次の日、後輩が人事部に呼ばれた。「面談です。一人で来てください」\n\n後輩の顔は、もう真っ青だ。\n\n会社は家族。家族の面談に、兄が同席してはいけない決まりはない。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "二度と後輩を呼び出さないよう、人事部長に言いに行く", "next": "union_future_talk" },
-      { "text": "言われたことを、日付と一緒に三人で書き残す", "next": "union_member_wavering" }
-    ]
-  },
-
-  "union_future_talk": {
-    "title": "「将来の相談です」",
-    "text": "「脅してなどいませんよ。将来の相談に乗っただけです」\n\n人事部長は、書類から目を上げない。\n\n「あの子は、少し要領が悪いでしょう。来年も、ここにいられるといいですね」",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "何も言い返さず、手帳に今の言葉を書く", "next": "union_member_wavering" },
-      { "text": "「もう一度言ってください」と、机の向こうへ回る", "next": "union_behind_desk" }
-    ]
-  },
-
-  "union_behind_desk": {
-    "title": "机の向こう",
-    "text": "俺は、机の向こうへ回った。人事部長が、初めて書類から目を上げた。\n\n「……何の、ことでしょう」\n\nさっきより、声が小さい。\n\n手が震えていた。怒っているのか、怖いのか、自分でも分からない。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "「あいつに謝れ」と、胸ぐらをつかむ", "next": "violent_confrontation" },
-      { "text": "「今の言葉を、書きます」と、手帳を開く", "next": "union_member_wavering" }
+      { "text": "人事部長の胸ぐらをつかみに行く", "next": "violent_confrontation" },
+      { "text": "「辞めたければ、辞めていいからな」と送り出す", "next": "union_split" },
+      { "text": "弁当を二つ持って、面談に同席する", "next": "union_member_wavering" }
     ]
   },
 
   "union_member_wavering": {
-    "title": "切り崩し",
-    "text": "次の週、同期が給湯室で言った。\n\n「主任にならないかって言われた。組合を抜けるならって」\n\n「……それで？」\n\n「まだ、何も言ってない」\n\n後輩も、うつむいたまま口を開いた。\n\n「俺は、ボーナスを出すって言われました。俺にだけ」\n\n今年のボーナスはカットのはずだ。赤字だから、と聞いていた。\n\n金はあったのだ。俺たちに払う気がなかっただけで。",
+    "title": "主任の誘い",
+    "text": "弁当の匂いの中で、人事部長は5分で面談を切り上げた。\n\n次の週、同期と後輩に、それぞれ別の声がかかった。\n\n「主任にならないか。会を抜けるならね」\n\n主任の席は、一つしかないはずだ。同じ話が、二人に来ている。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "「二人の気持ちで決めていい」と言う", "next": "union_up_to_you" },
-      { "text": "「どうして組合を作ったんだっけ」と聞く", "next": "gather_union_evidence" },
-      { "text": "「受けるふりをして、会社の考えを探ってほしい」と頼む", "next": "union_failed_bluff" }
-    ]
-  },
-
-  "union_up_to_you": {
-    "title": "「どっちでもいいのか」",
-    "text": "「決めていいって」と同期が言った。「それ、俺たちがいなくても、いいってことか」\n\nそんなつもりではなかった。押しつけたくなかっただけだ。\n\n後輩が、こちらを見ている。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "「いてほしい。でも、決めるのは二人だ」", "next": "gather_union_evidence" },
-      { "text": "「無理に付き合わせて、悪かった」", "next": "union_split" }
-    ]
-  },
-
-  "union_failed_bluff": {
-    "title": "ばれた嘘",
-    "text": "人事部に行った後輩は、30分で戻ってきた。\n\n「すみません。俺、嘘つくの下手で。全部、ばれました」\n\n会社に、こちらの手の内を知られた。交渉の日は、もう近い。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "「次は、もっとうまくやってくれ」", "next": "union_internal_conflict" },
-      { "text": "「頼んだ俺が悪い」", "next": "gather_union_evidence" }
+      { "text": "三人そろって「主任になります」と押しかける", "next": "gather_union_evidence" },
+      { "text": "「受けるふりをして、探ってくれ」と後輩に頼む", "next": "union_internal_conflict" },
+      { "text": "「どっちでもいいよ」と、二人に任せる", "next": "union_split" }
     ]
   },
 
   "gather_union_evidence": {
     "title": "三枚の明細",
-    "text": "ファミレスの机に、三人の給与明細を並べた。\n\n残業代、110円。110円。110円。\n\n「見事にそろってるな」と同期が言った。それから、長い息を吐いた。\n\n「主任になったら、これを誰かに渡す側になるんだよな」\n\n次は、働いた時間が分かる記録を、三人分そろえる。",
+    "text": "三人の主任志望に、人事部長は「少し考えます」と言ったきり、二度とその話をしなかった。\n\nファミレスの机に、給与明細を並べた。残業代、110円。110円。110円。\n\n同期は、部長の怒鳴り声も録ってあるという。\n\nそういえば、社訓の額の隣に、何も掛かっていない釘がある。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "三人で、自分の手元にある記録を持ち寄る", "next": "union_legal_support" },
-      { "text": "二人を危ない目にあわせないよう、俺が夜に残って記録を写す", "next": "union_night_copy" }
-    ],
-    "arrival": {
-      "at": 106,
-      "lines": [
-        {
-          "ifPassed": "union_failed_bluff",
-          "text": "「俺、ちゃんと断ってきました」と後輩が言った。「ばれたあとじゃ、かっこつかないっすけど」"
-        },
-        {
-          "ifPassed": "union_up_to_you",
-          "text": "「俺、断ってきます」と後輩が言った。「一人だけもらっても、使えないっすよ」"
-        },
-        {
-          "text": "「どうして作ったかって聞かれて、考えたんすけど」と後輩が言った。「一人じゃ、何も言えなかったからっす。俺、断ってきます。一人だけもらっても、使えないっすよ」"
-        }
-      ]
-    }
-  },
-
-  "union_night_copy": {
-    "title": "夜のフロア",
-    "text": "誰もいないフロアで、棚の勤怠表を開いた。自分の名前の行を、一日ずつ書き写す。\n\n三か月分で、手が痛くなった。あと半年分ある。\n\nエレベーターの音がした。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "次はいつ見られるか分からない。残りも写す", "next": "evidence_discovered" },
-      { "text": "ここまでにして、足りない分は三人で持ち寄る", "next": "union_legal_support" }
-    ]
-  },
-
-  "union_legal_support": {
-    "title": "段ボール箱ひとつの記録",
-    "text": "退社の時刻。深夜に送ったメール。タクシーの領収書。三人分を合わせると、段ボール箱ひとつになった。\n\n交渉の日が近づいたころ、人事部長から連絡が来た。\n\n「大ごとにせず、一人5万円で終わりにしませんか」\n\n5万円。あの明細の、何百か月分だろう。\n\n「欲しいっすね、5万円」後輩が正直に言って、三人とも黙った。\n\n会社側は、弁護士を連れてくるらしい。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "弁護士に払う金はない。三人だけで行く", "next": "union_day_before" },
-      { "text": "「欲しいけど、断ろう」と言って、弁護士を探す", "next": "union_ready_paper", "ifPassed": "union_senmu_listens" },
-      { "text": "「欲しいけど、断ろう」と言って、弁護士を探す", "next": "demand_overtime_pay", "unlessPassed": "union_senmu_listens" }
+      { "text": "夜に一人で残って、勤怠表を写す", "next": "evidence_discovered" },
+      { "text": "録音を、今夜のうちに公開する", "next": "evidence_backfire" },
+      { "text": "110円の明細を額に入れて、社訓の隣に飾る", "next": "union_day_before" }
     ]
   },
 
   "union_day_before": {
     "title": "前の日の打ち合わせ",
-    "text": "交渉の前の日、「打ち合わせ」と言われて会議室に呼ばれた。会社の弁護士が座っていた。\n\n「計算を見ました。割増の分が抜けていますね」\n\nどこが抜けているのか、三人とも分からなかった。",
+    "text": "朝礼のたび、全員が110円の額を見上げるようになった。\n\n交渉の前の日、「打ち合わせ」と言われて会議室に呼ばれた。会社の弁護士が座っていた。町の外から来た人で、この会社の朝を知らない。\n\n「穏便に、一人5万円でいかがですか。こちらの紙に署名を」",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "こちらも弁護士に見せてから、返事をする", "next": "union_ready_paper", "ifPassed": "union_senmu_listens" },
-      { "text": "こちらも弁護士に見せてから、返事をする", "next": "demand_overtime_pay", "unlessPassed": "union_senmu_listens" },
-      { "text": "揉め続けるよりはいい。5万円で決める", "next": "weak_union_settlement" }
-    ]
-  },
-
-  "union_ready_paper": {
-    "title": "用意されていた紙",
-    "text": "団体交渉の日が来た。\n\n会議室の向かいには、人事部長、専務、部長、それに会社の弁護士。専務は、俺と目を合わせない。\n\n俺たちの隣には、相談に乗ってくれた弁護士が座った。費用は、三人で分けて少しずつ払う約束にした。\n\n「残業代の、未払い分の支払いを求めます」\n\n言い終わる前に、人事部長が紙を一枚、机に置いた。\n\n「残業には、部長の許可が要ります。許可のない残業に、お支払いはできません」\n\n初めて見る決まりだった。紙の日付は、俺が専務に相談した、次の週だった。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "「では、この日付より前の分から始めます」と、記録を読み上げる", "next": "first_negotiation_tactics" },
-      { "text": "「許可も何も、残れと言ったのは部長です」", "next": "union_he_said" }
-    ]
-  },
-
-  "demand_overtime_pay": {
-    "title": "団体交渉の日",
-    "text": "団体交渉の日が来た。\n\n会議室の向かいには、人事部長、専務、部長、それに会社の弁護士。専務は話が始まってからずっと、部長の顔ばかり見ている。\n\n俺たちの隣には、相談に乗ってくれた弁護士が座った。費用は、三人で分けて少しずつ払う約束にした。\n\n「残業代の、未払い分の支払いを求めます」\n\n声が裏返った。部長が鼻で笑う。\n\n「払ってるだろ、残業代。明細に書いてあるじゃん」\n\n専務が、小さくうなずいた。\n\n「だいたい、好きで残ってたんだろ？」",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "「残れと言ったのは、部長です」と言い返す", "next": "union_he_said" },
-      { "text": "何も言い返さず、明細を渡して「読み上げてください」と言う", "next": "union_read_payslip" }
-    ]
-  },
-
-  "union_he_said": {
-    "title": "言った、言わない",
-    "text": "「残れなんて、一度も言ってないぞ」\n\n部長は、本当に不思議そうな顔をした。\n\n「今日中にやれ、とは言ったけどな」\n\n専務がうなずく。時計は、もう30分進んでいた。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "「認めるまで、次の話には進みません」", "next": "union_bargaining_breakdown" },
-      { "text": "「では、記録を見てください」と、箱を開ける", "next": "first_negotiation_tactics" }
+      { "text": "出された紙に、署名する", "next": "union_legal_mistake" },
+      { "text": "返事の代わりに、三人で社訓を唱和する", "next": "union_read_payslip" },
+      { "text": "揉めるよりはと、5万円で決める", "next": "weak_union_settlement" }
     ]
   },
 
   "union_read_payslip": {
-    "title": "読み上げてください",
-    "text": "何も言わずに、給与明細を部長の前に置いた。\n\n「読み上げてください」\n\n「はあ？」\n\n専務が、明細と部長の顔を見比べた。部長は仕方なく、紙を持ち上げた。\n\n「残業代……ひゃく、じゅうえん」\n\n会議室が、静かになった。読んだ本人が、いちばん驚いた顔をしていた。\n\n続けて、記録を一日ずつ読み上げた。\n\n4月3日、23時12分。4月4日、22時40分。4月5日は、土曜日。\n\n読み上げていくうちに、声の震えが止まった。\n\n同席の弁護士が続ける。「残業には、2割5分以上を上乗せした賃金が必要です。労働基準法に書いてあります」\n\n会社の弁護士は、メモを取る手を止めた。人事部長が咳払いをする。\n\n「お気持ちは分かります。ですが、会社は赤字です。払えば、会社が潰れます。そうなれば、皆さんの仕事もなくなりますよ」",
+    "title": "団体交渉の日",
+    "text": "「有給は甘え！」の声が廊下まで響き、会社の弁護士は青い顔で帰った。\n\n団体交渉の日。向かいには、人事部長、専務、部長、会社の弁護士。\n\n部長は、専務の前では、渡された紙を何でも大きな声で読む。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "「先に、会社の勤怠表と見比べてください」と、夜に写した紙を出す", "next": "union_same_numbers", "ifPassed": "union_night_copy" },
-      { "text": "「分割でもいいので、全額払ってください」", "next": "union_smiling_promise" },
-      { "text": "「次までに、払える額を出してください」", "next": "union_same_amount" },
-      { "text": "「赤字だと分かる資料を見せてください」", "next": "company_divide_strategy" }
-    ]
-  },
-
-  "first_negotiation_tactics": {
-    "title": "一日ずつ読み上げる",
-    "text": "4月3日、23時12分。4月4日、22時40分。4月5日は、土曜日。\n\n読み上げていくうちに、声の震えが止まった。\n\n同席の弁護士が続ける。「残業には、2割5分以上を上乗せした賃金が必要です。労働基準法に書いてあります」\n\n会社の弁護士は、メモを取る手を止めた。人事部長が咳払いをする。\n\n「お気持ちは分かります。ですが、会社は赤字です。払えば、会社が潰れます。そうなれば、皆さんの仕事もなくなりますよ」",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "「先に、会社の勤怠表と見比べてください」と、夜に写した紙を出す", "next": "union_same_numbers", "ifPassed": "union_night_copy" },
-      { "text": "「分割でもいいので、全額払ってください」", "next": "union_smiling_promise" },
-      { "text": "「次までに、払える額を出してください」", "next": "union_same_amount" },
-      { "text": "「赤字だと分かる資料を見せてください」", "next": "company_divide_strategy" }
-    ]
-  },
-
-  "union_same_numbers": {
-    "title": "同じ数字",
-    "text": "会社の弁護士が、勤怠表を開いた。俺の写した紙と、一行ずつ見比べていく。\n\n夜のフロアで写した三か月分だ。どの行も、同じ数字だった。\n\n「……時間については、争いません」\n\n人事部長が、驚いて隣を見た。\n\n「赤字の話、まだ終わってないよな」と、同期が小声で言う。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "「時間を認めるなら、いくら払えますか」", "next": "union_same_amount" },
-      { "text": "「赤字の話を聞かせてください」と、同期に任せる", "next": "cut_executive_pay" }
-    ]
-  },
-
-  "union_smiling_promise": {
-    "title": "笑顔の約束",
-    "text": "弁護士が先に帰ったあと、人事部長が追いかけてきた。\n\n「分割で、全額お支払いします。来月からで、いかがですか」\n\n後輩が、小さく拳を握った。\n\n「書類は、あとでお送りしますね」",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "「書類を見てから、お返事します」", "next": "company_divide_strategy" },
-      { "text": "「ありがとうございます」と頭を下げる", "next": "union_verbal_promise" }
-    ]
-  },
-
-  "union_same_amount": {
-    "title": "同じ額",
-    "text": "「精一杯の額です」と出された紙には、一人5万円とあった。交渉の前に聞いた額と、同じだった。\n\n「俺、もうそれでもいいかもしれないです」\n\n後輩の目の下が、黒かった。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "後輩を休ませたい。ここで決める", "next": "weak_union_settlement" },
-      { "text": "「三人で決めたことだ。最後まで聞こう」と続ける", "next": "company_divide_strategy" }
-    ]
-  },
-
-  "company_divide_strategy": {
-    "title": "後輩だけへの誘い",
-    "text": "次の交渉でも、頼んだ答えは出てこないまま、休憩になった。\n\n廊下で、人事部長が後輩に何か話している。戻ってきた後輩は、椅子に座らなかった。\n\n「俺の分だけ、今日払うって言われました。先輩たちには言うなって」\n\n言うなと言われたことを、後輩は言った。\n\n手が震えていた。それでも、黙って受け取っては来なかったのだ。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "抗議して、今日の交渉を打ち切る", "next": "union_bargaining_breakdown" },
-      { "text": "三人一緒でなければ受けない、と会社に返す", "next": "cut_executive_pay" }
+      { "text": "「残業を認めるまで、次の話はしません」", "next": "union_bargaining_breakdown" },
+      { "text": "人事部長に詰め寄って、認めさせる", "next": "violent_confrontation" },
+      { "text": "明細を部長に渡して「読み上げてください」", "next": "cut_executive_pay" }
     ]
   },
 
   "cut_executive_pay": {
-    "title": "「全員クビにしてやる！」",
-    "text": "同期が言った。いつもの軽い調子だった。\n\n「それと、1時間以上の煙草休憩は、給料から引いてるんですか」\n\n部長の顔が、真っ赤になった。\n\n「お前ら、全員クビにしてやる！」\n\n会議室が静かになった。机の上では、始まる前に断って置いた録音機が、赤く光っている。",
+    "title": "赤字の言い訳",
+    "text": "「残業代……ひゃく、じゅうえん」\n\n読んだ本人が、いちばん驚いた顔をした。専務は、部長の顔を長いこと見ていた。\n\n人事部長が咳払いをする。「ですが、会社は赤字です。払う原資がありません」\n\n部長の胸ポケットで、煙草の箱がつぶれている。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "「今の発言も、記録に残してください」と言う", "next": "recording_evidence_timing" },
-      { "text": "休憩を取って、三人で録音を聞き直す", "next": "union_recording_power" }
-    ],
-    "arrival": {
-      "at": 0,
-      "lines": [
-        {
-          "ifPassed": "company_divide_strategy",
-          "text": "人事部長は、ペンを置いた。\n\n「三人分となると、出せません。会社は赤字ですから」\n\n「赤字なら、役員の報酬は減らしたんですか」"
-        },
-        {
-          "text": "「赤字なら、役員の報酬は減らしたんですか」"
-        }
-      ]
-    }
-  },
-
-  "union_recording_power": {
-    "title": "切り札",
-    "text": "部長の怒鳴り声が、小さな機械から流れた。\n\n「これを流したら、部長は終わりだな」と同期が言った。\n\n「みんなにも、聞いてほしいっす」\n\n俺も、そう思った。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "払わなければ公開する、と会社に伝える", "next": "evidence_backfire" },
-      { "text": "録音は弁護士に預けて、交渉に戻る", "next": "recording_evidence_timing" }
-    ]
-  },
-
-  "recording_evidence_timing": {
-    "title": "専務が口を開く",
-    "text": "次の交渉に、部長はいなかった。\n\n「部長には、席を外してもらいました」\n\nそう言ったのは専務だった。交渉の席で、この人が自分から話すのは初めてだった。\n\n会社の弁護士が、静かに言う。「組合を理由に辞めさせることは、法律で禁じられています。先日の発言は、なかったことにしていただけませんか」\n\n部長の一言で、立場が入れ替わっていた。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "「なかったことにする代わりに、部長を辞めさせてください」", "next": "union_boss_first" },
-      { "text": "「なかったことにはしません。未払い分の全額を払ってください」", "next": "negotiation_final_stage" },
-      { "text": "「人事部長の言葉も、ここにあります」と、手帳を開く", "next": "union_notebook_line", "ifPassed": "union_future_talk" }
-    ]
-  },
-
-  "union_notebook_line": {
-    "title": "手帳の一行",
-    "text": "「『あの子は、少し要領が悪いでしょう。来年も、ここにいられるといいですね』」\n\n後輩が、顔を上げた。後輩には、話していない言葉だった。\n\n「将来の相談ですよ」と人事部長が言った。\n\n「相談だったんですか」\n\n聞いたのは、専務だった。人事部長は、答えなかった。\n\n「……もう、一人では呼ばせません」と、専務が言った。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "「それも書類に入れてください。未払い分の全額と一緒に」", "next": "negotiation_final_stage" },
-      { "text": "「後輩に謝ってください。お金の話は、そのあとです」", "next": "union_bargaining_breakdown" }
-    ]
-  },
-
-  "union_boss_first": {
-    "title": "「金額の話なら」",
-    "text": "専務は、しばらく黙っていた。\n\n「……それは、私一人では」\n\n会社の弁護士が続けた。「金額の話なら、今日まとまります。部長の処分は、お約束できません」",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "「では、全額を払ってください」", "next": "negotiation_final_stage" },
-      { "text": "「部長が先です。金額は、そのあとで」", "next": "union_bargaining_breakdown" }
+      { "text": "「分割でもいいので、お願いします」", "next": "union_verbal_promise" },
+      { "text": "「家族なので、部長の煙草の時間から引きましょう」", "next": "negotiation_final_stage" },
+      { "text": "疲れた後輩を帰して、出された額で手を打つ", "next": "weak_union_settlement" }
     ]
   },
 
   "negotiation_final_stage": {
     "title": "口止めの条件",
-    "text": "人事部長が言った。後輩が、俺の袖をつかんだ。\n\n「ただし、条件があります。このことは、他の社員には話さないでください」\n\n三人の分は払う。だから、黙っていろ。\n\n他の席にも、同じような明細は配られている。あの人たちは、何も知らないままだ。\n\n「お三方には、悪い話ではないでしょう」",
+    "text": "1日3時間の煙草休憩を3年分。同期の計算では、三人の未払いより多かった。\n\n専務が言った。「全額、払います」\n\n人事部長が足した。「ただし、他の社員には話さないでください」",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "休憩をもらって、弁護士の意見を聞く", "next": "union_safe_answer" },
-      { "text": "「三人で考えさせてください」と持ち帰る", "next": "union_way_home" },
-      { "text": "「その条件は、受けられません」", "next": "win_overtime_pay" }
-    ],
-    "arrival": {
-      "at": 0,
-      "lines": [
-        {
-          "ifPassed": "union_notebook_line",
-          "text": "「全額、お支払いします」"
-        },
-        {
-          "ifPassed": "union_boss_first",
-          "text": "「全額、お支払いします」"
-        },
-        {
-          "text": "会社の弁護士が、何か言いかけた。専務が、手で止めた。\n\n「払いましょう。あの発言は、取り消せません」\n\n人事部長は、しばらく専務の顔を見ていた。それから、書類をめくった。\n\n「全額、お支払いします」"
-        }
-      ]
-    }
-  },
-
-  "union_safe_answer": {
-    "title": "安全な答え",
-    "text": "「全額です。受けたほうが、安全です」\n\n弁護士は、迷わなかった。\n\n「断れば、裁判になるかもしれません。長くかかります」\n\n正しいことを言っているのは、分かった。この人は、俺たち三人のために来ている。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "「三人のほかの人は、どうなりますか」と聞いて、条件を断る", "next": "win_overtime_pay" },
-      { "text": "「安全なほうで、お願いします」", "next": "small_union_success" }
-    ]
-  },
-
-  "union_way_home": {
-    "title": "帰り道",
-    "text": "「俺たち、よくやったよな」と同期が言った。\n\n全額だ。断る理由を探すほうが、難しい。\n\n「違う部署の人たち、俺たちが目を付けられてたとき、何も言わなかったっすよね」\n\n後輩は、責めるふうでもなく言った。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "「三人で始めたことだ。三人で終わろう」", "next": "small_union_success" },
-      { "text": "「俺たちも、少し前までは何も言わなかった」", "next": "win_overtime_pay" }
+      { "text": "条件をのんで、お金を受け取る", "next": "small_union_success" },
+      { "text": "「払わないなら、全部公開します」と脅す", "next": "evidence_backfire" },
+      { "text": "「家族に隠し事はできません」と断る", "next": "win_overtime_pay" }
     ]
   },
 
   "win_overtime_pay": {
-    "title": "桁の違う明細",
-    "text": "長い沈黙のあと、専務が言った。\n\n「……条件は、外してください。払いましょう」\n\n次の給料日、明細を開いた。桁が、いくつも違っていた。\n\n「印刷ミスじゃないよな」と同期が言った。後輩は、明細を何度も見て、鼻をすすった。\n\nその日の帰り、廊下で呼び止められた。違う部署の、名前も知らない人だった。\n\n「組合って、俺でも入れますか」",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n99.mp3",
-    "choices": [
-      { "text": "声をかけてくれた人から、順に会う", "next": "union_expansion_planning" },
-      { "text": "まだ知らない人にも届くように、全社員へメールを書く", "next": "premature_expansion" }
-    ],
-    "arrival": {
-      "at": 0,
-      "lines": [
-        {
-          "ifPassed": "union_safe_answer",
-          "text": "「三人のほかの人は、どうなりますか」\n\n弁護士は、少し黙った。「私がお受けしているのは、三人の分です。ほかの方の分は、お約束できません」\n\n会議室に戻って、条件は受けられない、と伝えた。"
-        },
-        {
-          "text": "条件は受けられない、と伝えた。"
-        }
-      ]
-    }
-  },
-
-  "union_expansion_planning": {
-    "title": "昼休みに一人ずつ",
-    "text": "昼休みに一人ずつ会った。話を聞くだけの日もあった。\n\nある日、向かいに座ったのは、いつも定時で帰る人だった。\n\n「俺は残業してないから、関係ないと思ってた」\n\nその人は、明細を机に置いた。\n\n「でも、ボーナスはカットされた。土曜も出てる。関係なくなかったよ」\n\n半年で、組合員は20人になった。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n99.mp3",
-    "choices": [
-      { "text": "20人いれば、会社も無視できない。一日、全員で仕事を止めよう", "next": "union_six_hands" },
-      { "text": "まだ待つ。このまま一人ずつ増やしていく", "next": "union_step_in" }
-    ]
-  },
-
-  "union_six_hands": {
-    "title": "手を挙げた六人",
-    "text": "「やりましょう」と手を挙げたのは、六人だった。\n\n残りの人は、机を見ている。反対とも、怖いとも、言わない。\n\n「六人でも、やれば変わるんじゃないですか」と後輩が言った。",
+    "title": "仲間を増やす",
+    "text": "桁の違う明細が、三人に配られた。隠し事はしないので、後輩が給湯室に貼った。\n\n仲間を増やしたい。でも、声をかけると、みんな目をそらす。\n\n一人だけ、部長に何も言われずに、毎日17時に消える人がいる。どうやっているのか、誰も知らない。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "全員が残れるほうを選び、今回はやめる", "next": "union_step_in" },
-      { "text": "やると言ってくれた六人で、仕事を止める", "next": "union_six_strike" }
+      { "text": "全社員に「会社を変えよう」とメールする", "next": "premature_expansion" },
+      { "text": "定時で帰る人に、弟子入りする", "next": "union_step_in" },
+      { "text": "仲間を六人集めて、仕事を止める", "next": "union_six_strike" }
     ]
   },
 
   "union_step_in": {
-    "title": "委員長の俺に",
-    "text": "廊下で、部長の声がした。違う部署の部長を、壁ぎわで問い詰めている。\n\n「お前んとこの若いのも、組合に入ったらしいな。誰だよ。名前、言えよ」\n\n通りかかった人が足を止めて、すぐに目をそらしていく。\n\nその部署の組合員が、動けずに立っていた。俺と、目が合った。\n\n「組合のことなら、委員長の俺に聞いてください」\n\n廊下が、静かになった。\n\n「……お前には、関係ないだろ」\n\n「組合のことなら、関係あります」\n\n通りかかった人たちが、もう目をそらしていなかった。部長は舌打ちをして、出ていった。\n\n次の日、仕事を外されたのは、俺だけだった。",
+    "title": "部長の逆襲",
+    "text": "師匠の教えは一つだった。「帰ると決めてから、出社する」\n\n会員は20人になった。すると部長は、会員の机にだけ束を積み始めた。自分は早く帰る。\n\n社訓には、こうある。「一、残業は愛」。愛は、ひとりじめできない。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "労働委員会に、組合への嫌がらせだと申し立てる", "next": "company_reform_negotiation" },
-      { "text": "俺だけで済むなら、黙って座っている", "next": "management_resistance" }
-    ]
-  },
-
-  "management_resistance": {
-    "title": "仕事を外される仲間",
-    "text": "次の週から、違う部署の組合員も、仕事を外された。\n\n「抜けたい」という連絡が、三人から続けて来た。\n\n「すみません。家族がいるので」\n\n責められるわけがない。俺だって、怖くなかった日は一日もない。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "「抜けても大丈夫です」と伝え、俺の名前だけで労働委員会に申し立てる", "next": "company_reform_negotiation" },
-      { "text": "「家族のためにも、残ったほうがいい」と説得する", "next": "union_right_argument" },
-      { "text": "これ以上は巻き込めない。三人の組合に戻る", "next": "small_union_success" }
-    ]
-  },
-
-  "union_right_argument": {
-    "title": "正しい説得",
-    "text": "残業代のこと。法律のこと。会社は辞めさせられないこと。全部、正しく説明した。\n\n「分かってます。正しいのは、分かってるんです」\n\nその人は、鞄を膝に抱えたままだった。隣で、同期が黙って聞いている。",
-    "background": "/images/bg/office.jpg",
-    "bgm": "/bgm/n43.mp3",
-    "choices": [
-      { "text": "「分かっているなら、どうして抜けるんですか」", "next": "union_internal_conflict" },
-      { "text": "「すみません。先に、困っていることを聞かせてください」", "next": "company_reform_negotiation" }
+      { "text": "波風を立てず、黙って耐える", "next": "small_union_success" },
+      { "text": "抜けたがる人を、法律で正しく説得する", "next": "union_internal_conflict" },
+      { "text": "「愛です！」と、部長の仕事を全員で奪って残る", "next": "company_reform_negotiation" }
     ]
   },
 
   "company_reform_negotiation": {
-    "title": "「何から変えればいいですか」",
-    "text": "しばらくして、専務が一人で来た。部長は一緒ではなかった。\n\n「私は、ずっと部長に任せきりでした」\n\nそれは、みんな知っている。\n\n「何から変えればいいですか」\n\nそれを聞かれたのは、この会社に入って初めてだった。",
+    "title": "「何を変えれば」",
+    "text": "部長の仕事は、なくなった。20人の深夜の残業代だけが、積み上がった。\n\n専務が一人で来た。「もう勘弁してください。何を変えればいいんですか」\n\n何を変えてほしいのだろう。壁には、会社が自分で掲げた言葉がある。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n99.mp3",
     "choices": [
-      { "text": "「みんな待っています。残業も土曜も、来月からやめてください」", "next": "union_poster_reform" },
-      { "text": "「最初は残業から。土曜と飲み会は、その次に」", "next": "company_wide_union" }
-    ],
-    "arrival": {
-      "at": 0,
-      "lines": [
-        {
-          "ifPassed": "union_right_argument",
-          "text": "「残って、また仕事を外されたら、家で何て言えばいいのか」\n\nその人は、ぽつりと言った。すぐに答えられることではなかった。\n\n「抜けても大丈夫です。話を聞かせてくれて、ありがとうございます」\n\nそのあと、俺の名前で労働委員会に申し立てた。組合への嫌がらせがあったかどうかを調べる所だ。会社にも、書類の提出が求められた。"
-        },
-        {
-          "text": "労働委員会に申し立てた。組合への嫌がらせがあったかどうかを調べる所だ。会社にも、書類の提出が求められた。"
-        }
-      ]
-    }
+      { "text": "「残業も土曜も飲み会も、全部禁止で」", "next": "union_poster_reform" },
+      { "text": "「まず残業から、少しずつ」", "next": "union_bargaining_breakdown" },
+      { "text": "「何も。社訓を全部、本気で守ってください」", "next": "union_live_at_office" }
+    ]
+  },
+
+  "union_live_at_office": {
+    "title": "会社は家族",
+    "text": "専務は喜んで帰った。\n\n一、会社は家族。家族は、同じ家に住むものだ。\n\nその晩、20人が布団を持って出社した。電気はつけっぱなし。深夜の割増は、本気でつく。",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/n43.mp3",
+    "choices": [
+      { "text": "部長だけを、会社に住まわせる", "next": "union_internal_conflict" },
+      { "text": "全員で会社に住み、住民票まで移す", "next": "union_recording_power" },
+      { "text": "やっぱり社訓は破って、家に帰る", "next": "union_dissolution" }
+    ]
+  },
+
+  "union_recording_power": {
+    "title": "朝礼",
+    "text": "ひと月で、電気代と割増が、会社の通帳を食い尽くした。専務の机に、俺たちの住民票の写しがある。\n\n月曜の朝礼。全員が起立している。部長、専務、人事部長、会社の弁護士。\n\n手帳と、明細と、録音。内ポケットには、退職届。",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/n43.mp3",
+    "choices": [
+      { "text": "録音だけ流して「もっと払え」と迫る", "next": "evidence_backfire" },
+      { "text": "反省した会社を、立て直すために残る", "next": "union_poster_reform" },
+      { "text": "全部を一度に出して、全員で退職届を読む", "next": "company_wide_union" }
+    ]
   },
 
   "company_wide_union": {
-    "text": "1年たった。\n\n組合員は、社員の半分を超えた。残業代は働いた分だけ明細に載る。土曜出勤はなくなった。飲み会は、行きたい人だけが行く。毎年夏になぜか開かれていた忘年会も、今年はなかった。\n\n全部が良くなったわけではない。忙しい日はあるし、部長はまだ部長だ。ただ、煙草休憩から15分で戻ってくるようになった。\n\n17時。後輩が席を立った。\n\n「お先に失礼します」\n\n大きな声だった。何人かが「お疲れ」と返す。\n\n同期が囁く。「今週の土曜、何する？」\n\nしばらく考えて、笑ってしまった。休みの日に何をするのか、すぐには思いつかなかった。\n\n「海でも行くか。三人で」\n\n【グッドエンド：労働組合で会社改革成功】",
+    "text": "録音の部長が「今日中な」と怒鳴り、本物の部長が「そうだろ」と返事をした。\n\n20人分の退職届を読み終えるのに、社訓より長くかかった。\n\nその後のことは、定時で帰る人が教えてくれた。\n\n部長は、誰もいない朝礼で、一人で社訓を唱えている。声が小さいと言う人がいないので、何度もやり直しているらしい。\n\n専務は、「うまく言っておく」相手を失った。\n\n人事部長は自分の退職の書類を頼んで、「あとでお送りします」と言われた。\n\n会社の弁護士は、誤字だらけの書面を抱えて帰った。\n\n同期が囁く。「今週の土曜、何する？」\n\nしばらく考えて、笑ってしまった。休みの日に何をするのか、すぐには思いつかなかった。\n\n「海でも行くか。三人で」\n\n【グッドエンド：全員まとめて脱出】",
     "background": "/images/bg/beach.jpg",
     "bgm": "/bgm/n99.mp3",
-    "choices": [],
-    "traces": {
-      "at": 154,
-      "lines": [
-        {
-          "ifPassed": "union_notebook_line",
-          "text": "あの手帳は、後輩が使っている。来年の予定が、もう書いてあった。"
-        },
-        {
-          "ifPassed": "union_same_numbers",
-          "text": "月の終わりに、勤怠表が全員に配られるようになった。もう、夜に書き写さなくていい。"
-        },
-        {
-          "ifPassed": "union_step_in",
-          "text": "廊下で動けずにいた人が、今は、新しく入った人の話を聞いている。"
-        },
-        {
-          "ifPassed": "union_senmu_listens",
-          "text": "専務は、もう「うまく言っておく」とは言わない。聞いたことはその場で紙に書いて、俺たちにも渡す。"
-        },
-        {
-          "ifPassed": "union_right_argument",
-          "text": "鞄を膝に抱えていた人は、組合を抜けた。それでも昼休みに、ときどき隣で弁当を食べている。"
-        },
-        {
-          "ifPassed": "management_resistance",
-          "text": "仕事を外されていた人の机に、また書類が積まれている。「多すぎますよ」と、少しうれしそうに言う。"
-        }
-      ]
-    }
-  },
-
-  "union_solo_failure": {
-    "text": "「そうですか。他の方からは、伺っていませんね」\n\n手帳が閉じられた。それで終わりだった。\n\n二人には「やっぱりやめた」と言った。巻き込んで、二人まで潰されたら申し訳ない。\n\n給湯室の前を通ると、同期と後輩の話し声が聞こえた。\n\n「先輩、なんでやめたんですかね」\n\n「さあな。俺たちじゃ、頼りにならなかったんだろ」\n\nドアは、開けられなかった。\n\n【バッドエンド：一人で抱え込み組合が成立せず空回り】",
-    "background": "/images/bg/bad_end_office.jpg",
-    "bgm": "/bgm/d6.mp3",
     "choices": []
   },
 
   "union_info_leak": {
     "text": "返事の代わりに、部長が俺の机に来た。\n\n「組合、作るんだって？ 俺も入れてくれよw」\n\n誰が話したのかは、分からない。悪気はなかったのかもしれない。\n\n翌週、異動の紙が配られた。同期は県外の営業所。後輩は倉庫。俺は、一人だけの部屋になった。\n\n「組合とは関係ありません。人員の見直しです」と人事部長は言った。\n\nまだ、組合はできていなかった。規約も、名簿も、何も残していなかった。だから、関係があると言い返せるものも、何もなかった。\n\n【バッドエンド：情報漏洩で組合が潰される】",
+    "background": "/images/bg/bad_end_office.jpg",
+    "bgm": "/bgm/d6.mp3",
+    "choices": []
+  },
+
+  "union_solo_failure": {
+    "text": "「組合を、作りたいんですが」\n\n「そうですか。他に、そうおっしゃる方は」\n\n「……俺だけです」\n\n手帳が閉じられた。それで終わりだった。\n\n巻き込んで、二人まで潰されたら申し訳ない。同期と後輩には、何も言えなくなった。\n\n給湯室の前を通ると、二人の話し声が聞こえた。\n\n「先輩、最近ずっと黙ってますね」\n\n「さあな。俺たちじゃ、頼りにならないんだろ」\n\nドアは、開けられなかった。\n\n【バッドエンド：一人で抱え込み組合が成立せず空回り】",
+    "background": "/images/bg/bad_end_office.jpg",
+    "bgm": "/bgm/d6.mp3",
+    "choices": []
+  },
+
+  "union_crushed_early": {
+    "text": "「そうか、あの二人もか。悪いようにはしないよ」\n\nほっとして部屋を出た。\n\n夕方、部長に三人とも呼ばれた。\n\n「専務から聞いたぞ。会社に不満があるんだってなあ」\n\n相談したことは、そのまま部長に伝わっていた。\n\nその日から、俺たちの仕事だけが倍になった。ひと月後、後輩が辞め、同期も辞めた。\n\n廊下ですれ違うと、専務は今も、すまなそうに笑う。\n\n【バッドエンド：会社に先手を打たれて組合潰される】",
+    "background": "/images/bg/bad_end_office.jpg",
+    "bgm": "/bgm/d6.mp3",
+    "choices": []
+  },
+
+  "informal_group_failure": {
+    "text": "「組合として、残業代の話をしに来ました」\n\n「規約を見せていただけますか」\n\n「……まだ、作っている途中です」\n\n「では、まだ組合ではなく、どなたかのご相談ですね。どなたの、ご相談ですか」\n\n人事部長は、手帳を開いた。\n\n後ろの二人を、組合員だとは言えなかった。まだ規約も名簿もない。言えば、二人だけが目を付けられる。\n\n「……俺の、相談です」\n\n「そうですか。では、個人のご相談として承ります」\n\n手帳が閉じられた。\n\n次の月、俺の評価だけが下がった。二人は何も言わなかった。俺も、何も言えなかった。家族会議は、それきり開かれていない。\n\n【バッドエンド：名前を言えなかった組合】",
     "background": "/images/bg/bad_end_office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": []
@@ -1744,29 +775,27 @@ export const storyData: StoryDataType = {
     "choices": []
   },
 
-  "union_crushed_early": {
-    "text": "「そうか、あの二人もか。悪いようにはしないよ」\n\nほっとして部屋を出た。\n\n夕方、部長に三人とも呼ばれた。\n\n「専務から聞いたぞ。会社に不満があるんだってなあ」\n\n部長の言うがまま。同期が言っていたとおりだった。\n\nその日から、俺たちの仕事だけが倍になった。ひと月後、後輩が辞め、同期も辞めた。\n\n廊下ですれ違うと、専務は今も、すまなそうに笑う。\n\n【バッドエンド：会社に先手を打たれて組合潰される】",
+  "union_dissolution": {
+    "text": "「いったん、解散しよう」\n\n俺が言うと、同期は「そうか」とだけ言った。後輩は、何か言いかけて、うなずいた。\n\n人事部長に、解散すると伝えた。\n\n「賢明なご判断です」\n\n次の日から、部長は機嫌が良かった。\n\n「いやあ、一時はどうなるかと思ったよ。じゃあ、これ。三人で今日中な」\n\n机に、資料の束が置かれた。前より、ずっと厚い。\n\n一度あきらめた人間には、もう遠慮はいらないのだ。\n\n22時。三人で並んで、残業パンを食べた。誰も、あの規約の話はしなかった。\n\n【バッドエンド：会社の圧力に屈して組合解散】",
     "background": "/images/bg/bad_end_office.jpg",
     "bgm": "/bgm/d6.mp3",
-    "choices": []
-  },
-
-  "informal_group_failure": {
-    "text": "「組合として、残業代の話をしに来ました」\n\n「規約を見せていただけますか」\n\n「……まだ、作っている途中です」\n\n「では、まだ組合ではなく、どなたかのご相談ですね。どなたの、ご相談ですか」\n\n人事部長は、手帳を開いた。\n\n後ろの二人を、組合員だとは言えなかった。まだ規約も名簿もない。言えば、二人だけが目を付けられる。\n\n「……俺の、相談です」\n\n「そうですか。では、個人のご相談として承ります」\n\n手帳が閉じられた。\n\n次の月、俺の評価だけが下がった。二人は何も言わなかった。俺も、何も言えなかった。日曜のファミレスには、もう誰も行っていない。\n\n【バッドエンド：名前を言えなかった組合】",
-    "background": "/images/bg/bad_end_office.jpg",
-    "bgm": "/bgm/d6.mp3",
-    "choices": []
+    "choices": [],
+    "arrival": {
+      "at": 0,
+      "lines": [
+        {
+          "ifPassed": "union_live_at_office",
+          "text": "社訓を破って、家に帰った。久しぶりの布団で、よく眠れた。翌朝、三人だけが呼び出された。"
+        },
+        {
+          "text": "様子を見ているうちに、空気はどんどん重くなった。"
+        }
+      ]
+    }
   },
 
   "violent_confrontation": {
     "text": "人事部長の顔から、余裕が消えた。\n\n「わ、分かりました。謝ります。謝りますから」\n\n後輩が、顔を上げた。\n\n湯気の立つ茶が、床にこぼれた。\n\nすぐに手を離した。でも、もう遅かった。\n\n俺は解雇された。組合の委員長が人事部長につかみかかった。その話だけが会社に残り、残業代の話は消えた。\n\n後輩からメッセージが届いた。\n\n「俺のせいで、すみません」\n\n違う、と打った。送る前に、画面が涙で見えなくなった。\n\n【バッドエンド：暴力沙汰で解雇】",
-    "background": "/images/bg/bad_end_office.jpg",
-    "bgm": "/bgm/d6.mp3",
-    "choices": []
-  },
-
-  "union_dissolution": {
-    "text": "「いったん、解散しよう」\n\n俺が言うと、同期は「そうか」とだけ言った。後輩は、何か言いかけて、うなずいた。\n\n人事部長に、解散すると伝えた。\n\n「賢明なご判断です」\n\nゆっくり話を聞く、という話は、それきり出なかった。\n\n次の日から、部長は機嫌が良かった。\n\n「いやあ、一時はどうなるかと思ったよ。じゃあ、これ。三人で今日中な」\n\n机に、資料の束が置かれた。前より、ずっと厚い。\n\n一度あきらめた人間には、もう遠慮はいらないのだ。\n\n22時。三人で並んで、残業パンを食べた。誰も、あの規約の話はしなかった。\n\n【バッドエンド：会社の圧力に屈して組合解散】",
     "background": "/images/bg/bad_end_office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": []
@@ -1788,11 +817,15 @@ export const storyData: StoryDataType = {
       "at": 0,
       "lines": [
         {
-          "ifPassed": "union_right_argument",
-          "text": "その人は、何も言わずにうつむいた。言い負かした。少しだけ、そう思ってしまった。"
+          "ifPassed": "union_live_at_office",
+          "text": "寝袋の部長に、俺は言った。「根性が足りないんですよ、根性が」"
         },
         {
-          "text": "後輩は「はい」と頭を下げた。俺が頼んだことには、誰も触れなかった。少しだけ、楽だった。"
+          "ifPassed": "union_step_in",
+          "text": "抜けたいという人に、法律を正しく説明した。全部、正しかった。その人はうつむいた。"
+        },
+        {
+          "text": "受けるふりをしに行った後輩は、30分で全部ばれて戻ってきた。「次は、うまくやってくれ」と俺は言った。"
         }
       ]
     }
@@ -1827,7 +860,7 @@ export const storyData: StoryDataType = {
   },
 
   "union_six_strike": {
-    "text": "月曜の朝、六人は席に着かなかった。会社の前に、並んで立った。\n\n窓から、残った組合員がこちらを見ていた。六人分の仕事は、その人たちに回されていた。\n\n「あいつらのせいで、今日は帰れないなあ」\n\n部長は、そう言って席を回ったらしい。\n\n次の週、「抜けたい」という連絡が、続けて来た。\n\n六人とも、間違ったことをしたとは思っていない。ただ、机を見ていた人たちに、どうして黙っているのかを、誰も聞かなかった。\n\n【バッドエンド：六人のストライキ】",
+    "text": "月曜の朝、六人は席に着かなかった。会社の前に、並んで立った。\n\n窓から、残った社員がこちらを見ていた。六人分の仕事は、その人たちに回されていた。\n\n「あいつらのせいで、今日は帰れないなあ」\n\n部長は、そう言って席を回ったらしい。\n\n次の週、「抜けたい」という連絡が、続けて来た。\n\n六人とも、間違ったことをしたとは思っていない。ただ、机を見ていた人たちに、どうして黙っているのかを、誰も聞かなかった。\n\n【バッドエンド：六人のストライキ】",
     "background": "/images/bg/bad_end_office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": []
@@ -1837,18 +870,61 @@ export const storyData: StoryDataType = {
     "text": "三人の明細にだけ、正しい残業代が載るようになった。\n\n俺たちの机には、もう束が置かれない。17時に帰れる。タクシー代の心配もしなくていい。\n\n22時、忘れ物を取りに会社へ戻った。\n\nフロアの明かりがついていた。違う部署の新人が、一人でパンを食べながら画面に向かっている。\n\n「お疲れ様です」と、その子は笑った。「大丈夫です。もう少しなんで」\n\n残業代はいくらだ、とは聞けなかった。答えは知っている。\n\n「無理するなよ」\n\nそう言って、忘れ物を持って、帰った。\n\n【バッドエンド：小さな成功に満足して全社改革を放棄】",
     "background": "/images/bg/bad_end_office.jpg",
     "bgm": "/bgm/d6.mp3",
-    "choices": []
+    "choices": [],
+    "arrival": {
+      "at": 0,
+      "lines": [
+        {
+          "ifPassed": "union_step_in",
+          "text": "黙って耐えた。20人は、一人ずつ抜けていった。最後に、三人が残った。"
+        },
+        {
+          "text": "条件をのんだ。お金は、すぐに振り込まれた。"
+        }
+      ]
+    }
   },
 
   "union_bargaining_breakdown": {
     "text": "「話し合いになりませんね」\n\n人事部長が書類をそろえた。その手つきが、どこかほっとして見えた。\n\n次の交渉の日は、なかなか決まらなかった。「担当者の都合がつかない」という返事が、何度も届く。\n\nふた月が過ぎた。同期は「まだやるのか」と言い、後輩は何も言わなくなった。\n\n会社は、俺たちが疲れるのを待っている。分かっているのに、怒る力がもう残っていない。\n\n部長が、机の横を通り過ぎた。\n\n「組合ごっこ、もう終わり？w」\n\n言い返す言葉は、あの日に全部使ってしまっていた。\n\n【バッドエンド：話し合いの席を失う】",
     "background": "/images/bg/bad_end_office.jpg",
     "bgm": "/bgm/d6.mp3",
-    "choices": []
+    "choices": [],
+    "arrival": {
+      "at": 0,
+      "lines": [
+        {
+          "ifPassed": "company_reform_negotiation",
+          "text": "「少しずつ、ですね」と専務は喜んだ。その少しは、いつまでも始まらなかった。"
+        },
+        {
+          "text": "認めるまで、と言ったまま、席を立った。"
+        }
+      ]
+    }
   },
 
   "union_poster_reform": {
     "text": "専務は、うなずいて帰っていった。\n\n翌月、廊下に貼り紙が出た。「残業禁止。土曜出勤禁止。飲み会禁止」\n\n17時に全員が打刻をして、席に戻った。仕事の量は、何も変わっていない。\n\n「全部、変えました」と専務が言った。本気で、そう思っている顔だった。\n\nもう一度話し合いを申し込むと、人事部長が出てきた。\n\n「残業も、土曜出勤も、飲み会も、もう禁止しました。ほかに、何か」\n\n明細から、残業代の行が消えた。\n\n「前は、少しはついてたよな」と、同期が言った。\n\n後輩が、貼り紙の前で足を止めた。\n\n「これ、俺たちが頼んだんすよね」\n\n【バッドエンド：貼り紙だけの改革】",
+    "background": "/images/bg/bad_end_office.jpg",
+    "bgm": "/bgm/d6.mp3",
+    "choices": [],
+    "arrival": {
+      "at": 0,
+      "lines": [
+        {
+          "ifPassed": "union_recording_power",
+          "text": "残ると言うと、専務は涙ぐんだ。「では、さっそく改革します」"
+        },
+        {
+          "text": "全部禁止、と聞いて、専務は大きくうなずいた。"
+        }
+      ]
+    }
+  },
+
+  "evidence_discovered": {
+    "text": "「それは、何の写しですか」\n\n振り返ると、人事部長が立っていた。いつからそこにいたのか、分からない。\n\n「自分の、働いた時間です」\n\n「会社の情報ですよね。持ち出そうとしていた、ということになりますが」\n\n怒鳴られるほうが、まだよかった。\n\n会議室で、退職届の用紙を渡された。「大ごとにしたくないのは、お互い様でしょう」\n\n書いている間、廊下から部長の笑い声が聞こえた。\n\n自分が何時まで働いたか。それを知ろうとしただけだった。\n\n【バッドエンド：証拠集めがバレて退職勧告】",
     "background": "/images/bg/bad_end_office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": []
