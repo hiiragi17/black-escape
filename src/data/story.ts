@@ -503,7 +503,7 @@ export const storyData: StoryDataType = {
         },
         {
           "ifPassed": "company_initial_response",
-          "text": "返事のつもりが、途中から悪口になっていた。気づけば、朝の4時だった。"
+          "text": "書面を相手にしているうちに、腹が立って止まらなくなった。"
         },
         {
           "text": "歌は、2番から怒鳴り声になっていた。"
@@ -555,7 +555,7 @@ export const storyData: StoryDataType = {
       "lines": [
         {
           "ifPassed": "labor_tribunal",
-          "text": "帰りの廊下で、清掃の人が「今日中ね」と言った。部長が「はい」と返事をした。"
+          "text": "帰りがけ、裁判所の廊下で部長を見かけた。清掃の人が「今日中ね」と言うと、部長が「はい」と返事をした。"
         }
       ]
     }
@@ -590,7 +590,7 @@ export const storyData: StoryDataType = {
       "lines": [
         {
           "ifPassed": "settlement_agreement_review",
-          "text": "面接を断られた帰り、喫煙所で部長の声がした。「俺から煙草を取ったら、何も残らん」"
+          "text": "取り消しの連絡を受けた帰り、前の会社の前を通った。喫煙所から、部長の声がした。「俺から煙草を取ったら、何も残らん」"
         }
       ]
     }

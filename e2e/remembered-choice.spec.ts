@@ -66,8 +66,13 @@ test('ヒントの出る失敗をすると、次からは当たりの選択肢�
   await button(decoy.text).click();
   await expect(page.locator('main p').first()).toContainText('赤を入れてやればよかった', { timeout: 15000 });
 
-  await page.evaluate((path) => localStorage.setItem('progress', path), JSON.stringify(['start', scene]));
-  await page.reload();
+  await button('さっきの場面からやり直す').click();
   await expect(button(answer.text)).toBeVisible({ timeout: 15000 });
   await expect(button(decoy.text)).toHaveCount(0);
+});
+
+test('ヒントの場面ではない失敗には、場面からのやり直しを出さない', async ({ page }) => {
+  await continueFrom(page, ['start', 'lawyer_individual_negotiation', 'quick_low_settlement']);
+  await expect(page.getByRole('button', { name: 'もう一度最初から' })).toBeVisible({ timeout: 15000 });
+  await expect(page.getByRole('button', { name: 'さっきの場面からやり直す' })).toHaveCount(0);
 });
