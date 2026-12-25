@@ -146,7 +146,7 @@ function generateMermaidChart(
       const choiceLabel = choice.text.slice(0, 15) + (choice.text.length > 15 ? '...' : '');
       const escapedLabel = choiceLabel.replace(/"/g, '#quot;');
 
-      const arrow = choice.ifPassed || choice.unlessPassed ? '-.->' : '-->';
+      const arrow = choice.ifPassed || choice.unlessPassed || choice.afterHint ? '-.->' : '-->';
       mermaid += `  ${sceneId} ${arrow}|"${escapedLabel}"| ${choice.next}\n`;
     }
   }

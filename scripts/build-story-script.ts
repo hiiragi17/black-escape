@@ -11,7 +11,7 @@ import { MAX_TRACES } from '../src/lib/maxTraces';
 interface Scene {
   title?: string;
   text: string;
-  choices?: Array<{ text: string; next: string; if_passed?: string; unless_passed?: string }>;
+  choices?: Array<{ text: string; next: string; if_passed?: string; unless_passed?: string; before_hint?: boolean; after_hint?: boolean }>;
   /** 来た道によって、本文の {来た道} に入る文。最初に当てはまる1つだけ */
   arrival?: Array<{ if_passed?: string; text: string }>;
   /** 通ってきた場面によって、本文の {通ってきた道} に入る文 */
@@ -76,7 +76,7 @@ function mainPath(route: Route): string[] {
     if (seen.has(state)) continue;
     seen.add(state);
     for (const c of scene(id).choices ?? []) {
-      const shown = (!c.if_passed || path.includes(c.if_passed)) && (!c.unless_passed || !path.includes(c.unless_passed));
+      const shown = !c.before_hint && (!c.if_passed || path.includes(c.if_passed)) && (!c.unless_passed || !path.includes(c.unless_passed));
       if (shown && routeOf.get(c.next) === route) queue.push([...path, c.next]);
     }
   }
@@ -130,6 +130,8 @@ const KIND_LABEL: Record<string, string> = { good: 'グッドエンド', bad: '�
 /** 前に通った場面によって出る選択肢の、出る条件 */
 function condition(choice: NonNullable<Scene['choices']>[number]): string {
   const notes = [
+    choice.before_hint ? '最初だけ' : '',
+    choice.after_hint ? 'ヒントの出る失敗をしたあと' : '',
     choice.if_passed ? `${linkTo(choice.if_passed)} を通ったときだけ` : '',
     choice.unless_passed ? `${linkTo(choice.unless_passed)} を通っていないときだけ` : '',
   ].filter(Boolean);

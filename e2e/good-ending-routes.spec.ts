@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { hintScenes } from '@/lib/storyChoices';
 import { storyData } from '@/data/story';
 import {
   getEndingScenes,
@@ -124,6 +125,8 @@ test.describe('物語整合性リント', () => {
 
 /** 与えられたルートを実画面でクリック再生し、エンディング到達を確認する */
 async function playRoute(page: Page, ending: string, steps: RouteStep[]) {
+  // ルートは、ヒントを見た後の選択肢で組み立てている
+  await page.addInitScript((hints) => localStorage.setItem('seenHints', hints), JSON.stringify(hintScenes));
   await page.goto('/');
   await page.getByRole('link', { name: /ゲームスタート/ }).click();
   await expect(page).toHaveURL('/novel');

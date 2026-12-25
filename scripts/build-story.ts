@@ -16,6 +16,10 @@ interface Choice {
   ifPassed?: string;
   /** この場面を通ってきたときは出さない */
   unlessPassed?: string;
+  /** ヒントを見る前だけ出す。これを選んだ結末にヒントがある */
+  beforeHint?: boolean;
+  /** ヒントを見た後だけ出す */
+  afterHint?: boolean;
 }
 
 interface Ending {
@@ -285,18 +289,22 @@ function checkPaths(scenes: Map<string, Scene>, places: Map<string, string>) {
       if (!one) continue;
       const line = one.lines.find(({ ifPassed }) => !ifPassed || state.passed.includes(ifPassed));
       if (line) shownArrivals.add(line);
-      else report(state, `${key} が1つも出ません`);
+      // closing は、どれにも当てはまらない道があってよい
+      else if (key === 'arrival') report(state, `${key} が1つも出ません`);
     }
     if (scene.ending) continue;
-    const choices = scene.choices.filter(
+    const passing = scene.choices.filter(
       (c) =>
         (!c.ifPassed || state.passed.includes(c.ifPassed)) && (!c.unlessPassed || !state.passed.includes(c.unlessPassed))
     );
-    if (choices.length === 0) report(state, '選択肢が1つも出ません');
-    if (new Set(choices.map((c) => c.text)).size < choices.length) report(state, '同じ文の選択肢が並びます');
-    for (const choice of choices) {
-      shown.add(choice);
-      enter(choice.next, state);
+    // ヒントを見る前と後の、両方を確かめる
+    for (const choices of [passing.filter((c) => !c.afterHint), passing.filter((c) => !c.beforeHint)]) {
+      if (choices.length === 0) report(state, '選択肢が1つも出ません');
+      if (new Set(choices.map((c) => c.text)).size < choices.length) report(state, '同じ文の選択肢が並びます');
+      for (const choice of choices) {
+        shown.add(choice);
+        enter(choice.next, state);
+      }
     }
   }
 
@@ -369,7 +377,9 @@ function loadScenes(): Map<string, Scene> {
       const ending = hasEnding ? loadEnding(where, value.ending) : undefined;
 
       if (hasChoices && value.closing !== undefined) errors.push(`${where}: closing はエンディングにだけ書けます`);
-      const source = String(value.text ?? '').trimEnd();
+      const trimmed = String(value.text ?? '').trimEnd();
+      // 締めの目印は本文の最後にも書ける
+      const source = trimmed.endsWith(CLOSING_MARK.trim()) ? `${trimmed}\n\n` : trimmed;
       // 続けて並ぶ目印は、差し込む位置が同じになる。textFor がこの順に入れるので、本文でも同じ順に書いてもらう
       if (MARKS.some((first, i) => MARKS.slice(i + 1).some((later) => source.includes(later + first)))) {
         errors.push(`${where}: 本文の目印は ${MARKS.map((mark) => mark.trim()).join('、')} の順に書いてください`);
@@ -385,7 +395,7 @@ function loadScenes(): Map<string, Scene> {
           errors.push(`${where}: ${i + 1}番目の選択肢に text と next が必要です`);
           continue;
         }
-        checkKeys(`${where}: ${i + 1}番目の選択肢`, choice, ['text', 'next', 'if_passed', 'unless_passed']);
+        checkKeys(`${where}: ${i + 1}番目の選択肢`, choice, ['text', 'next', 'if_passed', 'unless_passed', 'before_hint', 'after_hint']);
         const { if_passed: ifPassed, unless_passed: unlessPassed } = choice;
         if ([ifPassed, unlessPassed].some((v) => v !== undefined && !isText(v))) {
           errors.push(`${where}: ${i + 1}番目の選択肢の if_passed と unless_passed には、シーン ID を1つ書いてください`);
@@ -396,7 +406,12 @@ function loadScenes(): Map<string, Scene> {
           next: choice.next,
           ...(isText(ifPassed) && { ifPassed }),
           ...(isText(unlessPassed) && { unlessPassed }),
+          ...(choice.before_hint === true && { beforeHint: true }),
+          ...(choice.after_hint === true && { afterHint: true }),
         });
+      }
+      if (choices.some((c) => c.beforeHint) !== choices.some((c) => c.afterHint)) {
+        errors.push(`${where}: before_hint と after_hint の選択肢は、組にして書いてください`);
       }
       if (choices.length === 1) warnings.push(`${where}: 選択肢が1つだけです`);
 
@@ -463,6 +478,8 @@ function renderStory(scenes: Map<string, Scene>): string {
       const conditions = [
         c.ifPassed ? `, "ifPassed": ${s(c.ifPassed)}` : '',
         c.unlessPassed ? `, "unlessPassed": ${s(c.unlessPassed)}` : '',
+        c.beforeHint ? ', "beforeHint": true' : '',
+        c.afterHint ? ', "afterHint": true' : '',
       ].join('');
       return `      { "text": ${s(c.text)}, "next": ${s(c.next)}${conditions} }`;
     });
@@ -490,6 +507,10 @@ export interface Choice {
   ifPassed?: string;
   /** この場面を通ってきたときは出さない */
   unlessPassed?: string;
+  /** ヒントを見る前だけ出す */
+  beforeHint?: boolean;
+  /** ヒントを見た後だけ出す */
+  afterHint?: boolean;
 }
 
 interface StoryNode {

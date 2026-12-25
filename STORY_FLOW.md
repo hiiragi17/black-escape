@@ -208,12 +208,14 @@ graph TD
   lawyer_individual_negotiation -->|"部長の口まねで、金額を吊り上げ..."| quick_low_settlement
   company_initial_response -->|"徹夜で、20枚の反論を書いて送..."| lawyer_negotiation_breakdown
   company_initial_response -->|"もう疲れた。30万円で区切る"| quick_low_settlement
-  company_initial_response -->|"赤ペンで誤字を直して、送り返す"| negotiation_pressure_tactics
+  company_initial_response -->|"書面を、社訓の節で読み上げる"| lawyer_negotiation_breakdown
+  company_initial_response -.->|"赤ペンで誤字を直して、送り返す"| negotiation_pressure_tactics
   negotiation_pressure_tactics -->|"弁当を広げ、17時に「お先です..."| labor_tribunal
   negotiation_pressure_tactics -->|"席で、17時まで社訓を小声で唱..."| empty_desk
   negotiation_pressure_tactics -->|"有給を全部出して、海へ行く"| intimidation_success
   labor_tribunal -->|"涙ながらに、3年間を訴える"| lawyer_negotiation_breakdown
-  labor_tribunal -->|"部長の口まねで「今日中な」と言..."| settlement_amount_negotiation
+  labor_tribunal -->|"部長の煙草の本数を読み上げる"| quick_low_settlement
+  labor_tribunal -.->|"部長の口まねで「今日中な」と言..."| settlement_amount_negotiation
   labor_tribunal -->|"時刻と金額を、正確に読み上げる"| quick_low_settlement
   settlement_amount_negotiation -->|"「全額か、部長が社訓を唱えるか..."| company_counteroffer
   settlement_amount_negotiation -->|"「一言、謝ってください」と部長..."| client_lawyer_conflict
@@ -222,7 +224,8 @@ graph TD
   company_counteroffer -->|"早く振り込むなら、と今日署名す..."| rushed_signature
   company_counteroffer -->|"返事の前に、12枚で鶴を折り始..."| settlement_agreement_review
   settlement_agreement_review -->|"額を下げられないように、このま..."| unfair_contract_terms
-  settlement_agreement_review -->|"「では部長も2年、禁煙で」と書..."| receive_settlement_money
+  settlement_agreement_review -->|"一文の横に「お互い様」と書いて..."| unfair_contract_terms
+  settlement_agreement_review -.->|"「では部長も2年、禁煙で」と書..."| receive_settlement_money
   settlement_agreement_review -->|"全部白紙に戻して、裁判でやり直..."| judgment_too_late
   union_route -->|"社内の五人に声をかけて、返事を..."| union_info_leak
   union_route -->|"給湯室に二人を呼んで「家族会議..."| research_union

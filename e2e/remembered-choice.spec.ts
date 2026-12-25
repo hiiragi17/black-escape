@@ -51,3 +51,23 @@ for (const [label, before, came] of [
     await expect(body).not.toContainText('来た道');
   });
 }
+
+test('ヒントの出る失敗をすると、次からは当たりの選択肢に入れ替わる', async ({ page }) => {
+  const scene = 'company_initial_response';
+  const { choices } = storyData[scene];
+  const decoy = choices.find((c) => c.beforeHint)!;
+  const answer = choices.find((c) => c.afterHint)!;
+  const button = (text: string) => page.getByRole('button', { name: text });
+
+  await continueFrom(page, ['start', scene]);
+  await expect(button(decoy.text)).toBeVisible({ timeout: 15000 });
+  await expect(button(answer.text)).toHaveCount(0);
+
+  await button(decoy.text).click();
+  await expect(page.locator('main p').first()).toContainText('赤を入れてやればよかった', { timeout: 15000 });
+
+  await page.evaluate((path) => localStorage.setItem('progress', path), JSON.stringify(['start', scene]));
+  await page.reload();
+  await expect(button(answer.text)).toBeVisible({ timeout: 15000 });
+  await expect(button(decoy.text)).toHaveCount(0);
+});

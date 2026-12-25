@@ -10,9 +10,11 @@ import { endings } from '@/data/endings';
 import { goBack, goToScene, NEW_GAME_URL, resetProgress, useProgress } from '@/lib/progress';
 import { choicesFor, textFor } from '@/lib/storyChoices';
 import { markEndingSeen } from '@/lib/seenEndings';
+import { markHintSeen, useSeenHints } from '@/lib/seenHints';
 
 export default function NovelPage() {
   const path = useProgress();
+  const hints = useSeenHints();
 
   useEffect(() => {
     if (window.location.pathname + window.location.search !== NEW_GAME_URL) return;
@@ -26,6 +28,10 @@ export default function NovelPage() {
     if (reached && Object.hasOwn(endings, reached)) markEndingSeen(reached);
   }, [reached]);
 
+  useEffect(() => {
+    if (path) markHintSeen(path);
+  }, [path]);
+
   // 保存を読み終える前に最初のシーンを一瞬出さない
   if (!path) return <GameLoading />;
 
@@ -37,7 +43,7 @@ export default function NovelPage() {
       <Scene
         scene={scene}
         text={textFor(scene, path)}
-        choices={choicesFor(scene, path)}
+        choices={choicesFor(scene, path, hints)}
         setScene={goToScene}
         onRestart={resetProgress}
         onBack={path.length > 1 ? goBack : undefined}

@@ -7,6 +7,10 @@ export interface Choice {
   ifPassed?: string;
   /** この場面を通ってきたときは出さない */
   unlessPassed?: string;
+  /** ヒントを見る前だけ出す */
+  beforeHint?: boolean;
+  /** ヒントを見た後だけ出す */
+  afterHint?: boolean;
 }
 
 interface StoryNode {
@@ -331,7 +335,8 @@ export const storyData: StoryDataType = {
     "choices": [
       { "text": "徹夜で、20枚の反論を書いて送りつける", "next": "lawyer_negotiation_breakdown" },
       { "text": "もう疲れた。30万円で区切る", "next": "quick_low_settlement" },
-      { "text": "赤ペンで誤字を直して、送り返す", "next": "negotiation_pressure_tactics" }
+      { "text": "書面を、社訓の節で読み上げる", "next": "lawyer_negotiation_breakdown", "beforeHint": true },
+      { "text": "赤ペンで誤字を直して、送り返す", "next": "negotiation_pressure_tactics", "afterHint": true }
     ]
   },
 
@@ -354,7 +359,8 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "涙ながらに、3年間を訴える", "next": "lawyer_negotiation_breakdown" },
-      { "text": "部長の口まねで「今日中な」と言う", "next": "settlement_amount_negotiation" },
+      { "text": "部長の煙草の本数を読み上げる", "next": "quick_low_settlement", "beforeHint": true },
+      { "text": "部長の口まねで「今日中な」と言う", "next": "settlement_amount_negotiation", "afterHint": true },
       { "text": "時刻と金額を、正確に読み上げる", "next": "quick_low_settlement" }
     ]
   },
@@ -390,7 +396,8 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "額を下げられないように、このまま署名する", "next": "unfair_contract_terms" },
-      { "text": "「では部長も2年、禁煙で」と書き足して返す", "next": "receive_settlement_money" },
+      { "text": "一文の横に「お互い様」と書いて返す", "next": "unfair_contract_terms", "beforeHint": true },
+      { "text": "「では部長も2年、禁煙で」と書き足して返す", "next": "receive_settlement_money", "afterHint": true },
       { "text": "全部白紙に戻して、裁判でやり直す", "next": "judgment_too_late" }
     ]
   },
@@ -483,7 +490,7 @@ export const storyData: StoryDataType = {
   },
 
   "lawyer_negotiation_breakdown": {
-    "text": "言いたかったことが、全部出た。煙草休憩のこと。後輩のこと。給料のこと。自分でも驚くほどの勢いだった。\n\n部長は、一歩下がって、怯えた顔をしてみせた。\n\n「ほら、こういう奴なんですよ。みんな、怖がってるんです」\n\n人事部長が、静かにメモを取っている。\n\nその日から、会社の書面には同じ言葉が並ぶようになった。「本人の言動にも、問題があった」\n\n最後に残ったのは、わずかなお金と、怒鳴る男という評判だった。\n\n入社してからずっと、怒鳴り続けていたのは、あっちだったのに。\n\n【バッドエンド：怒鳴ったのは、一度だけ】",
+    "text": "言いたかったことが、全部出た。煙草休憩のこと。後輩のこと。給料のこと。自分でも驚くほどの勢いだった。\n\n部長は、一歩下がって、怯えた顔をしてみせた。\n\n「ほら、こういう奴なんですよ。みんな、怖がってるんです」\n\n人事部長が、静かにメモを取っている。\n\nその日から、会社の書面には同じ言葉が並ぶようになった。「本人の言動にも、問題があった」\n\n最後に残ったのは、わずかなお金と、怒鳴る男という評判だった。\n\n入社してからずっと、怒鳴り続けていたのは、あっちだったのに。\n\n\n\n【バッドエンド：怒鳴ったのは、一度だけ】",
     "background": "/images/bg/bad_end_office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": [],
@@ -496,17 +503,30 @@ export const storyData: StoryDataType = {
         },
         {
           "ifPassed": "company_initial_response",
-          "text": "20枚目は、ほとんど悪口になっていた。朝の4時に、送信した。"
+          "text": "返事のつもりが、途中から悪口になっていた。気づけば、朝の4時だった。"
         },
         {
           "text": "歌は、2番から怒鳴り声になっていた。"
+        }
+      ]
+    },
+    "closing": {
+      "at": 235,
+      "lines": [
+        {
+          "ifPassed": "labor_tribunal",
+          "text": "帰り道のことは、よく覚えていない。"
+        },
+        {
+          "ifPassed": "company_initial_response",
+          "text": "帰り道、書面を読み返した。名前の漢字まで違う。怒る前に、赤を入れてやればよかった。"
         }
       ]
     }
   },
 
   "quick_low_settlement": {
-    "text": "30万円で、名前を書いた。\n\n終わった。そう思ったら、足の力が抜けた。やっと眠れると思った。\n\n夜、布団の中で、つい計算してしまった。会社に残った夜の数で、30万円を割る。\n\n一晩、500円に届かなかった。\n\n書類には、「今後、会社に何も請求しない」と書いてあった。もう、足りないとは言えない。\n\n会社では今日も、部長が後輩に束を渡しているはずだ。「今日中な」と言って、煙草を吸いに出ていくのだ。\n\n30万円は、会社にとって、ずいぶん安い買い物だったのだと思う。\n\n【バッドエンド：一晩、500円】",
+    "text": "30万円で、名前を書いた。\n\n終わった。そう思ったら、足の力が抜けた。やっと眠れると思った。\n\n夜、布団の中で、つい計算してしまった。会社に残った夜の数で、30万円を割る。\n\n一晩、500円に届かなかった。\n\n書類には、「今後、会社に何も請求しない」と書いてあった。もう、足りないとは言えない。\n\n会社では今日も、部長が後輩に束を渡しているはずだ。「今日中な」と言って、煙草を吸いに出ていくのだ。\n\n30万円は、会社にとって、ずいぶん安い買い物だったのだと思う。\n\n\n\n【バッドエンド：一晩、500円】",
     "background": "/images/bg/bad_end_office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": [],
@@ -515,7 +535,7 @@ export const storyData: StoryDataType = {
       "lines": [
         {
           "ifPassed": "labor_tribunal",
-          "text": "正確に読み上げた。「では、自分の判断で残った日も？」と聞かれ、答えに詰まった。会社の案は、30万円だった。"
+          "text": "数字を読み上げた。「では、自分の判断で残った日も？」と聞かれ、答えに詰まった。会社の案は、30万円だった。"
         },
         {
           "ifPassed": "company_initial_response",
@@ -529,6 +549,15 @@ export const storyData: StoryDataType = {
           "text": "3分の説明は、よくまとまっていた。「では、争わず早めに」と弁護士は言った。"
         }
       ]
+    },
+    "closing": {
+      "at": 233,
+      "lines": [
+        {
+          "ifPassed": "labor_tribunal",
+          "text": "帰りの廊下で、清掃の人が「今日中ね」と言った。部長が「はい」と返事をした。"
+        }
+      ]
     }
   },
 
@@ -540,7 +569,7 @@ export const storyData: StoryDataType = {
   },
 
   "unfair_contract_terms": {
-    "text": "お金は、約束どおり振り込まれた。会社とは、もう関係がない。\n\nそう思っていた。\n\n春、いい会社に出会えた。面接で、これまでの仕事の話をした。初めて、これまでの自分を褒めてもらえた。\n\n内定の連絡の次に来たのは、取り消しの連絡だった。\n\n「前の会社から、うちに通知が届きまして」\n\n退職後2年間、同じ業界の会社に勤めないこと。\n\n「この業界は狭いからなあ」\n\n部長の声が、聞こえた気がした。\n\n【バッドエンド：11ページ目の一文】",
+    "text": "お金は、約束どおり振り込まれた。会社とは、もう関係がない。\n\nそう思っていた。\n\n春、いい会社に出会えた。面接で、これまでの仕事の話をした。初めて、これまでの自分を褒めてもらえた。\n\n内定の連絡の次に来たのは、取り消しの連絡だった。\n\n「前の会社から、うちに通知が届きまして」\n\n退職後2年間、同じ業界の会社に勤めないこと。\n\n「この業界は狭いからなあ」\n\n部長の声が、聞こえた気がした。\n\n\n\n【バッドエンド：11ページ目の一文】",
     "background": "/images/bg/bad_end_office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": [],
@@ -549,10 +578,19 @@ export const storyData: StoryDataType = {
       "lines": [
         {
           "ifPassed": "settlement_agreement_review",
-          "text": "11ページ目の一行。分かっていて、俺が署名した。こんなに早く効くとは、思っていなかった。"
+          "text": "11ページ目の一行。分かっていて、そのまま返した。こんなに早く効くとは、思っていなかった。"
         },
         {
           "text": "書類の11ページ目に、たしかに俺の署名の上に、そう書いてある。"
+        }
+      ]
+    },
+    "closing": {
+      "at": 196,
+      "lines": [
+        {
+          "ifPassed": "settlement_agreement_review",
+          "text": "面接を断られた帰り、喫煙所で部長の声がした。「俺から煙草を取ったら、何も残らん」"
         }
       ]
     }

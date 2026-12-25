@@ -6,9 +6,20 @@ type Path = readonly string[];
 const matches = (path: Path) => ({ ifPassed, unlessPassed }: { ifPassed?: string; unlessPassed?: string }) =>
   (!ifPassed || path.includes(ifPassed)) && (!unlessPassed || !path.includes(unlessPassed));
 
-/** その場面で出す選択肢。通ってきた場面によって出るもの・出ないものがある */
-export function choicesFor(scene: string, path: Path): Choice[] {
-  return storyData[scene].choices.filter(matches(path));
+/** ヒントを見ると当たりが出る場面のすべて */
+export const hintScenes: readonly string[] = Object.entries(storyData)
+  .filter(([, { choices }]) => choices.some((c) => c.afterHint))
+  .map(([id]) => id);
+
+/**
+ * その場面で出す選択肢。通ってきた場面や、前に見たヒントによって出るもの・出ないものがある。
+ * hints を省くと、ヒントを全部見たものとして扱う
+ */
+export function choicesFor(scene: string, path: Path, hints: readonly string[] = hintScenes): Choice[] {
+  const hinted = hints.includes(scene);
+  return storyData[scene].choices
+    .filter(matches(path))
+    .filter((c) => !(c.beforeHint && hinted) && !(c.afterHint && !hinted));
 }
 
 /** その場面の本文。場面によっては、来た道や通ってきた場面に合わせた文が加わる */

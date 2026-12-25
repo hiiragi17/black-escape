@@ -114,8 +114,12 @@ company_initial_response:
       next: lawyer_negotiation_breakdown
     - text: もう疲れた。30万円で区切る
       next: quick_low_settlement
+    - text: 書面を、社訓の節で読み上げる
+      next: lawyer_negotiation_breakdown
+      before_hint: true
     - text: 赤ペンで誤字を直して、送り返す
       next: negotiation_pressure_tactics
+      after_hint: true
 
 negotiation_pressure_tactics:
   title: 仕事のない席
@@ -148,8 +152,12 @@ labor_tribunal:
   choices:
     - text: 涙ながらに、3年間を訴える
       next: lawyer_negotiation_breakdown
+    - text: 部長の煙草の本数を読み上げる
+      next: quick_low_settlement
+      before_hint: true
     - text: 部長の口まねで「今日中な」と言う
       next: settlement_amount_negotiation
+      after_hint: true
     - text: 時刻と金額を、正確に読み上げる
       next: quick_low_settlement
 
@@ -205,8 +213,12 @@ settlement_agreement_review:
   choices:
     - text: 額を下げられないように、このまま署名する
       next: unfair_contract_terms
+    - text: 一文の横に「お互い様」と書いて返す
+      next: unfair_contract_terms
+      before_hint: true
     - text: 「では部長も2年、禁煙で」と書き足して返す
       next: receive_settlement_money
+      after_hint: true
     - text: 全部白紙に戻して、裁判でやり直す
       next: judgment_too_late
 
@@ -484,7 +496,7 @@ lawyer_negotiation_breakdown:
         泣きながら話すうちに、声が大きくなった。机を叩いていた。
     - if_passed: company_initial_response
       text: |
-        20枚目は、ほとんど悪口になっていた。朝の4時に、送信した。
+        返事のつもりが、途中から悪口になっていた。気づけば、朝の4時だった。
     - text: |
         歌は、2番から怒鳴り声になっていた。
   text: |
@@ -503,6 +515,15 @@ lawyer_negotiation_breakdown:
     最後に残ったのは、わずかなお金と、怒鳴る男という評判だった。
 
     入社してからずっと、怒鳴り続けていたのは、あっちだったのに。
+
+    {締め}
+  closing:
+    - if_passed: labor_tribunal
+      text: |
+        帰り道のことは、よく覚えていない。
+    - if_passed: company_initial_response
+      text: |
+        帰り道、書面を読み返した。名前の漢字まで違う。怒る前に、赤を入れてやればよかった。
   ending:
     type: bad
     name: 怒鳴ったのは、一度だけ
@@ -521,7 +542,7 @@ quick_low_settlement:
   arrival:
     - if_passed: labor_tribunal
       text: |
-        正確に読み上げた。「では、自分の判断で残った日も？」と聞かれ、答えに詰まった。会社の案は、30万円だった。
+        数字を読み上げた。「では、自分の判断で残った日も？」と聞かれ、答えに詰まった。会社の案は、30万円だった。
     - if_passed: company_initial_response
       text: |
         書面の最後の一行に、30万円とあった。
@@ -546,6 +567,12 @@ quick_low_settlement:
     会社では今日も、部長が後輩に束を渡しているはずだ。「今日中な」と言って、煙草を吸いに出ていくのだ。
 
     30万円は、会社にとって、ずいぶん安い買い物だったのだと思う。
+
+    {締め}
+  closing:
+    - if_passed: labor_tribunal
+      text: |
+        帰りの廊下で、清掃の人が「今日中ね」と言った。部長が「はい」と返事をした。
   ending:
     type: bad
     name: 一晩、500円
@@ -593,7 +620,7 @@ unfair_contract_terms:
   arrival:
     - if_passed: settlement_agreement_review
       text: |
-        11ページ目の一行。分かっていて、俺が署名した。こんなに早く効くとは、思っていなかった。
+        11ページ目の一行。分かっていて、そのまま返した。こんなに早く効くとは、思っていなかった。
     - text: |
         書類の11ページ目に、たしかに俺の署名の上に、そう書いてある。
   text: |
@@ -614,6 +641,12 @@ unfair_contract_terms:
     「この業界は狭いからなあ」
 
     部長の声が、聞こえた気がした。
+
+    {締め}
+  closing:
+    - if_passed: settlement_agreement_review
+      text: |
+        面接を断られた帰り、喫煙所で部長の声がした。「俺から煙草を取ったら、何も残らん」
   ending:
     type: bad
     name: 11ページ目の一文
