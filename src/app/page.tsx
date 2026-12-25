@@ -58,7 +58,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
       siteName: 'ブラック企業からの脱出',
       images: [
         {
-          url: `${baseUrl}/api/og`,
+          url: `${baseUrl}/api/og?v=2`,
           width: 1200,
           height: 630,
           alt: 'ブラック企業からの脱出',
@@ -71,7 +71,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
       card: 'summary_large_image',
       title: 'ブラック企業からの脱出',
       description: '逃げ切って自由を手に入れろ！ブラック企業から脱出するノベルゲーム',
-      images: [`${baseUrl}/api/og`],
+      images: [`${baseUrl}/api/og?v=2`],
       creator: '@hiiragi_en17',
     },
     metadataBase: new URL(baseUrl),
