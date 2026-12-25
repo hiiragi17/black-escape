@@ -2159,7 +2159,19 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "「残れと言ったのは、部長です」と言い返す", "next": "union_he_said" },
-      { "text": "部長には答えず、記録を一日ずつ読み上げる", "next": "first_negotiation_tactics" }
+      { "text": "部長には答えず、記録を一日ずつ読み上げる", "next": "first_negotiation_tactics" },
+      { "text": "何も言い返さず、明細を渡して「読み上げてください」と言う", "next": "union_read_payslip" }
+    ]
+  },
+
+  "union_read_payslip": {
+    "title": "読み上げてください",
+    "text": "何も言わずに、給与明細を部長の前に置いた。\n\n「読み上げてください」\n\n「はあ？」\n\n専務が、明細と部長の顔を見比べた。部長は仕方なく、紙を持ち上げた。\n\n「残業代……ひゃく、じゅうえん」\n\n会議室が、静かになった。読んだ本人が、いちばん驚いた顔をしていた。",
+    "background": "/images/bg/office.jpg",
+    "bgm": "/bgm/n43.mp3",
+    "choices": [
+      { "text": "続けて、記録を一日ずつ読み上げる", "next": "first_negotiation_tactics" },
+      { "text": "「残れと言ったのは、部長ですよね」と重ねる", "next": "union_he_said" }
     ]
   },
 

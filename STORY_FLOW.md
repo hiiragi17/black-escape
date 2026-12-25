@@ -5,8 +5,8 @@
 
 ## ストーリー統計
 
-- **総シーン数**: 204
-- **到達可能シーン数**: 204
+- **総シーン数**: 205
+- **到達可能シーン数**: 205
 - **到達不可能シーン数**: 0
 - **総エンディング数**: 48
   - グッドエンド: 3 (到達可能: 3)
@@ -237,6 +237,7 @@ graph TD
   union_day_before{"交渉の前の日、「打ち合わせ」と言われて会"}
   union_ready_paper{"団体交渉の日が来た。  会議室の向かいに"}
   demand_overtime_pay{"団体交渉の日が来た。  会議室の向かいに"}
+  union_read_payslip{"何も言わずに、給与明細を部長の前に置いた"}
   union_he_said{"「残れなんて、一度も言ってないぞ」  部"}
   first_negotiation_tactics{"4月3日、23時12分。4月4日、22時"}
   union_same_numbers{"会社の弁護士が、勤怠表を開いた。俺の写し"}
@@ -604,6 +605,9 @@ graph TD
   union_ready_paper -->|"「許可も何も、残れと言ったのは..."| union_he_said
   demand_overtime_pay -->|"「残れと言ったのは、部長です」..."| union_he_said
   demand_overtime_pay -->|"部長には答えず、記録を一日ずつ..."| first_negotiation_tactics
+  demand_overtime_pay -->|"何も言い返さず、明細を渡して「..."| union_read_payslip
+  union_read_payslip -->|"続けて、記録を一日ずつ読み上げ..."| first_negotiation_tactics
+  union_read_payslip -->|"「残れと言ったのは、部長ですよ..."| union_he_said
   union_he_said -->|"「認めるまで、次の話には進みま..."| union_bargaining_breakdown
   union_he_said -->|"「では、記録を見てください」と..."| first_negotiation_tactics
   first_negotiation_tactics -.->|"「先に、会社の勤怠表と見比べて..."| union_same_numbers
