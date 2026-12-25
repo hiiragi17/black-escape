@@ -15,10 +15,10 @@ consult_lawyer_first:
 
     まともな選び方をして、ここまでまともな目にあってきただろうか。
   choices:
-    - text: 「即日解決」の事務所に、今日会いに行く
-      next: incompetent_lawyer
     - text: 看板の字がいちばん下手な事務所の戸をたたく
       next: lawyer_initial_consultation
+    - text: 「即日解決」の事務所に、今日会いに行く
+      next: incompetent_lawyer
     - text: 駅前の、いちばん立派な事務所にお願いする
       next: lawyer_initial_consultation_bad
 
@@ -32,7 +32,7 @@ lawyer_initial_consultation:
 
     弁護士は、明細を机に置いた。
 
-    「数字は分かりました。分からないのは、会社の空気です。聞かせてください。できれば、体ごと」
+    「数字は分かりました。分からないのは、会社の空気です。聞かせてください。できれば、詳しく」
   choices:
     - text: 「大したことじゃないんですが」と前置きする
       next: lawyer_refuses_case
@@ -51,7 +51,7 @@ evidence_collection_phase:
 
     会社の廊下には、大きな電波時計がある。日付まで出る。退社するとき、必ずその前を通る。
   choices:
-    - text: 会社のメールに、記録をためていく
+    - text: 残業パンの包み紙に、時刻を書いてためる
       next: deleted_mail
     - text: 毎晩、時計の前でピースをして自撮りする
       next: lawyer_strategy_meeting
@@ -68,14 +68,14 @@ lawyer_strategy_meeting:
 
     「会社の中にも、味方がいると心強いんですが」
 
-    隣の席の同期の手帳は、正の字でびっしり埋まっている。部長の煙草休憩の回数と、分数らしい。
+    隣の席の同期の手帳は、正の字でびっしり埋まっている。部長の煙草休憩の回数と、分数らしい。朝8時の欄は、毎日埋まっている。部長は、社訓を一度も唱えたことがない。
   choices:
+    - text: 正の字の同期を、昼に誘う
+      next: lawyer_individual_negotiation
     - text: 「部長を辞めさせたいんです」と訴える
       next: client_lawyer_conflict
     - text: 後輩に、証言を書いてもらう
       next: intimidation_success
-    - text: 正の字の同期を、昼に誘う
-      next: lawyer_individual_negotiation
 
 lawyer_individual_negotiation:
   title: 請求書が届いた日
@@ -87,7 +87,7 @@ lawyer_individual_negotiation:
 
     部長は、自分に都合の悪い紙を、読まずに机の奥にしまう。全員が知っている。
 
-    「お前、会社を訴えるのか。会議室で話そうや。弁護士抜きで」
+    「お前、会社を訴えるのか。30万で手を打とうや。会議室で、弁護士抜きで」
   choices:
     - text: 「ふざけるな」と、胸ぐらをつかむ
       next: lawyer_negotiation_breakdown
@@ -110,10 +110,10 @@ company_initial_response:
   choices:
     - text: 徹夜で、20枚の反論を書いて送りつける
       next: lawyer_negotiation_breakdown
-    - text: 赤ペンで誤字を直して、送り返す
-      next: negotiation_pressure_tactics
     - text: もう疲れた。30万円で区切る
       next: quick_low_settlement
+    - text: 赤ペンで誤字を直して、送り返す
+      next: negotiation_pressure_tactics
 
 negotiation_pressure_tactics:
   title: 仕事のない席
@@ -124,12 +124,10 @@ negotiation_pressure_tactics:
     「お前の仕事はないから。座ってるだけでいいぞ」
 
     労働審判を申し立てた、と弁護士から連絡が来た。それまでは、この席だ。
-
-    「定時は17時です」と、弁護士は言っていた。
   choices:
     - text: 弁当を広げ、17時に「お先です」と叫んで帰る
       next: labor_tribunal
-    - text: 言われたとおり、20時までじっと座る
+    - text: 席に寝袋を広げて、24時まで座る
       next: empty_desk
     - text: いったん取り下げて、体を休める
       next: intimidation_success
@@ -148,27 +146,25 @@ labor_tribunal:
   choices:
     - text: 涙ながらに、3年間を訴える
       next: lawyer_negotiation_breakdown
-    - text: 時刻と金額を、正確に読み上げる
-      next: quick_low_settlement
     - text: 部長の口まねで「今日中な」と言う
       next: settlement_amount_negotiation
+    - text: 時刻と金額を、正確に読み上げる
+      next: quick_low_settlement
 
 settlement_amount_negotiation:
   title: 解決の案
   scene: office
   text: |
-    「そうだろ！」
+    「おう、今日中な。俺がそう言ったら、残るんだよ」
 
     部長は、反射で言った。それから、固まった。審判官のペンが走った。
 
     審判官が解決の案を示した。会社は、8割なら払うと言う。
-
-    部長は、朝の社訓の時間だけは、必ず煙草を吸いに行く。一度も唱えたことがない。
   choices:
-    - text: 「一言、謝ってください」と部長に迫る
-      next: client_lawyer_conflict
     - text: 「全額か、部長が社訓を唱えるか選んでください」
       next: company_counteroffer
+    - text: 「一言、謝ってください」と部長に迫る
+      next: client_lawyer_conflict
     - text: 案を断って、判決まで争う
       next: judgment_too_late
 
@@ -186,10 +182,10 @@ company_counteroffer:
   choices:
     - text: 金額だけ確かめて、署名する
       next: unfair_contract_terms
-    - text: 返事の前に、12枚で鶴を折り始める
-      next: settlement_agreement_review
     - text: 早く振り込むなら、と今日署名する
       next: rushed_signature
+    - text: 返事の前に、12枚で鶴を折り始める
+      next: settlement_agreement_review
 
 settlement_agreement_review:
   title: 11ページ目の一文
@@ -355,32 +351,32 @@ lawyer_white_days:
 deleted_mail:
   scene: bad_end
   text: |
-    ひと月かけて、会社のメールに、退社した時刻をためた。
+    残業パンの包み紙に、退社した時刻を書いた。ひと月で、引き出しがいっぱいになった。
 
-    事務所へ持っていく朝、会社のメールを開くと、受信箱が空だった。携帯を開いても、同じだった。見ていたのは、会社の受信箱そのものだった。
+    事務所へ持っていく朝、引き出しを開けると、空だった。
 
-    「システムを入れ替えたんだよ。古いのは消えちゃったなあ」
+    「ゴミは捨てといたぞ。パンの袋ばっかりためるなよ」
 
     部長は、笑っていた。
 
     手元には、何も残っていない。命じられた証拠は、どこにもなくなった。
   ending:
     type: bad
-    name: 消えたメール
-    emoji: 📭
-    page_title: 消えたメール
+    name: 消えた包み紙
+    emoji: 🍞
+    page_title: 消えた包み紙
     share_text: |
       もうひと月書き足してから、持っていくつもりだった。
-      その朝、会社のメールは空になっていた。
+      その朝、引き出しは空になっていた。
     hashtags: [弁護士, ノベルゲーム]
-    visitor_title: 誰かの、命じられた証拠が消えました
-    visitor_subtitle: もうひと月、待ったそうです
+    visitor_title: 誰かの、命じられた証拠が捨てられました
+    visitor_subtitle: パンの包み紙に書いていたそうです
     visitor_color: blue
 
 empty_desk:
   scene: bad_end
   text: |
-    書くことは、毎日あった。8時、机には何もない。10時、誰も話しかけてこない。
+    書くことは、毎日あった。8時、机には何もない。10時、誰も話しかけてこない。24時まで、寝袋にくるまって座った。
 
     三週目の朝、手帳を開いても、字が書けなかった。
 

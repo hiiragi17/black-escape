@@ -43,7 +43,7 @@ export const storyData: StoryDataType = {
 
   "eat_overtime_bread": {
     "title": "残業パン",
-    "text": "17時、総務の机に段ボールが置かれる。残業パンだ。なぜ配られるのかは、誰も知らない。定時で帰る人たちも、一つずつ持っていく。\n\n俺が手を伸ばせるのは、仕事が切れた22時過ぎ。残っているのは、誰も選ばなかった味だけだ。最後まで頑張った人ほど、まずいのを食べることになる。\n\n残業代がつくのは、22時からだ。昨日は23時過ぎまで残った。そのあと部長の飲み会に連れていかれ、後輩は潰れるまで飲まされた。帰りのタクシーは自腹だ。\n\n今日、明細が配られた。残業代、110円。\n\n部長は煙草を吸いに出たまま、今日も戻らない。\n\nもう、笑うしかない。笑っている場合でもない。",
+    "text": "17時、総務の机に段ボールが置かれる。残業パンだ。なぜ配られるのかは、誰も知らない。定時で帰る人たちも、一つずつ持っていく。\n\n俺が手を伸ばせるのは、仕事が切れた22時過ぎ。残っているのは、誰も選ばなかった味だけだ。最後まで頑張った人ほど、まずいのを食べることになる。\n\n残業代がつくのは、22時からだ。昨日は23時過ぎまで残った。そのあと部長の飲み会に連れていかれ、後輩は潰れるまで飲まされた。帰りのタクシーは自腹だ。\n\n今日、先月の明細が配られた。ひと月の残業代、110円。\n\n部長は煙草を吸いに出たまま戻らないので、誰も先に帰れない。\n\nもう、笑うしかない。笑っている場合でもない。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
@@ -85,9 +85,9 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
+      { "text": "隣に座って、一緒に電車を1本見送る", "next": "first_interview" },
       { "text": "「俺は、慣れたよ」と笑ってみせる", "next": "told_junior_to_endure" },
-      { "text": "眠る時間を削って、応募の数を増やす", "next": "job_search_burnout" },
-      { "text": "隣に座って、一緒に電車を1本見送る", "next": "first_interview" }
+      { "text": "眠る時間を削って、応募の数を増やす", "next": "job_search_burnout" }
     ]
   },
 
@@ -97,9 +97,9 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "立ち上がって、今の会社の社訓を全力で叫ぶ", "next": "interview_honest" },
       { "text": "練習したとおり「挑戦したい」と答える", "next": "job_search_burnout" },
-      { "text": "今の会社の悪口を、1時間かけて話す", "next": "interview_complaint" }
+      { "text": "今の会社の悪口を、1時間かけて話す", "next": "interview_complaint" },
+      { "text": "立ち上がって、今の会社の社訓を全力で叫ぶ", "next": "interview_honest" }
     ]
   },
 
@@ -109,21 +109,21 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "「よろしくお願いします」と、その場で受ける", "next": "another_black_company" },
       { "text": "「書面をもらうまで、お断りします」", "next": "resignation_day" },
+      { "text": "「よろしくお願いします」と、その場で受ける", "next": "another_black_company" },
       { "text": "返事の前に、部長に内定を自慢する", "next": "bragged_offer" }
     ]
   },
 
   "resignation_day": {
     "title": "退職届",
-    "text": "翌日、書面が届いた。残業代は、1分から出ると書いてあった。\n\n雇用の期間が決まっていなければ、申し入れから2週間で辞められる。民法にそう書いてある。何度も読んで、覚えた。\n\n朝礼の時間だ。部長の机の灰皿の下には、ひと月前に出した俺の有休の申請書が、まだ敷いてある。\n\n「次、社訓の唱和」\n\n全員が立った。内ポケットには、退職届が入っている。",
+    "text": "翌日、書面が届いた。残業代は、1分から出ると書いてあった。読んで、今度は「お願いします」と返事をした。\n\n雇用の期間が決まっていなければ、申し入れから2週間で辞められる。民法にそう書いてある。何度も読んで、覚えた。\n\n朝礼の時間だ。部長の机の灰皿の下には、ひと月前に出した俺の有休の申請書が、まだ敷いてある。\n\n「次、社訓の唱和」\n\n全員が立った。内ポケットには、退職届が入っている。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "部長の机に、退職届をそっと置く", "next": "under_ashtray" },
-      { "text": "ひと月延ばして、後輩に仕事を全部教える", "next": "resignation_dragged" },
-      { "text": "社訓の代わりに、退職届を大声で読み上げる", "next": "resign_phone_threat" }
+      { "text": "退職届を、部長の煙草の箱に詰める", "next": "under_ashtray" },
+      { "text": "社訓の代わりに、退職届を大声で読み上げる", "next": "resign_phone_threat" },
+      { "text": "ひと月延ばして、後輩に仕事を全部教える", "next": "resignation_dragged" }
     ]
   },
 
@@ -133,20 +133,20 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "土下座して、「それだけは」と謝る", "next": "apologized_on_knees" },
-      { "text": "「どうぞ。番号、読み上げます」", "next": "walk_home_last_day" },
-      { "text": "部長の携帯を、力ずくで奪う", "next": "snatched_phone" }
+      { "text": "土下座しながら、社訓を唱える", "next": "apologized_on_knees" },
+      { "text": "部長の携帯を、力ずくで奪う", "next": "snatched_phone" },
+      { "text": "「どうぞ。番号、読み上げます」", "next": "walk_home_last_day" }
     ]
   },
 
   "walk_home_last_day": {
     "title": "最後の日の帰り道",
-    "text": "番号を最後まで読み上げると、部長は携帯を持ったまま、しばらく動かなかった。それから、黙ってポケットにしまった。\n\n最後の日。後輩と一緒に、歩いて帰った。\n\n「先輩がいなくなっても、俺は大丈夫っす」\n\n分かれ道まで来て、後輩が足を止めた。鞄の紐を、両手で握っている。\n\n先輩らしく、何か言わないといけない。そう思うのに、喉の奥が熱い。",
+    "text": "番号を最後まで読み上げると、部長は携帯を持ったまま、しばらく動かなかった。それから、黙ってポケットにしまった。\n\n最後の日。後輩と一緒に、歩いて帰った。\n\n「先輩がいなくなっても、俺は大丈夫っす」\n\n分かれ道まで来て、後輩が足を止めた。鞄の紐を、両手で握っている。\n\n何か、言わないといけない。そう思うのに、喉の奥が熱い。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "「お互い頑張ろうな」と、笑って見送る", "next": "left_junior_behind" },
       { "text": "先輩らしくするのをやめて、声を上げて泣く", "next": "parting_and_cry_then_jobhunt" },
+      { "text": "「お互い頑張ろうな」と、笑って見送る", "next": "left_junior_behind" },
       { "text": "会社に戻って、後輩の分の仕事を片付ける", "next": "health_breakdown" }
     ]
   },
@@ -194,7 +194,7 @@ export const storyData: StoryDataType = {
   },
 
   "under_ashtray": {
-    "text": "部長は、退職届を見もしなかった。灰皿を持ち上げ、下に敷いた。有休の申請書の、上に重ねて。\n\n「受け取ってないからな」\n\n次の週も、その次の週も、束は届いた。入社の日は過ぎた。\n\n灰皿の下の紙は、端から茶色くなっていく。\n\n声に出して言えばよかった。誰かに聞かれていれば、なかったことには、できなかった。\n\n【バッドエンド：この灰皿の下に】",
+    "text": "部長は、煙草を抜こうとして、退職届を引っぱり出した。広げもしなかった。灰皿を持ち上げ、下に敷いた。有休の申請書の、上に重ねて。\n\n「受け取ってないからな」\n\n次の週も、その次の週も、束は届いた。入社の日は過ぎた。\n\n灰皿の下の紙は、端から茶色くなっていく。\n\n声に出して言えばよかった。誰かに聞かれていれば、なかったことには、できなかった。\n\n【バッドエンド：この灰皿の下に】",
     "background": "/images/bg/bad_end_office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": []
@@ -208,7 +208,7 @@ export const storyData: StoryDataType = {
   },
 
   "apologized_on_knees": {
-    "text": "床は、思ったより冷たかった。\n\n「それだけは、勘弁してください」\n\n部長は、携帯をしまった。「分かればいいんだよ」\n\nそれから、何かあるたびに、部長は携帯を出して見せるようになった。出すだけで、俺は「はい」と言う。\n\n退職届は、引き出しに戻した。次の会社には、行けないと伝えた。電話の向こうの人は、何度も理由を聞いた。俺は、言えなかった。\n\n【バッドエンド：携帯を見せるだけで】",
+    "text": "床は、思ったより冷たかった。\n\n「一、会社は家族」。そこまで唱えて、声が震えた。\n\n「それだけは、勘弁してください」\n\n部長は、携帯をしまった。「分かればいいんだよ」\n\nそれから、何かあるたびに、部長は携帯を出して見せるようになった。出すだけで、俺は「はい」と言う。\n\n退職届は、引き出しに戻した。次の会社には、行けないと伝えた。電話の向こうの人は、何度も理由を聞いた。俺は、言えなかった。\n\n【バッドエンド：携帯を見せるだけで】",
     "background": "/images/bg/bad_end_office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": []
@@ -257,15 +257,15 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "「即日解決」の事務所に、今日会いに行く", "next": "incompetent_lawyer" },
       { "text": "看板の字がいちばん下手な事務所の戸をたたく", "next": "lawyer_initial_consultation" },
+      { "text": "「即日解決」の事務所に、今日会いに行く", "next": "incompetent_lawyer" },
       { "text": "駅前の、いちばん立派な事務所にお願いする", "next": "lawyer_initial_consultation_bad" }
     ]
   },
 
   "lawyer_initial_consultation": {
     "title": "初めての相談",
-    "text": "下手な字の看板の奥に、弁護士は一人で座っていた。\n\n「さかのぼって請求できるのは、今の法律では3年分です。まだ全部間に合いますよ」\n\n弁護士は、明細を机に置いた。\n\n「数字は分かりました。分からないのは、会社の空気です。聞かせてください。できれば、体ごと」",
+    "text": "下手な字の看板の奥に、弁護士は一人で座っていた。\n\n「さかのぼって請求できるのは、今の法律では3年分です。まだ全部間に合いますよ」\n\n弁護士は、明細を机に置いた。\n\n「数字は分かりました。分からないのは、会社の空気です。聞かせてください。できれば、詳しく」",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
@@ -281,7 +281,7 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "会社のメールに、記録をためていく", "next": "deleted_mail" },
+      { "text": "残業パンの包み紙に、時刻を書いてためる", "next": "deleted_mail" },
       { "text": "毎晩、時計の前でピースをして自撮りする", "next": "lawyer_strategy_meeting" },
       { "text": "記憶を頼りに、3年分の表を作る", "next": "lawyer_white_days" }
     ]
@@ -289,19 +289,19 @@ export const storyData: StoryDataType = {
 
   "lawyer_strategy_meeting": {
     "title": "仲間",
-    "text": "ピースの写真が、ふた月分たまった。どの写真も、23時を過ぎている。目だけが、だんだん死んでいく。\n\n弁護士が計算した金額は、俺の年収より多かった。\n\n「会社の中にも、味方がいると心強いんですが」\n\n隣の席の同期の手帳は、正の字でびっしり埋まっている。部長の煙草休憩の回数と、分数らしい。",
+    "text": "ピースの写真が、ふた月分たまった。どの写真も、23時を過ぎている。目だけが、だんだん死んでいく。\n\n弁護士が計算した金額は、俺の年収より多かった。\n\n「会社の中にも、味方がいると心強いんですが」\n\n隣の席の同期の手帳は、正の字でびっしり埋まっている。部長の煙草休憩の回数と、分数らしい。朝8時の欄は、毎日埋まっている。部長は、社訓を一度も唱えたことがない。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
+      { "text": "正の字の同期を、昼に誘う", "next": "lawyer_individual_negotiation" },
       { "text": "「部長を辞めさせたいんです」と訴える", "next": "client_lawyer_conflict" },
-      { "text": "後輩に、証言を書いてもらう", "next": "intimidation_success" },
-      { "text": "正の字の同期を、昼に誘う", "next": "lawyer_individual_negotiation" }
+      { "text": "後輩に、証言を書いてもらう", "next": "intimidation_success" }
     ]
   },
 
   "lawyer_individual_negotiation": {
     "title": "請求書が届いた日",
-    "text": "同期は「やっと数字の使い道ができた」と言って、手帳を貸してくれた。\n\n弁護士の名前が入った封筒が、会社に届いた。部長が、それを持って俺の席まで来た。\n\n部長は、自分に都合の悪い紙を、読まずに机の奥にしまう。全員が知っている。\n\n「お前、会社を訴えるのか。会議室で話そうや。弁護士抜きで」",
+    "text": "同期は「やっと数字の使い道ができた」と言って、手帳を貸してくれた。\n\n弁護士の名前が入った封筒が、会社に届いた。部長が、それを持って俺の席まで来た。\n\n部長は、自分に都合の悪い紙を、読まずに机の奥にしまう。全員が知っている。\n\n「お前、会社を訴えるのか。30万で手を打とうや。会議室で、弁護士抜きで」",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
@@ -318,19 +318,19 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "徹夜で、20枚の反論を書いて送りつける", "next": "lawyer_negotiation_breakdown" },
-      { "text": "赤ペンで誤字を直して、送り返す", "next": "negotiation_pressure_tactics" },
-      { "text": "もう疲れた。30万円で区切る", "next": "quick_low_settlement" }
+      { "text": "もう疲れた。30万円で区切る", "next": "quick_low_settlement" },
+      { "text": "赤ペンで誤字を直して、送り返す", "next": "negotiation_pressure_tactics" }
     ]
   },
 
   "negotiation_pressure_tactics": {
     "title": "仕事のない席",
-    "text": "赤ペンの返事の次の週、俺の席は、部屋の一番奥に移された。\n\n「お前の仕事はないから。座ってるだけでいいぞ」\n\n労働審判を申し立てた、と弁護士から連絡が来た。それまでは、この席だ。\n\n「定時は17時です」と、弁護士は言っていた。",
+    "text": "赤ペンの返事の次の週、俺の席は、部屋の一番奥に移された。\n\n「お前の仕事はないから。座ってるだけでいいぞ」\n\n労働審判を申し立てた、と弁護士から連絡が来た。それまでは、この席だ。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "弁当を広げ、17時に「お先です」と叫んで帰る", "next": "labor_tribunal" },
-      { "text": "言われたとおり、20時までじっと座る", "next": "empty_desk" },
+      { "text": "席に寝袋を広げて、24時まで座る", "next": "empty_desk" },
       { "text": "いったん取り下げて、体を休める", "next": "intimidation_success" }
     ]
   },
@@ -342,19 +342,19 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "涙ながらに、3年間を訴える", "next": "lawyer_negotiation_breakdown" },
-      { "text": "時刻と金額を、正確に読み上げる", "next": "quick_low_settlement" },
-      { "text": "部長の口まねで「今日中な」と言う", "next": "settlement_amount_negotiation" }
+      { "text": "部長の口まねで「今日中な」と言う", "next": "settlement_amount_negotiation" },
+      { "text": "時刻と金額を、正確に読み上げる", "next": "quick_low_settlement" }
     ]
   },
 
   "settlement_amount_negotiation": {
     "title": "解決の案",
-    "text": "「そうだろ！」\n\n部長は、反射で言った。それから、固まった。審判官のペンが走った。\n\n審判官が解決の案を示した。会社は、8割なら払うと言う。\n\n部長は、朝の社訓の時間だけは、必ず煙草を吸いに行く。一度も唱えたことがない。",
+    "text": "「おう、今日中な。俺がそう言ったら、残るんだよ」\n\n部長は、反射で言った。それから、固まった。審判官のペンが走った。\n\n審判官が解決の案を示した。会社は、8割なら払うと言う。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "「一言、謝ってください」と部長に迫る", "next": "client_lawyer_conflict" },
       { "text": "「全額か、部長が社訓を唱えるか選んでください」", "next": "company_counteroffer" },
+      { "text": "「一言、謝ってください」と部長に迫る", "next": "client_lawyer_conflict" },
       { "text": "案を断って、判決まで争う", "next": "judgment_too_late" }
     ]
   },
@@ -366,8 +366,8 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "金額だけ確かめて、署名する", "next": "unfair_contract_terms" },
-      { "text": "返事の前に、12枚で鶴を折り始める", "next": "settlement_agreement_review" },
-      { "text": "早く振り込むなら、と今日署名する", "next": "rushed_signature" }
+      { "text": "早く振り込むなら、と今日署名する", "next": "rushed_signature" },
+      { "text": "返事の前に、12枚で鶴を折り始める", "next": "settlement_agreement_review" }
     ]
   },
 
@@ -419,14 +419,14 @@ export const storyData: StoryDataType = {
   },
 
   "deleted_mail": {
-    "text": "ひと月かけて、会社のメールに、退社した時刻をためた。\n\n事務所へ持っていく朝、会社のメールを開くと、受信箱が空だった。携帯を開いても、同じだった。見ていたのは、会社の受信箱そのものだった。\n\n「システムを入れ替えたんだよ。古いのは消えちゃったなあ」\n\n部長は、笑っていた。\n\n手元には、何も残っていない。命じられた証拠は、どこにもなくなった。\n\n【バッドエンド：消えたメール】",
+    "text": "残業パンの包み紙に、退社した時刻を書いた。ひと月で、引き出しがいっぱいになった。\n\n事務所へ持っていく朝、引き出しを開けると、空だった。\n\n「ゴミは捨てといたぞ。パンの袋ばっかりためるなよ」\n\n部長は、笑っていた。\n\n手元には、何も残っていない。命じられた証拠は、どこにもなくなった。\n\n【バッドエンド：消えた包み紙】",
     "background": "/images/bg/bad_end_office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": []
   },
 
   "empty_desk": {
-    "text": "書くことは、毎日あった。8時、机には何もない。10時、誰も話しかけてこない。\n\n三週目の朝、手帳を開いても、字が書けなかった。\n\n「よく座ってられるなあ。感心するよ」\n\n部長の声が、遠くから聞こえた。\n\n病院の帰り、弁護士に電話をした。「続けられません」と言うのが、やっとだった。\n\n【バッドエンド：何もない机】",
+    "text": "書くことは、毎日あった。8時、机には何もない。10時、誰も話しかけてこない。24時まで、寝袋にくるまって座った。\n\n三週目の朝、手帳を開いても、字が書けなかった。\n\n「よく座ってられるなあ。感心するよ」\n\n部長の声が、遠くから聞こえた。\n\n病院の帰り、弁護士に電話をした。「続けられません」と言うのが、やっとだった。\n\n【バッドエンド：何もない机】",
     "background": "/images/bg/bad_end_office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": []
@@ -571,21 +571,21 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
+      { "text": "規約を作り、「社訓を守る会」と名乗る", "next": "form_union_three" },
       { "text": "先に専務に相談してから決める", "next": "union_crushed_early" },
-      { "text": "規約はあとにして、要求だけ先に出す", "next": "informal_group_failure" },
-      { "text": "規約を作り、「社訓を守る会」と名乗る", "next": "form_union_three" }
+      { "text": "規約はあとにして、要求だけ先に出す", "next": "informal_group_failure" }
     ]
   },
 
   "form_union_three": {
     "title": "最初の一手",
-    "text": "社訓を守る会。部長は「感心じゃないか」と言った。\n\n委員長は俺になった。\n\n人事部長の口癖がある。「残業代は、申請書を出した分しか払えません」\n\nその申請書の束は、棚で黄ばんでいる。出した人を、見たことがない。手元の手帳には、3年分の退社時刻がある。",
+    "text": "社訓を守る会。部長は「感心じゃないか」と言って、渡された規約を大声で読み上げた。専務の前だと、渡された紙は何でも読む人だ。\n\n委員長は俺になった。\n\n人事部長の口癖がある。「残業代は、申請書を出した分しか払えません」\n\nその申請書の束は、棚で黄ばんでいる。出した人を、見たことがない。手元の手帳には、3年分の退社時刻がある。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "人事部長が用意した紙に、名前を書く", "next": "union_legal_mistake" },
-      { "text": "残業の申請書を、3年分まとめて出す", "next": "company_union_busting" },
-      { "text": "空気が悪くならないか、様子を見る", "next": "union_dissolution" }
+      { "text": "申請書を紙飛行機にして、部長に飛ばす", "next": "union_dissolution" },
+      { "text": "残業の申請書を、3年分まとめて出す", "next": "company_union_busting" }
     ]
   },
 
@@ -595,9 +595,9 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
+      { "text": "弁当を二つ持って、面談に同席する", "next": "union_member_wavering" },
       { "text": "人事部長の胸ぐらをつかみに行く", "next": "violent_confrontation" },
-      { "text": "「辞めたければ、辞めていいからな」と送り出す", "next": "union_split" },
-      { "text": "弁当を二つ持って、面談に同席する", "next": "union_member_wavering" }
+      { "text": "「辞めたければ、辞めていいからな」と送り出す", "next": "union_split" }
     ]
   },
 
@@ -607,9 +607,9 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "三人そろって「主任になります」と押しかける", "next": "gather_union_evidence" },
       { "text": "「受けるふりをして、探ってくれ」と後輩に頼む", "next": "union_internal_conflict" },
-      { "text": "「どっちでもいいよ」と、二人に任せる", "next": "union_split" }
+      { "text": "「どっちでもいいよ」と、二人に任せる", "next": "union_split" },
+      { "text": "三人そろって「主任になります」と押しかける", "next": "gather_union_evidence" }
     ]
   },
 
@@ -620,8 +620,8 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "夜に一人で残って、勤怠表を写す", "next": "evidence_discovered" },
-      { "text": "録音を、今夜のうちに公開する", "next": "evidence_backfire" },
-      { "text": "110円の明細を額に入れて、社訓の隣に飾る", "next": "union_day_before" }
+      { "text": "110円の明細を額に入れて、社訓の隣に飾る", "next": "union_day_before" },
+      { "text": "録音を、今夜のうちに公開する", "next": "evidence_backfire" }
     ]
   },
 
@@ -631,21 +631,21 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "出された紙に、署名する", "next": "union_legal_mistake" },
       { "text": "返事の代わりに、三人で社訓を唱和する", "next": "union_read_payslip" },
+      { "text": "署名欄に、社訓を書いて出す", "next": "union_legal_mistake" },
       { "text": "揉めるよりはと、5万円で決める", "next": "weak_union_settlement" }
     ]
   },
 
   "union_read_payslip": {
     "title": "団体交渉の日",
-    "text": "「有給は甘え！」の声が廊下まで響き、会社の弁護士は青い顔で帰った。\n\n団体交渉の日。向かいには、人事部長、専務、部長、会社の弁護士。\n\n部長は、専務の前では、渡された紙を何でも大きな声で読む。",
+    "text": "「有給は甘え！」の声が廊下まで響き、会社の弁護士は青い顔で帰った。\n\n団体交渉の日。向かいには、人事部長、専務、部長、会社の弁護士。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "「残業を認めるまで、次の話はしません」", "next": "union_bargaining_breakdown" },
-      { "text": "人事部長に詰め寄って、認めさせる", "next": "violent_confrontation" },
-      { "text": "明細を部長に渡して「読み上げてください」", "next": "cut_executive_pay" }
+      { "text": "明細を部長に渡して「読み上げてください」", "next": "cut_executive_pay" },
+      { "text": "明細を、三人で部長に朗読して聞かせる", "next": "violent_confrontation" }
     ]
   },
 
@@ -656,8 +656,8 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "「分割でもいいので、お願いします」", "next": "union_verbal_promise" },
-      { "text": "「家族なので、部長の煙草の時間から引きましょう」", "next": "negotiation_final_stage" },
-      { "text": "疲れた後輩を帰して、出された額で手を打つ", "next": "weak_union_settlement" }
+      { "text": "疲れた後輩を帰して、出された額で手を打つ", "next": "weak_union_settlement" },
+      { "text": "「家族なので、部長の煙草の時間から引きましょう」", "next": "negotiation_final_stage" }
     ]
   },
 
@@ -667,9 +667,9 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
+      { "text": "「家族に隠し事はできません」と断る", "next": "win_overtime_pay" },
       { "text": "条件をのんで、お金を受け取る", "next": "small_union_success" },
-      { "text": "「払わないなら、全部公開します」と脅す", "next": "evidence_backfire" },
-      { "text": "「家族に隠し事はできません」と断る", "next": "win_overtime_pay" }
+      { "text": "「払わないなら、全部公開します」と脅す", "next": "evidence_backfire" }
     ]
   },
 
@@ -687,11 +687,11 @@ export const storyData: StoryDataType = {
 
   "union_step_in": {
     "title": "部長の逆襲",
-    "text": "師匠の教えは一つだった。「帰ると決めてから、出社する」\n\n会員は20人になった。すると部長は、会員の机にだけ束を積み始めた。自分は早く帰る。\n\n社訓には、こうある。「一、残業は愛」。愛は、ひとりじめできない。",
+    "text": "師匠の教えは一つだった。「帰ると決めてから、出社する」\n\n会員は20人になった。すると部長は、会員の机にだけ束を積み始めた。自分は早く帰る。\n\n社訓には、こうある。「一、残業は愛」。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "波風を立てず、黙って耐える", "next": "small_union_success" },
+      { "text": "束を部長の机に返して、全員で定時に帰る", "next": "small_union_success" },
       { "text": "抜けたがる人を、法律で正しく説得する", "next": "union_internal_conflict" },
       { "text": "「愛です！」と、部長の仕事を全員で奪って残る", "next": "company_reform_negotiation" }
     ]
@@ -703,9 +703,9 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n99.mp3",
     "choices": [
+      { "text": "「何も。社訓を全部、本気で守ってください」", "next": "union_live_at_office" },
       { "text": "「残業も土曜も飲み会も、全部禁止で」", "next": "union_poster_reform" },
-      { "text": "「まず残業から、少しずつ」", "next": "union_bargaining_breakdown" },
-      { "text": "「何も。社訓を全部、本気で守ってください」", "next": "union_live_at_office" }
+      { "text": "「まず残業から、少しずつ」", "next": "union_bargaining_breakdown" }
     ]
   },
 
@@ -716,8 +716,8 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "部長だけを、会社に住まわせる", "next": "union_internal_conflict" },
-      { "text": "全員で会社に住み、住民票まで移す", "next": "union_recording_power" },
-      { "text": "やっぱり社訓は破って、家に帰る", "next": "union_dissolution" }
+      { "text": "やっぱり社訓は破って、家に帰る", "next": "union_dissolution" },
+      { "text": "全員で会社に住み、住民票まで移す", "next": "union_recording_power" }
     ]
   },
 
@@ -728,13 +728,13 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "録音だけ流して「もっと払え」と迫る", "next": "evidence_backfire" },
-      { "text": "反省した会社を、立て直すために残る", "next": "union_poster_reform" },
-      { "text": "全部を一度に出して、全員で退職届を読む", "next": "company_wide_union" }
+      { "text": "全部を一度に出して、全員で退職届を読む", "next": "company_wide_union" },
+      { "text": "反省した会社を、立て直すために残る", "next": "union_poster_reform" }
     ]
   },
 
   "company_wide_union": {
-    "text": "録音の部長が「今日中な」と怒鳴り、本物の部長が「そうだろ」と返事をした。\n\n20人分の退職届を読み終えるのに、社訓より長くかかった。\n\nその後のことは、定時で帰る人が教えてくれた。\n\n部長は、誰もいない朝礼で、一人で社訓を唱えている。声が小さいと言う人がいないので、何度もやり直しているらしい。\n\n専務は、「うまく言っておく」相手を失った。\n\n人事部長は自分の退職の書類を頼んで、「あとでお送りします」と言われた。\n\n会社の弁護士は、誤字だらけの書面を抱えて帰った。\n\n同期が囁く。「今週の土曜、何する？」\n\nしばらく考えて、笑ってしまった。休みの日に何をするのか、すぐには思いつかなかった。\n\n「海でも行くか。三人で」\n\n【グッドエンド：全員まとめて脱出】",
+    "text": "録音の部長が怒鳴ると、本物の部長が「誰だ、うるさいな」と言った。全員が、部長を見た。\n\n20人分の退職届を読み終えるのに、社訓より長くかかった。\n\nその後のことは、定時で帰る人が教えてくれた。\n\n部長は、誰もいない朝礼で、一人で社訓を唱えている。声が小さいと言う人がいないので、何度もやり直しているらしい。\n\n専務は、言うがままになる相手を失った。\n\n人事部長の机には、20人分の退職届が積まれた。\n\n会社の弁護士は、社訓を読み直して、黙って帰った。\n\n同期が囁く。「今週の土曜、何する？」\n\nしばらく考えて、笑ってしまった。休みの日に何をするのか、すぐには思いつかなかった。\n\n「海でも行くか。三人で」\n\n【グッドエンド：全員まとめて脱出】",
     "background": "/images/bg/beach.jpg",
     "bgm": "/bgm/n99.mp3",
     "choices": []
@@ -769,10 +769,22 @@ export const storyData: StoryDataType = {
   },
 
   "union_legal_mistake": {
-    "text": "三人とも、名前を書いた。早く部屋を出たかった。\n\n「思ったより、話の分かる人だったな」と同期が言った。\n\n帰りの電車で、控えの紙を読み返した。いちばん下に、小さな字があった。\n\n「今後、残業代の請求はしません」\n\n隣で、後輩が眠っている。起こせなかった。\n\n【バッドエンド：法的知識不足で組合活動失敗】",
+    "text": "「思ったより、話の分かる人だったな」と同期が言った。\n\n帰りの電車で、控えの紙を読み返した。いちばん下に、小さな字があった。\n\n「今後、残業代の請求はしません」\n\n隣で、後輩が眠っている。起こせなかった。\n\n【バッドエンド：法的知識不足で組合活動失敗】",
     "background": "/images/bg/bad_end_office.jpg",
     "bgm": "/bgm/d6.mp3",
-    "choices": []
+    "choices": [],
+    "arrival": {
+      "at": 0,
+      "lines": [
+        {
+          "ifPassed": "union_day_before",
+          "text": "署名欄に、社訓を書いた。「お名前も、お願いします」と言われて、社訓の下に三人とも書いた。"
+        },
+        {
+          "text": "三人とも、名前を書いた。早く部屋を出たかった。"
+        }
+      ]
+    }
   },
 
   "union_dissolution": {
@@ -788,7 +800,7 @@ export const storyData: StoryDataType = {
           "text": "社訓を破って、家に帰った。久しぶりの布団で、よく眠れた。翌朝、三人だけが呼び出された。"
         },
         {
-          "text": "様子を見ているうちに、空気はどんどん重くなった。"
+          "text": "紙飛行機は、部長の額に当たった。それから、空気はどんどん重くなった。"
         }
       ]
     }
@@ -876,7 +888,7 @@ export const storyData: StoryDataType = {
       "lines": [
         {
           "ifPassed": "union_step_in",
-          "text": "黙って耐えた。20人は、一人ずつ抜けていった。最後に、三人が残った。"
+          "text": "全員で束を返して、17時に帰った。締め切りの朝、若い順に呼び出されて、20人は一人ずつ抜けた。最後に、三人が残った。"
         },
         {
           "text": "条件をのんだ。お金は、すぐに振り込まれた。"
@@ -898,7 +910,7 @@ export const storyData: StoryDataType = {
           "text": "「少しずつ、ですね」と専務は喜んだ。その少しは、いつまでも始まらなかった。"
         },
         {
-          "text": "認めるまで、と言ったまま、席を立った。"
+          "text": "部長は、最後まで聞かずに席を立った。"
         }
       ]
     }

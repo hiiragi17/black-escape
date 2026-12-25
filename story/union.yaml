@@ -33,18 +33,18 @@ research_union:
 
     後輩が聞いた。「名前、どうするんすか」
   choices:
+    - text: 規約を作り、「社訓を守る会」と名乗る
+      next: form_union_three
     - text: 先に専務に相談してから決める
       next: union_crushed_early
     - text: 規約はあとにして、要求だけ先に出す
       next: informal_group_failure
-    - text: 規約を作り、「社訓を守る会」と名乗る
-      next: form_union_three
 
 form_union_three:
   title: 最初の一手
   scene: office
   text: |
-    社訓を守る会。部長は「感心じゃないか」と言った。
+    社訓を守る会。部長は「感心じゃないか」と言って、渡された規約を大声で読み上げた。専務の前だと、渡された紙は何でも読む人だ。
 
     委員長は俺になった。
 
@@ -54,10 +54,10 @@ form_union_three:
   choices:
     - text: 人事部長が用意した紙に、名前を書く
       next: union_legal_mistake
+    - text: 申請書を紙飛行機にして、部長に飛ばす
+      next: union_dissolution
     - text: 残業の申請書を、3年分まとめて出す
       next: company_union_busting
-    - text: 空気が悪くならないか、様子を見る
-      next: union_dissolution
 
 company_union_busting:
   title: 呼ばれた後輩
@@ -71,12 +71,12 @@ company_union_busting:
 
     会社は家族。家族の面談に、兄が同席してはいけない決まりはない。
   choices:
+    - text: 弁当を二つ持って、面談に同席する
+      next: union_member_wavering
     - text: 人事部長の胸ぐらをつかみに行く
       next: violent_confrontation
     - text: 「辞めたければ、辞めていいからな」と送り出す
       next: union_split
-    - text: 弁当を二つ持って、面談に同席する
-      next: union_member_wavering
 
 union_member_wavering:
   title: 主任の誘い
@@ -90,12 +90,12 @@ union_member_wavering:
 
     主任の席は、一つしかないはずだ。同じ話が、二人に来ている。
   choices:
-    - text: 三人そろって「主任になります」と押しかける
-      next: gather_union_evidence
     - text: 「受けるふりをして、探ってくれ」と後輩に頼む
       next: union_internal_conflict
     - text: 「どっちでもいいよ」と、二人に任せる
       next: union_split
+    - text: 三人そろって「主任になります」と押しかける
+      next: gather_union_evidence
 
 gather_union_evidence:
   title: 三枚の明細
@@ -111,10 +111,10 @@ gather_union_evidence:
   choices:
     - text: 夜に一人で残って、勤怠表を写す
       next: evidence_discovered
-    - text: 録音を、今夜のうちに公開する
-      next: evidence_backfire
     - text: 110円の明細を額に入れて、社訓の隣に飾る
       next: union_day_before
+    - text: 録音を、今夜のうちに公開する
+      next: evidence_backfire
 
 union_day_before:
   title: 前の日の打ち合わせ
@@ -126,10 +126,10 @@ union_day_before:
 
     「穏便に、一人5万円でいかがですか。こちらの紙に署名を」
   choices:
-    - text: 出された紙に、署名する
-      next: union_legal_mistake
     - text: 返事の代わりに、三人で社訓を唱和する
       next: union_read_payslip
+    - text: 署名欄に、社訓を書いて出す
+      next: union_legal_mistake
     - text: 揉めるよりはと、5万円で決める
       next: weak_union_settlement
 
@@ -140,15 +140,13 @@ union_read_payslip:
     「有給は甘え！」の声が廊下まで響き、会社の弁護士は青い顔で帰った。
 
     団体交渉の日。向かいには、人事部長、専務、部長、会社の弁護士。
-
-    部長は、専務の前では、渡された紙を何でも大きな声で読む。
   choices:
     - text: 「残業を認めるまで、次の話はしません」
       next: union_bargaining_breakdown
-    - text: 人事部長に詰め寄って、認めさせる
-      next: violent_confrontation
     - text: 明細を部長に渡して「読み上げてください」
       next: cut_executive_pay
+    - text: 明細を、三人で部長に朗読して聞かせる
+      next: violent_confrontation
 
 cut_executive_pay:
   title: 赤字の言い訳
@@ -164,10 +162,10 @@ cut_executive_pay:
   choices:
     - text: 「分割でもいいので、お願いします」
       next: union_verbal_promise
-    - text: 「家族なので、部長の煙草の時間から引きましょう」
-      next: negotiation_final_stage
     - text: 疲れた後輩を帰して、出された額で手を打つ
       next: weak_union_settlement
+    - text: 「家族なので、部長の煙草の時間から引きましょう」
+      next: negotiation_final_stage
 
 negotiation_final_stage:
   title: 口止めの条件
@@ -179,12 +177,12 @@ negotiation_final_stage:
 
     人事部長が足した。「ただし、他の社員には話さないでください」
   choices:
+    - text: 「家族に隠し事はできません」と断る
+      next: win_overtime_pay
     - text: 条件をのんで、お金を受け取る
       next: small_union_success
     - text: 「払わないなら、全部公開します」と脅す
       next: evidence_backfire
-    - text: 「家族に隠し事はできません」と断る
-      next: win_overtime_pay
 
 win_overtime_pay:
   title: 仲間を増やす
@@ -211,9 +209,9 @@ union_step_in:
 
     会員は20人になった。すると部長は、会員の机にだけ束を積み始めた。自分は早く帰る。
 
-    社訓には、こうある。「一、残業は愛」。愛は、ひとりじめできない。
+    社訓には、こうある。「一、残業は愛」。
   choices:
-    - text: 波風を立てず、黙って耐える
+    - text: 束を部長の机に返して、全員で定時に帰る
       next: small_union_success
     - text: 抜けたがる人を、法律で正しく説得する
       next: union_internal_conflict
@@ -230,12 +228,12 @@ company_reform_negotiation:
 
     何を変えてほしいのだろう。壁には、会社が自分で掲げた言葉がある。
   choices:
+    - text: 「何も。社訓を全部、本気で守ってください」
+      next: union_live_at_office
     - text: 「残業も土曜も飲み会も、全部禁止で」
       next: union_poster_reform
     - text: 「まず残業から、少しずつ」
       next: union_bargaining_breakdown
-    - text: 「何も。社訓を全部、本気で守ってください」
-      next: union_live_at_office
 
 union_live_at_office:
   title: 会社は家族
@@ -249,10 +247,10 @@ union_live_at_office:
   choices:
     - text: 部長だけを、会社に住まわせる
       next: union_internal_conflict
-    - text: 全員で会社に住み、住民票まで移す
-      next: union_recording_power
     - text: やっぱり社訓は破って、家に帰る
       next: union_dissolution
+    - text: 全員で会社に住み、住民票まで移す
+      next: union_recording_power
 
 union_recording_power:
   title: 朝礼
@@ -266,15 +264,15 @@ union_recording_power:
   choices:
     - text: 録音だけ流して「もっと払え」と迫る
       next: evidence_backfire
-    - text: 反省した会社を、立て直すために残る
-      next: union_poster_reform
     - text: 全部を一度に出して、全員で退職届を読む
       next: company_wide_union
+    - text: 反省した会社を、立て直すために残る
+      next: union_poster_reform
 
 company_wide_union:
   scene: beach
   text: |
-    録音の部長が「今日中な」と怒鳴り、本物の部長が「そうだろ」と返事をした。
+    録音の部長が怒鳴ると、本物の部長が「誰だ、うるさいな」と言った。全員が、部長を見た。
 
     20人分の退職届を読み終えるのに、社訓より長くかかった。
 
@@ -282,11 +280,11 @@ company_wide_union:
 
     部長は、誰もいない朝礼で、一人で社訓を唱えている。声が小さいと言う人がいないので、何度もやり直しているらしい。
 
-    専務は、「うまく言っておく」相手を失った。
+    専務は、言うがままになる相手を失った。
 
-    人事部長は自分の退職の書類を頼んで、「あとでお送りします」と言われた。
+    人事部長の机には、20人分の退職届が積まれた。
 
-    会社の弁護士は、誤字だらけの書面を抱えて帰った。
+    会社の弁護士は、社訓を読み直して、黙って帰った。
 
     同期が囁く。「今週の土曜、何する？」
 
@@ -432,8 +430,14 @@ informal_group_failure:
 
 union_legal_mistake:
   scene: bad_end
+  arrival:
+    - if_passed: union_day_before
+      text: |
+        署名欄に、社訓を書いた。「お名前も、お願いします」と言われて、社訓の下に三人とも書いた。
+    - text: |
+        三人とも、名前を書いた。早く部屋を出たかった。
   text: |
-    三人とも、名前を書いた。早く部屋を出たかった。
+    {来た道}
 
     「思ったより、話の分かる人だったな」と同期が言った。
 
@@ -448,8 +452,8 @@ union_legal_mistake:
     emoji: 🖊️
     page_title: 法的知識不足で組合活動失敗
     share_text: |
-      「全部で、おいくらですか」
-      答えられないまま、読まずに署名した。
+      読まずに、署名した。
+      小さな字に気づいたのは、帰りの電車だった。
     hashtags: [準備不足, ノベルゲーム]
     visitor_title: 誰かが、読まずに署名してしまいました
     visitor_subtitle: 小さな字に気づいたのは、帰りの電車だったそうです
@@ -462,7 +466,7 @@ union_dissolution:
       text: |
         社訓を破って、家に帰った。久しぶりの布団で、よく眠れた。翌朝、三人だけが呼び出された。
     - text: |
-        様子を見ているうちに、空気はどんどん重くなった。
+        紙飛行機は、部長の額に当たった。それから、空気はどんどん重くなった。
   text: |
     {来た道}
 
@@ -750,7 +754,7 @@ small_union_success:
   arrival:
     - if_passed: union_step_in
       text: |
-        黙って耐えた。20人は、一人ずつ抜けていった。最後に、三人が残った。
+        全員で束を返して、17時に帰った。締め切りの朝、若い順に呼び出されて、20人は一人ずつ抜けた。最後に、三人が残った。
     - text: |
         条件をのんだ。お金は、すぐに振り込まれた。
   text: |
@@ -791,7 +795,7 @@ union_bargaining_breakdown:
       text: |
         「少しずつ、ですね」と専務は喜んだ。その少しは、いつまでも始まらなかった。
     - text: |
-        認めるまで、と言ったまま、席を立った。
+        部長は、最後まで聞かずに席を立った。
   text: |
     {来た道}
 

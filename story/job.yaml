@@ -36,12 +36,12 @@ job_hunt_in_secret:
 
     その言い方で分かった。もう何本も、見送っている。
   choices:
+    - text: 隣に座って、一緒に電車を1本見送る
+      next: first_interview
     - text: 「俺は、慣れたよ」と笑ってみせる
       next: told_junior_to_endure
     - text: 眠る時間を削って、応募の数を増やす
       next: job_search_burnout
-    - text: 隣に座って、一緒に電車を1本見送る
-      next: first_interview
 
 first_interview:
   title: 平日の昼の面接
@@ -57,12 +57,12 @@ first_interview:
 
     けれど頭の中では、毎朝8時の声が鳴っていた。あれを聞けば、たぶん、誰でも分かる。
   choices:
-    - text: 立ち上がって、今の会社の社訓を全力で叫ぶ
-      next: interview_honest
     - text: 練習したとおり「挑戦したい」と答える
       next: job_search_burnout
     - text: 今の会社の悪口を、1時間かけて話す
       next: interview_complaint
+    - text: 立ち上がって、今の会社の社訓を全力で叫ぶ
+      next: interview_honest
 
 interview_honest:
   title: 「有給は甘え」
@@ -80,10 +80,10 @@ interview_honest:
 
     3日後、担当の人から電話が来た。「内定です。来週からどうですか。条件の書面は、あとで送りますので」
   choices:
-    - text: 「よろしくお願いします」と、その場で受ける
-      next: another_black_company
     - text: 「書面をもらうまで、お断りします」
       next: resignation_day
+    - text: 「よろしくお願いします」と、その場で受ける
+      next: another_black_company
     - text: 返事の前に、部長に内定を自慢する
       next: bragged_offer
 
@@ -91,7 +91,7 @@ resignation_day:
   title: 退職届
   scene: office_tense
   text: |
-    翌日、書面が届いた。残業代は、1分から出ると書いてあった。
+    翌日、書面が届いた。残業代は、1分から出ると書いてあった。読んで、今度は「お願いします」と返事をした。
 
     雇用の期間が決まっていなければ、申し入れから2週間で辞められる。民法にそう書いてある。何度も読んで、覚えた。
 
@@ -101,12 +101,12 @@ resignation_day:
 
     全員が立った。内ポケットには、退職届が入っている。
   choices:
-    - text: 部長の机に、退職届をそっと置く
+    - text: 退職届を、部長の煙草の箱に詰める
       next: under_ashtray
-    - text: ひと月延ばして、後輩に仕事を全部教える
-      next: resignation_dragged
     - text: 社訓の代わりに、退職届を大声で読み上げる
       next: resign_phone_threat
+    - text: ひと月延ばして、後輩に仕事を全部教える
+      next: resignation_dragged
 
 resign_phone_threat:
   title: 電話を一本
@@ -122,12 +122,12 @@ resign_phone_threat:
 
     次の会社は、俺の明細も、毎朝の社訓も、もう知っている。
   choices:
-    - text: 土下座して、「それだけは」と謝る
+    - text: 土下座しながら、社訓を唱える
       next: apologized_on_knees
-    - text: 「どうぞ。番号、読み上げます」
-      next: walk_home_last_day
     - text: 部長の携帯を、力ずくで奪う
       next: snatched_phone
+    - text: 「どうぞ。番号、読み上げます」
+      next: walk_home_last_day
 
 walk_home_last_day:
   title: 最後の日の帰り道
@@ -141,12 +141,12 @@ walk_home_last_day:
 
     分かれ道まで来て、後輩が足を止めた。鞄の紐を、両手で握っている。
 
-    先輩らしく、何か言わないといけない。そう思うのに、喉の奥が熱い。
+    何か、言わないといけない。そう思うのに、喉の奥が熱い。
   choices:
-    - text: 「お互い頑張ろうな」と、笑って見送る
-      next: left_junior_behind
     - text: 先輩らしくするのをやめて、声を上げて泣く
       next: parting_and_cry_then_jobhunt
+    - text: 「お互い頑張ろうな」と、笑って見送る
+      next: left_junior_behind
     - text: 会社に戻って、後輩の分の仕事を片付ける
       next: health_breakdown
 
@@ -323,7 +323,7 @@ bragged_offer:
 under_ashtray:
   scene: bad_end
   text: |
-    部長は、退職届を見もしなかった。灰皿を持ち上げ、下に敷いた。有休の申請書の、上に重ねて。
+    部長は、煙草を抜こうとして、退職届を引っぱり出した。広げもしなかった。灰皿を持ち上げ、下に敷いた。有休の申請書の、上に重ねて。
 
     「受け取ってないからな」
 
@@ -338,7 +338,7 @@ under_ashtray:
     emoji: 🚬
     page_title: この灰皿の下に
     share_text: |
-      退職届を、そっと置いた。
+      退職届を、煙草の箱に詰めた。
       今も灰皿の下にある。
     hashtags: [引き止め, ノベルゲーム]
     visitor_title: 誰かの退職届が、灰皿の下にあります
@@ -380,6 +380,8 @@ apologized_on_knees:
   scene: bad_end
   text: |
     床は、思ったより冷たかった。
+
+    「一、会社は家族」。そこまで唱えて、声が震えた。
 
     「それだけは、勘弁してください」
 
