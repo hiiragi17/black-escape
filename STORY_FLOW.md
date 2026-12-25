@@ -213,14 +213,14 @@ graph TD
   company_initial_response -.->|"赤ペンで誤字を直して、送り返す"| negotiation_pressure_tactics
   negotiation_pressure_tactics -->|"弁当を広げ、17時に「お先です..."| labor_tribunal
   negotiation_pressure_tactics -->|"席で、17時まで社訓を小声で唱..."| empty_desk
-  negotiation_pressure_tactics -->|"有給を全部出して、海へ行く"| intimidation_success
+  negotiation_pressure_tactics -->|"部長の条件をのんで、有給で海へ..."| intimidation_success
   labor_tribunal -->|"涙ながらに、3年間を訴える"| lawyer_negotiation_breakdown
   labor_tribunal -->|"部長の煙草の本数を読み上げる"| quick_low_settlement
   labor_tribunal -.->|"部長の口まねで「今日中な」と言..."| settlement_amount_negotiation
   labor_tribunal -->|"時刻と金額を、正確に読み上げる"| quick_low_settlement
   labor_tribunal -.->|"部長の口まねで、先に「おう」と..."| quick_low_settlement
   settlement_amount_negotiation -->|"「全額か、部長が社訓を唱えるか..."| company_counteroffer
-  settlement_amount_negotiation -->|"「一言、謝ってください」と部長..."| client_lawyer_conflict
+  settlement_amount_negotiation -->|"「部長が謝るまで、案はのまない..."| client_lawyer_conflict
   settlement_amount_negotiation -->|"案を断って、判決まで争う"| judgment_too_late
   company_counteroffer -->|"金額だけ確かめて、署名する"| unfair_contract_terms
   company_counteroffer -->|"早く振り込むなら、と今日署名す..."| rushed_signature
