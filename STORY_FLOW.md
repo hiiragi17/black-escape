@@ -167,7 +167,7 @@ graph TD
   consult_lawyer_first{"弁護士に頼む。言葉にすると、急に大ごとに"}
   lawyer_friend_call{"「残業代ねえ。私は相続が専門なんですが、"}
   research_lawyers{"昼休みのたびに、携帯で調べた。残業代の相"}
-  lawyer_initial_consultation{"弁護士は、給与明細を長いこと見ていた。 "}
+  lawyer_initial_consultation{"「残業の分のお給料、ずいぶん少ないですね"}
   lawyer_downplay{"「残業は、まあ、みんなやってるので。部長"}
   lawyer_numbers_only{"部長の話は、一つもしないで済んだ。相談は"}
   evidence_collection_phase{"「働いた時間が分かるものを集めてください"}
@@ -348,7 +348,7 @@ graph TD
   leave_on_time -->|"気が引けて、席に戻る"| eat_overtime_bread
   leave_confidently -->|"明細を持って、労働基準監督署に..."| labor_inspection
   leave_confidently -->|"このまま転職活動を始める"| job_hunt_start
-  leave_confidently -->|"残してきた仕事が気になって、会..."| eat_overtime_bread
+  leave_confidently -->|"残してきた仕事が気になって、次..."| eat_overtime_bread
   eat_overtime_bread -->|"23時まで続ける"| taxi_home
   eat_overtime_bread -->|"同期に愚痴をこぼす"| complain_to_colleague
   taxi_home -->|"今夜のうちに、転職サイトに登録..."| job_hunt_start

@@ -175,7 +175,7 @@ leave_confidently:
       next: labor_inspection
     - text: このまま転職活動を始める
       next: job_hunt_start
-    - text: 残してきた仕事が気になって、会社に戻る
+    - text: 残してきた仕事が気になって、次の日からは残る
       next: eat_overtime_bread
 
 eat_overtime_bread:
