@@ -776,7 +776,7 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "話を聞いてみる", "next": "quick_offer" },
-      { "text": "今の仕事で評価を上げてから、次を探す", "next": "job_search_burnout" }
+      { "text": "しばらく応募は休んで、仕事に集中する", "next": "job_search_burnout" }
     ]
   },
 

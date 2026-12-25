@@ -400,7 +400,7 @@ graph TD
   interview_rehearsed -->|"「それだけです」と言い張る"| interview_rejected
   interview_rehearsed -->|"「残業代が、これだけなんです」..."| interview_honest
   interview_rejected -->|"話を聞いてみる"| quick_offer
-  interview_rejected -->|"今の仕事で評価を上げてから、次..."| job_search_burnout
+  interview_rejected -->|"しばらく応募は休んで、仕事に集..."| job_search_burnout
   quick_offer -->|"夜の窓のことを、担当者に聞く"| quick_offer_window
   quick_offer -->|"働く条件を、書面で出してほしい..."| offer_withdrawn
   quick_offer_window -->|"月4万円上がる。半年だけと決め..."| another_black_company
