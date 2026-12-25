@@ -724,16 +724,16 @@ stand_up_together:
 
     声は震えていた。でも、鞄を持つ手は止まらなかった。
   choices:
-    - text: 自分も鞄を持ち、面接に向かう
+    - text: 俺も鞄を持ち、面接に向かう
       next: first_interview
-    - text: 後輩だけを行かせて、自分は残る
+    - text: 後輩だけを行かせて、俺は残る
       next: covered_for_junior
 
 covered_for_junior:
   title: 二人分の仕事
   scene: office_tense
   text: |
-    後輩を送り出し、自分の面接は、次の日の昼に延ばしてもらった。
+    後輩を送り出し、俺の面接は、次の日の昼に延ばしてもらった。
 
     一人になったフロアで、二人分の仕事をした。始発の頃、メッセージが届いた。
 

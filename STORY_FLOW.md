@@ -143,7 +143,7 @@ graph TD
   junior_sent_home{"「新人、休み？ いい身分だなあ」  部長"}
   job_hunt_together{"日曜の昼、ファミレスで、後輩と履歴書を見"}
   stand_up_together{"「面接〜？ 二人そろって？」  部長は笑"}
-  covered_for_junior{"後輩を送り出し、自分の面接は、次の日の昼"}
+  covered_for_junior{"後輩を送り出し、俺の面接は、次の日の昼に"}
   resignation_day{"「なんだこれは」  部長は、退職届に触ろ"}
   resign_phone_threat{"「次の会社、どこだよ。電話して、よーく話"}
   boss_called_company{"夕方、次の会社から着信があった。廊下に出"}
@@ -428,8 +428,8 @@ graph TD
   junior_sent_home -->|"「無理するなよ」と返して、自分..."| first_interview
   job_hunt_together -->|"「俺が二人分やります」と手を挙..."| covered_for_junior
   job_hunt_together -->|"「二人とも、面接があります」と..."| stand_up_together
-  stand_up_together -->|"自分も鞄を持ち、面接に向かう"| first_interview
-  stand_up_together -->|"後輩だけを行かせて、自分は残る"| covered_for_junior
+  stand_up_together -->|"俺も鞄を持ち、面接に向かう"| first_interview
+  stand_up_together -->|"後輩だけを行かせて、俺は残る"| covered_for_junior
   covered_for_junior -->|"これだけ終わらせてから、と椅子..."| health_breakdown
   covered_for_junior -->|"束をそのままにして、面接へ向か..."| first_interview
   resignation_day -->|"退職届を机に置き、最後の日まで..."| resign_phone_threat
