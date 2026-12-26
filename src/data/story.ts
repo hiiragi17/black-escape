@@ -380,7 +380,7 @@ export const storyData: StoryDataType = {
       { "text": "部長の煙草の本数を持ち出す", "next": "quick_low_settlement", "beforeHint": true },
       { "text": "部長の口まねで「今日中な」と言う", "next": "settlement_amount_negotiation", "afterHint": true },
       { "text": "部長の口まねで「お先に」と言う", "next": "quick_low_settlement", "beforeHint": true },
-      { "text": "部長の口まねで、先に「おう」と返事をする", "next": "quick_low_settlement", "afterHint": true }
+      { "text": "部長の口まねで、先に「おう」と返事をする", "next": "tribunal_early_reply", "afterHint": true }
     ]
   },
 
@@ -568,6 +568,13 @@ export const storyData: StoryDataType = {
         }
       ]
     }
+  },
+
+  "tribunal_early_reply": {
+    "text": "俺は誰にも呼ばれていないのに「おう」と言った。審判官が俺を見た。「今の返事は？」。答えに詰まった。審判官は言った。「では、会社の案の30万円で、どうでしょう」。隣の弁護士が何か言いかけたときには、もううなずいていた。\n\n30万円で、名前を書いた。\n\n帰り道、誰も返事をしない部屋で、一度だけ「おう」と言ってみた。\n\n【バッドエンド：返事が早い】",
+    "background": "/images/bg/bad_end_office.jpg",
+    "bgm": "/bgm/d6.mp3",
+    "choices": []
   },
 
   "rushed_signature": {

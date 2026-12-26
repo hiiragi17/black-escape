@@ -5,12 +5,12 @@
 
 ## ストーリー統計
 
-- **総シーン数**: 83
-- **到達可能シーン数**: 83
+- **総シーン数**: 84
+- **到達可能シーン数**: 84
 - **到達不可能シーン数**: 0
-- **総エンディング数**: 48
+- **総エンディング数**: 49
   - グッドエンド: 3 (到達可能: 3)
-  - バッドエンド: 45 (到達可能: 45)
+  - バッドエンド: 46 (到達可能: 46)
 
 ## エンディング一覧
 
@@ -52,6 +52,7 @@
 - ✅ **三人だけの明細** (`small_union_success`)
 - ✅ **割れた画面** (`snatched_phone`)
 - ✅ **「そのうち慣れるよ」** (`told_junior_to_endure`)
+- ✅ **返事が早い** (`tribunal_early_reply`)
 - ✅ **この灰皿の下に** (`under_ashtray`)
 - ✅ **11ページ目の一文** (`unfair_contract_terms`)
 - ✅ **話し合いの席を失う** (`union_bargaining_breakdown`)
@@ -125,6 +126,7 @@ graph TD
   intimidation_success["期限を過ぎていく夜"]
   lawyer_negotiation_breakdown["怒鳴ったのは、一度だけ"]
   quick_low_settlement["一晩、500円"]
+  tribunal_early_reply["返事が早い"]
   rushed_signature["急いだ署名"]
   unfair_contract_terms["11ページ目の一文"]
   judgment_too_late["勝訴、払う相手なし"]
@@ -218,7 +220,7 @@ graph TD
   labor_tribunal -->|"部長の煙草の本数を持ち出す"| quick_low_settlement
   labor_tribunal -.->|"部長の口まねで「今日中な」と言..."| settlement_amount_negotiation
   labor_tribunal -->|"部長の口まねで「お先に」と言う"| quick_low_settlement
-  labor_tribunal -.->|"部長の口まねで、先に「おう」と..."| quick_low_settlement
+  labor_tribunal -.->|"部長の口まねで、先に「おう」と..."| tribunal_early_reply
   settlement_amount_negotiation -->|"「全額か、部長が社訓を唱えるか..."| company_counteroffer
   settlement_amount_negotiation -->|"8割でいいから、残り2割は部長..."| rushed_signature
   settlement_amount_negotiation -->|"「残りはいいので、部長の椅子を..."| judgment_too_late
@@ -277,7 +279,7 @@ graph TD
   %% スタイルクラスの適用
   class start start
   class parting_and_cry_then_jobhunt,receive_settlement_money,company_wide_union goodEnding
-  class punch_boss,mental_breakdown,patience_hired,another_black_company,told_junior_to_endure,job_search_burnout,interview_complaint,bragged_offer,under_ashtray,resignation_dragged,apologized_on_knees,snatched_phone,left_junior_behind,health_breakdown,incompetent_lawyer,lawyer_initial_consultation_bad,lawyer_refuses_case,lawyer_white_days,deleted_mail,empty_desk,client_lawyer_conflict,intimidation_success,lawyer_negotiation_breakdown,quick_low_settlement,rushed_signature,unfair_contract_terms,judgment_too_late,union_info_leak,union_solo_failure,union_crushed_early,informal_group_failure,union_legal_mistake,union_dissolution,violent_confrontation,union_split,union_internal_conflict,weak_union_settlement,union_verbal_promise,evidence_backfire,premature_expansion,union_six_strike,small_union_success,union_bargaining_breakdown,union_poster_reform,evidence_discovered badEnding
+  class punch_boss,mental_breakdown,patience_hired,another_black_company,told_junior_to_endure,job_search_burnout,interview_complaint,bragged_offer,under_ashtray,resignation_dragged,apologized_on_knees,snatched_phone,left_junior_behind,health_breakdown,incompetent_lawyer,lawyer_initial_consultation_bad,lawyer_refuses_case,lawyer_white_days,deleted_mail,empty_desk,client_lawyer_conflict,intimidation_success,lawyer_negotiation_breakdown,quick_low_settlement,tribunal_early_reply,rushed_signature,unfair_contract_terms,judgment_too_late,union_info_leak,union_solo_failure,union_crushed_early,informal_group_failure,union_legal_mistake,union_dissolution,violent_confrontation,union_split,union_internal_conflict,weak_union_settlement,union_verbal_promise,evidence_backfire,premature_expansion,union_six_strike,small_union_success,union_bargaining_breakdown,union_poster_reform,evidence_discovered badEnding
 ```
 
 ## 凡例
