@@ -18,7 +18,7 @@
 
 - ✅ **全員まとめて脱出** (`company_wide_union`)
 - ✅ **転職成功で新たな人生へ** (`parting_and_cry_then_jobhunt`)
-- ✅ **弁護士による和解成功** (`receive_settlement_money`)
+- ✅ **13ページ目** (`receive_settlement_money`)
 
 ### バッドエンド
 
@@ -114,7 +114,7 @@ graph TD
   settlement_amount_negotiation{"「おう、今日中な。俺がそう言ったら、残る"}
   company_counteroffer{"部長は長いこと黙った。隣の人事部長が、た"}
   settlement_agreement_review{"1枚ずつ鶴にしていくと、11枚目で手が止"}
-  receive_settlement_money["弁護士による和解成功"]
+  receive_settlement_money["13ページ目"]
   incompetent_lawyer["即日解決"]
   lawyer_initial_consultation_bad["話せば分かる、と言われて"]
   lawyer_refuses_case["テープだらけの相談室"]
@@ -226,7 +226,7 @@ graph TD
   company_counteroffer -->|"早く振り込むなら、と今日署名す..."| rushed_signature
   company_counteroffer -->|"返事の前に、12枚で鶴を折り始..."| settlement_agreement_review
   settlement_agreement_review -->|"署名して、一文の横に「お互い様..."| unfair_contract_terms
-  settlement_agreement_review -->|"「では部長も2年、禁煙で」と書..."| receive_settlement_money
+  settlement_agreement_review -->|"13ページ目を足して返す"| receive_settlement_money
   settlement_agreement_review -->|"全部白紙に戻して、裁判でやり直..."| judgment_too_late
   union_route -->|"社内の五人に声をかけて、返事を..."| union_info_leak
   union_route -->|"給湯室に二人を呼んで「家族会議..."| research_union
