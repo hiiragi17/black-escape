@@ -93,13 +93,13 @@ lawyer_individual_negotiation:
 
     その週、弁護士の名前が入った封筒が、会社に届いた。部長が、それを持って俺の席まで来た。
 
-    部長は、自分に都合の悪い紙を、読まずに机の奥にしまう。全員が知っている。今日の封筒は、差出人の名前だけで、中身が分かったらしい。
+    部長は、専務の見ていない所では、自分に都合の悪い紙を、読まずに机の奥にしまう。全員が知っている。今日の封筒は、差出人の名前だけで、中身が分かったらしい。
 
     「お前、会社を訴えるのか。30万で手を打とうや。会議室で、弁護士抜きで」
   choices:
     - text: 部長の目の前で、封筒を社訓の節で歌う
       next: lawyer_negotiation_breakdown
-    - text: 部長の手から封筒を抜き、朗読して拍手する
+    - text: 部長の手から封筒を抜き、開けて拍手する
       next: company_initial_response
     - text: 部長の口まねで、金額を吊り上げに会議室へ行く
       next: quick_low_settlement
@@ -109,7 +109,7 @@ company_initial_response:
   scene: office
   retry: true
   text: |
-    封を切って請求額を読み上げ、手を叩いた。部屋がざわつき、何人かがつられて拍手した。
+    封を切って請求額の紙を高く掲げ、手を叩いた。部屋がざわつき、何人かがつられて拍手した。
 
     ひと月後、会社の弁護士から書面が届いた。
 
@@ -125,7 +125,7 @@ company_initial_response:
       after_hint: true
     - text: 誤字の数を正の字にして、送り返す
       next: quick_low_settlement
-    - text: 書面を持って会議室へ行き、大声で読み上げる
+    - text: 書面を持って会議室へ行き、机に叩きつける
       next: lawyer_negotiation_breakdown
       before_hint: true
     - text: 赤ペンで誤字を直して、送り返す
@@ -171,7 +171,7 @@ labor_tribunal:
   choices:
     - text: 審判官に残業パンを配る
       next: lawyer_negotiation_breakdown
-    - text: 部長の煙草の本数を読み上げる
+    - text: 部長の煙草の本数を持ち出す
       next: quick_low_settlement
       before_hint: true
     - text: 部長の口まねで「今日中な」と言う
@@ -526,7 +526,7 @@ lawyer_negotiation_breakdown:
         残業パンを、一人に一個ずつ配った。審判官は受け取らなかった。部長が「それ、うちの支給品ですよ」と笑った。腹が立って、止まらなくなった。
     - if_passed: company_initial_response
       text: |
-        会議室で、書面の話になった。一行ずつ読み上げる俺の声は、だんだん大きくなった。部長が鼻で笑った。「ずいぶん元気な返事だな」。腹が立って、止まらなくなった。
+        会議室で、書面の話になった。間違いを一つ挙げるたび、俺の声は大きくなった。部長が鼻で笑った。「ずいぶん元気な返事だな」。腹が立って、止まらなくなった。
     - text: |
         歌は、途中から怒鳴り声になっていた。
   text: |

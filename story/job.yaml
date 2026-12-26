@@ -110,7 +110,7 @@ resignation_day:
   choices:
     - text: 退職届を、部長の煙草の箱に詰める
       next: under_ashtray
-    - text: 社訓の代わりに、退職届を大声で読み上げる
+    - text: 社訓の代わりに、「辞めます」と宣言する
       next: resign_phone_threat
     - text: ひと月延ばして、後輩に仕事を全部教える
       next: resignation_dragged
@@ -120,7 +120,9 @@ resign_phone_threat:
   scene: office_tense
   retry: true
   text: |
-    「一身上の都合により！」
+    「辞めます！　一身上の都合により！」
+
+    退職届を、頭の上に掲げた。
 
     声は、社訓のときより出た。全員が聞いた。もう、聞かなかったことにはできない。
 
