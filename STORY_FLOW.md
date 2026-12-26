@@ -111,7 +111,7 @@ graph TD
   company_initial_response{"封を切って請求額を読み上げ、手を叩いた。"}
   negotiation_pressure_tactics{"赤ペンの返事の次の週、弁護士から、労働審"}
   labor_tribunal{"17時に黙って帰る俺を、部長は毎日、口を"}
-  settlement_amount_negotiation{"「おう、今日中な。俺がそう言ったら、残る"}
+  settlement_amount_negotiation{"俺は部長の声で言った。「今日中な」  「"}
   company_counteroffer{"部長は長いこと黙った。隣の人事部長が、た"}
   settlement_agreement_review{"1枚ずつ鶴にしていくと、11枚目で手が止"}
   receive_settlement_money["13ページ目"]
