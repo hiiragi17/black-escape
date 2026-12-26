@@ -524,7 +524,7 @@ export const storyData: StoryDataType = {
         },
         {
           "ifPassed": "company_initial_response",
-          "text": "帰り道、書面を読み返した。名前の漢字まで違う。怒る代わりに、黙って直して返してやればよかった。"
+          "text": "帰り道、書面の誤字を思い出した。名前の漢字まで違っていた。怒る代わりに、黙って直して返してやればよかった。"
         }
       ]
     }
