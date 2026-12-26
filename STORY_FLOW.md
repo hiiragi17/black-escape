@@ -139,7 +139,7 @@ graph TD
   cut_executive_pay{"「残業代……ひゃく、じゅうえん」  読ん"}
   negotiation_final_stage{"1日3時間の煙草休憩を3年分。同期が部長"}
   win_overtime_pay{"専務は渋い顔で、口止めの条件を下げた。煙"}
-  union_step_in{"師匠の教えは一つだった。「帰ると決めてか"}
+  union_step_in{"師匠の教えは一つだった。「帰りたければ、"}
   company_reform_negotiation{"部長の仕事は、なくなった。20人の深夜の"}
   union_live_at_office{"専務は喜んで帰った。  一、会社は家族。"}
   union_recording_power{"ひと月で、電気代と割増が、会社の通帳を食"}
