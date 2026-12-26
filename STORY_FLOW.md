@@ -18,14 +18,14 @@
 
 - ✅ **全員まとめて脱出** (`company_wide_union`)
 - ✅ **転職成功で新たな人生へ** (`parting_and_cry_then_jobhunt`)
-- ✅ **弁護士による和解成功** (`receive_settlement_money`)
+- ✅ **13ページ目** (`receive_settlement_money`)
 
 ### バッドエンド
 
 - ✅ **窓の明かりの、内側** (`another_black_company`)
 - ✅ **携帯を見せるだけで** (`apologized_on_knees`)
 - ✅ **言ってやった、その日だけ** (`bragged_offer`)
-- ✅ **怒る相手を間違えた** (`client_lawyer_conflict`)
+- ✅ **足した1本** (`client_lawyer_conflict`)
 - ✅ **消えた包み紙** (`deleted_mail`)
 - ✅ **何もない机** (`empty_desk`)
 - ✅ **切り札の使い方を間違える** (`evidence_backfire`)
@@ -109,19 +109,19 @@ graph TD
   lawyer_strategy_meeting{"ピースの写真が、ふた月分たまった。どの写"}
   lawyer_individual_negotiation{"同期は「やっと数字の使い道ができた」と言"}
   company_initial_response{"封を切って請求額を読み上げ、手を叩いた。"}
-  negotiation_pressure_tactics{"赤ペンの返事の次の週、俺の席は、部屋の一"}
-  labor_tribunal{"「お先です」と叫んで帰る俺を、部長は毎日"}
-  settlement_amount_negotiation{"「おう、今日中な。俺がそう言ったら、残る"}
+  negotiation_pressure_tactics{"赤ペンの返事の次の週、弁護士から、労働審"}
+  labor_tribunal{"17時に黙って帰る俺を、部長は毎日、口を"}
+  settlement_amount_negotiation{"俺は部長の声で言った。「今日中な」  「"}
   company_counteroffer{"部長は長いこと黙った。隣の人事部長が、た"}
   settlement_agreement_review{"1枚ずつ鶴にしていくと、11枚目で手が止"}
-  receive_settlement_money["弁護士による和解成功"]
+  receive_settlement_money["13ページ目"]
   incompetent_lawyer["即日解決"]
   lawyer_initial_consultation_bad["話せば分かる、と言われて"]
   lawyer_refuses_case["テープだらけの相談室"]
   lawyer_white_days["白い日"]
   deleted_mail["消えた包み紙"]
   empty_desk["何もない机"]
-  client_lawyer_conflict["怒る相手を間違えた"]
+  client_lawyer_conflict["足した1本"]
   intimidation_success["期限を過ぎていく夜"]
   lawyer_negotiation_breakdown["怒鳴ったのは、一度だけ"]
   quick_low_settlement["一晩、500円"]
@@ -139,7 +139,7 @@ graph TD
   cut_executive_pay{"「残業代……ひゃく、じゅうえん」  読ん"}
   negotiation_final_stage{"1日3時間の煙草休憩を3年分。同期が部長"}
   win_overtime_pay{"専務は渋い顔で、口止めの条件を下げた。煙"}
-  union_step_in{"師匠の教えは一つだった。「帰ると決めてか"}
+  union_step_in{"師匠の教えは一つだった。「帰りたければ、"}
   company_reform_negotiation{"部長の仕事は、なくなった。20人の深夜の"}
   union_live_at_office{"専務は喜んで帰った。  一、会社は家族。"}
   union_recording_power{"ひと月で、電気代と割増が、会社の通帳を食"}
@@ -195,41 +195,39 @@ graph TD
   consult_lawyer_first -->|"「即日解決」の事務所に、今日会..."| incompetent_lawyer
   consult_lawyer_first -->|"駅前の、いちばん立派な事務所に..."| lawyer_initial_consultation_bad
   lawyer_initial_consultation -->|"会社の間取りを、床にテープで再..."| lawyer_refuses_case
-  lawyer_initial_consultation -->|"要点を、3分できれいにまとめる"| quick_low_settlement
+  lawyer_initial_consultation -->|"弁護士に部長役をやってもらい、..."| quick_low_settlement
   lawyer_initial_consultation -->|"立ち上がって、社訓を歌にして聞..."| evidence_collection_phase
   evidence_collection_phase -->|"残業パンの包み紙に、時刻を書い..."| deleted_mail
   evidence_collection_phase -->|"毎晩、時計の前でピースをして自..."| lawyer_strategy_meeting
-  evidence_collection_phase -->|"記憶を頼りに、3年分の表を作る"| lawyer_white_days
+  evidence_collection_phase -->|"帰るたびに、清掃の人に時刻を聞..."| lawyer_white_days
   lawyer_strategy_meeting -->|"正の字の同期を、昼に誘う"| lawyer_individual_negotiation
-  lawyer_strategy_meeting -->|"「部長を辞めさせたいんです」と..."| client_lawyer_conflict
-  lawyer_strategy_meeting -->|"後輩に、証言を書いてもらう"| intimidation_success
+  lawyer_strategy_meeting -->|"同期の正の字に、黙って1本足す"| client_lawyer_conflict
+  lawyer_strategy_meeting -->|"後輩と、会社の裏に張り込んで煙..."| intimidation_success
   lawyer_individual_negotiation -->|"部長の目の前で、封筒を社訓の節..."| lawyer_negotiation_breakdown
   lawyer_individual_negotiation -->|"部長の手から封筒を抜き、朗読し..."| company_initial_response
   lawyer_individual_negotiation -->|"部長の口まねで、金額を吊り上げ..."| quick_low_settlement
   company_initial_response -->|"徹夜で、20枚の反論を書いて送..."| lawyer_negotiation_breakdown
   company_initial_response -.->|"赤ペンで大きく「0点」と書いて..."| lawyer_negotiation_breakdown
-  company_initial_response -->|"もう疲れた。30万円で区切る"| quick_low_settlement
+  company_initial_response -->|"誤字の数を正の字にして、送り返..."| quick_low_settlement
   company_initial_response -->|"書面を持って会議室へ行き、大声..."| lawyer_negotiation_breakdown
   company_initial_response -.->|"赤ペンで誤字を直して、送り返す"| negotiation_pressure_tactics
-  negotiation_pressure_tactics -->|"弁当を広げ、17時に「お先です..."| labor_tribunal
-  negotiation_pressure_tactics -->|"席で、17時まで社訓を小声で唱..."| empty_desk
-  negotiation_pressure_tactics -->|"部長の条件をのんで、有給で海へ..."| intimidation_success
-  labor_tribunal -->|"涙ながらに、3年間を訴える"| lawyer_negotiation_breakdown
+  negotiation_pressure_tactics -->|"弁当を広げ、17時に「お先です..."| empty_desk
+  negotiation_pressure_tactics -->|"17時に黙って帰り、時刻を手帳..."| labor_tribunal
+  negotiation_pressure_tactics -->|"17時に黙って帰り、手帳には1..."| quick_low_settlement
+  labor_tribunal -->|"審判官に残業パンを配る"| lawyer_negotiation_breakdown
   labor_tribunal -->|"部長の煙草の本数を読み上げる"| quick_low_settlement
   labor_tribunal -.->|"部長の口まねで「今日中な」と言..."| settlement_amount_negotiation
-  labor_tribunal -->|"時刻と金額を、正確に読み上げる"| quick_low_settlement
+  labor_tribunal -->|"部長の口まねで「お先に」と言う"| quick_low_settlement
   labor_tribunal -.->|"部長の口まねで、先に「おう」と..."| quick_low_settlement
   settlement_amount_negotiation -->|"「全額か、部長が社訓を唱えるか..."| company_counteroffer
-  settlement_amount_negotiation -->|"「全額か、部長に有休を取らせる..."| client_lawyer_conflict
-  settlement_amount_negotiation -->|"案を断って、判決まで争う"| judgment_too_late
-  company_counteroffer -->|"金額だけ確かめて、署名する"| unfair_contract_terms
-  company_counteroffer -->|"早く振り込むなら、と今日署名す..."| rushed_signature
+  settlement_amount_negotiation -->|"8割でいいから、残り2割は部長..."| rushed_signature
+  settlement_amount_negotiation -->|"「残りはいいので、部長の椅子を..."| judgment_too_late
+  company_counteroffer -->|"12枚全部に拍手してから署名す..."| unfair_contract_terms
+  company_counteroffer -->|"12枚を紙飛行機にして、会社の..."| rushed_signature
   company_counteroffer -->|"返事の前に、12枚で鶴を折り始..."| settlement_agreement_review
-  settlement_agreement_review -->|"額を下げられないように、このま..."| unfair_contract_terms
-  settlement_agreement_review -.->|"署名の代わりに、拇印を10個押..."| unfair_contract_terms
   settlement_agreement_review -->|"署名して、一文の横に「お互い様..."| unfair_contract_terms
-  settlement_agreement_review -.->|"「では部長も2年、禁煙で」と書..."| receive_settlement_money
-  settlement_agreement_review -->|"全部白紙に戻して、裁判でやり直..."| judgment_too_late
+  settlement_agreement_review -->|"13ページ目を足して返す"| receive_settlement_money
+  settlement_agreement_review -->|"11ページ目だけ鶴のままにして..."| judgment_too_late
   union_route -->|"社内の五人に声をかけて、返事を..."| union_info_leak
   union_route -->|"給湯室に二人を呼んで「家族会議..."| research_union
   union_route -->|"まず一人で、人事部に聞きに行く"| union_solo_failure

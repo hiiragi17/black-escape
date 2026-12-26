@@ -57,7 +57,7 @@ test('同じ場面でも、来た道で文が変わったら文字送りをす�
   await typing(page).click({ timeout: 15000 });
   await expect(back).toBeVisible({ timeout: 2000 });
   await open(page, other, 'slow');
-  await expect(body(page)).toContainText('書面の');
+  await expect(body(page)).toContainText(textFor(id, other).slice(0, 3));
   await expect(typing(page)).toBeVisible();
   await open(page, one, 'slow');
   await expect.poll(() => bodyText(page), { timeout: 1500 }).toBe(shownText);
