@@ -86,9 +86,9 @@ graph TD
   job_hunt_start{"職務経歴書の画面を開いて、手が止まった。"}
   job_hunt_in_secret{"「成果」の欄を、そのまま送った。返事はほ"}
   first_interview{"二人で一本見送った。次の電車が来ると、後"}
-  interview_honest{"「一、会社は家族！ 一、残業は愛！ 一、"}
+  interview_honest{"名前を呼ばれた。体が勝手に立ち上がった。"}
   resignation_day{"翌日、書面が届いた。残業代は、1分から出"}
-  resign_phone_threat{"「一身上の都合により！」  声は、社訓の"}
+  resign_phone_threat{"「辞めます！　一身上の都合により！」  "}
   walk_home_last_day{"番号を最後まで読み上げると、部長は携帯を"}
   patience_hired["忍耐力を買われて"]
   another_black_company["窓の明かりの、内側"]
@@ -108,7 +108,7 @@ graph TD
   evidence_collection_phase{"社訓に2番はないので、途中から作った。歌"}
   lawyer_strategy_meeting{"ピースの写真が、ふた月分たまった。どの写"}
   lawyer_individual_negotiation{"同期は「やっと数字の使い道ができた」と言"}
-  company_initial_response{"封を切って請求額を読み上げ、手を叩いた。"}
+  company_initial_response{"封を切って請求額の紙を高く掲げ、手を叩い"}
   negotiation_pressure_tactics{"赤ペンの返事の次の週、弁護士から、労働審"}
   labor_tribunal{"17時に黙って帰る俺を、部長は毎日、口を"}
   settlement_amount_negotiation{"俺は部長の声で言った。「今日中な」  「"}
@@ -131,14 +131,14 @@ graph TD
   union_route{"「労働組合とか、ないのかなあ」  「うち"}
   research_union{"「家族会議って何だよ」と言いながら、同期"}
   form_union_three{"社訓を守る会。部長は「感心じゃないか」と"}
-  company_union_busting{"申請書は、台車で運んだ。  次の日、後輩"}
+  company_union_busting{"申請書は、台車で運んだ。人事部長の紙には"}
   union_member_wavering{"弁当の匂いの中で、人事部長は5分で面談を"}
   gather_union_evidence{"三人の主任志望に、人事部長は「少し考えま"}
   union_day_before{"朝礼のたび、全員が110円の額を見上げる"}
-  union_read_payslip{"「有給は甘え！」の声が廊下まで響き、会社"}
+  union_read_payslip{"110円の明細が三枚、机に並んだ。「それ"}
   cut_executive_pay{"「残業代……ひゃく、じゅうえん」  読ん"}
   negotiation_final_stage{"1日3時間の煙草休憩を3年分。同期が部長"}
-  win_overtime_pay{"専務は渋い顔で、口止めの条件を下げた。煙"}
+  win_overtime_pay{"専務は渋い顔で、口止めの条件を取り下げた"}
   union_step_in{"師匠の教えは一つだった。「帰りたければ、"}
   company_reform_negotiation{"部長の仕事は、なくなった。20人の深夜の"}
   union_live_at_office{"専務は喜んで帰った。  一、会社は家族。"}
@@ -178,12 +178,12 @@ graph TD
   job_hunt_in_secret -->|"眠る時間を削って、応募の数を増..."| job_search_burnout
   first_interview -->|"練習したとおり「挑戦したい」と..."| job_search_burnout
   first_interview -->|"今の会社の悪口を、1時間かけて..."| interview_complaint
-  first_interview -->|"立ち上がって、今の会社の社訓を..."| interview_honest
+  first_interview -->|"名前を呼ばれた瞬間、立って謝る"| interview_honest
   interview_honest -->|"「書面をもらうまで、お断りしま..."| resignation_day
   interview_honest -->|"「よろしくお願いします」と、そ..."| another_black_company
   interview_honest -->|"返事の前に、部長に内定を自慢す..."| bragged_offer
   resignation_day -->|"退職届を、部長の煙草の箱に詰め..."| under_ashtray
-  resignation_day -->|"社訓の代わりに、退職届を大声で..."| resign_phone_threat
+  resignation_day -->|"社訓の代わりに、「辞めます」と..."| resign_phone_threat
   resignation_day -->|"ひと月延ばして、後輩に仕事を全..."| resignation_dragged
   resign_phone_threat -->|"土下座しながら、社訓を唱える"| apologized_on_knees
   resign_phone_threat -->|"部長の携帯を、力ずくで奪う"| snatched_phone
@@ -204,18 +204,18 @@ graph TD
   lawyer_strategy_meeting -->|"同期の正の字に、黙って1本足す"| client_lawyer_conflict
   lawyer_strategy_meeting -->|"後輩と、会社の裏に張り込んで煙..."| intimidation_success
   lawyer_individual_negotiation -->|"部長の目の前で、封筒を社訓の節..."| lawyer_negotiation_breakdown
-  lawyer_individual_negotiation -->|"部長の手から封筒を抜き、朗読し..."| company_initial_response
+  lawyer_individual_negotiation -->|"部長の手から封筒を抜き、開けて..."| company_initial_response
   lawyer_individual_negotiation -->|"部長の口まねで、金額を吊り上げ..."| quick_low_settlement
   company_initial_response -->|"徹夜で、20枚の反論を書いて送..."| lawyer_negotiation_breakdown
   company_initial_response -.->|"赤ペンで大きく「0点」と書いて..."| lawyer_negotiation_breakdown
   company_initial_response -->|"誤字の数を正の字にして、送り返..."| quick_low_settlement
-  company_initial_response -->|"書面を持って会議室へ行き、大声..."| lawyer_negotiation_breakdown
+  company_initial_response -->|"書面をくしゃくしゃに丸めて、送..."| lawyer_negotiation_breakdown
   company_initial_response -.->|"赤ペンで誤字を直して、送り返す"| negotiation_pressure_tactics
   negotiation_pressure_tactics -->|"弁当を広げ、17時に「お先です..."| empty_desk
   negotiation_pressure_tactics -->|"17時に黙って帰り、時刻を手帳..."| labor_tribunal
   negotiation_pressure_tactics -->|"17時に黙って帰り、手帳には1..."| quick_low_settlement
   labor_tribunal -->|"審判官に残業パンを配る"| lawyer_negotiation_breakdown
-  labor_tribunal -->|"部長の煙草の本数を読み上げる"| quick_low_settlement
+  labor_tribunal -->|"部長の煙草の本数を持ち出す"| quick_low_settlement
   labor_tribunal -.->|"部長の口まねで「今日中な」と言..."| settlement_amount_negotiation
   labor_tribunal -->|"部長の口まねで「お先に」と言う"| quick_low_settlement
   labor_tribunal -.->|"部長の口まねで、先に「おう」と..."| quick_low_settlement
@@ -235,7 +235,7 @@ graph TD
   research_union -->|"先に専務に相談してから決める"| union_crushed_early
   research_union -->|"規約はあとにして、要求だけ先に..."| informal_group_failure
   form_union_three -->|"人事部長が用意した紙に、名前を..."| union_legal_mistake
-  form_union_three -->|"申請書を紙飛行機にして、部長に..."| union_dissolution
+  form_union_three -->|"申請書を丸めて、部長に投げつけ..."| union_dissolution
   form_union_three -->|"残業の申請書を、3年分まとめて..."| company_union_busting
   company_union_busting -->|"弁当を二つ持って、面談に同席す..."| union_member_wavering
   company_union_busting -->|"人事部長の胸ぐらをつかみに行く"| violent_confrontation
@@ -246,14 +246,14 @@ graph TD
   gather_union_evidence -->|"夜に一人で残って、勤怠表を写す"| evidence_discovered
   gather_union_evidence -->|"110円の明細を額に入れて、社..."| union_day_before
   gather_union_evidence -->|"録音を、今夜のうちに公開する"| evidence_backfire
-  union_day_before -->|"返事の代わりに、三人で社訓を唱..."| union_read_payslip
+  union_day_before -->|"返事の代わりに、三人の明細を机..."| union_read_payslip
   union_day_before -->|"署名欄に、社訓を書いて出す"| union_legal_mistake
   union_day_before -->|"揉めるよりはと、5万円で決める"| weak_union_settlement
   union_read_payslip -->|"「残業を認めるまで、次の話はし..."| union_bargaining_breakdown
   union_read_payslip -->|"明細を部長に渡して「読み上げて..."| cut_executive_pay
   union_read_payslip -->|"明細を、三人で部長に朗読して聞..."| violent_confrontation
   cut_executive_pay -->|"「分割でもいいので、お願いしま..."| union_verbal_promise
-  cut_executive_pay -->|"疲れた後輩を帰して、出された額..."| weak_union_settlement
+  cut_executive_pay -->|"前の日の5万円で、手を打つ"| weak_union_settlement
   cut_executive_pay -->|"「家族なので、部長の煙草の時間..."| negotiation_final_stage
   negotiation_final_stage -->|"「家族に隠し事はできません」と..."| win_overtime_pay
   negotiation_final_stage -->|"条件をのんで、お金を受け取る"| small_union_success
