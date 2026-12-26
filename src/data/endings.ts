@@ -242,7 +242,7 @@ export const endings: Record<string, Ending> = {
     "shareMessage": {
       "icon": "⚖️",
       "title": "誰かが、働いた分を取り戻しました",
-      "subtitle": "後輩も、手帳を書き始めたそうです",
+      "subtitle": "後輩も、退職届を出したそうです",
       "color": "text-blue-300"
     }
   },
