@@ -86,7 +86,7 @@ graph TD
   job_hunt_start{"職務経歴書の画面を開いて、手が止まった。"}
   job_hunt_in_secret{"「成果」の欄を、そのまま送った。返事はほ"}
   first_interview{"二人で一本見送った。次の電車が来ると、後"}
-  interview_honest{"「一、会社は家族！ 一、残業は愛！ 一、"}
+  interview_honest{"名前を呼ばれた。体が勝手に立ち上がった。"}
   resignation_day{"翌日、書面が届いた。残業代は、1分から出"}
   resign_phone_threat{"「一身上の都合により！」  声は、社訓の"}
   walk_home_last_day{"番号を最後まで読み上げると、部長は携帯を"}
@@ -135,10 +135,10 @@ graph TD
   union_member_wavering{"弁当の匂いの中で、人事部長は5分で面談を"}
   gather_union_evidence{"三人の主任志望に、人事部長は「少し考えま"}
   union_day_before{"朝礼のたび、全員が110円の額を見上げる"}
-  union_read_payslip{"「有給は甘え！」の声が廊下まで響き、会社"}
+  union_read_payslip{"110円が三組、机に並んだ。「それが、う"}
   cut_executive_pay{"「残業代……ひゃく、じゅうえん」  読ん"}
   negotiation_final_stage{"1日3時間の煙草休憩を3年分。同期が部長"}
-  win_overtime_pay{"専務は渋い顔で、口止めの条件を下げた。煙"}
+  win_overtime_pay{"専務は渋い顔で、口止めの条件を取り下げた"}
   union_step_in{"師匠の教えは一つだった。「帰りたければ、"}
   company_reform_negotiation{"部長の仕事は、なくなった。20人の深夜の"}
   union_live_at_office{"専務は喜んで帰った。  一、会社は家族。"}
@@ -178,7 +178,7 @@ graph TD
   job_hunt_in_secret -->|"眠る時間を削って、応募の数を増..."| job_search_burnout
   first_interview -->|"練習したとおり「挑戦したい」と..."| job_search_burnout
   first_interview -->|"今の会社の悪口を、1時間かけて..."| interview_complaint
-  first_interview -->|"立ち上がって、今の会社の社訓を..."| interview_honest
+  first_interview -->|"名前を呼ばれた瞬間、立って謝る"| interview_honest
   interview_honest -->|"「書面をもらうまで、お断りしま..."| resignation_day
   interview_honest -->|"「よろしくお願いします」と、そ..."| another_black_company
   interview_honest -->|"返事の前に、部長に内定を自慢す..."| bragged_offer
@@ -246,14 +246,14 @@ graph TD
   gather_union_evidence -->|"夜に一人で残って、勤怠表を写す"| evidence_discovered
   gather_union_evidence -->|"110円の明細を額に入れて、社..."| union_day_before
   gather_union_evidence -->|"録音を、今夜のうちに公開する"| evidence_backfire
-  union_day_before -->|"返事の代わりに、三人で社訓を唱..."| union_read_payslip
+  union_day_before -->|"返事の代わりに、三人で110円..."| union_read_payslip
   union_day_before -->|"署名欄に、社訓を書いて出す"| union_legal_mistake
   union_day_before -->|"揉めるよりはと、5万円で決める"| weak_union_settlement
   union_read_payslip -->|"「残業を認めるまで、次の話はし..."| union_bargaining_breakdown
   union_read_payslip -->|"明細を部長に渡して「読み上げて..."| cut_executive_pay
   union_read_payslip -->|"明細を、三人で部長に朗読して聞..."| violent_confrontation
   cut_executive_pay -->|"「分割でもいいので、お願いしま..."| union_verbal_promise
-  cut_executive_pay -->|"疲れた後輩を帰して、出された額..."| weak_union_settlement
+  cut_executive_pay -->|"疲れた後輩を帰して、前の日の5..."| weak_union_settlement
   cut_executive_pay -->|"「家族なので、部長の煙草の時間..."| negotiation_final_stage
   negotiation_final_stage -->|"「家族に隠し事はできません」と..."| win_overtime_pay
   negotiation_final_stage -->|"条件をのんで、お金を受け取る"| small_union_success

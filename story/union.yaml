@@ -54,6 +54,8 @@ form_union_three:
     人事部長の口癖がある。「残業代は、申請書を出した分しか払えません」
 
     その申請書の束は、棚で黄ばんでいる。出した人を、見たことがない。手元の手帳には、3年分の退社時刻がある。
+
+    人事部長は、一枚の紙を出してきた。「委員長さんは、まずこちらに名前を」
   choices:
     - text: 人事部長が用意した紙に、名前を書く
       next: union_legal_mistake
@@ -135,7 +137,7 @@ union_day_before:
 
     「穏便に、一人5万円でいかがですか。こちらの紙に署名を」
   choices:
-    - text: 返事の代わりに、三人で社訓を唱和する
+    - text: 返事の代わりに、三人で110円を机に置く
       next: union_read_payslip
     - text: 署名欄に、社訓を書いて出す
       next: union_legal_mistake
@@ -147,7 +149,7 @@ union_read_payslip:
   scene: office
   retry: true
   text: |
-    「有給は甘え！」の声が廊下まで響き、会社の弁護士は青い顔で帰った。
+    110円が三組、机に並んだ。「それが、うちのひと月の残業代です」。会社の弁護士は、穏便にと言いかけて、明細を見直し、青い顔で帰った。
 
     団体交渉の日。向かいには、人事部長、専務、部長、会社の弁護士。
   choices:
@@ -173,7 +175,7 @@ cut_executive_pay:
   choices:
     - text: 「分割でもいいので、お願いします」
       next: union_verbal_promise
-    - text: 疲れた後輩を帰して、出された額で手を打つ
+    - text: 疲れた後輩を帰して、前の日の5万円で手を打つ
       next: weak_union_settlement
     - text: 「家族なので、部長の煙草の時間から引きましょう」
       next: negotiation_final_stage
@@ -201,7 +203,7 @@ win_overtime_pay:
   scene: office
   retry: true
   text: |
-    専務は渋い顔で、口止めの条件を下げた。煙草の時間の話を、外でされたくないらしい。
+    専務は渋い顔で、口止めの条件を取り下げた。煙草の時間の話を、外でされたくないらしい。
 
     桁の違う明細が、三人に配られた。隠し事はしないので、後輩が給湯室に貼った。
 
