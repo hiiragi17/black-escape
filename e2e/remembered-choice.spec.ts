@@ -43,7 +43,8 @@ for (const [label, before, came] of [
     const { lines } = storyData['quick_low_settlement'].arrival!;
     await continueFrom(page, ['start', ...before, 'quick_low_settlement']);
     const body = page.locator('main p').first();
-    await expect(body).toContainText('一晩、500円に届かなかった。', { timeout: 15000 });
+    const shownLine = lines.find((line) => line.ifPassed === came)!;
+    await expect(body).toContainText(shown(shownLine.text), { timeout: 15000 });
     for (const line of lines) {
       if (line.ifPassed === came) await expect(body).toContainText(shown(line.text));
       else await expect(body).not.toContainText(shown(line.text));
