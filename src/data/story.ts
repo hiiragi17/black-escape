@@ -75,6 +75,7 @@ export const storyData: StoryDataType = {
 
   "job_hunt_start": {
     "title": "書けない職務経歴書",
+    "retry": true,
     "text": "職務経歴書の画面を開いて、手が止まった。\n\n「成果」の欄に、書けることが見つからない。毎日あれだけ働いているのに、何をしたのかと聞かれると答えられない。\n\n登録すると、すぐに担当者から電話が来た。よく笑う人だった。\n\n「書類は何でもいいですよ。どうせ読まないんで。それより、来週で決まる会社があるんです。うちは何でも口で決まるんで、早いですよ」\n\nまともな会社なら、この欄を読むのだろうか。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
@@ -87,6 +88,7 @@ export const storyData: StoryDataType = {
 
   "job_hunt_in_secret": {
     "title": "ホームの後輩",
+    "retry": true,
     "text": "「成果」の欄を、そのまま送った。返事はほとんど来なかった。一社だけ、面接の案内が届いた。\n\n面接の朝、駅のホームのベンチに、後輩が座っていた。\n\n電車が来て、扉が開いて、閉まった。後輩は立ち上がらなかった。\n\n「あ、先輩。大丈夫っす。次のに乗るんで」\n\nその言い方で分かった。もう何本も、見送っている。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
@@ -99,6 +101,7 @@ export const storyData: StoryDataType = {
 
   "first_interview": {
     "title": "平日の昼の面接",
+    "retry": true,
     "text": "二人で一本見送った。次の電車が来ると、後輩は立ち上がった。「行ってきます」。声は、さっきより少し大きかった。\n\n俺は午後だけ休みを取った。平日の昼間に、会社の外にいる。\n\n面接の部屋は静かだった。向かいに座った二人は、書類を丁寧に読んでから顔を上げた。\n\n「一度も定時で帰れていない、とありますね。今の会社を辞めたい理由を、教えてください」\n\n用意してきた答えがある。成長できる環境で、新しいことに挑戦したい。何度も練習した。\n\nけれど頭の中では、毎朝8時の声が鳴っていた。今朝も、声が小さいと二回やり直した。喉だけは、よく温まっている。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
@@ -111,6 +114,7 @@ export const storyData: StoryDataType = {
 
   "interview_honest": {
     "title": "「有給は甘え」",
+    "retry": true,
     "text": "「一、会社は家族！ 一、残業は愛！ 一、有給は甘え！」\n\n椅子が倒れた。声は裏返った。面接官は二人とも、口を開けたまま固まっていた。\n\n「……それを、毎朝？」\n\n「毎朝です。声が小さいと、最初からです」\n\n鞄から明細を出して、机に置いた。今度は誰も、理由を聞かなかった。\n\n3日後、担当の人から電話が来た。「内定です。来週からどうですか。細かいことは、入ってからのお楽しみで」",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
@@ -123,6 +127,7 @@ export const storyData: StoryDataType = {
 
   "resignation_day": {
     "title": "退職届",
+    "retry": true,
     "text": "翌日、書面が届いた。残業代は、1分から出ると書いてあった。読んで、今度は「お願いします」と返事をした。\n\n雇用の期間が決まっていなければ、申し入れから2週間で辞められる。民法にそう書いてある。何度も読んで、覚えた。\n\n朝礼の時間だ。部長の机の灰皿の下には、ひと月前に出した俺の有休の申請書が、まだ敷いてある。\n\n「次、社訓の唱和」\n\n全員が立った。内ポケットには、退職届が入っている。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
@@ -135,6 +140,7 @@ export const storyData: StoryDataType = {
 
   "resign_phone_threat": {
     "title": "電話を一本",
+    "retry": true,
     "text": "「一身上の都合により！」\n\n声は、社訓のときより出た。全員が聞いた。もう、聞かなかったことにはできない。\n\n部長は携帯を取り出した。\n\n「次の会社、どこだよ。電話して、よーく話しといてやるよ」\n\n次の会社の面接官からは、昨日、確認の電話があった。あの叫びで、まだ耳が痛いらしい。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
@@ -147,6 +153,7 @@ export const storyData: StoryDataType = {
 
   "walk_home_last_day": {
     "title": "最後の日の帰り道",
+    "retry": true,
     "text": "番号を最後まで読み上げると、部長は携帯を持ったまま、しばらく動かなかった。それから、黙ってポケットにしまった。\n\n最後の日。後輩と一緒に、歩いて帰った。\n\n「先輩がいなくなっても、俺は大丈夫っす」\n\n分かれ道まで来て、後輩が足を止めた。鞄の紐を、両手で握っている。\n\n何か、言わないといけない。そう思うのに、喉の奥が熱い。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
@@ -621,6 +628,7 @@ export const storyData: StoryDataType = {
 
   "union_route": {
     "title": "組合、ないのかなあ",
+    "retry": true,
     "text": "「労働組合とか、ないのかなあ」\n\n「うちにはないだろ、そんなの」同期は声を落とした。\n\nないなら、作れないのかな。言ってから、自分で驚いた。\n\n壁の社訓が目に入る。「一、会社は家族」\n\n家族の困りごとは、どこで話すものだろう。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
@@ -633,6 +641,7 @@ export const storyData: StoryDataType = {
 
   "research_union": {
     "title": "名乗り",
+    "retry": true,
     "text": "「家族会議って何だよ」と言いながら、同期は来た。後輩も来た。\n\n組合は、二人いれば作れる。役所への届け出もいらない。\n\nただ、部長は「組合」という言葉が何より嫌いだ。社訓の話をしている間だけは、なぜか機嫌がいい。\n\n後輩が聞いた。「名前、どうするんすか」",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
@@ -645,6 +654,7 @@ export const storyData: StoryDataType = {
 
   "form_union_three": {
     "title": "最初の一手",
+    "retry": true,
     "text": "社訓を守る会。部長は「感心じゃないか」と言って、渡された規約を大声で読み上げた。専務の前だと、渡された紙は何でも読む人だ。\n\n委員長は俺になった。\n\n人事部長の口癖がある。「残業代は、申請書を出した分しか払えません」\n\nその申請書の束は、棚で黄ばんでいる。出した人を、見たことがない。手元の手帳には、3年分の退社時刻がある。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
@@ -657,6 +667,7 @@ export const storyData: StoryDataType = {
 
   "company_union_busting": {
     "title": "呼ばれた後輩",
+    "retry": true,
     "text": "申請書は、台車で運んだ。\n\n次の日、後輩が人事部に呼ばれた。「面談です。一人で来てください」\n\n後輩の顔は、もう真っ青だ。\n\n会社は家族。家族の面談に、兄が同席してはいけない決まりはない。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
@@ -669,6 +680,7 @@ export const storyData: StoryDataType = {
 
   "union_member_wavering": {
     "title": "主任の誘い",
+    "retry": true,
     "text": "弁当の匂いの中で、人事部長は5分で面談を切り上げた。\n\n次の週、同期と後輩に、それぞれ別の声がかかった。\n\n「主任にならないか。会を抜けるならね」\n\n主任の席は、一つしかないはずだ。同じ話が、二人に来ている。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
@@ -681,6 +693,7 @@ export const storyData: StoryDataType = {
 
   "gather_union_evidence": {
     "title": "三枚の明細",
+    "retry": true,
     "text": "三人の主任志望に、人事部長は「少し考えます」と言ったきり、二度とその話をしなかった。\n\nファミレスの机に、給与明細を並べた。残業代、110円。110円。110円。\n\n同期は、部長の怒鳴り声も録ってあるという。\n\nそういえば、社訓の額の隣に、何も掛かっていない釘がある。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
@@ -693,6 +706,7 @@ export const storyData: StoryDataType = {
 
   "union_day_before": {
     "title": "前の日の打ち合わせ",
+    "retry": true,
     "text": "朝礼のたび、全員が110円の額を見上げるようになった。\n\n交渉の前の日、「打ち合わせ」と言われて会議室に呼ばれた。会社の弁護士が座っていた。町の外から来た人で、この会社の朝を知らない。\n\n「穏便に、一人5万円でいかがですか。こちらの紙に署名を」",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
@@ -705,6 +719,7 @@ export const storyData: StoryDataType = {
 
   "union_read_payslip": {
     "title": "団体交渉の日",
+    "retry": true,
     "text": "「有給は甘え！」の声が廊下まで響き、会社の弁護士は青い顔で帰った。\n\n団体交渉の日。向かいには、人事部長、専務、部長、会社の弁護士。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
@@ -717,6 +732,7 @@ export const storyData: StoryDataType = {
 
   "cut_executive_pay": {
     "title": "赤字の言い訳",
+    "retry": true,
     "text": "「残業代……ひゃく、じゅうえん」\n\n読んだ本人が、いちばん驚いた顔をした。専務は、部長の顔を長いこと見ていた。\n\n人事部長が咳払いをする。「ですが、会社は赤字です。払う原資がありません」\n\n部長の胸ポケットで、煙草の箱がつぶれている。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
@@ -729,6 +745,7 @@ export const storyData: StoryDataType = {
 
   "negotiation_final_stage": {
     "title": "口止めの条件",
+    "retry": true,
     "text": "1日3時間の煙草休憩を3年分。同期の計算では、三人の未払いより多かった。\n\n専務が言った。「全額、払います」\n\n人事部長が足した。「ただし、他の社員には話さないでください」",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
@@ -741,6 +758,7 @@ export const storyData: StoryDataType = {
 
   "win_overtime_pay": {
     "title": "仲間を増やす",
+    "retry": true,
     "text": "桁の違う明細が、三人に配られた。隠し事はしないので、後輩が給湯室に貼った。\n\n仲間を増やしたい。でも、声をかけると、みんな目をそらす。\n\n定時で帰る人たちの中に一人だけ、部長に何も言われずに、毎日17時に消える人がいる。どうやっているのか、誰も知らない。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
@@ -753,6 +771,7 @@ export const storyData: StoryDataType = {
 
   "union_step_in": {
     "title": "部長の逆襲",
+    "retry": true,
     "text": "師匠の教えは一つだった。「帰ると決めてから、出社する」\n\nその教えを一人ずつに話すと、目をそらしていた人が顔を上げた。ひと月で、会員は20人になった。すると部長は、会員の机にだけ束を積み始めた。自分は早く帰る。\n\n社訓には、こうある。「一、残業は愛」。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
@@ -765,6 +784,7 @@ export const storyData: StoryDataType = {
 
   "company_reform_negotiation": {
     "title": "「何を変えれば」",
+    "retry": true,
     "text": "部長の仕事は、なくなった。20人の深夜の残業代だけが、積み上がった。\n\n専務が一人で来た。「もう勘弁してください。何を変えればいいんですか」\n\n何を変えてほしいのだろう。壁には、会社が自分で掲げた言葉がある。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n99.mp3",
@@ -777,6 +797,7 @@ export const storyData: StoryDataType = {
 
   "union_live_at_office": {
     "title": "会社は家族",
+    "retry": true,
     "text": "専務は喜んで帰った。\n\n一、会社は家族。家族は、同じ家に住むものだ。\n\nその晩、20人が布団を持って出社した。電気はつけっぱなし。深夜の割増は、本気でつく。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
@@ -789,6 +810,7 @@ export const storyData: StoryDataType = {
 
   "union_recording_power": {
     "title": "朝礼",
+    "retry": true,
     "text": "ひと月で、電気代と割増が、会社の通帳を食い尽くした。専務の机に、俺たちの住民票の写しがある。\n\n月曜の朝礼。全員が起立している。部長、専務、人事部長、会社の弁護士。\n\n手帳と、明細と、録音。内ポケットには、退職届。ゆうべ、布団を並べて20人全員で書いた。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",

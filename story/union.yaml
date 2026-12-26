@@ -3,6 +3,7 @@
 union_route:
   title: 組合、ないのかなあ
   scene: office
+  retry: true
   text: |
     「労働組合とか、ないのかなあ」
 
@@ -24,6 +25,7 @@ union_route:
 research_union:
   title: 名乗り
   scene: office
+  retry: true
   text: |
     「家族会議って何だよ」と言いながら、同期は来た。後輩も来た。
 
@@ -43,6 +45,7 @@ research_union:
 form_union_three:
   title: 最初の一手
   scene: office
+  retry: true
   text: |
     社訓を守る会。部長は「感心じゃないか」と言って、渡された規約を大声で読み上げた。専務の前だと、渡された紙は何でも読む人だ。
 
@@ -62,6 +65,7 @@ form_union_three:
 company_union_busting:
   title: 呼ばれた後輩
   scene: office_tense
+  retry: true
   text: |
     申請書は、台車で運んだ。
 
@@ -81,6 +85,7 @@ company_union_busting:
 union_member_wavering:
   title: 主任の誘い
   scene: office
+  retry: true
   text: |
     弁当の匂いの中で、人事部長は5分で面談を切り上げた。
 
@@ -100,6 +105,7 @@ union_member_wavering:
 gather_union_evidence:
   title: 三枚の明細
   scene: office
+  retry: true
   text: |
     三人の主任志望に、人事部長は「少し考えます」と言ったきり、二度とその話をしなかった。
 
@@ -119,6 +125,7 @@ gather_union_evidence:
 union_day_before:
   title: 前の日の打ち合わせ
   scene: office_tense
+  retry: true
   text: |
     朝礼のたび、全員が110円の額を見上げるようになった。
 
@@ -136,6 +143,7 @@ union_day_before:
 union_read_payslip:
   title: 団体交渉の日
   scene: office
+  retry: true
   text: |
     「有給は甘え！」の声が廊下まで響き、会社の弁護士は青い顔で帰った。
 
@@ -151,6 +159,7 @@ union_read_payslip:
 cut_executive_pay:
   title: 赤字の言い訳
   scene: office_tense
+  retry: true
   text: |
     「残業代……ひゃく、じゅうえん」
 
@@ -170,6 +179,7 @@ cut_executive_pay:
 negotiation_final_stage:
   title: 口止めの条件
   scene: office
+  retry: true
   text: |
     1日3時間の煙草休憩を3年分。同期の計算では、三人の未払いより多かった。
 
@@ -187,6 +197,7 @@ negotiation_final_stage:
 win_overtime_pay:
   title: 仲間を増やす
   scene: office
+  retry: true
   text: |
     桁の違う明細が、三人に配られた。隠し事はしないので、後輩が給湯室に貼った。
 
@@ -204,6 +215,7 @@ win_overtime_pay:
 union_step_in:
   title: 部長の逆襲
   scene: office_tense
+  retry: true
   text: |
     師匠の教えは一つだった。「帰ると決めてから、出社する」
 
@@ -221,6 +233,7 @@ union_step_in:
 company_reform_negotiation:
   title: 「何を変えれば」
   scene: office_hope
+  retry: true
   text: |
     部長の仕事は、なくなった。20人の深夜の残業代だけが、積み上がった。
 
@@ -238,6 +251,7 @@ company_reform_negotiation:
 union_live_at_office:
   title: 会社は家族
   scene: office_tense
+  retry: true
   text: |
     専務は喜んで帰った。
 
@@ -255,6 +269,7 @@ union_live_at_office:
 union_recording_power:
   title: 朝礼
   scene: office_tense
+  retry: true
   text: |
     ひと月で、電気代と割増が、会社の通帳を食い尽くした。専務の机に、俺たちの住民票の写しがある。
 

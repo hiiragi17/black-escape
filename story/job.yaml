@@ -4,6 +4,7 @@
 job_hunt_start:
   title: 書けない職務経歴書
   scene: office
+  retry: true
   text: |
     職務経歴書の画面を開いて、手が止まった。
 
@@ -25,6 +26,7 @@ job_hunt_start:
 job_hunt_in_secret:
   title: ホームの後輩
   scene: office_tense
+  retry: true
   text: |
     「成果」の欄を、そのまま送った。返事はほとんど来なかった。一社だけ、面接の案内が届いた。
 
@@ -46,6 +48,7 @@ job_hunt_in_secret:
 first_interview:
   title: 平日の昼の面接
   scene: office
+  retry: true
   text: |
     二人で一本見送った。次の電車が来ると、後輩は立ち上がった。「行ってきます」。声は、さっきより少し大きかった。
 
@@ -69,6 +72,7 @@ first_interview:
 interview_honest:
   title: 「有給は甘え」
   scene: office
+  retry: true
   text: |
     「一、会社は家族！ 一、残業は愛！ 一、有給は甘え！」
 
@@ -92,6 +96,7 @@ interview_honest:
 resignation_day:
   title: 退職届
   scene: office_tense
+  retry: true
   text: |
     翌日、書面が届いた。残業代は、1分から出ると書いてあった。読んで、今度は「お願いします」と返事をした。
 
@@ -113,6 +118,7 @@ resignation_day:
 resign_phone_threat:
   title: 電話を一本
   scene: office_tense
+  retry: true
   text: |
     「一身上の都合により！」
 
@@ -134,6 +140,7 @@ resign_phone_threat:
 walk_home_last_day:
   title: 最後の日の帰り道
   scene: office
+  retry: true
   text: |
     番号を最後まで読み上げると、部長は携帯を持ったまま、しばらく動かなかった。それから、黙ってポケットにしまった。
 
