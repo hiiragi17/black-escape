@@ -558,7 +558,7 @@ export const storyData: StoryDataType = {
       "lines": [
         {
           "ifPassed": "labor_tribunal",
-          "text": "審判官は、少し首をかしげた。「それで、帰れとは一度も言われなかったんですね？」。答えに詰まった。審判官は言った。「では、会社の案の30万円で、どうでしょう」"
+          "text": "審判官は、少し首をかしげた。「それで、残れと言われた証拠は、ないんですね？」。答えに詰まった。審判官は言った。「では、会社の案の30万円で、どうでしょう」"
         },
         {
           "ifPassed": "company_initial_response",
@@ -817,7 +817,7 @@ export const storyData: StoryDataType = {
     "choices": [
       { "text": "録音だけ流して「もっと払え」と迫る", "next": "evidence_backfire" },
       { "text": "全部を一度に出して、全員で退職届を読む", "next": "company_wide_union" },
-      { "text": "反省した会社を、立て直すために残る", "next": "union_poster_reform" }
+      { "text": "通帳が空の会社を、立て直すために残る", "next": "union_poster_reform" }
     ]
   },
 

@@ -274,7 +274,7 @@ graph TD
   union_live_at_office -->|"全員で会社に住み、住民票まで移..."| union_recording_power
   union_recording_power -->|"録音だけ流して「もっと払え」と..."| evidence_backfire
   union_recording_power -->|"全部を一度に出して、全員で退職..."| company_wide_union
-  union_recording_power -->|"反省した会社を、立て直すために..."| union_poster_reform
+  union_recording_power -->|"通帳が空の会社を、立て直すため..."| union_poster_reform
 
   %% スタイルクラスの適用
   class start start

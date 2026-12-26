@@ -283,7 +283,7 @@ union_recording_power:
       next: evidence_backfire
     - text: 全部を一度に出して、全員で退職届を読む
       next: company_wide_union
-    - text: 反省した会社を、立て直すために残る
+    - text: 通帳が空の会社を、立て直すために残る
       next: union_poster_reform
 
 company_wide_union:
