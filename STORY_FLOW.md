@@ -85,7 +85,7 @@ graph TD
   mental_breakdown["報復で精神を病んで退職"]
   job_hunt_start{"職務経歴書の画面を開いて、手が止まった。"}
   job_hunt_in_secret{"「成果」の欄を、そのまま送った。返事はほ"}
-  first_interview{"午後だけ休みを取った。平日の昼間に、会社"}
+  first_interview{"二人で一本見送った。次の電車が来ると、後"}
   interview_honest{"「一、会社は家族！ 一、残業は愛！ 一、"}
   resignation_day{"翌日、書面が届いた。残業代は、1分から出"}
   resign_phone_threat{"「一身上の都合により！」  声は、社訓の"}
@@ -209,7 +209,7 @@ graph TD
   company_initial_response -->|"徹夜で、20枚の反論を書いて送..."| lawyer_negotiation_breakdown
   company_initial_response -.->|"赤ペンで大きく「0点」と書いて..."| lawyer_negotiation_breakdown
   company_initial_response -->|"もう疲れた。30万円で区切る"| quick_low_settlement
-  company_initial_response -->|"書面を持って部長の席へ行き、大..."| lawyer_negotiation_breakdown
+  company_initial_response -->|"書面を持って会議室へ行き、大声..."| lawyer_negotiation_breakdown
   company_initial_response -.->|"赤ペンで誤字を直して、送り返す"| negotiation_pressure_tactics
   negotiation_pressure_tactics -->|"弁当を広げ、17時に「お先です..."| labor_tribunal
   negotiation_pressure_tactics -->|"席で、17時まで社訓を小声で唱..."| empty_desk

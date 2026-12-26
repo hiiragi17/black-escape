@@ -123,7 +123,7 @@ company_initial_response:
       after_hint: true
     - text: もう疲れた。30万円で区切る
       next: quick_low_settlement
-    - text: 書面を持って部長の席へ行き、大声で読み上げる
+    - text: 書面を持って会議室へ行き、大声で読み上げる
       next: lawyer_negotiation_breakdown
       before_hint: true
     - text: 赤ペンで誤字を直して、送り返す
@@ -526,7 +526,7 @@ lawyer_negotiation_breakdown:
         泣きながら話すうちに、声が大きくなった。机を叩いていた。
     - if_passed: company_initial_response
       text: |
-        書面への返事のことで、部長と人事部長に会議室へ呼ばれた。「ずいぶん元気な返事だな」。腹が立って、止まらなくなった。
+        返事の件で、会議室に部長と人事部長がそろった。「ずいぶん元気な返事だな」。腹が立って、止まらなくなった。
     - text: |
         歌は、途中から怒鳴り声になっていた。
   text: |
@@ -572,7 +572,7 @@ quick_low_settlement:
   arrival:
     - if_passed: labor_tribunal
       text: |
-        審判官は、少し首をかしげた。「それで、帰れとは一度も言われなかったんですね？」。答えに詰まった。会社の案は、30万円だった。
+        審判官は、少し首をかしげた。「それで、帰れとは一度も言われなかったんですね？」。答えに詰まった。審判官は言った。「では、会社の案の30万円で、どうでしょう」
     - if_passed: company_initial_response
       text: |
         書面の最後の一行に、30万円とあった。
