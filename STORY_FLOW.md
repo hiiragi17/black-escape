@@ -39,7 +39,7 @@
 - ✅ **勝訴、払う相手なし** (`judgment_too_late`)
 - ✅ **話せば分かる、と言われて** (`lawyer_initial_consultation_bad`)
 - ✅ **怒鳴ったのは、一度だけ** (`lawyer_negotiation_breakdown`)
-- ✅ **伝わらなかった社訓** (`lawyer_refuses_case`)
+- ✅ **テープだらけの相談室** (`lawyer_refuses_case`)
 - ✅ **白い日** (`lawyer_white_days`)
 - ✅ **逃げ切った、ひとりで** (`left_junior_behind`)
 - ✅ **報復で精神を病んで退職** (`mental_breakdown`)
@@ -117,7 +117,7 @@ graph TD
   receive_settlement_money["弁護士による和解成功"]
   incompetent_lawyer["即日解決"]
   lawyer_initial_consultation_bad["話せば分かる、と言われて"]
-  lawyer_refuses_case["伝わらなかった社訓"]
+  lawyer_refuses_case["テープだらけの相談室"]
   lawyer_white_days["白い日"]
   deleted_mail["消えた包み紙"]
   empty_desk["何もない机"]
@@ -138,7 +138,7 @@ graph TD
   union_read_payslip{"「有給は甘え！」の声が廊下まで響き、会社"}
   cut_executive_pay{"「残業代……ひゃく、じゅうえん」  読ん"}
   negotiation_final_stage{"1日3時間の煙草休憩を3年分。同期の計算"}
-  win_overtime_pay{"桁の違う明細が、三人に配られた。隠し事は"}
+  win_overtime_pay{"専務は渋い顔で、口止めの条件を下げた。煙"}
   union_step_in{"師匠の教えは一つだった。「帰ると決めてか"}
   company_reform_negotiation{"部長の仕事は、なくなった。20人の深夜の"}
   union_live_at_office{"専務は喜んで帰った。  一、会社は家族。"}
@@ -194,7 +194,7 @@ graph TD
   consult_lawyer_first -->|"字が下手な看板の事務所の戸をた..."| lawyer_initial_consultation
   consult_lawyer_first -->|"「即日解決」の事務所に、今日会..."| incompetent_lawyer
   consult_lawyer_first -->|"駅前の、いちばん立派な事務所に..."| lawyer_initial_consultation_bad
-  lawyer_initial_consultation -->|"社訓を、手話で披露する"| lawyer_refuses_case
+  lawyer_initial_consultation -->|"会社の間取りを、床にテープで再..."| lawyer_refuses_case
   lawyer_initial_consultation -->|"要点を、3分できれいにまとめる"| quick_low_settlement
   lawyer_initial_consultation -->|"立ち上がって、社訓を歌にして聞..."| evidence_collection_phase
   evidence_collection_phase -->|"残業パンの包み紙に、時刻を書い..."| deleted_mail
@@ -220,13 +220,13 @@ graph TD
   labor_tribunal -->|"時刻と金額を、正確に読み上げる"| quick_low_settlement
   labor_tribunal -.->|"部長の口まねで、先に「おう」と..."| quick_low_settlement
   settlement_amount_negotiation -->|"「全額か、部長が社訓を唱えるか..."| company_counteroffer
-  settlement_amount_negotiation -->|"「全額か、部長に煙草を一生やめ..."| client_lawyer_conflict
+  settlement_amount_negotiation -->|"「全額か、部長に有休を取らせる..."| client_lawyer_conflict
   settlement_amount_negotiation -->|"案を断って、判決まで争う"| judgment_too_late
   company_counteroffer -->|"金額だけ確かめて、署名する"| unfair_contract_terms
   company_counteroffer -->|"早く振り込むなら、と今日署名す..."| rushed_signature
   company_counteroffer -->|"返事の前に、12枚で鶴を折り始..."| settlement_agreement_review
   settlement_agreement_review -->|"額を下げられないように、このま..."| unfair_contract_terms
-  settlement_agreement_review -.->|"署名の横に、火のついた煙草の絵..."| unfair_contract_terms
+  settlement_agreement_review -.->|"署名の代わりに、拇印を10個押..."| unfair_contract_terms
   settlement_agreement_review -->|"署名して、一文の横に「お互い様..."| unfair_contract_terms
   settlement_agreement_review -.->|"「では部長も2年、禁煙で」と書..."| receive_settlement_money
   settlement_agreement_review -->|"全部白紙に戻して、裁判でやり直..."| judgment_too_late

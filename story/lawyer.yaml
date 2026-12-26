@@ -39,7 +39,7 @@ lawyer_initial_consultation:
 
     「数字は分かりました。分からないのは、会社の空気です。聞かせてください。できれば、詳しく」
   choices:
-    - text: 社訓を、手話で披露する
+    - text: 会社の間取りを、床にテープで再現する
       next: lawyer_refuses_case
     - text: 要点を、3分できれいにまとめる
       next: quick_low_settlement
@@ -193,7 +193,7 @@ settlement_amount_negotiation:
   choices:
     - text: 「全額か、部長が社訓を唱えるか選んでください」
       next: company_counteroffer
-    - text: 「全額か、部長に煙草を一生やめてもらいます」と迫る
+    - text: 「全額か、部長に有休を取らせるか選んでください」と迫る
       next: client_lawyer_conflict
     - text: 案を断って、判決まで争う
       next: judgment_too_late
@@ -238,7 +238,7 @@ settlement_agreement_review:
     - text: 額を下げられないように、このまま署名する
       next: unfair_contract_terms
       before_hint: true
-    - text: 署名の横に、火のついた煙草の絵を描いて返す
+    - text: 署名の代わりに、拇印を10個押して返す
       next: unfair_contract_terms
       after_hint: true
     - text: 署名して、一文の横に「お互い様」と書いて返す
@@ -340,26 +340,26 @@ lawyer_initial_consultation_bad:
 lawyer_refuses_case:
   scene: bad_end
   text: |
-    社訓を、手話で披露した。うろ覚えだったので、「本気」のあたりから盆踊りになった。
+    会社の間取りを、床にテープで再現した。部長の席は、特に丁寧に貼った。
 
-    弁護士は、最後まで黙って見ていた。それから、困った顔で言った。「すみません。手話は、分からなくて」
+    弁護士は、最後まで黙って見ていた。それから、困った顔で言った。「あの……あとで、剥がしてもらえますか」
 
-    「もし、声に出して話せるようになったら、また来てください」
+    「もし、言葉で話せるようになったら、また来てください」
 
     帰り道、23時まで残った日のことを思い出した。部長の束が、机に積まれていく音も。
 
     歌ってでも、言えばよかった。もう一度予約する勇気は、とうとう出なかった。
   ending:
     type: bad
-    name: 伝わらなかった社訓
+    name: テープだらけの相談室
     emoji: 🤐
-    page_title: 伝わらなかった社訓
+    page_title: テープだらけの相談室
     share_text: |
-      社訓を、手話で披露した。
-      「すみません。手話は、分からなくて」
+      会社の間取りを、床にテープで再現した。
+      「あとで、剥がしてもらえますか」
     hashtags: [言えなかったこと, ノベルゲーム]
-    visitor_title: 誰かが、社訓を踊って帰りました
-    visitor_subtitle: 弁護士は、手話が分からなかったそうです
+    visitor_title: 誰かが、相談室にテープを貼って帰りました
+    visitor_subtitle: 部長の席だけ、丁寧に貼ってあったそうです
     visitor_color: gray
 
 lawyer_white_days:
@@ -449,9 +449,9 @@ client_lawyer_conflict:
   arrival:
     - if_passed: labor_tribunal
       text: |
-        弁護士が、小声で言った。「解決の案で、煙草までは決められないんです」
+        弁護士が、小声で言った。「解決の案で、有休までは決められないんです」
 
-        それを聞いて、部長が笑って、煙草の箱を指ではじいた。あの顔が明日も会社にあるなら、8割の金に意味はないと思った。俺は、弁護士に言った。「だったら、あの人を辞めさせてください」
+        それを聞いて、部長が笑った。「有休は甘えだからな」。あの顔が明日も会社にあるなら、8割の金に意味はないと思った。俺は、弁護士に言った。「だったら、あの人を辞めさせてください」
     - text: |
         部長を辞めさせたい。それだけを、繰り返した。
   text: |
@@ -654,7 +654,7 @@ unfair_contract_terms:
   arrival:
     - if_passed: settlement_agreement_review
       text: |
-        11ページ目の一行。分かっていて、署名して返した。こんなに早く効くとは、思っていなかった。
+        11ページ目の一行。分かっていて、判を押して返した。こんなに早く効くとは、思っていなかった。
     - text: |
         書類の11ページ目に、たしかに俺の署名の上に、そう書いてある。
   text: |
@@ -678,7 +678,7 @@ unfair_contract_terms:
   closing:
     - if_passed: settlement_agreement_review
       text: |
-        取り消しの連絡を受けた帰り、前の会社の前を通った。喫煙所で、部長が誰かにぼやいていた。「家でも禁煙しろって言われてよ。俺から煙草を取ったら、何も残らん」。聞いたところで、俺の署名は消えない。
+        取り消しの連絡を受けた帰り、前の会社の前を通った。喫煙所で、部長が誰かにぼやいていた。「家でも禁煙しろって言われてよ。俺から煙草を取ったら、何も残らん」。聞いたところで、一度返した紙は戻らない。
   ending:
     type: bad
     name: 11ページ目の一文
