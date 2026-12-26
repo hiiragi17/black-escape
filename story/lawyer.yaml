@@ -125,7 +125,7 @@ company_initial_response:
       after_hint: true
     - text: 誤字の数を正の字にして、送り返す
       next: quick_low_settlement
-    - text: 書面を持って会議室へ行き、机に叩きつける
+    - text: 書面をくしゃくしゃに丸めて、送り返す
       next: lawyer_negotiation_breakdown
       before_hint: true
     - text: 赤ペンで誤字を直して、送り返す
@@ -526,7 +526,7 @@ lawyer_negotiation_breakdown:
         残業パンを、一人に一個ずつ配った。審判官は受け取らなかった。部長が「それ、うちの支給品ですよ」と笑った。腹が立って、止まらなくなった。
     - if_passed: company_initial_response
       text: |
-        会議室で、書面の話になった。間違いを一つ挙げるたび、俺の声は大きくなった。部長が鼻で笑った。「ずいぶん元気な返事だな」。腹が立って、止まらなくなった。
+        返事を送って三日後、会議室に呼ばれた。部長が鼻で笑った。「ずいぶん元気な返事だな」。書面の間違いを一つ挙げるたび、俺の声は大きくなった。止まらなくなった。
     - text: |
         歌は、途中から怒鳴り声になっていた。
   text: |

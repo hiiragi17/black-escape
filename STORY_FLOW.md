@@ -131,11 +131,11 @@ graph TD
   union_route{"「労働組合とか、ないのかなあ」  「うち"}
   research_union{"「家族会議って何だよ」と言いながら、同期"}
   form_union_three{"社訓を守る会。部長は「感心じゃないか」と"}
-  company_union_busting{"申請書は、台車で運んだ。  次の日、後輩"}
+  company_union_busting{"申請書は、台車で運んだ。人事部長の紙には"}
   union_member_wavering{"弁当の匂いの中で、人事部長は5分で面談を"}
   gather_union_evidence{"三人の主任志望に、人事部長は「少し考えま"}
   union_day_before{"朝礼のたび、全員が110円の額を見上げる"}
-  union_read_payslip{"110円が三組、机に並んだ。「それが、う"}
+  union_read_payslip{"110円の明細が三枚、机に並んだ。「それ"}
   cut_executive_pay{"「残業代……ひゃく、じゅうえん」  読ん"}
   negotiation_final_stage{"1日3時間の煙草休憩を3年分。同期が部長"}
   win_overtime_pay{"専務は渋い顔で、口止めの条件を取り下げた"}
@@ -209,7 +209,7 @@ graph TD
   company_initial_response -->|"徹夜で、20枚の反論を書いて送..."| lawyer_negotiation_breakdown
   company_initial_response -.->|"赤ペンで大きく「0点」と書いて..."| lawyer_negotiation_breakdown
   company_initial_response -->|"誤字の数を正の字にして、送り返..."| quick_low_settlement
-  company_initial_response -->|"書面を持って会議室へ行き、机に..."| lawyer_negotiation_breakdown
+  company_initial_response -->|"書面をくしゃくしゃに丸めて、送..."| lawyer_negotiation_breakdown
   company_initial_response -.->|"赤ペンで誤字を直して、送り返す"| negotiation_pressure_tactics
   negotiation_pressure_tactics -->|"弁当を広げ、17時に「お先です..."| empty_desk
   negotiation_pressure_tactics -->|"17時に黙って帰り、時刻を手帳..."| labor_tribunal
@@ -246,14 +246,14 @@ graph TD
   gather_union_evidence -->|"夜に一人で残って、勤怠表を写す"| evidence_discovered
   gather_union_evidence -->|"110円の明細を額に入れて、社..."| union_day_before
   gather_union_evidence -->|"録音を、今夜のうちに公開する"| evidence_backfire
-  union_day_before -->|"返事の代わりに、三人で110円..."| union_read_payslip
+  union_day_before -->|"返事の代わりに、三人の明細を机..."| union_read_payslip
   union_day_before -->|"署名欄に、社訓を書いて出す"| union_legal_mistake
   union_day_before -->|"揉めるよりはと、5万円で決める"| weak_union_settlement
   union_read_payslip -->|"「残業を認めるまで、次の話はし..."| union_bargaining_breakdown
   union_read_payslip -->|"明細を部長に渡して「読み上げて..."| cut_executive_pay
   union_read_payslip -->|"明細を、三人で部長に朗読して聞..."| violent_confrontation
   cut_executive_pay -->|"「分割でもいいので、お願いしま..."| union_verbal_promise
-  cut_executive_pay -->|"疲れた後輩を帰して、前の日の5..."| weak_union_settlement
+  cut_executive_pay -->|"前の日の5万円で、手を打つ"| weak_union_settlement
   cut_executive_pay -->|"「家族なので、部長の煙草の時間..."| negotiation_final_stage
   negotiation_final_stage -->|"「家族に隠し事はできません」と..."| win_overtime_pay
   negotiation_final_stage -->|"条件をのんで、お金を受け取る"| small_union_success
