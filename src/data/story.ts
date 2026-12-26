@@ -297,7 +297,7 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "会社の間取りを、床にテープで再現する", "next": "lawyer_refuses_case" },
-      { "text": "要点を、3分できれいにまとめる", "next": "quick_low_settlement" },
+      { "text": "弁護士に部長役をやってもらい、朝礼を再現する", "next": "quick_low_settlement" },
       { "text": "立ち上がって、社訓を歌にして聞かせる", "next": "evidence_collection_phase" }
     ]
   },
@@ -311,7 +311,7 @@ export const storyData: StoryDataType = {
     "choices": [
       { "text": "残業パンの包み紙に、時刻を書いてためる", "next": "deleted_mail" },
       { "text": "毎晩、時計の前でピースをして自撮りする", "next": "lawyer_strategy_meeting" },
-      { "text": "記憶を頼りに、3年分の表を作る", "next": "lawyer_white_days" }
+      { "text": "帰るたびに、清掃の人に時刻を聞く", "next": "lawyer_white_days" }
     ]
   },
 
@@ -323,8 +323,8 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "正の字の同期を、昼に誘う", "next": "lawyer_individual_negotiation" },
-      { "text": "「部長を辞めさせたいんです」と訴える", "next": "client_lawyer_conflict" },
-      { "text": "後輩に、証言を書いてもらう", "next": "intimidation_success" }
+      { "text": "同期の正の字に、黙って1本足す", "next": "client_lawyer_conflict" },
+      { "text": "後輩と、会社の裏に張り込んで煙草を数える", "next": "intimidation_success" }
     ]
   },
 
@@ -350,7 +350,7 @@ export const storyData: StoryDataType = {
     "choices": [
       { "text": "徹夜で、20枚の反論を書いて送りつける", "next": "lawyer_negotiation_breakdown", "beforeHint": true },
       { "text": "赤ペンで大きく「0点」と書いて、送り返す", "next": "lawyer_negotiation_breakdown", "afterHint": true },
-      { "text": "もう疲れた。30万円で区切る", "next": "quick_low_settlement" },
+      { "text": "誤字の数を正の字にして、送り返す", "next": "quick_low_settlement" },
       { "text": "書面を持って会議室へ行き、大声で読み上げる", "next": "lawyer_negotiation_breakdown", "beforeHint": true },
       { "text": "赤ペンで誤字を直して、送り返す", "next": "negotiation_pressure_tactics", "afterHint": true }
     ]
@@ -359,13 +359,13 @@ export const storyData: StoryDataType = {
   "negotiation_pressure_tactics": {
     "title": "仕事のない席",
     "retry": true,
-    "text": "赤ペンの返事の次の週、俺の席は、部屋の一番奥に移された。\n\n「お前の仕事はないから。座ってるだけでいいぞ」\n\n部長は、笑って続けた。\n\n「海でも行くか？ 訴えを下げるなら、有給は全部通してやるぞ」\n\n労働審判を申し立てた、と弁護士から連絡が来た。それまでは、この席だ。",
+    "text": "赤ペンの返事の次の週、弁護士から、労働審判を申し立てたと連絡が来た。その日のうちに、俺の席は部屋の一番奥に移された。\n\n「お前の仕事はないから。座ってるだけでいいぞ」\n\n部長は、笑って続けた。\n\n「海でも行くか？ 訴えを下げるなら、有給は全部通してやるぞ」\n\n審判の日までは、この席だ。",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "弁当を広げ、17時に「お先です」と叫んで帰る", "next": "empty_desk" },
       { "text": "17時に黙って帰り、時刻を手帳につける", "next": "labor_tribunal" },
-      { "text": "部長の条件をのんで、有給で海へ行く", "next": "intimidation_success" }
+      { "text": "17時に黙って帰り、手帳には19時と多めに書く", "next": "quick_low_settlement" }
     ]
   },
 
@@ -376,10 +376,10 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "涙ながらに、3年間を訴える", "next": "lawyer_negotiation_breakdown" },
+      { "text": "審判官に残業パンを配る", "next": "lawyer_negotiation_breakdown" },
       { "text": "部長の煙草の本数を読み上げる", "next": "quick_low_settlement", "beforeHint": true },
       { "text": "部長の口まねで「今日中な」と言う", "next": "settlement_amount_negotiation", "afterHint": true },
-      { "text": "時刻と金額を、正確に読み上げる", "next": "quick_low_settlement", "beforeHint": true },
+      { "text": "部長の口まねで「お先に」と言う", "next": "quick_low_settlement", "beforeHint": true },
       { "text": "部長の口まねで、先に「おう」と返事をする", "next": "quick_low_settlement", "afterHint": true }
     ]
   },
@@ -392,8 +392,8 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "「全額か、部長が社訓を唱えるか選んでください」", "next": "company_counteroffer" },
-      { "text": "8割で受けて、早く終わらせる", "next": "rushed_signature" },
-      { "text": "案を断って、判決まで争う", "next": "judgment_too_late" }
+      { "text": "8割でいいから、残り2割は部長の煙草でもらう", "next": "rushed_signature" },
+      { "text": "「残りはいいので、部長の椅子をください」", "next": "judgment_too_late" }
     ]
   },
 
@@ -404,8 +404,8 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "金額だけ確かめて、署名する", "next": "unfair_contract_terms" },
-      { "text": "早く振り込むなら、と今日署名する", "next": "rushed_signature" },
+      { "text": "12枚全部に拍手してから署名する", "next": "unfair_contract_terms" },
+      { "text": "12枚を紙飛行機にして、会社の窓へ返す", "next": "rushed_signature" },
       { "text": "返事の前に、12枚で鶴を折り始める", "next": "settlement_agreement_review" }
     ]
   },
@@ -419,7 +419,7 @@ export const storyData: StoryDataType = {
     "choices": [
       { "text": "署名して、一文の横に「お互い様」と書いて返す", "next": "unfair_contract_terms" },
       { "text": "13ページ目を足して返す", "next": "receive_settlement_money" },
-      { "text": "全部白紙に戻して、裁判でやり直す", "next": "judgment_too_late" }
+      { "text": "11ページ目だけ鶴のままにして返す", "next": "judgment_too_late" }
     ]
   },
 
@@ -452,7 +452,7 @@ export const storyData: StoryDataType = {
   },
 
   "lawyer_white_days": {
-    "text": "ふた月後、会社の弁護士と向かい合った。\n\n「この日は、定時で帰っていますね」\n\n会社の弁護士は、カレンダーの白い日を一つずつ指で数えた。\n\nいた。その日も、いた。なのに、言えるものがない。\n\n認められた分は、思っていた額の、ずっと手前だった。\n\n次の朝も、8時に席に着いた。\n\n「会社に請求して、それだけ？」\n\n部長は笑って、束を置いた。\n\n【バッドエンド：白い日】",
+    "text": "帰るたびに、清掃の人に時刻を聞いた。毎回教えてくれたが、俺はどこにも書かなかった。三日目には、聞く前に「23時」と言われた。\n\nふた月後、会社の弁護士と向かい合った。\n\n「この日は、定時で帰っていますね」\n\n会社の弁護士は、カレンダーの白い日を一つずつ指で数えた。\n\nいた。その日も、いた。なのに、言えるものがない。\n\n認められた分は、思っていた額の、ずっと手前だった。\n\n次の朝も、8時に席に着いた。\n\n「会社に請求して、それだけ？」\n\n部長は笑って、束を置いた。\n\n【バッドエンド：白い日】",
     "background": "/images/bg/bad_end_office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": []
@@ -473,18 +473,10 @@ export const storyData: StoryDataType = {
   },
 
   "client_lawyer_conflict": {
-    "text": "「会社の人事を、こちらから求めることはできません。請求できるのは、払われていない賃金と……」\n\n「じゃあ、あの人は何も失わないんですか」\n\n声が大きくなった。弁護士は何も悪くない。分かっているのに、止まらなかった。\n\n「部長が辞めないなら、意味がないんです。それができないなら、何のための弁護士なんですか」\n\n長い沈黙があった。\n\n「申し訳ありません。私では、お力になれません」\n\n預けていた記録が、封筒に入って戻ってきた。\n\n怒る相手を、間違えた。部長には一度も言えなかったことを、味方になってくれた人に、全部ぶつけた。\n\n【バッドエンド：怒る相手を間違えた】",
+    "text": "同期の手帳に、黙って1本足した。多いほうが効くと思った。\n\n審判の日、会社の弁護士が言った。「この日、部長は出張でした」\n\n手帳の正の字は、全部まとめて信用できないことになった。俺の写真まで、疑う目で見られた。\n\n同期は、それから手帳を開かなくなった。朝8時には、今日も部長が会社の裏で煙草を吸っている。何本吸っても、もう誰も数えない。\n\n【バッドエンド：足した1本】",
     "background": "/images/bg/bad_end_office.jpg",
     "bgm": "/bgm/d6.mp3",
-    "choices": [],
-    "arrival": {
-      "at": 0,
-      "lines": [
-        {
-          "text": "部長を辞めさせたい。それだけを、繰り返した。"
-        }
-      ]
-    }
+    "choices": []
   },
 
   "intimidation_success": {
@@ -496,11 +488,7 @@ export const storyData: StoryDataType = {
       "at": 0,
       "lines": [
         {
-          "ifPassed": "negotiation_pressure_tactics",
-          "text": "有給の紙を出すと、部長は念を押した。「取り下げるんだな」。俺はうなずいて、海へ行った。波を見ているあいだは、何も考えずに済んだ。"
-        },
-        {
-          "text": "後輩が証言を書いた次の日から、後輩は倉庫の片付けを命じられた。埃で真っ黒な手を見て、俺は請求を取り下げた。"
+          "text": "後輩と、朝8時に会社の裏に張り込んだ。三日目、煙草をくわえた部長と目が合った。後輩だけが、その日から倉庫の片付けになった。埃で真っ黒な手を見て、俺は請求を取り下げた。"
         }
       ]
     }
@@ -516,7 +504,7 @@ export const storyData: StoryDataType = {
       "lines": [
         {
           "ifPassed": "labor_tribunal",
-          "text": "泣きながら話すうちに、声が大きくなった。机を叩いていた。"
+          "text": "残業パンを、一人に一個ずつ配った。審判官は受け取らなかった。部長が「それ、うちの支給品ですよ」と笑った。腹が立って、止まらなくなった。"
         },
         {
           "ifPassed": "company_initial_response",
@@ -555,15 +543,19 @@ export const storyData: StoryDataType = {
           "text": "審判官は、少し首をかしげた。「それで、残れと言われた証拠は、ないんですね？」。答えに詰まった。審判官は言った。「では、会社の案の30万円で、どうでしょう」。隣の弁護士が何か言いかけたときには、もううなずいていた。"
         },
         {
+          "ifPassed": "negotiation_pressure_tactics",
+          "text": "審判の日、会社の弁護士が入り口の記録を出した。俺が会社を出たのは、毎日17時だった。手帳には19時とある。審判官は手帳を閉じた。「では、会社の案の30万円で、どうでしょう」。隣の弁護士は、俺の顔を見て、何も言わなかった。"
+        },
+        {
           "ifPassed": "company_initial_response",
-          "text": "書面の最後の一行に、30万円とあった。"
+          "text": "誤字は数えると19か所あった。正の字を4つ弱書いて送り返すと、会社の弁護士から電話が来た。「だいぶお疲れのようですね。30万円で区切りませんか」。言われてみれば、疲れていた。"
         },
         {
           "ifPassed": "lawyer_individual_negotiation",
           "text": "口まねは、そっくりだった。けれど会議室には、もう30万円の書類が用意してあった。"
         },
         {
-          "text": "3分の説明は、よくまとまっていた。「では、争わず早めに」と弁護士は言った。ひと月後、会社が出してきた金額は30万円だった。"
+          "text": "弁護士の部長役は、ひどく優しかった。「できたらでいいから、今日中にね」。俺は「大丈夫です」と笑って引き受けた。弁護士は少し考えて言った。「では、争わず早めに」。ひと月後、会社が出してきた金額は30万円だった。"
         }
       ]
     },
@@ -588,10 +580,10 @@ export const storyData: StoryDataType = {
       "lines": [
         {
           "ifPassed": "company_counteroffer",
-          "text": "「それなら、今日中に」と人事部長は言った。"
+          "text": "12枚を紙飛行機にして、会社の窓に飛ばした。入ったのは1機だけだった。すぐに人事部長から電話が来た。「届いた1枚に、署名があれば結構です。今日中に」。拾い直した1枚の下に、名前を書いた。"
         },
         {
-          "text": "8割で受けると言うと、人事部長はすぐに立ち上がった。「では、書類は今日中にご自宅へ」。弁護士が止める前に、俺はうなずいていた。その晩、届いた紙に署名した。"
+          "text": "8割と煙草でいいと言うと、部長は煙草の箱を抱えて離さなかった。人事部長がすぐに言った。「8割のほうは、今日中に書類にします」。弁護士が止める前に、俺はうなずいていた。その晩、届いた紙に署名した。煙草のことは、一行もなかった。"
         }
       ]
     }
@@ -610,7 +602,7 @@ export const storyData: StoryDataType = {
           "text": "11ページ目の一行。分かっていて、判を押して返した。こんなに早く効くとは、思っていなかった。"
         },
         {
-          "text": "書類の11ページ目に、たしかに俺の署名の上に、そう書いてある。"
+          "text": "11ページ目の一行。その紙にも、俺は拍手してから判を押していた。拍手すると、読んだ気になった。"
         }
       ]
     },
@@ -629,7 +621,19 @@ export const storyData: StoryDataType = {
     "text": "事件は、裁判に移った。\n\n判決の日、弁護士が小さくうなずいた。\n\n全額が、認められた。会社の責任も、はっきりと書かれていた。\n\n全部、本当のことだった。裁判所が、そう言ってくれた。ここまで、1年以上かかった。\n\n会社が潰れたと聞いたのは、その3日後だった。\n\n片田舎の建物の前に、紙が一枚貼ってある。同期と後輩が、その前に立っていた。二人とも、先月の給料が出ていないという。\n\n部長は、とっくに別の会社に移っていた。\n\n「先輩、勝ったんすよね」\n\n後輩が言った。嫌味ではなかった。\n\n判決の紙を持ったまま、何も答えられなかった。\n\n【バッドエンド：勝訴、払う相手なし】",
     "background": "/images/bg/bad_end_office.jpg",
     "bgm": "/bgm/d6.mp3",
-    "choices": []
+    "choices": [],
+    "arrival": {
+      "at": 0,
+      "lines": [
+        {
+          "ifPassed": "settlement_agreement_review",
+          "text": "11ページ目だけ、鶴のままにして返した。人事部長から電話が来た。「鶴には判が押せませんので、振り込みは止めます」。"
+        },
+        {
+          "text": "「残りはいいので、部長の椅子をください」。部長は椅子にしがみついた。話し合いは、そこで終わった。"
+        }
+      ]
+    }
   },
 
   "union_route": {
