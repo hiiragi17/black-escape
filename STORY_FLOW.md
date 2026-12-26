@@ -86,7 +86,7 @@ graph TD
   job_hunt_start{"職務経歴書の画面を開いて、手が止まった。"}
   job_hunt_in_secret{"「成果」の欄を、そのまま送った。返事はほ"}
   first_interview{"二人で一本見送った。次の電車が来ると、後"}
-  interview_honest{"名前を呼ばれた。体が勝手に立ち上がった。"}
+  interview_honest{"体が勝手に立ち上がった。「申し訳ありませ"}
   resignation_day{"翌日、書面が届いた。残業代は、1分から出"}
   resign_phone_threat{"「辞めます！　一身上の都合により！」  "}
   walk_home_last_day{"番号を最後まで読み上げると、部長は携帯を"}
@@ -178,7 +178,7 @@ graph TD
   job_hunt_in_secret -->|"眠る時間を削って、応募の数を増..."| job_search_burnout
   first_interview -->|"練習したとおり「挑戦したい」と..."| job_search_burnout
   first_interview -->|"今の会社の悪口を、1時間かけて..."| interview_complaint
-  first_interview -->|"名前を呼ばれた瞬間、立って謝る"| interview_honest
+  first_interview -->|"立ち上がって、まず謝る"| interview_honest
   interview_honest -->|"「書面をもらうまで、お断りしま..."| resignation_day
   interview_honest -->|"「よろしくお願いします」と、そ..."| another_black_company
   interview_honest -->|"返事の前に、部長に内定を自慢す..."| bragged_offer
