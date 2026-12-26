@@ -3,6 +3,7 @@
 union_route:
   title: 組合、ないのかなあ
   scene: office
+  retry: true
   text: |
     「労働組合とか、ないのかなあ」
 
@@ -24,6 +25,7 @@ union_route:
 research_union:
   title: 名乗り
   scene: office
+  retry: true
   text: |
     「家族会議って何だよ」と言いながら、同期は来た。後輩も来た。
 
@@ -43,6 +45,7 @@ research_union:
 form_union_three:
   title: 最初の一手
   scene: office
+  retry: true
   text: |
     社訓を守る会。部長は「感心じゃないか」と言って、渡された規約を大声で読み上げた。専務の前だと、渡された紙は何でも読む人だ。
 
@@ -62,6 +65,7 @@ form_union_three:
 company_union_busting:
   title: 呼ばれた後輩
   scene: office_tense
+  retry: true
   text: |
     申請書は、台車で運んだ。
 
@@ -81,6 +85,7 @@ company_union_busting:
 union_member_wavering:
   title: 主任の誘い
   scene: office
+  retry: true
   text: |
     弁当の匂いの中で、人事部長は5分で面談を切り上げた。
 
@@ -100,6 +105,7 @@ union_member_wavering:
 gather_union_evidence:
   title: 三枚の明細
   scene: office
+  retry: true
   text: |
     三人の主任志望に、人事部長は「少し考えます」と言ったきり、二度とその話をしなかった。
 
@@ -119,6 +125,7 @@ gather_union_evidence:
 union_day_before:
   title: 前の日の打ち合わせ
   scene: office_tense
+  retry: true
   text: |
     朝礼のたび、全員が110円の額を見上げるようになった。
 
@@ -136,6 +143,7 @@ union_day_before:
 union_read_payslip:
   title: 団体交渉の日
   scene: office
+  retry: true
   text: |
     「有給は甘え！」の声が廊下まで響き、会社の弁護士は青い顔で帰った。
 
@@ -151,6 +159,7 @@ union_read_payslip:
 cut_executive_pay:
   title: 赤字の言い訳
   scene: office_tense
+  retry: true
   text: |
     「残業代……ひゃく、じゅうえん」
 
@@ -170,8 +179,9 @@ cut_executive_pay:
 negotiation_final_stage:
   title: 口止めの条件
   scene: office
+  retry: true
   text: |
-    1日3時間の煙草休憩を3年分。同期の計算では、三人の未払いより多かった。
+    1日3時間の煙草休憩を3年分。同期が部長の時給で計算すると、ばかにできない額になった。
 
     専務が言った。「全額、払います」
 
@@ -187,12 +197,15 @@ negotiation_final_stage:
 win_overtime_pay:
   title: 仲間を増やす
   scene: office
+  retry: true
   text: |
+    専務は渋い顔で、口止めの条件を下げた。煙草の時間の話を、外でされたくないらしい。
+
     桁の違う明細が、三人に配られた。隠し事はしないので、後輩が給湯室に貼った。
 
     仲間を増やしたい。でも、声をかけると、みんな目をそらす。
 
-    一人だけ、部長に何も言われずに、毎日17時に消える人がいる。どうやっているのか、誰も知らない。
+    定時で帰る人たちの中に一人だけ、部長に何も言われずに、毎日17時に消える人がいる。どうやっているのか、誰も知らない。
   choices:
     - text: 全社員に「会社を変えよう」とメールする
       next: premature_expansion
@@ -204,16 +217,17 @@ win_overtime_pay:
 union_step_in:
   title: 部長の逆襲
   scene: office_tense
+  retry: true
   text: |
     師匠の教えは一つだった。「帰ると決めてから、出社する」
 
-    会員は20人になった。すると部長は、会員の机にだけ束を積み始めた。自分は早く帰る。
+    その教えを一人ずつに話すと、目をそらしていた人が顔を上げた。ひと月で、会員は20人になった。すると部長は、会員の机にだけ束を積み始めた。自分は早く帰る。
 
     社訓には、こうある。「一、残業は愛」。
   choices:
     - text: 束を部長の机に返して、全員で定時に帰る
       next: small_union_success
-    - text: 抜けたがる人を、法律で正しく説得する
+    - text: 抜けたがる人に「家族だろ」と社訓で迫る
       next: union_internal_conflict
     - text: 「愛です！」と、部長の仕事を全員で奪って残る
       next: company_reform_negotiation
@@ -221,6 +235,7 @@ union_step_in:
 company_reform_negotiation:
   title: 「何を変えれば」
   scene: office_hope
+  retry: true
   text: |
     部長の仕事は、なくなった。20人の深夜の残業代だけが、積み上がった。
 
@@ -230,7 +245,7 @@ company_reform_negotiation:
   choices:
     - text: 「何も。社訓を全部、本気で守ってください」
       next: union_live_at_office
-    - text: 「残業も土曜も飲み会も、全部禁止で」
+    - text: 「社訓に、2番を作ってください」
       next: union_poster_reform
     - text: 「まず残業から、少しずつ」
       next: union_bargaining_breakdown
@@ -238,6 +253,7 @@ company_reform_negotiation:
 union_live_at_office:
   title: 会社は家族
   scene: office_tense
+  retry: true
   text: |
     専務は喜んで帰った。
 
@@ -245,7 +261,7 @@ union_live_at_office:
 
     その晩、20人が布団を持って出社した。電気はつけっぱなし。深夜の割増は、本気でつく。
   choices:
-    - text: 部長だけを、会社に住まわせる
+    - text: 部長の家に、20人で引っ越す
       next: union_internal_conflict
     - text: やっぱり社訓は破って、家に帰る
       next: union_dissolution
@@ -255,18 +271,19 @@ union_live_at_office:
 union_recording_power:
   title: 朝礼
   scene: office_tense
+  retry: true
   text: |
     ひと月で、電気代と割増が、会社の通帳を食い尽くした。専務の机に、俺たちの住民票の写しがある。
 
     月曜の朝礼。全員が起立している。部長、専務、人事部長、会社の弁護士。
 
-    手帳と、明細と、録音。内ポケットには、退職届。
+    手帳と、明細と、録音。内ポケットには、退職届。ひと月ここで暮らして分かった。何を守らせても、会社は俺たちの家にはならない。ゆうべ、布団を並べて20人全員で書いた。
   choices:
     - text: 録音だけ流して「もっと払え」と迫る
       next: evidence_backfire
     - text: 全部を一度に出して、全員で退職届を読む
       next: company_wide_union
-    - text: 反省した会社を、立て直すために残る
+    - text: 通帳が空の会社を、立て直すために残る
       next: union_poster_reform
 
 company_wide_union:
@@ -278,13 +295,15 @@ company_wide_union:
 
     その後のことは、定時で帰る人が教えてくれた。
 
-    部長は、誰もいない朝礼で、一人で社訓を唱えている。声が小さいと言う人がいないので、何度もやり直しているらしい。
+    部長は、席の空いた朝礼で、一人で社訓を唱えている。声が小さいと言う人がいないので、何度もやり直しているらしい。
 
-    専務は、言うがままになる相手を失った。
+    専務は、誰の言うとおりにすればいいのか、分からなくなった。
 
     人事部長の机には、20人分の退職届が積まれた。
 
     会社の弁護士は、社訓を読み直して、黙って帰った。
+
+    会社を出ると、20人はそれぞれの方向に歩いていった。最後まで隣にいたのは、同期と後輩だった。
 
     同期が囁く。「今週の土曜、何する？」
 
@@ -573,10 +592,10 @@ union_internal_conflict:
   arrival:
     - if_passed: union_live_at_office
       text: |
-        寝袋の部長に、俺は言った。「根性が足りないんですよ、根性が」
+        部長の家の居間に、20人分の布団を敷いた。眠れないと文句を言う部長に、俺は言った。「根性が足りないんですよ、根性が」
     - if_passed: union_step_in
       text: |
-        抜けたいという人に、法律を正しく説明した。全部、正しかった。その人はうつむいた。
+        抜けたいという人に、社訓を突きつけた。「会社は家族。組合も家族だろ。家族は、抜けないぞ」。その人はうつむいた。
     - text: |
         受けるふりをしに行った後輩は、30分で全部ばれて戻ってきた。「次は、うまくやってくれ」と俺は言った。
   text: |
@@ -588,7 +607,7 @@ union_internal_conflict:
 
     返す言葉がなかった。
 
-    「すみません」と、小さな声がくり返している。謝らせたかったわけではない。
+    後輩が、小さな声で「すみません」とくり返していた。謝らせたかったわけではない。
 
     次の集まりには、誰も来なかった。
 
@@ -762,13 +781,13 @@ small_union_success:
   arrival:
     - if_passed: union_step_in
       text: |
-        全員で束を返して、17時に帰った。締め切りの朝、若い順に呼び出されて、20人は一人ずつ抜けた。最後に、三人が残った。
+        全員で束を返して、17時に帰った。翌朝から、会員は若い順に呼び出された。一人ずつ抜けて、20人のうち17人がいなくなった。残ったのは、俺と同期と後輩の三人だった。
     - text: |
         条件をのんだ。お金は、すぐに振り込まれた。
   text: |
     {来た道}
 
-    三人の明細にだけ、正しい残業代が載るようになった。
+    正しい明細をもらえるのは、三人だけになった。
 
     俺たちの机には、もう束が置かれない。17時に帰れる。タクシー代の心配もしなくていい。
 
@@ -789,7 +808,7 @@ small_union_success:
     emoji: 💡
     page_title: 三人だけの明細
     share_text: |
-      三人の明細にだけ、正しい残業代が載るようになった。
+      正しい明細をもらえるのは、三人だけになった。
       22時、違う部署の新人が、一人でパンを食べていた。
     hashtags: [三人だけの勝利, ノベルゲーム]
     visitor_title: 誰かが、三人だけで助かりました
@@ -841,20 +860,30 @@ union_poster_reform:
     - if_passed: union_recording_power
       text: |
         残ると言うと、専務は涙ぐんだ。「では、さっそく改革します」
+
+        翌月、廊下に貼り紙が出た。「残業禁止。土曜出勤禁止。飲み会禁止」
+
+        17時に全員が打刻をして、席に戻った。仕事の量は、何も変わっていない。
+
+        「全部、変えました」と専務が言った。本気で、そう思っている顔だった。
+
+        もう一度話し合いを申し込むと、人事部長が出てきた。
+
+        「残業も、土曜出勤も、飲み会も、もう禁止しました。ほかに、何か」
     - text: |
-        全部禁止、と聞いて、専務は大きくうなずいた。
+        2番、と聞いて、専務は大きくうなずいた。「作詞は、得意です」
+
+        翌月、廊下に貼り紙が出た。社訓の2番だった。「一、残業は禁止。一、土曜も飲み会も禁止」
+
+        17時に全員が打刻をして、席に戻った。仕事の量は、何も変わっていない。
+
+        「歌えるように、しました」と専務が言った。本気で、そう思っている顔だった。
+
+        もう一度話し合いを申し込むと、人事部長が出てきた。
+
+        「2番まで、守っています。ほかに、何か」
   text: |
     {来た道}
-
-    翌月、廊下に貼り紙が出た。「残業禁止。土曜出勤禁止。飲み会禁止」
-
-    17時に全員が打刻をして、席に戻った。仕事の量は、何も変わっていない。
-
-    「全部、変えました」と専務が言った。本気で、そう思っている顔だった。
-
-    もう一度話し合いを申し込むと、人事部長が出てきた。
-
-    「残業も、土曜出勤も、飲み会も、もう禁止しました。ほかに、何か」
 
     明細から、残業代の行が消えた。
 

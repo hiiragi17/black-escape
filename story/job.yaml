@@ -4,6 +4,7 @@
 job_hunt_start:
   title: 書けない職務経歴書
   scene: office
+  retry: true
   text: |
     職務経歴書の画面を開いて、手が止まった。
 
@@ -25,6 +26,7 @@ job_hunt_start:
 job_hunt_in_secret:
   title: ホームの後輩
   scene: office_tense
+  retry: true
   text: |
     「成果」の欄を、そのまま送った。返事はほとんど来なかった。一社だけ、面接の案内が届いた。
 
@@ -46,8 +48,11 @@ job_hunt_in_secret:
 first_interview:
   title: 平日の昼の面接
   scene: office
+  retry: true
   text: |
-    午後だけ休みを取った。平日の昼間に、会社の外にいる。
+    二人で一本見送った。次の電車が来ると、後輩は立ち上がった。「行ってきます」。声は、さっきより少し大きかった。
+
+    俺は午後だけ休みを取った。平日の昼間に、会社の外にいる。
 
     面接の部屋は静かだった。向かいに座った二人は、書類を丁寧に読んでから顔を上げた。
 
@@ -67,6 +72,7 @@ first_interview:
 interview_honest:
   title: 「有給は甘え」
   scene: office
+  retry: true
   text: |
     「一、会社は家族！ 一、残業は愛！ 一、有給は甘え！」
 
@@ -78,7 +84,7 @@ interview_honest:
 
     鞄から明細を出して、机に置いた。今度は誰も、理由を聞かなかった。
 
-    3日後、担当の人から電話が来た。「内定です。来週からどうですか。細かいことは、入ってからのお楽しみで」
+    3日後、担当の人から電話が来た。「内定です。来月からどうですか。細かいことは、入ってからのお楽しみで」
   choices:
     - text: 「書面をもらうまで、お断りします」
       next: resignation_day
@@ -90,6 +96,7 @@ interview_honest:
 resignation_day:
   title: 退職届
   scene: office_tense
+  retry: true
   text: |
     翌日、書面が届いた。残業代は、1分から出ると書いてあった。読んで、今度は「お願いします」と返事をした。
 
@@ -111,6 +118,7 @@ resignation_day:
 resign_phone_threat:
   title: 電話を一本
   scene: office_tense
+  retry: true
   text: |
     「一身上の都合により！」
 
@@ -132,6 +140,7 @@ resign_phone_threat:
 walk_home_last_day:
   title: 最後の日の帰り道
   scene: office
+  retry: true
   text: |
     番号を最後まで読み上げると、部長は携帯を持ったまま、しばらく動かなかった。それから、黙ってポケットにしまった。
 
@@ -356,9 +365,11 @@ under_ashtray:
 resignation_dragged:
   scene: bad_end
   text: |
-    「日付だけ、直しといて」と部長は言った。
+    朝礼の後、部長の机に退職届を置いた。「後輩に全部教えたいんで、ひと月延ばします」。自分から言った。
 
-    後任は、ひと月たっても決まらなかった。
+    部長は中も見ずに突き返した。「じゃあ、日付だけ直しといて」
+
+    後輩には、ひと月で全部教えた。すると部長は言った。「後輩一人じゃ回らないだろ。後任が決まるまで頼むよ」
 
     「募集はかけてる」と部長は言う。求人を探してみたが、うちの会社の名前はどこにもなかった。
 
@@ -492,7 +503,7 @@ parting_and_cry_then_jobhunt:
 
     「俺も、辞めます」
 
-    季節が変わる頃、俺は新しい会社にいた。初出勤の朝、携帯に後輩からメッセージが届いた。
+    翌月、俺は新しい会社にいた。初出勤の朝、携帯に後輩からメッセージが届いた。
 
     「俺も、次が決まりました」
 
