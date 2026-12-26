@@ -39,7 +39,7 @@
 - ✅ **勝訴、払う相手なし** (`judgment_too_late`)
 - ✅ **話せば分かる、と言われて** (`lawyer_initial_consultation_bad`)
 - ✅ **怒鳴ったのは、一度だけ** (`lawyer_negotiation_breakdown`)
-- ✅ **大したことじゃないんですが** (`lawyer_refuses_case`)
+- ✅ **伝わらなかった社訓** (`lawyer_refuses_case`)
 - ✅ **白い日** (`lawyer_white_days`)
 - ✅ **逃げ切った、ひとりで** (`left_junior_behind`)
 - ✅ **報復で精神を病んで退職** (`mental_breakdown`)
@@ -117,7 +117,7 @@ graph TD
   receive_settlement_money["弁護士による和解成功"]
   incompetent_lawyer["即日解決"]
   lawyer_initial_consultation_bad["話せば分かる、と言われて"]
-  lawyer_refuses_case["大したことじゃないんですが"]
+  lawyer_refuses_case["伝わらなかった社訓"]
   lawyer_white_days["白い日"]
   deleted_mail["消えた包み紙"]
   empty_desk["何もない机"]
@@ -194,7 +194,7 @@ graph TD
   consult_lawyer_first -->|"字が下手な看板の事務所の戸をた..."| lawyer_initial_consultation
   consult_lawyer_first -->|"「即日解決」の事務所に、今日会..."| incompetent_lawyer
   consult_lawyer_first -->|"駅前の、いちばん立派な事務所に..."| lawyer_initial_consultation_bad
-  lawyer_initial_consultation -->|"「大したことじゃないんですが」..."| lawyer_refuses_case
+  lawyer_initial_consultation -->|"社訓を、手話で披露する"| lawyer_refuses_case
   lawyer_initial_consultation -->|"要点を、3分できれいにまとめる"| quick_low_settlement
   lawyer_initial_consultation -->|"立ち上がって、社訓を歌にして聞..."| evidence_collection_phase
   evidence_collection_phase -->|"残業パンの包み紙に、時刻を書い..."| deleted_mail
@@ -220,7 +220,7 @@ graph TD
   labor_tribunal -->|"時刻と金額を、正確に読み上げる"| quick_low_settlement
   labor_tribunal -.->|"部長の口まねで、先に「おう」と..."| quick_low_settlement
   settlement_amount_negotiation -->|"「全額か、部長が社訓を唱えるか..."| company_counteroffer
-  settlement_amount_negotiation -->|"「部長が謝るまで、案はのまない..."| client_lawyer_conflict
+  settlement_amount_negotiation -->|"「全額か、部長に煙草を一生やめ..."| client_lawyer_conflict
   settlement_amount_negotiation -->|"案を断って、判決まで争う"| judgment_too_late
   company_counteroffer -->|"金額だけ確かめて、署名する"| unfair_contract_terms
   company_counteroffer -->|"早く振り込むなら、と今日署名す..."| rushed_signature
@@ -264,12 +264,12 @@ graph TD
   win_overtime_pay -->|"定時で帰る人に、弟子入りする"| union_step_in
   win_overtime_pay -->|"仲間を六人集めて、仕事を止める"| union_six_strike
   union_step_in -->|"束を部長の机に返して、全員で定..."| small_union_success
-  union_step_in -->|"抜けたがる人を、法律で正しく説..."| union_internal_conflict
+  union_step_in -->|"抜けたがる人に「家族だろ」と社..."| union_internal_conflict
   union_step_in -->|"「愛です！」と、部長の仕事を全..."| company_reform_negotiation
   company_reform_negotiation -->|"「何も。社訓を全部、本気で守っ..."| union_live_at_office
-  company_reform_negotiation -->|"「残業も土曜も飲み会も、全部禁..."| union_poster_reform
+  company_reform_negotiation -->|"「社訓に、2番を作ってください..."| union_poster_reform
   company_reform_negotiation -->|"「まず残業から、少しずつ」"| union_bargaining_breakdown
-  union_live_at_office -->|"部長だけを、会社に住まわせる"| union_internal_conflict
+  union_live_at_office -->|"部長の家に、20人で引っ越す"| union_internal_conflict
   union_live_at_office -->|"やっぱり社訓は破って、家に帰る"| union_dissolution
   union_live_at_office -->|"全員で会社に住み、住民票まで移..."| union_recording_power
   union_recording_power -->|"録音だけ流して「もっと払え」と..."| evidence_backfire

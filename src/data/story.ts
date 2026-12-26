@@ -289,7 +289,7 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "「大したことじゃないんですが」と前置きする", "next": "lawyer_refuses_case" },
+      { "text": "社訓を、手話で披露する", "next": "lawyer_refuses_case" },
       { "text": "要点を、3分できれいにまとめる", "next": "quick_low_settlement" },
       { "text": "立ち上がって、社訓を歌にして聞かせる", "next": "evidence_collection_phase" }
     ]
@@ -385,7 +385,7 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "「全額か、部長が社訓を唱えるか選んでください」", "next": "company_counteroffer" },
-      { "text": "「部長が謝るまで、案はのまない」と言い張る", "next": "client_lawyer_conflict" },
+      { "text": "「全額か、部長に煙草を一生やめてもらいます」と迫る", "next": "client_lawyer_conflict" },
       { "text": "案を断って、判決まで争う", "next": "judgment_too_late" }
     ]
   },
@@ -440,7 +440,7 @@ export const storyData: StoryDataType = {
   },
 
   "lawyer_refuses_case": {
-    "text": "「分かりました。もし、話したくなったら、また来てください」\n\n帰り道、23時まで残った日のことを思い出した。部長の束が、机に積まれていく音も。\n\n歌ってでも、言えばよかった。もう一度予約する勇気は、とうとう出なかった。\n\n【バッドエンド：大したことじゃないんですが】",
+    "text": "社訓を、手話で披露した。うろ覚えだったので、「本気」のあたりから盆踊りになった。\n\n弁護士は、最後まで黙って見ていた。それから、困った顔で言った。「すみません。手話は、分からなくて」\n\n「もし、声に出して話せるようになったら、また来てください」\n\n帰り道、23時まで残った日のことを思い出した。部長の束が、机に積まれていく音も。\n\n歌ってでも、言えばよかった。もう一度予約する勇気は、とうとう出なかった。\n\n【バッドエンド：伝わらなかった社訓】",
     "background": "/images/bg/bad_end_office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": []
@@ -477,7 +477,7 @@ export const storyData: StoryDataType = {
       "lines": [
         {
           "ifPassed": "labor_tribunal",
-          "text": "弁護士が、小声で言った。「解決の案で、謝罪までは決められないんです」\n\nそれを聞いて、部長が笑った。あの顔が明日も会社にあるなら、8割の金に意味はないと思った。俺は、弁護士に言った。「だったら、あの人を辞めさせてください」"
+          "text": "弁護士が、小声で言った。「解決の案で、煙草までは決められないんです」\n\nそれを聞いて、部長が笑って、煙草の箱を指ではじいた。あの顔が明日も会社にあるなら、8割の金に意味はないと思った。俺は、弁護士に言った。「だったら、あの人を辞めさせてください」"
         },
         {
           "text": "部長を辞めさせたい。それだけを、繰り返した。"
@@ -758,7 +758,7 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "束を部長の机に返して、全員で定時に帰る", "next": "small_union_success" },
-      { "text": "抜けたがる人を、法律で正しく説得する", "next": "union_internal_conflict" },
+      { "text": "抜けたがる人に「家族だろ」と社訓で迫る", "next": "union_internal_conflict" },
       { "text": "「愛です！」と、部長の仕事を全員で奪って残る", "next": "company_reform_negotiation" }
     ]
   },
@@ -770,7 +770,7 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n99.mp3",
     "choices": [
       { "text": "「何も。社訓を全部、本気で守ってください」", "next": "union_live_at_office" },
-      { "text": "「残業も土曜も飲み会も、全部禁止で」", "next": "union_poster_reform" },
+      { "text": "「社訓に、2番を作ってください」", "next": "union_poster_reform" },
       { "text": "「まず残業から、少しずつ」", "next": "union_bargaining_breakdown" }
     ]
   },
@@ -781,7 +781,7 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "部長だけを、会社に住まわせる", "next": "union_internal_conflict" },
+      { "text": "部長の家に、20人で引っ越す", "next": "union_internal_conflict" },
       { "text": "やっぱり社訓は破って、家に帰る", "next": "union_dissolution" },
       { "text": "全員で会社に住み、住民票まで移す", "next": "union_recording_power" }
     ]
@@ -908,11 +908,11 @@ export const storyData: StoryDataType = {
       "lines": [
         {
           "ifPassed": "union_live_at_office",
-          "text": "寝袋の部長に、俺は言った。「根性が足りないんですよ、根性が」"
+          "text": "部長の家の居間に、20人分の布団を敷いた。眠れないと文句を言う部長に、俺は言った。「根性が足りないんですよ、根性が」"
         },
         {
           "ifPassed": "union_step_in",
-          "text": "抜けたいという人に、法律を正しく説明した。全部、正しかった。その人はうつむいた。"
+          "text": "抜けたいという人に、社訓を突きつけた。「会社は家族。組合も家族だろ。家族は、抜けないぞ」。その人はうつむいた。"
         },
         {
           "text": "受けるふりをしに行った後輩は、30分で全部ばれて戻ってきた。「次は、うまくやってくれ」と俺は言った。"
@@ -995,7 +995,7 @@ export const storyData: StoryDataType = {
   },
 
   "union_poster_reform": {
-    "text": "翌月、廊下に貼り紙が出た。「残業禁止。土曜出勤禁止。飲み会禁止」\n\n17時に全員が打刻をして、席に戻った。仕事の量は、何も変わっていない。\n\n「全部、変えました」と専務が言った。本気で、そう思っている顔だった。\n\nもう一度話し合いを申し込むと、人事部長が出てきた。\n\n「残業も、土曜出勤も、飲み会も、もう禁止しました。ほかに、何か」\n\n明細から、残業代の行が消えた。\n\n「前は、少しはついてたよな」と、同期が言った。\n\n後輩が、貼り紙の前で足を止めた。\n\n「これ、俺たちが頼んだんすよね」\n\n【バッドエンド：貼り紙だけの改革】",
+    "text": "明細から、残業代の行が消えた。\n\n「前は、少しはついてたよな」と、同期が言った。\n\n後輩が、貼り紙の前で足を止めた。\n\n「これ、俺たちが頼んだんすよね」\n\n【バッドエンド：貼り紙だけの改革】",
     "background": "/images/bg/bad_end_office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": [],
@@ -1004,10 +1004,10 @@ export const storyData: StoryDataType = {
       "lines": [
         {
           "ifPassed": "union_recording_power",
-          "text": "残ると言うと、専務は涙ぐんだ。「では、さっそく改革します」"
+          "text": "残ると言うと、専務は涙ぐんだ。「では、さっそく改革します」\n\n翌月、廊下に貼り紙が出た。「残業禁止。土曜出勤禁止。飲み会禁止」\n\n17時に全員が打刻をして、席に戻った。仕事の量は、何も変わっていない。\n\n「全部、変えました」と専務が言った。本気で、そう思っている顔だった。\n\nもう一度話し合いを申し込むと、人事部長が出てきた。\n\n「残業も、土曜出勤も、飲み会も、もう禁止しました。ほかに、何か」"
         },
         {
-          "text": "全部禁止、と聞いて、専務は大きくうなずいた。"
+          "text": "2番、と聞いて、専務は大きくうなずいた。「作詞は、得意です」\n\n翌月、廊下に貼り紙が出た。社訓の2番だった。「一、残業は禁止。一、土曜も飲み会も禁止」\n\n17時に全員が打刻をして、席に戻った。仕事の量は、何も変わっていない。\n\n「歌えるように、しました」と専務が言った。本気で、そう思っている顔だった。\n\nもう一度話し合いを申し込むと、人事部長が出てきた。\n\n「2番まで、守っています。ほかに、何か」"
         }
       ]
     }

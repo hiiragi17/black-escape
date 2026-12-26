@@ -39,7 +39,7 @@ lawyer_initial_consultation:
 
     「数字は分かりました。分からないのは、会社の空気です。聞かせてください。できれば、詳しく」
   choices:
-    - text: 「大したことじゃないんですが」と前置きする
+    - text: 社訓を、手話で披露する
       next: lawyer_refuses_case
     - text: 要点を、3分できれいにまとめる
       next: quick_low_settlement
@@ -193,7 +193,7 @@ settlement_amount_negotiation:
   choices:
     - text: 「全額か、部長が社訓を唱えるか選んでください」
       next: company_counteroffer
-    - text: 「部長が謝るまで、案はのまない」と言い張る
+    - text: 「全額か、部長に煙草を一生やめてもらいます」と迫る
       next: client_lawyer_conflict
     - text: 案を断って、判決まで争う
       next: judgment_too_late
@@ -340,22 +340,26 @@ lawyer_initial_consultation_bad:
 lawyer_refuses_case:
   scene: bad_end
   text: |
-    「分かりました。もし、話したくなったら、また来てください」
+    社訓を、手話で披露した。うろ覚えだったので、「本気」のあたりから盆踊りになった。
+
+    弁護士は、最後まで黙って見ていた。それから、困った顔で言った。「すみません。手話は、分からなくて」
+
+    「もし、声に出して話せるようになったら、また来てください」
 
     帰り道、23時まで残った日のことを思い出した。部長の束が、机に積まれていく音も。
 
     歌ってでも、言えばよかった。もう一度予約する勇気は、とうとう出なかった。
   ending:
     type: bad
-    name: 大したことじゃないんですが
+    name: 伝わらなかった社訓
     emoji: 🤐
-    page_title: 大したことじゃないんですが
+    page_title: 伝わらなかった社訓
     share_text: |
-      「大したことじゃないんですが」
-      話しながら、なぜか部長をかばっていた。
+      社訓を、手話で披露した。
+      「すみません。手話は、分からなくて」
     hashtags: [言えなかったこと, ノベルゲーム]
-    visitor_title: 誰かが、つらいと言えませんでした
-    visitor_subtitle: 話しながら、部長をかばっていたそうです
+    visitor_title: 誰かが、社訓を踊って帰りました
+    visitor_subtitle: 弁護士は、手話が分からなかったそうです
     visitor_color: gray
 
 lawyer_white_days:
@@ -445,9 +449,9 @@ client_lawyer_conflict:
   arrival:
     - if_passed: labor_tribunal
       text: |
-        弁護士が、小声で言った。「解決の案で、謝罪までは決められないんです」
+        弁護士が、小声で言った。「解決の案で、煙草までは決められないんです」
 
-        それを聞いて、部長が笑った。あの顔が明日も会社にあるなら、8割の金に意味はないと思った。俺は、弁護士に言った。「だったら、あの人を辞めさせてください」
+        それを聞いて、部長が笑って、煙草の箱を指ではじいた。あの顔が明日も会社にあるなら、8割の金に意味はないと思った。俺は、弁護士に言った。「だったら、あの人を辞めさせてください」
     - text: |
         部長を辞めさせたい。それだけを、繰り返した。
   text: |
