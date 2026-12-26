@@ -397,6 +397,21 @@ export const endings: Record<string, Ending> = {
     }
   },
 
+  "tribunal_early_reply": {
+    "type": "bad",
+    "name": "返事が早い",
+    "title": "返事が早い - ブラック企業からの脱出",
+    "description": "呼ばれていないのに「おう」と言った。 30万円で、名前を書いた。",
+    "shareText": "呼ばれていないのに「おう」と言った。\n30万円で、名前を書いた。\n\n#早すぎる和解 #ノベルゲーム",
+    "emoji": "🙋",
+    "shareMessage": {
+      "icon": "🙋",
+      "title": "誰かが、30万円で終わらせました",
+      "subtitle": "呼ばれる前に、返事をしたそうです",
+      "color": "text-yellow-300"
+    }
+  },
+
   "rushed_signature": {
     "type": "bad",
     "name": "急いだ署名",
