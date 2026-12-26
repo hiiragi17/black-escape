@@ -110,7 +110,7 @@ graph TD
   lawyer_individual_negotiation{"同期は「やっと数字の使い道ができた」と言"}
   company_initial_response{"封を切って請求額を読み上げ、手を叩いた。"}
   negotiation_pressure_tactics{"赤ペンの返事の次の週、俺の席は、部屋の一"}
-  labor_tribunal{"「お先です」と叫んで帰る俺を、部長は毎日"}
+  labor_tribunal{"17時に黙って帰る俺を、部長は毎日、口を"}
   settlement_amount_negotiation{"「おう、今日中な。俺がそう言ったら、残る"}
   company_counteroffer{"部長は長いこと黙った。隣の人事部長が、た"}
   settlement_agreement_review{"1枚ずつ鶴にしていくと、11枚目で手が止"}
@@ -211,8 +211,8 @@ graph TD
   company_initial_response -->|"もう疲れた。30万円で区切る"| quick_low_settlement
   company_initial_response -->|"書面を持って会議室へ行き、大声..."| lawyer_negotiation_breakdown
   company_initial_response -.->|"赤ペンで誤字を直して、送り返す"| negotiation_pressure_tactics
-  negotiation_pressure_tactics -->|"弁当を広げ、17時に「お先です..."| labor_tribunal
-  negotiation_pressure_tactics -->|"席で、17時まで社訓を小声で唱..."| empty_desk
+  negotiation_pressure_tactics -->|"弁当を広げ、17時に「お先です..."| empty_desk
+  negotiation_pressure_tactics -->|"17時に黙って帰り、時刻を手帳..."| labor_tribunal
   negotiation_pressure_tactics -->|"部長の条件をのんで、有給で海へ..."| intimidation_success
   labor_tribunal -->|"涙ながらに、3年間を訴える"| lawyer_negotiation_breakdown
   labor_tribunal -->|"部長の煙草の本数を読み上げる"| quick_low_settlement
@@ -220,15 +220,13 @@ graph TD
   labor_tribunal -->|"時刻と金額を、正確に読み上げる"| quick_low_settlement
   labor_tribunal -.->|"部長の口まねで、先に「おう」と..."| quick_low_settlement
   settlement_amount_negotiation -->|"「全額か、部長が社訓を唱えるか..."| company_counteroffer
-  settlement_amount_negotiation -->|"「全額か、部長に有休を取らせる..."| client_lawyer_conflict
+  settlement_amount_negotiation -->|"8割で受けて、早く終わらせる"| rushed_signature
   settlement_amount_negotiation -->|"案を断って、判決まで争う"| judgment_too_late
   company_counteroffer -->|"金額だけ確かめて、署名する"| unfair_contract_terms
   company_counteroffer -->|"早く振り込むなら、と今日署名す..."| rushed_signature
   company_counteroffer -->|"返事の前に、12枚で鶴を折り始..."| settlement_agreement_review
-  settlement_agreement_review -->|"額を下げられないように、このま..."| unfair_contract_terms
-  settlement_agreement_review -.->|"署名の代わりに、拇印を10個押..."| unfair_contract_terms
   settlement_agreement_review -->|"署名して、一文の横に「お互い様..."| unfair_contract_terms
-  settlement_agreement_review -.->|"「では部長も2年、禁煙で」と書..."| receive_settlement_money
+  settlement_agreement_review -->|"「では部長も2年、禁煙で」と書..."| receive_settlement_money
   settlement_agreement_review -->|"全部白紙に戻して、裁判でやり直..."| judgment_too_late
   union_route -->|"社内の五人に声をかけて、返事を..."| union_info_leak
   union_route -->|"給湯室に二人を呼んで「家族会議..."| research_union

@@ -318,7 +318,7 @@ export const storyData: StoryDataType = {
   "lawyer_strategy_meeting": {
     "title": "仲間",
     "retry": true,
-    "text": "ピースの写真が、ふた月分たまった。どの写真も、23時を過ぎている。目だけが、だんだん死んでいく。\n\n弁護士が計算した金額は、俺の年収より多かった。\n\n「会社の中にも、味方がいると心強いんですが」\n\n隣の席の同期の手帳は、正の字でびっしり埋まっている。部長の煙草休憩を数えたものらしい。回数の横に、何分だったかも書いてある。正の字は、朝8時の欄がいちばん多い。部長は出社が遅いのではない。社訓の時間は、会社の裏で煙草を吸っているのだ。",
+    "text": "ピースの写真が、ふた月分たまった。どの写真も、23時を過ぎている。目だけが、だんだん死んでいく。\n\n弁護士が計算した金額は、俺の年収より多かった。\n\n「会社の中にも、味方がいると心強いんですが」\n\n隣の席の同期の手帳は、正の字でびっしり埋まっている。部長の煙草休憩を数えたものらしい。回数の横に、何分だったかも書いてある。正の字は、朝8時の欄がいちばん多い。部長は出社が遅いのではない。社訓の時間は、会社の裏で煙草を吸っているのだ。\n\nそういえば喫煙所で、部長がぼやいていた。「家でも禁煙しろって言われてよ。俺から煙草を取ったら、何も残らん」",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
@@ -363,8 +363,8 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "弁当を広げ、17時に「お先です」と叫んで帰る", "next": "labor_tribunal" },
-      { "text": "席で、17時まで社訓を小声で唱え続ける", "next": "empty_desk" },
+      { "text": "弁当を広げ、17時に「お先です」と叫んで帰る", "next": "empty_desk" },
+      { "text": "17時に黙って帰り、時刻を手帳につける", "next": "labor_tribunal" },
       { "text": "部長の条件をのんで、有給で海へ行く", "next": "intimidation_success" }
     ]
   },
@@ -372,7 +372,7 @@ export const storyData: StoryDataType = {
   "labor_tribunal": {
     "title": "労働審判の日",
     "retry": true,
-    "text": "「お先です」と叫んで帰る俺を、部長は毎日、口を開けて見ていた。ひと月後、審判の日が来た。\n\n裁判所の部屋は、思っていたより狭かった。審判官が一人、審判員が二人。俺の隣には弁護士。向かいに、人事部長と部長が座っている。\n\n「残れなんて、一度も言ってませんよ」と部長は言った。\n\n審判官が、俺を見た。「では、なぜ残っていたのですか」",
+    "text": "17時に黙って帰る俺を、部長は毎日、口を開けて見ていた。手帳には、17時が並んだ。ひと月後、審判の日が来た。\n\n裁判所の部屋は、思っていたより狭かった。審判官が一人、審判員が二人。俺の隣には弁護士。向かいに、人事部長と部長が座っている。\n\n「残れなんて、一度も言ってませんよ」と部長は言った。\n\n審判官が、俺を見た。「では、なぜ残っていたのですか」",
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
@@ -392,7 +392,7 @@ export const storyData: StoryDataType = {
     "bgm": "/bgm/n43.mp3",
     "choices": [
       { "text": "「全額か、部長が社訓を唱えるか選んでください」", "next": "company_counteroffer" },
-      { "text": "「全額か、部長に有休を取らせるか選んでください」と迫る", "next": "client_lawyer_conflict" },
+      { "text": "8割で受けて、早く終わらせる", "next": "rushed_signature" },
       { "text": "案を断って、判決まで争う", "next": "judgment_too_late" }
     ]
   },
@@ -417,10 +417,8 @@ export const storyData: StoryDataType = {
     "background": "/images/bg/office.jpg",
     "bgm": "/bgm/n43.mp3",
     "choices": [
-      { "text": "額を下げられないように、このまま署名する", "next": "unfair_contract_terms", "beforeHint": true },
-      { "text": "署名の代わりに、拇印を10個押して返す", "next": "unfair_contract_terms", "afterHint": true },
-      { "text": "署名して、一文の横に「お互い様」と書いて返す", "next": "unfair_contract_terms", "beforeHint": true },
-      { "text": "「では部長も2年、禁煙で」と書き足して返す", "next": "receive_settlement_money", "afterHint": true },
+      { "text": "署名して、一文の横に「お互い様」と書いて返す", "next": "unfair_contract_terms" },
+      { "text": "「では部長も2年、禁煙で」と書き足して返す", "next": "receive_settlement_money" },
       { "text": "全部白紙に戻して、裁判でやり直す", "next": "judgment_too_late" }
     ]
   },
@@ -468,7 +466,7 @@ export const storyData: StoryDataType = {
   },
 
   "empty_desk": {
-    "text": "書くことは、毎日あった。8時、机には何もない。10時、誰も話しかけてこない。17時まで、社訓を小声で唱え続けた。\n\n三週目の朝、手帳を開いても、字が書けなかった。\n\n「よく座ってられるなあ。感心するよ」\n\n部長の声が、遠くから聞こえた。\n\n病院の帰り、弁護士に電話をした。「続けられません」と言うのが、やっとだった。\n\n【バッドエンド：何もない机】",
+    "text": "17時、弁当の蓋を閉めて「お先です」と叫んだ。部長が拍手した。「いい声だ。明日もやれ」\n\n次の日から、17時が近づくと、部屋の全員がこちらを見て待つようになった。笑い声の中を帰る。机には、朝から何もない。\n\n三週目の朝、手帳を開いても、字が書けなかった。\n\n「よく座ってられるなあ。感心するよ」\n\n部長の声が、遠くから聞こえた。\n\n病院の帰り、弁護士に電話をした。「続けられません」と言うのが、やっとだった。\n\n【バッドエンド：何もない机】",
     "background": "/images/bg/bad_end_office.jpg",
     "bgm": "/bgm/d6.mp3",
     "choices": []
@@ -482,10 +480,6 @@ export const storyData: StoryDataType = {
     "arrival": {
       "at": 0,
       "lines": [
-        {
-          "ifPassed": "labor_tribunal",
-          "text": "弁護士が、小声で言った。「解決の案で、有休までは決められないんです」\n\nそれを聞いて、部長が笑った。「有休は甘えだからな」。あの顔が明日も会社にあるなら、8割の金に意味はないと思った。俺は、弁護士に言った。「だったら、あの人を辞めさせてください」"
-        },
         {
           "text": "部長を辞めさせたい。それだけを、繰り返した。"
         }
@@ -585,10 +579,22 @@ export const storyData: StoryDataType = {
   },
 
   "rushed_signature": {
-    "text": "「それなら、今日中に」と人事部長は言った。\n\n送り返した署名の上には、「今後、一切の請求をしない」という一行があった。\n\n書類の金額は、書き換えられていた。振り込まれたのは、話し合った額の半分にも届かなかった。\n\n「どうして、相談してくれなかったんですか」\n\n弁護士の声は、静かだった。\n\n早く終わらせたかった。それだけだった。\n\n残りは、もう誰にも請求できない。\n\n【バッドエンド：急いだ署名】",
+    "text": "送り返した署名の上には、「今後、一切の請求をしない」という一行があった。\n\n書類の金額は、書き換えられていた。振り込まれたのは、話し合った額の半分にも届かなかった。\n\n「どうして、相談してくれなかったんですか」\n\n弁護士の声は、静かだった。\n\n早く終わらせたかった。それだけだった。\n\n残りは、もう誰にも請求できない。\n\n【バッドエンド：急いだ署名】",
     "background": "/images/bg/bad_end_office.jpg",
     "bgm": "/bgm/d6.mp3",
-    "choices": []
+    "choices": [],
+    "arrival": {
+      "at": 0,
+      "lines": [
+        {
+          "ifPassed": "company_counteroffer",
+          "text": "「それなら、今日中に」と人事部長は言った。"
+        },
+        {
+          "text": "8割で受けると言うと、人事部長はすぐに立ち上がった。「では、書類は今日中にご自宅へ」。弁護士が止める前に、俺はうなずいていた。その晩、届いた紙に署名した。"
+        }
+      ]
+    }
   },
 
   "unfair_contract_terms": {
@@ -613,7 +619,7 @@ export const storyData: StoryDataType = {
       "lines": [
         {
           "ifPassed": "settlement_agreement_review",
-          "text": "取り消しの連絡を受けた帰り、前の会社の前を通った。喫煙所で、部長が誰かにぼやいていた。「家でも禁煙しろって言われてよ。俺から煙草を取ったら、何も残らん」。聞いたところで、一度返した紙は戻らない。"
+          "text": "取り消しの連絡を受けた帰り、前の会社の前を通った。喫煙所では、部長がうまそうに煙草を吸っていた。この人は、何も失っていない。一度返した紙は、もう戻らない。"
         }
       ]
     }

@@ -74,6 +74,8 @@ lawyer_strategy_meeting:
     「会社の中にも、味方がいると心強いんですが」
 
     隣の席の同期の手帳は、正の字でびっしり埋まっている。部長の煙草休憩を数えたものらしい。回数の横に、何分だったかも書いてある。正の字は、朝8時の欄がいちばん多い。部長は出社が遅いのではない。社訓の時間は、会社の裏で煙草を吸っているのだ。
+
+    そういえば喫煙所で、部長がぼやいていた。「家でも禁煙しろって言われてよ。俺から煙草を取ったら、何も残らん」
   choices:
     - text: 正の字の同期を、昼に誘う
       next: lawyer_individual_negotiation
@@ -146,9 +148,9 @@ negotiation_pressure_tactics:
     労働審判を申し立てた、と弁護士から連絡が来た。それまでは、この席だ。
   choices:
     - text: 弁当を広げ、17時に「お先です」と叫んで帰る
-      next: labor_tribunal
-    - text: 席で、17時まで社訓を小声で唱え続ける
       next: empty_desk
+    - text: 17時に黙って帰り、時刻を手帳につける
+      next: labor_tribunal
     - text: 部長の条件をのんで、有給で海へ行く
       next: intimidation_success
 
@@ -157,7 +159,7 @@ labor_tribunal:
   scene: office_tense
   retry: true
   text: |
-    「お先です」と叫んで帰る俺を、部長は毎日、口を開けて見ていた。ひと月後、審判の日が来た。
+    17時に黙って帰る俺を、部長は毎日、口を開けて見ていた。手帳には、17時が並んだ。ひと月後、審判の日が来た。
 
     裁判所の部屋は、思っていたより狭かった。審判官が一人、審判員が二人。俺の隣には弁護士。向かいに、人事部長と部長が座っている。
 
@@ -193,8 +195,8 @@ settlement_amount_negotiation:
   choices:
     - text: 「全額か、部長が社訓を唱えるか選んでください」
       next: company_counteroffer
-    - text: 「全額か、部長に有休を取らせるか選んでください」と迫る
-      next: client_lawyer_conflict
+    - text: 8割で受けて、早く終わらせる
+      next: rushed_signature
     - text: 案を断って、判決まで争う
       next: judgment_too_late
 
@@ -239,18 +241,10 @@ settlement_agreement_review:
 
     お互い様。
   choices:
-    - text: 額を下げられないように、このまま署名する
-      next: unfair_contract_terms
-      before_hint: true
-    - text: 署名の代わりに、拇印を10個押して返す
-      next: unfair_contract_terms
-      after_hint: true
     - text: 署名して、一文の横に「お互い様」と書いて返す
       next: unfair_contract_terms
-      before_hint: true
     - text: 「では部長も2年、禁煙で」と書き足して返す
       next: receive_settlement_money
-      after_hint: true
     - text: 全部白紙に戻して、裁判でやり直す
       next: judgment_too_late
 
@@ -426,7 +420,9 @@ deleted_mail:
 empty_desk:
   scene: bad_end
   text: |
-    書くことは、毎日あった。8時、机には何もない。10時、誰も話しかけてこない。17時まで、社訓を小声で唱え続けた。
+    17時、弁当の蓋を閉めて「お先です」と叫んだ。部長が拍手した。「いい声だ。明日もやれ」
+
+    次の日から、17時が近づくと、部屋の全員がこちらを見て待つようになった。笑い声の中を帰る。机には、朝から何もない。
 
     三週目の朝、手帳を開いても、字が書けなかった。
 
@@ -441,21 +437,16 @@ empty_desk:
     emoji: 🪑
     page_title: 何もない机
     share_text: |
-      何も置かれていない机に、座り続けた。
+      何も置かれていない机で、17時を待った。
       三週目の朝、手帳に字が書けなかった。
     hashtags: [弁護士, ノベルゲーム]
-    visitor_title: 誰かが、何もない机に座り続けました
+    visitor_title: 誰かが、何もない机で17時を待ちました
     visitor_subtitle: 「続けられません」と言うのが、やっとだったそうです
     visitor_color: blue
 
 client_lawyer_conflict:
   scene: bad_end
   arrival:
-    - if_passed: labor_tribunal
-      text: |
-        弁護士が、小声で言った。「解決の案で、有休までは決められないんです」
-
-        それを聞いて、部長が笑った。「有休は甘えだからな」。あの顔が明日も会社にあるなら、8割の金に意味はないと思った。俺は、弁護士に言った。「だったら、あの人を辞めさせてください」
     - text: |
         部長を辞めさせたい。それだけを、繰り返した。
   text: |
@@ -626,8 +617,14 @@ quick_low_settlement:
 
 rushed_signature:
   scene: bad_end
+  arrival:
+    - if_passed: company_counteroffer
+      text: |
+        「それなら、今日中に」と人事部長は言った。
+    - text: |
+        8割で受けると言うと、人事部長はすぐに立ち上がった。「では、書類は今日中にご自宅へ」。弁護士が止める前に、俺はうなずいていた。その晩、届いた紙に署名した。
   text: |
-    「それなら、今日中に」と人事部長は言った。
+    {来た道}
 
     送り返した署名の上には、「今後、一切の請求をしない」という一行があった。
 
@@ -682,7 +679,7 @@ unfair_contract_terms:
   closing:
     - if_passed: settlement_agreement_review
       text: |
-        取り消しの連絡を受けた帰り、前の会社の前を通った。喫煙所で、部長が誰かにぼやいていた。「家でも禁煙しろって言われてよ。俺から煙草を取ったら、何も残らん」。聞いたところで、一度返した紙は戻らない。
+        取り消しの連絡を受けた帰り、前の会社の前を通った。喫煙所では、部長がうまそうに煙草を吸っていた。この人は、何も失っていない。一度返した紙は、もう戻らない。
   ending:
     type: bad
     name: 11ページ目の一文
