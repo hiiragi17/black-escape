@@ -56,7 +56,7 @@ function Shredded({ result }: { result: Omikuji }) {
         <div
           key={i}
           aria-hidden
-          className="absolute inset-0 motion-safe:animate-[omikuji-shred_1.1s_ease-in_forwards] motion-reduce:hidden"
+          className="pointer-events-none absolute inset-0 motion-safe:animate-[omikuji-shred_1.1s_ease-in_forwards] motion-reduce:hidden"
           style={
             {
               clipPath: `inset(0 ${100 - ((i + 1) * 100) / STRIPS}% 0 ${(i * 100) / STRIPS}%)`,
@@ -68,7 +68,7 @@ function Shredded({ result }: { result: Omikuji }) {
           <Paper result={result} />
         </div>
       ))}
-      <p className="absolute inset-0 flex items-center justify-center text-xl font-bold text-amber-200 motion-safe:animate-[appear_1.2s_backwards]">
+      <p className="absolute inset-0 flex items-center justify-center text-xl font-bold text-amber-200 motion-safe:animate-[appear_0.1s_1.1s_backwards]">
         部長「{shreddedRemark}」
       </p>
     </div>
