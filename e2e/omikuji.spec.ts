@@ -144,3 +144,12 @@ test('引いた種類を覚えていて、全部そろうと退職届が出る',
   await expect(page.getByTestId('resignation')).toBeHidden();
   await expect(page.getByText(resignation.text)).toBeVisible();
 });
+
+test('OGP は、おみくじ専用の画像を指す', async ({ page, request }) => {
+  await page.goto('/omikuji');
+  for (const selector of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
+    const content = await page.locator(selector).getAttribute('content');
+    expect(content).toContain('/images/bg/og-omikuji.jpg');
+  }
+  expect((await request.get('/images/bg/og-omikuji.jpg')).headers()['content-type']).toBe('image/jpeg');
+});

@@ -4,7 +4,7 @@ import OmikujiPage from './OmikujiPage';
 const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://black-escape.vercel.app';
 const title = '部長おみくじ | ブラック企業からの脱出';
 const description = '部長が、今年の運勢を勝手に決めてくれます。';
-const image = `${baseUrl}/api/og?v=2`;
+const image = `${baseUrl}/images/bg/og-omikuji.jpg`;
 
 export const metadata: Metadata = {
   title,
