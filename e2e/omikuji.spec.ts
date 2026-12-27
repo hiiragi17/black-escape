@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { newYear, omikuji, punched, redrawRemarks, shreddedRemark } from '@/data/omikuji';
+import { newYear, omikuji, punches, redrawRemarks, resignation, shreddedRemark } from '@/data/omikuji';
 
 /**
  * 部長おみくじ（/omikuji）
@@ -39,18 +39,20 @@ test('引き直すと、回数に応じて部長が口を挟む', async ({ page 
   }
 });
 
-test('「よし殴ろう」で超大吉になり、もう一度引くと最初から数え直す', async ({ page }) => {
+test('「よし殴ろう」は押すたびに展開が変わり、引き直しは最初から数える', async ({ page }) => {
   await page.goto('/omikuji');
   await page.getByRole('button', { name: 'おみくじを引く' }).click();
-  await page.getByRole('button', { name: 'もう一度引く' }).click();
-  await page.getByRole('button', { name: 'よし殴ろう' }).click();
-  await expect(page.getByText(punched.text)).toBeVisible();
-  await expect(page.getByText(punched.luck, { exact: true })).toBeVisible();
-  await expect(page.getByText(punched.words)).toBeVisible();
-  await expect(page.getByRole('button', { name: 'よし殴ろう' })).toBeHidden();
+
+  for (const { text, luck, words } of [...punches, punches[punches.length - 1]]) {
+    await page.getByRole('button', { name: 'もう一度引く' }).click();
+    await page.getByRole('button', { name: 'よし殴ろう' }).click();
+    await expect(page.getByText(text)).toBeVisible();
+    if (luck) await expect(page.getByText(luck, { exact: true })).toBeVisible();
+    if (words) await expect(page.getByText(words)).toBeVisible();
+    await expect(page.getByRole('button', { name: 'よし殴ろう' })).toBeHidden();
+  }
 
   await page.getByRole('button', { name: 'もう一度引く' }).click();
-  await expect(page.getByText(punched.words)).toBeHidden();
   await expect(page.getByText(/^部長「/)).toBeHidden();
 });
 
@@ -111,4 +113,25 @@ test('元日は、最初の一枚が年始のあいさつになる', async ({ pa
 
   await page.getByRole('button', { name: 'もう一度引く' }).click();
   await expect(page.getByTestId('paper')).not.toContainText(newYear.words);
+});
+
+test('引いた種類を覚えていて、全部そろうと退職届が出る', async ({ page }) => {
+  await page.goto('/omikuji');
+  await page.evaluate((words) => localStorage.setItem('seenOmikuji', JSON.stringify(words)), omikuji.slice(0, -1).map((o) => o.words));
+  const total = omikuji.length;
+
+  // 持っているものを引いても、数は増えない
+  await page.evaluate(() => {
+    Math.random = () => 0;
+  });
+  await page.getByRole('button', { name: 'おみくじを引く' }).click();
+  await expect(page.getByText(`${total}種類中${total - 1}種類`)).toBeVisible();
+  await expect(page.getByTestId('resignation')).toBeHidden();
+
+  await page.evaluate(() => {
+    Math.random = () => 0.999;
+  });
+  await page.getByRole('button', { name: 'もう一度引く' }).click();
+  await expect(page.getByText(`${total}種類中${total}種類`)).toBeVisible();
+  await expect(page.getByTestId('resignation')).toContainText(resignation.text);
 });

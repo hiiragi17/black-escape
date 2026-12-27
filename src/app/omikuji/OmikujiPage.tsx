@@ -3,7 +3,8 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { Background } from '@/components/Background';
-import { newYear, omikuji, punched, redrawRemarks, shreddedRemark, type Omikuji } from '@/data/omikuji';
+import { newYear, omikuji, punches, redrawRemarks, resignation, shreddedRemark, type Omikuji } from '@/data/omikuji';
+import { getSeenOmikuji, saveSeenOmikuji } from '@/lib/seenOmikuji';
 
 const FOCUS = 'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300';
 const PRIMARY = `rounded-lg bg-amber-400 px-8 py-4 text-center text-xl font-bold text-slate-950 transition-colors hover:bg-amber-300 ${FOCUS}`;
@@ -79,21 +80,34 @@ export default function OmikujiPage() {
   const [result, setResult] = useState<Omikuji | null>(null);
   const [count, setCount] = useState(0);
   const [isPunched, setPunched] = useState(false);
+  const [punchCount, setPunchCount] = useState(0);
+  const [seen, setSeen] = useState<string[]>([]);
   const [isShredded, setShredded] = useState(false);
   const [greeted, setGreeted] = useState(false);
   const remark = redrawRemarks.findLast((r) => count >= r.from);
+  const punched = punches[Math.min(punchCount, punches.length) - 1];
+  const collected = omikuji.filter((o) => seen.includes(o.words)).length;
+
+  const punch = () => {
+    setPunched(true);
+    setPunchCount(punchCount + 1);
+  };
 
   // 引き直したときに、同じものが続けて出ないようにする
   const draw = () => {
     // 殴った後は、最初から引き直す
     const next = isPunched ? 1 : count + 1;
+    let drawn = newYear;
     if (!greeted && isNewYearsDay()) {
-      setResult(newYear);
       setGreeted(true);
     } else {
       const rest = omikuji.filter((o) => o !== result);
-      setResult(rest[Math.floor(Math.random() * rest.length)]);
+      drawn = rest[Math.floor(Math.random() * rest.length)];
     }
+    setResult(drawn);
+    const known = [...new Set([...seen, ...getSeenOmikuji(), drawn.words])];
+    setSeen(known);
+    saveSeenOmikuji(known);
     setShredded(false);
     setCount(next);
     setPunched(false);
@@ -115,11 +129,11 @@ export default function OmikujiPage() {
         </h1>
 
         <div aria-live="polite">
-          {isPunched ? (
+          {isPunched && punched ? (
             <div className="mt-6 rounded-lg border border-red-400/50 bg-black/60 px-5 py-6 text-center">
               <p className="leading-relaxed text-gray-300">{punched.text}</p>
-              <p className="mt-5 text-5xl font-black text-red-400">{punched.luck}</p>
-              <p className="mt-5 break-keep text-lg leading-relaxed">{punched.words}</p>
+              {punched.luck && <p className="mt-5 text-5xl font-black text-red-400">{punched.luck}</p>}
+              {punched.words && <p className="mt-5 break-keep text-lg leading-relaxed">{punched.words}</p>}
             </div>
           ) : result ? (
             <>
@@ -128,6 +142,16 @@ export default function OmikujiPage() {
                 {isShredded ? <Shredded result={result} /> : <Paper result={result} />}
               </div>
               {remark && <p className="mt-4 leading-relaxed text-amber-200">部長「{remark.words}」</p>}
+              <p className="mt-4 text-center text-sm text-gray-300">
+                {omikuji.length}種類中{collected}種類
+              </p>
+              {collected === omikuji.length && (
+                <div className="mt-4 rounded-sm bg-[#fbf8ef] px-5 py-5 text-center text-slate-900 shadow-xl" data-testid="resignation">
+                  <p className="border-b-2 border-slate-900 pb-2 text-lg font-bold tracking-[0.4em] [text-indent:0.4em]">退職届</p>
+                  <p className="mt-4 break-keep leading-relaxed">{resignation.text}</p>
+                  <p className="mt-2 break-keep leading-relaxed">部長「{resignation.words}」</p>
+                </div>
+              )}
             </>
           ) : (
             <p className="mt-6 break-keep text-center leading-relaxed text-gray-300">
@@ -150,7 +174,7 @@ export default function OmikujiPage() {
           {result && !isPunched && (
             <button
               type="button"
-              onClick={() => setPunched(true)}
+              onClick={punch}
               className={`rounded-lg border border-red-400/70 px-8 py-3 text-center font-bold text-red-300 transition-colors hover:bg-red-500/20 ${FOCUS}`}
             >
               よし殴ろう
@@ -161,8 +185,10 @@ export default function OmikujiPage() {
               type="button"
               onClick={() =>
                 share(
-                  isPunched
-                    ? `部長おみくじは【${punched.luck}】\n${punched.words}`
+                  isPunched && punched
+                    ? punched.luck
+                      ? `部長おみくじは【${punched.luck}】\n${punched.words}`
+                      : punched.text
                     : `部長おみくじは【${result.luck}】\n「${result.words}」${result.item ? `\nラッキーアイテム：${result.item}` : ''}`
                 )
               }

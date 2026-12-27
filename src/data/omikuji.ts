@@ -25,12 +25,12 @@ export const redrawRemarks: readonly { from: number; words: string }[] = [
   { from: 10, words: 'そんなに暇なら、これ今日中な' },
 ];
 
-/** 「よし殴ろう」を押したとき */
-export const punched = {
-  text: '嫌な音と共に、部長が崩れ落ちた。',
-  luck: '超大吉',
-  words: '明日から会社に行かなくていい。懲戒解雇だから。',
-};
+/** 「よし殴ろう」を押すたびに、次の展開になる。最後のものは繰り返す */
+export const punches: readonly { text: string; luck?: string; words?: string }[] = [
+  { text: '嫌な音と共に、部長が崩れ落ちた。', luck: '超大吉', words: '明日から会社に行かなくていい。懲戒解雇だから。' },
+  { text: '部長は避けた。昭和の人間は、打たれ慣れている。' },
+  { text: '部長が殴り返してきた。', luck: '大凶', words: '労災は出ない。' },
+];
 
 /** 1月1日に、ページを開いて最初に引くと必ず出る */
 export const newYear: Omikuji = {
@@ -40,3 +40,9 @@ export const newYear: Omikuji = {
 
 /** 凶と大凶をシュレッダーにかけたとき */
 export const shreddedRemark = 'それ、原本だぞ';
+
+/** 10種類を全部引いたとき */
+export const resignation = {
+  text: '部長が、黙って退職届を出した。',
+  words: '俺も、そんな若くないんだな',
+};
