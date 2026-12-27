@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { Background } from '@/components/Background';
-import { omikuji, punched, redrawRemarks, type Omikuji } from '@/data/omikuji';
+import { newYear, omikuji, punched, redrawRemarks, shreddedRemark, type Omikuji } from '@/data/omikuji';
 
 const FOCUS = 'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300';
 const PRIMARY = `rounded-lg bg-amber-400 px-8 py-4 text-center text-xl font-bold text-slate-950 transition-colors hover:bg-amber-300 ${FOCUS}`;
@@ -19,18 +19,82 @@ const share = (body: string) => {
   );
 };
 
+const STRIPS = 9;
+
+const isNewYearsDay = () => {
+  const now = new Date();
+  return now.getMonth() === 0 && now.getDate() === 1;
+};
+
+/** 部長の辞令の形をした、おみくじの紙 */
+function Paper({ result }: { result: Omikuji }) {
+  return (
+    <div className="relative rounded-sm bg-[#fbf8ef] px-5 pb-20 pt-5 text-center text-slate-900 shadow-xl">
+      <p className="border-b-2 border-slate-900 pb-2 text-lg font-bold tracking-[0.6em] [text-indent:0.6em]">辞令</p>
+      <p className="mt-4 text-5xl font-black">{result.luck}</p>
+      <p className="mt-4 text-left text-lg leading-relaxed">「{result.words}」</p>
+      {result.item && <p className="mt-4 text-sm text-slate-600">ラッキーアイテム：{result.item}</p>}
+      <span
+        aria-hidden
+        className="absolute bottom-3 right-4 flex h-16 w-16 -rotate-12 items-center justify-center rounded-full border-4 border-red-600 text-lg font-black text-red-600 motion-safe:animate-[omikuji-stamp_0.35s_ease-in_0.25s_backwards]"
+      >
+        部長
+      </span>
+    </div>
+  );
+}
+
+/** 紙を縦に切り分けて、落とす */
+function Shredded({ result }: { result: Omikuji }) {
+  return (
+    <div className="relative">
+      {/* 場所を保つための、見えない紙 */}
+      <div className="invisible" aria-hidden>
+        <Paper result={result} />
+      </div>
+      {Array.from({ length: STRIPS }, (_, i) => (
+        <div
+          key={i}
+          aria-hidden
+          className="absolute inset-0 motion-safe:animate-[omikuji-shred_1.1s_ease-in_forwards] motion-reduce:hidden"
+          style={
+            {
+              clipPath: `inset(0 ${100 - ((i + 1) * 100) / STRIPS}% 0 ${(i * 100) / STRIPS}%)`,
+              animationDelay: `${(i % 3) * 0.08}s`,
+              '--tilt': `${((i % 5) - 2) * 7}deg`,
+            } as React.CSSProperties
+          }
+        >
+          <Paper result={result} />
+        </div>
+      ))}
+      <p className="absolute inset-0 flex items-center justify-center text-xl font-bold text-amber-200 motion-safe:animate-[appear_1.2s_backwards]">
+        部長「{shreddedRemark}」
+      </p>
+    </div>
+  );
+}
+
 export default function OmikujiPage() {
   const [result, setResult] = useState<Omikuji | null>(null);
   const [count, setCount] = useState(0);
   const [isPunched, setPunched] = useState(false);
+  const [isShredded, setShredded] = useState(false);
+  const [greeted, setGreeted] = useState(false);
   const remark = redrawRemarks.findLast((r) => count >= r.from);
 
   // 引き直したときに、同じものが続けて出ないようにする
   const draw = () => {
     // 殴った後は、最初から引き直す
     const next = isPunched ? 1 : count + 1;
-    const rest = omikuji.filter((o) => o !== result);
-    setResult(rest[Math.floor(Math.random() * rest.length)]);
+    if (!greeted && isNewYearsDay()) {
+      setResult(newYear);
+      setGreeted(true);
+    } else {
+      const rest = omikuji.filter((o) => o !== result);
+      setResult(rest[Math.floor(Math.random() * rest.length)]);
+    }
+    setShredded(false);
     setCount(next);
     setPunched(false);
   };
@@ -59,10 +123,9 @@ export default function OmikujiPage() {
             </div>
           ) : result ? (
             <>
-              <div className="mt-6 rounded-lg border border-white/30 bg-black/50 px-5 py-6 text-center">
-                <p className="text-5xl font-black text-amber-400">{result.luck}</p>
-                <p className="mt-5 text-left text-lg leading-relaxed">「{result.words}」</p>
-                <p className="mt-5 text-sm text-gray-300">ラッキーアイテム：{result.item}</p>
+              {/* 引くたびに作り直して、ハンコを押し直す */}
+              <div key={count} className="mt-6" data-testid={isShredded ? 'shredded' : 'paper'}>
+                {isShredded ? <Shredded result={result} /> : <Paper result={result} />}
               </div>
               {remark && <p className="mt-4 leading-relaxed text-amber-200">部長「{remark.words}」</p>}
             </>
@@ -79,6 +142,11 @@ export default function OmikujiPage() {
           <button type="button" onClick={draw} className={PRIMARY}>
             {result ? 'もう一度引く' : 'おみくじを引く'}
           </button>
+          {result && !isPunched && !isShredded && (result.luck === '凶' || result.luck === '大凶') && (
+            <button type="button" onClick={() => setShredded(true)} className={SECONDARY}>
+              シュレッダーにかける
+            </button>
+          )}
           {result && !isPunched && (
             <button
               type="button"
@@ -95,7 +163,7 @@ export default function OmikujiPage() {
                 share(
                   isPunched
                     ? `部長おみくじは【${punched.luck}】\n${punched.words}`
-                    : `部長おみくじは【${result.luck}】\n「${result.words}」\nラッキーアイテム：${result.item}`
+                    : `部長おみくじは【${result.luck}】\n「${result.words}」${result.item ? `\nラッキーアイテム：${result.item}` : ''}`
                 )
               }
               className={SECONDARY}

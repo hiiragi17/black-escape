@@ -1,9 +1,14 @@
 import { test, expect } from '@playwright/test';
-import { omikuji, punched, redrawRemarks } from '@/data/omikuji';
+import { newYear, omikuji, punched, redrawRemarks, shreddedRemark } from '@/data/omikuji';
 
 /**
  * 部長おみくじ（/omikuji）
  */
+
+// 元日は最初の一枚が決まっているので、ほかのテストは別の日にする
+test.beforeEach(async ({ page }) => {
+  await page.clock.setFixedTime(new Date(2026, 5, 15, 12));
+});
 
 test('トップページから行けて、引くと部長の一言が出る。続けて同じものは出ない', async ({ page }) => {
   await page.goto('/');
@@ -74,4 +79,36 @@ test('小さいスマホでも横にはみ出さない', async ({ page }) => {
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth
   );
   expect(overflow).toBe(0);
+});
+
+test('凶と大凶だけ、シュレッダーにかけられる', async ({ page }) => {
+  await page.goto('/omikuji');
+  const shred = page.getByRole('button', { name: 'シュレッダーにかける' });
+  for (const [index, luck] of [[0, '大吉'], [omikuji.length - 1, '大凶']] as const) {
+    await page.evaluate((r) => {
+      Math.random = () => r;
+    }, (index + 0.5) / omikuji.length);
+    await page.getByRole('button', { name: /引く/ }).click();
+    await expect(page.getByTestId('paper')).toContainText(luck);
+    await expect(shred).toBeVisible({ visible: luck === '大凶' });
+  }
+
+  await shred.click();
+  await expect(page.getByText(`部長「${shreddedRemark}」`)).toBeVisible();
+  await expect(page.getByTestId('paper')).toBeHidden();
+  await expect(shred).toBeHidden();
+
+  await page.getByRole('button', { name: 'もう一度引く' }).click();
+  await expect(page.getByTestId('paper')).toBeVisible();
+});
+
+test('元日は、最初の一枚が年始のあいさつになる', async ({ page }) => {
+  await page.clock.setFixedTime(new Date(2027, 0, 1, 9));
+  await page.goto('/omikuji');
+  await page.getByRole('button', { name: 'おみくじを引く' }).click();
+  await expect(page.getByTestId('paper')).toContainText(newYear.words);
+  await expect(page.getByTestId('paper')).not.toContainText('ラッキーアイテム');
+
+  await page.getByRole('button', { name: 'もう一度引く' }).click();
+  await expect(page.getByTestId('paper')).not.toContainText(newYear.words);
 });

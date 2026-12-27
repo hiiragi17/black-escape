@@ -1,8 +1,8 @@
 /** 部長おみくじ（/omikuji）の中身。story.ts と違って、手で直してよい */
 export interface Omikuji {
-  luck: '大吉' | '中吉' | '小吉' | '吉' | '末吉' | '凶' | '大凶';
+  luck: '大吉' | '中吉' | '小吉' | '吉' | '末吉' | '凶' | '大凶' | '年始';
   words: string;
-  item: string;
+  item?: string;
 }
 
 export const omikuji: readonly Omikuji[] = [
@@ -31,3 +31,12 @@ export const punched = {
   luck: '超大吉',
   words: '明日から会社に行かなくていい。懲戒解雇だから。',
 };
+
+/** 1月1日に、ページを開いて最初に引くと必ず出る */
+export const newYear: Omikuji = {
+  luck: '年始',
+  words: 'あけましておめでとう。今年の目標は、残業目標な',
+};
+
+/** 凶と大凶をシュレッダーにかけたとき */
+export const shreddedRemark = 'それ、原本だぞ';
