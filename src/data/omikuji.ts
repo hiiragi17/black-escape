@@ -46,3 +46,16 @@ export const resignation = {
   text: '部長が、黙って退職届を出した。',
   words: '俺も、そんな若くないんだな',
 };
+
+/** 運勢ごとの OGP 画像（public/images/bg/omikuji/）と、シェアする URL の ?luck= に使う名前 */
+export const luckSlugs: Readonly<Record<string, string>> = {
+  大吉: 'daikichi',
+  中吉: 'chukichi',
+  小吉: 'shokichi',
+  吉: 'kichi',
+  末吉: 'suekichi',
+  凶: 'kyo',
+  大凶: 'daikyo',
+  超大吉: 'chodaikichi',
+  年始: 'nenshi',
+};

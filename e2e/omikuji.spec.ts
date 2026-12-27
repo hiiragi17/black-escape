@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { newYear, omikuji, punches, redrawRemarks, resignation, shreddedRemark } from '@/data/omikuji';
+import { luckSlugs, newYear, omikuji, punches, redrawRemarks, resignation, shreddedRemark } from '@/data/omikuji';
 
 /**
  * 部長おみくじ（/omikuji）
@@ -71,7 +71,7 @@ test('結果を X でシェアできる', async ({ page }) => {
 
   const url = new URL((await page.locator('body').getAttribute('data-shared'))!);
   expect(url.searchParams.get('text')).toContain(words);
-  expect(url.searchParams.get('url')).toMatch(/\/omikuji$/);
+  expect(url.searchParams.get('url')).toMatch(/\/omikuji\?luck=[a-z]+$/);
 });
 
 test('小さいスマホでも横にはみ出さない', async ({ page }) => {
@@ -145,11 +145,18 @@ test('引いた種類を覚えていて、全部そろうと退職届が出る',
   await expect(page.getByText(resignation.text)).toBeVisible();
 });
 
-test('OGP は、おみくじ専用の画像を指す', async ({ page, request }) => {
-  await page.goto('/omikuji');
-  for (const selector of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
-    const content = await page.locator(selector).getAttribute('content');
-    expect(content).toContain('/images/bg/og-omikuji.jpg');
+test('OGP は、シェアされた運勢の画像を指す', async ({ page, request }) => {
+  const lucks = new Set([...omikuji.map((o) => o.luck), newYear.luck, ...punches.flatMap((p) => p.luck ?? [])]);
+  for (const luck of lucks) {
+    const image = `/images/bg/omikuji/${luckSlugs[luck]}.jpg`;
+    const html = await (await request.get(`/omikuji?luck=${luckSlugs[luck]}`)).text();
+    expect(html).toContain(image);
+    expect((await request.get(image)).headers()['content-type']).toBe('image/jpeg');
   }
-  expect((await request.get('/images/bg/og-omikuji.jpg')).headers()['content-type']).toBe('image/jpeg');
+
+  // 知らない値は、共通の画像になる
+  for (const path of ['/omikuji', '/omikuji?luck=unknown']) {
+    await page.goto(path);
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /\/images\/bg\/og-omikuji\.jpg$/);
+  }
 });

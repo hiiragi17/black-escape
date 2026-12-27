@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Background } from '@/components/Background';
-import { newYear, omikuji, punches, redrawRemarks, resignation, shreddedRemark, type Omikuji } from '@/data/omikuji';
+import { luckSlugs, newYear, omikuji, punches, redrawRemarks, resignation, shreddedRemark, type Omikuji } from '@/data/omikuji';
 import { getSeenOmikuji, saveSeenOmikuji } from '@/lib/seenOmikuji';
 
 const FOCUS = 'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300';
@@ -12,9 +12,10 @@ const SECONDARY = `rounded-lg border border-white/40 px-8 py-3 text-center font-
 
 const SMALL = `rounded-lg border border-white/40 px-2 py-3 text-center text-sm font-semibold transition-colors hover:bg-white/10 ${FOCUS}`;
 
-const share = (body: string) => {
+const share = (body: string, luck?: string) => {
   const text = `${body}\n\n#ブラック企業からの脱出`;
-  const url = `${window.location.origin}/omikuji`;
+  const slug = luck && luckSlugs[luck];
+  const url = `${window.location.origin}/omikuji${slug ? `?luck=${slug}` : ''}`;
   window.open(
     `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`,
     '_blank',
@@ -212,7 +213,8 @@ export default function OmikujiPage() {
                       ? punched.luck
                         ? `部長おみくじは【${punched.luck}】\n${punched.words}`
                         : punched.text
-                      : `部長おみくじは【${result.luck}】\n「${result.words}」${result.item ? `\nラッキーアイテム：${result.item}` : ''}`
+                      : `部長おみくじは【${result.luck}】\n「${result.words}」${result.item ? `\nラッキーアイテム：${result.item}` : ''}`,
+                    isPunched && punched ? punched.luck : result.luck
                   )
                 }
                 className={SMALL}
