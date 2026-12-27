@@ -30,8 +30,8 @@ export default function OmikujiPage() {
 
   return (
     <main className="relative flex min-h-dvh flex-col overflow-hidden">
-      <Background src="/images/bg/night_office.jpg" />
-      <div className="absolute inset-0 -z-10 bg-slate-950/85" />
+      <Background src="/images/bg/bad_end_office.jpg" />
+      <div className="absolute inset-0 -z-10 bg-black/50" />
 
       <div className="mx-auto w-full max-w-md px-6 pb-12 pt-4 text-white">
         <Link href="/" className={`inline-block py-3 text-gray-300 hover:text-white ${FOCUS}`}>
