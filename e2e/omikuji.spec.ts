@@ -134,4 +134,9 @@ test('引いた種類を覚えていて、全部そろうと退職届が出る',
   await page.getByRole('button', { name: 'もう一度引く' }).click();
   await expect(page.getByText(`${total}種類中${total}種類`)).toBeVisible();
   await expect(page.getByTestId('resignation')).toContainText(resignation.text);
+
+  // 次からは、小さな一行になる
+  await page.getByRole('button', { name: 'もう一度引く' }).click();
+  await expect(page.getByTestId('resignation')).toBeHidden();
+  await expect(page.getByText(resignation.text)).toBeVisible();
 });

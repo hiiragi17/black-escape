@@ -10,6 +10,8 @@ const FOCUS = 'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visi
 const PRIMARY = `rounded-lg bg-amber-400 px-8 py-4 text-center text-xl font-bold text-slate-950 transition-colors hover:bg-amber-300 ${FOCUS}`;
 const SECONDARY = `rounded-lg border border-white/40 px-8 py-3 text-center font-semibold transition-colors hover:bg-white/10 ${FOCUS}`;
 
+const SMALL = `rounded-lg border border-white/40 px-2 py-3 text-center text-sm font-semibold transition-colors hover:bg-white/10 ${FOCUS}`;
+
 const share = (body: string) => {
   const text = `${body}\n\n#ブラック企業からの脱出`;
   const url = `${window.location.origin}/omikuji`;
@@ -82,6 +84,7 @@ export default function OmikujiPage() {
   const [isPunched, setPunched] = useState(false);
   const [punchCount, setPunchCount] = useState(0);
   const [seen, setSeen] = useState<string[]>([]);
+  const [justCompleted, setJustCompleted] = useState(false);
   const [isShredded, setShredded] = useState(false);
   const [greeted, setGreeted] = useState(false);
   const remark = redrawRemarks.findLast((r) => count >= r.from);
@@ -105,7 +108,10 @@ export default function OmikujiPage() {
       drawn = rest[Math.floor(Math.random() * rest.length)];
     }
     setResult(drawn);
-    const known = [...new Set([...seen, ...getSeenOmikuji(), drawn.words])];
+    const before = [...seen, ...getSeenOmikuji()];
+    const known = [...new Set([...before, drawn.words])];
+    const isAll = (words: string[]) => omikuji.every((o) => words.includes(o.words));
+    setJustCompleted(!isAll(before) && isAll(known));
     setSeen(known);
     saveSeenOmikuji(known);
     setShredded(false);
@@ -145,12 +151,17 @@ export default function OmikujiPage() {
               <p className="mt-4 text-center text-sm text-gray-300">
                 {omikuji.length}種類中{collected}種類
               </p>
-              {collected === omikuji.length && (
+              {/* 大きく出すのは、そろった回だけ */}
+              {justCompleted ? (
                 <div className="mt-4 rounded-sm bg-[#fbf8ef] px-5 py-5 text-center text-slate-900 shadow-xl" data-testid="resignation">
                   <p className="border-b-2 border-slate-900 pb-2 text-lg font-bold tracking-[0.4em] [text-indent:0.4em]">退職届</p>
                   <p className="mt-4 break-keep leading-relaxed">{resignation.text}</p>
                   <p className="mt-2 break-keep leading-relaxed">部長「{resignation.words}」</p>
                 </div>
+              ) : (
+                collected === omikuji.length && (
+                  <p className="mt-1 text-center text-sm text-gray-400">{resignation.text}</p>
+                )
               )}
             </>
           ) : (
@@ -180,26 +191,28 @@ export default function OmikujiPage() {
               よし殴ろう
             </button>
           )}
-          {result && (
-            <button
-              type="button"
-              onClick={() =>
-                share(
-                  isPunched && punched
-                    ? punched.luck
-                      ? `部長おみくじは【${punched.luck}】\n${punched.words}`
-                      : punched.text
-                    : `部長おみくじは【${result.luck}】\n「${result.words}」${result.item ? `\nラッキーアイテム：${result.item}` : ''}`
-                )
-              }
-              className={SECONDARY}
-            >
-              Xでシェア
-            </button>
-          )}
-          <Link href="/" className={SECONDARY}>
-            ゲームで遊ぶ
-          </Link>
+          <div className="grid grid-cols-2 gap-3">
+            {result && (
+              <button
+                type="button"
+                onClick={() =>
+                  share(
+                    isPunched && punched
+                      ? punched.luck
+                        ? `部長おみくじは【${punched.luck}】\n${punched.words}`
+                        : punched.text
+                      : `部長おみくじは【${result.luck}】\n「${result.words}」${result.item ? `\nラッキーアイテム：${result.item}` : ''}`
+                  )
+                }
+                className={SMALL}
+              >
+                Xでシェア
+              </button>
+            )}
+            <Link href="/" className={`${SMALL} ${result ? '' : 'col-span-2'}`}>
+              ゲームで遊ぶ
+            </Link>
+          </div>
         </div>
       </div>
     </main>
