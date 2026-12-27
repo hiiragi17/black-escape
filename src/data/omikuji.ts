@@ -25,7 +25,7 @@ export const redrawRemarks: readonly { from: number; words: string }[] = [
   { from: 10, words: 'そんなに暇なら、これ今日中な' },
 ];
 
-/** 「よし殴ろう」を押すたびに、次の展開になる。最後のものは繰り返す */
+/** 「よし殴ろう」を押すたびに、次の展開になる。最後まで行くと最初に戻る */
 export const punches: readonly { text: string; luck?: string; words?: string }[] = [
   { text: '嫌な音と共に、部長が崩れ落ちた。', luck: '超大吉', words: '明日から会社に行かなくていい。懲戒解雇だから。' },
   { text: '部長は避けた。昭和の人間は、打たれ慣れている。' },

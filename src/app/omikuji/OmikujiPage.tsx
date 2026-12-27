@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Background } from '@/components/Background';
 import { newYear, omikuji, punches, redrawRemarks, resignation, shreddedRemark, type Omikuji } from '@/data/omikuji';
@@ -85,11 +85,19 @@ export default function OmikujiPage() {
   const [punchCount, setPunchCount] = useState(0);
   const [seen, setSeen] = useState<string[]>([]);
   const [justCompleted, setJustCompleted] = useState(false);
+  const resignationRef = useRef<HTMLDivElement>(null);
   const [isShredded, setShredded] = useState(false);
   const [greeted, setGreeted] = useState(false);
   const remark = redrawRemarks.findLast((r) => count >= r.from);
-  const punched = punches[Math.min(punchCount, punches.length) - 1];
+  const punched = punches[(punchCount - 1) % punches.length];
   const collected = omikuji.filter((o) => seen.includes(o.words)).length;
+
+  // そろった回は、退職届が見える所まで画面を送る
+  useEffect(() => {
+    if (!justCompleted) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    resignationRef.current?.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' });
+  }, [justCompleted]);
 
   const punch = () => {
     setPunched(true);
@@ -148,12 +156,15 @@ export default function OmikujiPage() {
                 {isShredded ? <Shredded result={result} /> : <Paper result={result} />}
               </div>
               {remark && <p className="mt-4 leading-relaxed text-amber-200">部長「{remark.words}」</p>}
-              <p className="mt-4 text-center text-sm text-gray-300">
-                {omikuji.length}種類中{collected}種類
-              </p>
+              {/* 年始の一枚は数に入らないので、その回は数を出さない */}
+              {result !== newYear && (
+                <p className="mt-4 text-center text-sm text-gray-300">
+                  {omikuji.length}種類中{collected}種類
+                </p>
+              )}
               {/* 大きく出すのは、そろった回だけ */}
               {justCompleted ? (
-                <div className="mt-4 rounded-sm bg-[#fbf8ef] px-5 py-5 text-center text-slate-900 shadow-xl" data-testid="resignation">
+                <div ref={resignationRef} className="mt-4 rounded-sm bg-[#fbf8ef] px-5 py-5 text-center text-slate-900 shadow-xl" data-testid="resignation">
                   <p className="border-b-2 border-slate-900 pb-2 text-lg font-bold tracking-[0.4em] [text-indent:0.4em]">退職届</p>
                   <p className="mt-4 break-keep leading-relaxed">{resignation.text}</p>
                   <p className="mt-2 break-keep leading-relaxed">部長「{resignation.words}」</p>

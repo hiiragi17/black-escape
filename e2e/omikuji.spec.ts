@@ -43,7 +43,8 @@ test('「よし殴ろう」は押すたびに展開が変わり、引き直し�
   await page.goto('/omikuji');
   await page.getByRole('button', { name: 'おみくじを引く' }).click();
 
-  for (const { text, luck, words } of [...punches, punches[punches.length - 1]]) {
+  // 最後まで行くと、最初に戻る
+  for (const { text, luck, words } of [...punches, punches[0]]) {
     await page.getByRole('button', { name: 'もう一度引く' }).click();
     await page.getByRole('button', { name: 'よし殴ろう' }).click();
     await expect(page.getByText(text)).toBeVisible();
@@ -110,12 +111,14 @@ test('元日は、最初の一枚が年始のあいさつになる', async ({ pa
   await page.getByRole('button', { name: 'おみくじを引く' }).click();
   await expect(page.getByTestId('paper')).toContainText(newYear.words);
   await expect(page.getByTestId('paper')).not.toContainText('ラッキーアイテム');
+  await expect(page.getByText(/種類中/)).toBeHidden();
 
   await page.getByRole('button', { name: 'もう一度引く' }).click();
   await expect(page.getByTestId('paper')).not.toContainText(newYear.words);
 });
 
 test('引いた種類を覚えていて、全部そろうと退職届が出る', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 664 });
   await page.goto('/omikuji');
   await page.evaluate((words) => localStorage.setItem('seenOmikuji', JSON.stringify(words)), omikuji.slice(0, -1).map((o) => o.words));
   const total = omikuji.length;
@@ -134,6 +137,7 @@ test('引いた種類を覚えていて、全部そろうと退職届が出る',
   await page.getByRole('button', { name: 'もう一度引く' }).click();
   await expect(page.getByText(`${total}種類中${total}種類`)).toBeVisible();
   await expect(page.getByTestId('resignation')).toContainText(resignation.text);
+  await expect(page.getByTestId('resignation')).toBeInViewport({ ratio: 1 });
 
   // 次からは、小さな一行になる
   await page.getByRole('button', { name: 'もう一度引く' }).click();
