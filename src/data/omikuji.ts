@@ -17,3 +17,17 @@ export const omikuji: readonly Omikuji[] = [
   { luck: '大凶', words: '信頼してるから、専務への年賀状、全員分代筆な。字が汚かったら書き直し', item: '筆ペン' },
   { luck: '大凶', words: '家族なんだから、正月も会社に来るだろ？', item: '居留守' },
 ];
+
+/** 引き直した回数が from に届いたら、部長が口を挟む */
+export const redrawRemarks: readonly { from: number; words: string }[] = [
+  { from: 2, words: '引き直し？ じゃあお前の仕事もやり直しな' },
+  { from: 5, words: 'まだ引くのか。もう22時だぞ。残業代がつくな、おめでとう' },
+  { from: 10, words: 'そんなに暇なら、これ今日中な' },
+];
+
+/** 「よし殴ろう」を押したとき */
+export const punched = {
+  text: '嫌な音と共に、部長が崩れ落ちた。',
+  luck: '超大吉',
+  words: '明日から会社に行かなくていい。懲戒解雇だから。',
+};

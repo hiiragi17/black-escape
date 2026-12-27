@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { omikuji } from '@/data/omikuji';
+import { omikuji, punched, redrawRemarks } from '@/data/omikuji';
 
 /**
  * 部長おみくじ（/omikuji）
@@ -20,6 +20,33 @@ test('トップページから行けて、引くと部長の一言が出る。�
     before = await words.innerText();
     expect(known).toContain(before);
   }
+});
+
+test('引き直すと、回数に応じて部長が口を挟む', async ({ page }) => {
+  await page.goto('/omikuji');
+  await page.getByRole('button', { name: 'おみくじを引く' }).click();
+  await expect(page.getByText(/^部長「/)).toBeHidden();
+
+  for (let count = 2; count <= 11; count++) {
+    await page.getByRole('button', { name: 'もう一度引く' }).click();
+    const remark = redrawRemarks.findLast((r) => count >= r.from)!;
+    await expect(page.getByText(/^部長「/)).toHaveText(`部長「${remark.words}」`);
+  }
+});
+
+test('「よし殴ろう」で超大吉になり、もう一度引くと最初から数え直す', async ({ page }) => {
+  await page.goto('/omikuji');
+  await page.getByRole('button', { name: 'おみくじを引く' }).click();
+  await page.getByRole('button', { name: 'もう一度引く' }).click();
+  await page.getByRole('button', { name: 'よし殴ろう' }).click();
+  await expect(page.getByText(punched.text)).toBeVisible();
+  await expect(page.getByText(punched.luck, { exact: true })).toBeVisible();
+  await expect(page.getByText(punched.words)).toBeVisible();
+  await expect(page.getByRole('button', { name: 'よし殴ろう' })).toBeHidden();
+
+  await page.getByRole('button', { name: 'もう一度引く' }).click();
+  await expect(page.getByText(punched.words)).toBeHidden();
+  await expect(page.getByText(/^部長「/)).toBeHidden();
 });
 
 test('結果を X でシェアできる', async ({ page }) => {
