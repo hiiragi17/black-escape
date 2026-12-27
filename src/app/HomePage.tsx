@@ -74,6 +74,12 @@ export default function Home() {
           <Link href="/settings" className={SECONDARY}>
             設定
           </Link>
+          <Link
+            href="/omikuji"
+            className="py-2 text-center font-semibold text-amber-300 underline underline-offset-4 hover:text-amber-200"
+          >
+            部長おみくじ
+          </Link>
           {/* 開発環境のみ表示 */}
           {process.env.NODE_ENV === 'development' && (
             <Link
