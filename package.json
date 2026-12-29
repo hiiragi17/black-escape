@@ -17,6 +17,7 @@
     "story:script": "tsx scripts/build-story-script.ts"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "dagre": "^0.8.5",
     "next": "^16.5.3",
     "react": "^19.1.4",
