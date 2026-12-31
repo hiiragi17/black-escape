@@ -13,7 +13,7 @@ const SECONDARY = `rounded-lg border border-white/40 px-8 py-3 text-center font-
 const SMALL = `rounded-lg border border-white/40 px-2 py-3 text-center text-sm font-semibold transition-colors hover:bg-white/10 ${FOCUS}`;
 
 const share = (body: string, luck?: string) => {
-  const text = `${body}\n\n#ブラック企業からの脱出`;
+  const text = `${body}\n\n#ブラック企業からの脱出 #部長おみくじ`;
   const slug = luck && luckSlugs[luck];
   const url = `${window.location.origin}/omikuji${slug ? `?luck=${slug}` : ''}`;
   window.open(

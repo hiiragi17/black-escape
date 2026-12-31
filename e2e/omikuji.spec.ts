@@ -71,6 +71,7 @@ test('結果を X でシェアできる', async ({ page }) => {
 
   const url = new URL((await page.locator('body').getAttribute('data-shared'))!);
   expect(url.searchParams.get('text')).toContain(words);
+  expect(url.searchParams.get('text')).toMatch(/\n\n#ブラック企業からの脱出 #部長おみくじ$/);
   expect(url.searchParams.get('url')).toMatch(/\/omikuji\?luck=[a-z]+$/);
 });
 
