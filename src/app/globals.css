@@ -31,3 +31,19 @@ body {
     visibility: hidden;
   }
 }
+
+/* 部長おみくじ: ハンコを押す */
+@keyframes omikuji-stamp {
+  from {
+    opacity: 0;
+    transform: scale(2.4) rotate(-30deg);
+  }
+}
+
+/* 部長おみくじ: 細切れになった紙が落ちる */
+@keyframes omikuji-shred {
+  to {
+    opacity: 0;
+    transform: translateY(14rem) rotate(var(--tilt));
+  }
+}
