@@ -148,7 +148,16 @@ export default function OmikujiPage() {
             <div className="mt-6 rounded-lg border border-red-400/50 bg-black/60 px-5 py-6 text-center">
               <p className="leading-relaxed text-gray-300">{punched.text}</p>
               {punched.luck && <p className="mt-5 text-5xl font-black text-red-400">{punched.luck}</p>}
-              {punched.words && <p className="mt-5 text-lg leading-relaxed">{punched.words}</p>}
+              {punched.words && (
+                <p className="mt-5 text-lg leading-relaxed">
+                  {/* 文の区切りで折り返す。1文が長ければ、その中でも折り返す */}
+                  {punched.words.match(/[^。]+。?/g)?.map((sentence) => (
+                    <span key={sentence} className="inline-block">
+                      {sentence}
+                    </span>
+                  ))}
+                </p>
+              )}
             </div>
           ) : result ? (
             <>
