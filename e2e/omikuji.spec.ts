@@ -161,3 +161,23 @@ test('OGP は、シェアされた運勢の画像を指す', async ({ page, requ
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /\/images\/bg\/og-omikuji\.jpg$/);
   }
 });
+
+// iPhone の Safari は、word-break: keep-all の日本語の文を折り返せず、はみ出すことがある
+test('長い文は、途中でも折り返せる', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto('/omikuji');
+  const checkWrapping = async () => {
+    for (const p of await page.locator('main p:visible').all()) {
+      await expect(p).not.toHaveCSS('word-break', 'keep-all');
+      expect(await p.evaluate((el) => el.getBoundingClientRect().right <= window.innerWidth)).toBe(true);
+    }
+  };
+  await checkWrapping();
+  await page.getByRole('button', { name: 'おみくじを引く' }).click();
+  for (const { text } of punches) {
+    await page.getByRole('button', { name: 'もう一度引く' }).click();
+    await page.getByRole('button', { name: 'よし殴ろう' }).click();
+    await expect(page.getByText(text)).toBeVisible();
+    await checkWrapping();
+  }
+});
