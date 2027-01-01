@@ -148,7 +148,7 @@ export default function OmikujiPage() {
             <div className="mt-6 rounded-lg border border-red-400/50 bg-black/60 px-5 py-6 text-center">
               <p className="leading-relaxed text-gray-300">{punched.text}</p>
               {punched.luck && <p className="mt-5 text-5xl font-black text-red-400">{punched.luck}</p>}
-              {punched.words && <p className="mt-5 break-keep text-lg leading-relaxed">{punched.words}</p>}
+              {punched.words && <p className="mt-5 text-lg leading-relaxed">{punched.words}</p>}
             </div>
           ) : result ? (
             <>
@@ -167,8 +167,8 @@ export default function OmikujiPage() {
               {justCompleted ? (
                 <div ref={resignationRef} className="mt-4 rounded-sm bg-[#fbf8ef] px-5 py-5 text-center text-slate-900 shadow-xl" data-testid="resignation">
                   <p className="border-b-2 border-slate-900 pb-2 text-lg font-bold tracking-[0.4em] [text-indent:0.4em]">退職届</p>
-                  <p className="mt-4 break-keep leading-relaxed">{resignation.text}</p>
-                  <p className="mt-2 break-keep leading-relaxed">部長「{resignation.words}」</p>
+                  <p className="mt-4 leading-relaxed">{resignation.text}</p>
+                  <p className="mt-2 leading-relaxed">部長「{resignation.words}」</p>
                 </div>
               ) : (
                 collected === omikuji.length && (
@@ -177,7 +177,7 @@ export default function OmikujiPage() {
               )}
             </>
           ) : (
-            <p className="mt-6 break-keep text-center leading-relaxed text-gray-300">
+            <p className="mt-6 text-center leading-relaxed text-gray-300">
               部長が、今年の運勢を
               <wbr />
               勝手に決めてくれます。
